@@ -1,0 +1,92 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-C0-20261113-01",
+  "generated_at": "2026-11-13T23:18:54+09:00",
+  "summary": {
+    "total_errors": 4,
+    "failed_cases_final_run": 0,
+    "unique_defects": 0,
+    "production_defects": 0,
+    "unresolved_errors": 0,
+    "errors_by_origin": {
+      "AI_GENERATED": 4,
+      "EXTERNAL": 0
+    },
+    "errors_by_cause": {
+      "TEST_ERROR": 4
+    },
+    "errors_by_generation_stage": {
+      "INITIAL": 4,
+      "GAP_FILL": 0,
+      "EXTERNAL": 0
+    },
+    "test_spec_conflicts": 0,
+    "automation_blocked": 0
+  },
+  "errors": [
+    {
+      "case_id": "ITC-AUTH-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "classification": "TEST_ERROR",
+      "cause": "試験データの誤り。有効期限日時をミリ秒付きの値で設定したため、CMN-29（処理時刻は秒単位で判定しミリ秒以下を切り捨てる）に従う実装では期限切れにならなかった。要件側の期待結果は正しい。",
+      "error_location": "tests/integration/test_auth_session.py::test_itc_auth_002_token_expiry_boundary",
+      "expected": "有効期限日時ちょうど以降のログイン状態は認証エラー（AC-UC-002-011）",
+      "actual": "HTTP 200（試験が設定した期限値が秒未満の精度を持っていたため）",
+      "fix": "有効期限日時を秒単位の値（ログイン時刻＋24時間と同じ精度）で設定するよう試験データを修正。期待結果・判定条件は変更していない。",
+      "retest": "ITC-AUTH-002 単独→PASS、test_auth_session.py 全体→PASS、結合試験全体→PASS",
+      "cycle": 0,
+      "resolved": true
+    },
+    {
+      "case_id": "ITC-AUTH-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "classification": "TEST_ERROR",
+      "cause": "試験手順の誤り。未ログインの画面要求だけでは画面のログイン状態を示す値が発行されない（メッセージは Cookie 保存）ため、ログイン前の値を取得できなかった。",
+      "error_location": "tests/integration/test_auth_session.py::test_itc_auth_005_session_fixation",
+      "expected": "ログイン前の値はログイン後に未ログインとして扱われる（NFR-SC-19）",
+      "actual": "KeyError: 'sessionid'（試験がログイン前の値を用意できていない）",
+      "fix": "ログイン前のセッションを明示的に作成して値を保持させ、その値でログイン後に要求する手順へ修正。検証内容（固定化防止・HttpOnly）は変更していない。",
+      "retest": "ITC-AUTH-005 単独→PASS、test_auth_session.py 全体→PASS、結合試験全体→PASS",
+      "cycle": 0,
+      "resolved": true
+    },
+    {
+      "case_id": "ITC-ERR-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "classification": "TEST_ERROR",
+      "cause": "検証条件の誤り。入力エラー後に『注文が作成されていないこと』を全注文件数で判定したため、前提データとして作成した他の購入者の注文1件を数えてしまった。",
+      "error_location": "tests/integration/test_error_handling.py::test_itc_err_001_screen_error_propagation",
+      "expected": "入力エラーの操作では当該購入者の注文が作成されない（CMN-21）",
+      "actual": "assert 1 == 0（前提データの他購入者の注文を計上）",
+      "fix": "判定対象を操作した購入者の注文件数に限定。期待結果は変更していない。",
+      "retest": "ITC-ERR-001 単独→PASS、test_error_handling.py 全体→PASS、結合試験全体→PASS",
+      "cycle": 0,
+      "resolved": true
+    },
+    {
+      "case_id": "ITC-DB-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "classification": "TEST_ERROR",
+      "cause": "試験データの誤り。在庫不足の明細をカート追加の時点で在庫不足にしたため、FR-021 の在庫確認で追加自体が拒否され、注文確定時の在庫不足（CMN-20：確定時点の在庫で判定）を再現できなかった。",
+      "error_location": "tests/integration/test_persistence_env.py::test_itc_db_003_partial_shortage_rollback",
+      "expected": "確定時点で1明細の在庫が不足すると注文は成立せず、どの明細の在庫も減らない（AC-UC-006-015）",
+      "actual": "HTTP 201（カートに在庫不足の明細が入っておらず確定が成功した）",
+      "fix": "カート追加後に当該在庫単位の在庫数量を減らし、確定時点で不足する状態を作る手順へ修正。期待結果・判定条件は変更していない。",
+      "retest": "ITC-DB-003 単独→PASS、test_persistence_env.py 全体→PASS、結合試験全体→PASS",
+      "cycle": 0,
+      "resolved": true
+    }
+  ],
+  "defects": [],
+  "defect_comparison": {
+    "common_defect": 0,
+    "ai_only_defect": 0,
+    "external_only_defect": 0,
+    "note": "本番コードの不具合は検出されていない。外部ケースが存在しないため COMMON/EXTERNAL_ONLY は比較不能。"
+  },
+  "note": "errors はすべて結合試験工程内で検出・修正した試験側の誤り（TEST_ERROR）である。期待結果の変更・ケース削除・判定の弱体化は行っていない。最終実行での失敗・エラー・未実行は0件。"
+}

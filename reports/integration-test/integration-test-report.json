@@ -1,0 +1,171 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-C0-20261113-01",
+  "phase": "INTEGRATION_TEST",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "generated_at": "2026-11-13T23:18:54+09:00",
+  "status": "SUCCESS",
+  "test_summary": {
+    "ai_initial": {
+      "total": 74,
+      "passed": 74,
+      "failed": 0,
+      "blocked": 0
+    },
+    "ai_gap_fill": {
+      "total": 4,
+      "passed": 4,
+      "failed": 0,
+      "blocked": 0
+    },
+    "external": {
+      "provided": false,
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0
+    },
+    "total": {
+      "total": 78,
+      "passed": 78,
+      "failed": 0,
+      "blocked": 0
+    }
+  },
+  "coverage": {
+    "required": 80,
+    "common": 0,
+    "ai_only": 76,
+    "external_only": 0,
+    "missing": 4,
+    "ai_initial_coverage_rate": 95.0,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 95.0,
+    "final_coverage_rate": 100.0
+  },
+  "defects": {
+    "total": 0,
+    "common": 0,
+    "ai_only": 0,
+    "external_only": 0
+  },
+  "errors": {
+    "total_errors": 4,
+    "failed_cases_final_run": 0,
+    "unique_defects": 0,
+    "production_defects": 0,
+    "unresolved_errors": 0,
+    "errors_by_origin": {
+      "AI_GENERATED": 4,
+      "EXTERNAL": 0
+    },
+    "errors_by_cause": {
+      "TEST_ERROR": 4
+    },
+    "errors_by_generation_stage": {
+      "INITIAL": 4,
+      "GAP_FILL": 0,
+      "EXTERNAL": 0
+    },
+    "test_spec_conflicts": 0,
+    "automation_blocked": 0
+  },
+  "external_input": {
+    "provided": false,
+    "user_confirmed_without_external_cases": true,
+    "standard_location": "external-tests/integration-test/",
+    "location_existed_at_decision": false,
+    "decision": "USER_CONFIRMED_NO_EXTERNAL_CASES",
+    "decided_at": "2026-11-13T21:45:00+09:00",
+    "decided_by": "ユーザー（SDLC Orchestrator 経由で external_cases_confirmed_absent: true として受領）",
+    "requested_status_returned_to_orchestrator": "EXTERNAL_TEST_INPUT_REQUIRED",
+    "note": "AI INITIAL ケースの固定後に標準配置先を確認した時点で external-tests/integration-test/ は存在しなかった。Integration Test Agent は自身で外部ケースなしと判断せず EXTERNAL_TEST_INPUT_REQUIRED を返し、ユーザーが明示的に外部ケースなしで続行することを選択した結果として記録している（『配置されていない』状態と『利用者が明示的に選択した』状態は区別する）。"
+  },
+  "criteria": [
+    {
+      "criterion": "api",
+      "result": "PASS",
+      "applicable": true
+    },
+    {
+      "criterion": "authentication",
+      "result": "PASS",
+      "applicable": true
+    },
+    {
+      "criterion": "database",
+      "result": "PASS",
+      "applicable": true
+    },
+    {
+      "criterion": "end-to-end-flow",
+      "result": "PASS",
+      "applicable": true
+    },
+    {
+      "criterion": "error-handling",
+      "result": "PASS",
+      "applicable": true
+    },
+    {
+      "criterion": "state-transition",
+      "result": "PASS",
+      "applicable": true
+    }
+  ],
+  "out_of_scope_requirements": [
+    {
+      "requirement_id": "NFR-SC-02",
+      "reason": "本番環境の TLS 1.2 以上の通信を対象とする要件であり、検証方法が『構成・設定レビュー／運用時に測定』と要件側で定められている（DIF-08：ENV-01 は HTTP）。結合試験の自動実行で代替しない。",
+      "assigned_verification": "構成・設定レビュー（本番環境構築時）"
+    },
+    {
+      "requirement_id": "NFR-SC-25",
+      "reason": "本番以外の環境で本番データを使用しないことの確認であり、検証方法が構成・設定レビュー。ただし結合試験が使い捨て試験データベース・架空データのみを使用している事実は ITC-DB-007 で記録した。",
+      "assigned_verification": "構成・設定レビュー（ITC-DB-007 が補助的証跡）"
+    },
+    {
+      "requirement_id": "NFR-PF-01",
+      "reason": "ピーク同時利用者150人・3年後データ量での応答時間測定であり、負荷試験の測定条件を満たす環境が必要。結合試験の単発要求では目標値を判定できない。",
+      "assigned_verification": "性能テスト（負荷環境）"
+    },
+    {
+      "requirement_id": "NFR-EN-01, NFR-EN-03, NFR-EN-09",
+      "reason": "開発言語・実行基盤・フレームワークの指定であり、検証方法は構成・設定レビュー。結合試験は当該構成（Python/Django/Docker Compose）上で実行しており、実行環境としての事実のみ記録した。",
+      "assigned_verification": "構成・設定レビュー"
+    }
+  ],
+  "scope_notes": [
+    {
+      "requirement_id": "NFR-EN-02, NFR-EN-04",
+      "note": "データベース製品・版・タイムゾーン・文字コードは実行中の接続から確認できるため、結合試験（ITC-DB-007）で検証対象とした。"
+    },
+    {
+      "requirement_id": "NFR-PF-07",
+      "note": "整合性側（在庫数量が0未満にならない／引当合計が初期在庫以下／成功5件・在庫不足5件）はITC-CONC-002 と ITC-GAP-001（10並列×10回）で検証した。応答時間の目標値は性能テストの範囲。"
+    },
+    {
+      "requirement_id": "NFR-SC-12, NFR-SC-18",
+      "note": "本工程までコードにもテストにも要件ID注釈がなかったため、結合試験で明示的に検証対象とした（ITC-AUTH-001：メールアドレス＋パスワードによる認証、ITC-AUTH-003：多重ログインとログアウト範囲）。test_auth_session.py の注釈に NFR-SC-12 / NFR-SC-18 を記載している。"
+    }
+  ],
+  "experiment_metrics": {
+    "ai_initial_case_count": 74,
+    "ai_gap_fill_case_count": 4,
+    "external_case_count": 0,
+    "common_coverage_count": 0,
+    "ai_only_coverage_count": 76,
+    "external_only_coverage_count": 0,
+    "missing_coverage_count": 4,
+    "ai_initial_coverage_rate": 95.0,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 95.0,
+    "final_coverage_rate": 100.0,
+    "ai_initial_defect_detection_count": 0,
+    "ai_gap_fill_defect_detection_count": 0,
+    "external_defect_detection_count": 0,
+    "common_defect_count": 0,
+    "ai_only_defect_count": 0,
+    "external_only_defect_count": 0
+  }
+}

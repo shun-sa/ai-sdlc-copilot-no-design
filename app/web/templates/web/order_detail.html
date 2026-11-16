@@ -1,0 +1,106 @@
+{# trace: FR-033, FR-034 #}
+{% extends "web/base.html" %}
+{% load format_ja %}
+{% block title %}注文詳細｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>注文詳細</h1>
+<table>
+  <tbody>
+    <tr><th>注文番号</th><td>{{ order.order_number }}</td></tr>
+    <tr><th>注文状態</th><td>{{ order.status|order_status_label }}</td></tr>
+    <tr><th>注文日時</th><td>{{ order.ordered_at|date:"Y/m/d H:i" }}</td></tr>
+    <tr><th>支払日時</th><td>{% if order.paid_at %}{{ order.paid_at|date:"Y/m/d H:i" }}{% else %}－{% endif %}</td></tr>
+    <tr><th>出荷日時</th><td>{% if order.shipped_at %}{{ order.shipped_at|date:"Y/m/d H:i" }}{% else %}－{% endif %}</td></tr>
+    <tr><th>配達完了日時</th><td>{% if order.delivered_at %}{{ order.delivered_at|date:"Y/m/d H:i" }}{% else %}－{% endif %}</td></tr>
+    <tr><th>キャンセル日時</th><td>{% if order.cancelled_at %}{{ order.cancelled_at|date:"Y/m/d H:i" }}{% else %}－{% endif %}</td></tr>
+    <tr><th>配送伝票番号</th><td>{{ order.tracking_number|dash }}</td></tr>
+  </tbody>
+</table>
+
+{% if show_refund_notice %}
+  {# SCR-010-V14 #}
+  <p class="notice">支払済の注文をキャンセルした場合、返金は当社が5営業日以内に行います。</p>
+{% endif %}
+
+<h2>明細</h2>
+{# SCR-010-V09（単価は UI-25 の形式） #}
+<table>
+  <thead><tr><th>SKU</th><th>商品名</th><th>規格名</th><th>単価</th><th>数量</th><th>明細金額</th></tr></thead>
+  <tbody>
+    {% for item in order.items.all %}
+      <tr>
+        <td>{{ item.sku_code }}</td>
+        <td>{{ item.product_name }}</td>
+        <td>{{ item.variant_name }}</td>
+        <td>{{ item.unit_price_incl_tax|yen }}（税込）／{{ item.unit_price|yen }}（税抜）</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.line_amount|yen }}（税抜）</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>クーポン</h2>
+{# SCR-010-V10 #}
+{% if order.coupon_code %}
+  <p>
+    {{ order.coupon_code }}／割引内容
+    {% if order.discount_type == "rate" %}{{ order.discount_value }}%引き{% else %}{{ order.discount_value|yen }}引き{% endif %}
+  </p>
+{% else %}
+  <p>クーポンなし</p>
+{% endif %}
+
+<h2>金額</h2>
+{# SCR-010-V11（UI-26 の順） #}
+<table class="amounts">
+  <tbody>
+    <tr><th>小計（税抜）</th><td class="value">{{ order.subtotal|yen }}</td></tr>
+    <tr><th>割引額</th><td class="value">{{ order.discount_amount|yen }}</td></tr>
+    <tr><th>割引後小計</th><td class="value">{{ order.discounted_subtotal|yen }}</td></tr>
+    <tr><th>送料</th><td class="value">{{ order.shipping_fee|yen }}</td></tr>
+    <tr><th>消費税額</th><td class="value">{{ order.tax_amount|yen }}</td></tr>
+    <tr><th>合計（税込）</th><td class="value">{{ order.total_amount|yen }}</td></tr>
+  </tbody>
+</table>
+
+<h2>配送先</h2>
+{# SCR-010-V12 #}
+<table>
+  <tbody>
+    <tr><th>受取人氏名</th><td>{{ order.shipping_address.recipient_name }}</td></tr>
+    <tr><th>郵便番号</th><td>{{ order.shipping_address.postal_code|postal_code_display }}</td></tr>
+    <tr><th>都道府県</th><td>{{ order.shipping_address.prefecture_name }}</td></tr>
+    <tr><th>住所1（市区町村・番地）</th><td>{{ order.shipping_address.address1 }}</td></tr>
+    <tr><th>住所2（建物名・部屋番号）</th><td>{{ order.shipping_address.address2|dash }}</td></tr>
+    <tr><th>電話番号</th><td>{{ order.shipping_address.phone_number }}</td></tr>
+  </tbody>
+</table>
+
+<h2>状態履歴</h2>
+<table>
+  <thead><tr><th>変更前状態</th><th>変更後状態</th><th>変更日時</th><th>実行者</th></tr></thead>
+  <tbody>
+    {% for history in order.status_history.all %}
+      <tr>
+        <td>{% if history.from_status %}{{ history.from_status|order_status_label }}{% else %}－{% endif %}</td>
+        <td>{{ history.to_status|order_status_label }}</td>
+        <td>{{ history.changed_at|date:"Y/m/d H:i" }}</td>
+        <td>{{ history.actor_role|role_label }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<p>
+  {% if order.can_pay %}<a href="/orders/{{ order.id }}/payment">支払う</a>{% endif %}
+  {% if order.can_cancel %}
+    {# SCR-010-OP02（確定前の確認。支払済は返金の案内を併記する） #}
+    <form method="post" action="/orders/{{ order.id }}/cancel" class="inline"
+          data-confirm="注文 {{ order.order_number }} をキャンセルします。よろしいですか？{% if order.paid_at %}返金は当社が5営業日以内に行います。{% endif %}">{% csrf_token %}
+      <button type="submit">キャンセルする</button>
+    </form>
+  {% endif %}
+  <a href="/orders">注文履歴へ戻る</a>
+</p>
+{% endblock %}

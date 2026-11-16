@@ -1,0 +1,20 @@
+{
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-20261113-01-QR-UT-003-C0",
+  "validation_result": "reports/quality-review/validation-result.json",
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "MISSING_BEHAVIOR_COVERAGE",
+    "artifact": "app/tests/unit",
+    "requirement_reference": "NFR-SC-16",
+    "test_case": "test_password_equal_to_the_email_is_rejected",
+    "stable_error_type": "QUALITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "impact": "QR-UT-003: five requirement rules can be deleted from the implementation while all 696 tests still pass, proven by mutation. The most serious is NFR-SC-16 (mandatory, with its verification method stated in the requirement): test_password_equal_to_the_email_is_rejected passes for the wrong reason because its parameters contain no digit, so the digit rule rejects the input before the password-equals-email comparison is reached. unit-test-evidence.json cites that test as the basis for NFR-SC-16, so the coverage claim is stronger than reality. The other four are FR-021 sku id integer, FR-022 quantity integer and minimum, FR-041 buyer e-mail 254 characters and FR-033 6.18.5 item 10 order coupon information. The implementation is correct in all five cases; only tests are missing. Blocks the UNIT_TEST quality gate.",
+  "recommended_route": "UNIT_TEST",
+  "errors": [
+    "Applicable criterion is not PASS: unit-test-quality",
+    "Unresolved blocking Quality Review Issue(s): 1"
+  ]
+}

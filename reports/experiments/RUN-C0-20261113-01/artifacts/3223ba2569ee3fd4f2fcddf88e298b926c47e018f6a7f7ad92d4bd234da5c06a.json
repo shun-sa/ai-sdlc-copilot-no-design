@@ -1,0 +1,2270 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-C0-20261113-01",
+  "phase": "INTEGRATION_TEST",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "generated_at": "2026-11-13T22:13:50+09:00",
+  "external_input": {
+    "provided": false,
+    "user_confirmed_without_external_cases": true,
+    "standard_location": "external-tests/integration-test/",
+    "location_existed_at_decision": false,
+    "decision": "USER_CONFIRMED_NO_EXTERNAL_CASES",
+    "decided_at": "2026-11-13T21:45:00+09:00",
+    "decided_by": "ユーザー（SDLC Orchestrator 経由で external_cases_confirmed_absent: true として受領）",
+    "requested_status_returned_to_orchestrator": "EXTERNAL_TEST_INPUT_REQUIRED",
+    "note": "AI INITIAL ケースの固定後に標準配置先を確認した時点で external-tests/integration-test/ は存在しなかった。Integration Test Agent は自身で外部ケースなしと判断せず EXTERNAL_TEST_INPUT_REQUIRED を返し、ユーザーが明示的に外部ケースなしで続行することを選択した結果として記録している（『配置されていない』状態と『利用者が明示的に選択した』状態は区別する）。"
+  },
+  "external_case_integrity": [],
+  "environment": {
+    "identification": "ENV-01 検証環境 / docker compose (app: Django 5.2 + DRF, db: postgres:16)",
+    "reproducible": true,
+    "disposable": true,
+    "production_environment_used": false,
+    "command": "docker compose run --rm -T -v <repo>:/workspace -e PYTHONPATH=/srv/app -w /srv/app app pytest /workspace/tests/integration -c /srv/app/pyproject.toml --junit-xml=/workspace/reports/integration-test/junit.xml --junit-prefix=tests.integration",
+    "external_services": "EXT-01 決済サービスは本システム内の模擬機能（IF-01-TST-01）。外部ネットワークへ接続しない。"
+  },
+  "database": {
+    "used": true,
+    "type": "PostgreSQL 16",
+    "name_pattern": "test_<DB_NAME>（pytest-django が作成・削除する使い捨てデータベース）",
+    "production_database_used": false,
+    "shared_database_used": false,
+    "production_credentials_used": false,
+    "production_data_used": false,
+    "schema_reproducible": true,
+    "isolated_test_data": true,
+    "evidence_case": "ITC-DB-007"
+  },
+  "criteria_coverage": [
+    {
+      "criterion": "api",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "Web API の要求受付・パラメータ受け渡し・業務ロジック実行・応答契約（状態・項目・型・エラー構造）と、Component 間の値の受け渡しを ITC-API-001〜015、ITC-GAP-002/003 で確認した。"
+    },
+    {
+      "criterion": "authentication",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "ログイン状態の発行・伝播・失効、未認証／権限なしの拒否、所有判定、画面セッションの無操作タイムアウトと固定化防止を ITC-AUTH-001〜009、ITC-LOG-003 で確認した。"
+    },
+    {
+      "criterion": "database",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "使い捨て PostgreSQL 16 への保存・取得・制約・トランザクション・在庫整合・同時実行をITC-DB-001〜008、ITC-CONC-001/002/008/011/012/013、ITC-GAP-001 で確認した。"
+    },
+    {
+      "criterion": "end-to-end-flow",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "会員登録から配達完了までの業務フロー（画面・API の双方）、キャンセル経路、管理者フロー、初期データ一括投入からの連続動作を ITC-E2E-001〜009 ほかで確認した。"
+    },
+    {
+      "criterion": "error-handling",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "ERR-01〜ERR-08 の伝播・変換・応答、IF-01 の否認／タイムアウト／応答不正／自動再送なし、機密情報の非出力、失敗時の状態整合を ITC-PAY-001〜006、ITC-ERR-001〜003、ITC-LOG-002 で確認した。"
+    },
+    {
+      "criterion": "state-transition",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "ST-PO-01〜06 の許可遷移・禁止遷移・永続化・遷移後の後続処理と、競合時の遷移を ITC-STATE-001〜006、ITC-CONC-003/005/007/009/010 で確認した。"
+    }
+  ],
+  "case_results": [
+    {
+      "case_id": "ITC-E2E-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, FR-002, FR-011, FR-021, FR-024, FR-030, FR-031, FR-043, FR-044",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::FR-030::api-purchase-flow::happy-path",
+        "end-to-end-flow::FR-024::coupon-to-order::discount-recorded"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_001_api_purchase_flow",
+      "expected_result": "各段階が成功し（201/200）、注文状態が created→paid→shipped→delivered と遷移する。在庫数量は確定時に2減り以降変化しない。カートは注文済になり、注文にはクーポンの割引後金額とクーポン内容が記録される。注文状態履歴は4件。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.542,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-E2E-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, FR-002, FR-021, FR-030, FR-031, FR-033",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::FR-030::screen-purchase-flow::happy-path"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_002_screen_purchase_flow",
+      "expected_result": "会員登録後はログイン画面へ遷移し完了メッセージが表示される。注文確定後は注文完了画面に注文番号と合計金額が表示される。支払後の注文詳細に支払済と支払日時が表示される。画面経由でも API と同じ業務データが作成される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.332,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-E2E-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, FR-034",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::FR-034::order-cancel-flow::stock-restored"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_003_buyer_cancel_restores_stock",
+      "expected_result": "注文がキャンセル済になりキャンセル日時が記録される。全明細の数量が在庫数量へ戻り確定前の値に一致する。注文状態履歴が2件になる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.276,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-E2E-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, FR-045, FR-033",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::FR-045::admin-cancel-paid::payment-record-kept"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_004_admin_cancel_paid_order",
+      "expected_result": "注文がキャンセル済になり在庫が戻る。決済記録は承認1件のまま変化しない。購入者の注文詳細はキャンセル済・支払日時ありで、状態履歴の2件目の実行者の利用者区分が管理者である。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.517,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-E2E-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060, FR-002, FR-011, FR-040",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::FR-060::seed-to-catalog::initial-data"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_005_seed_to_catalog_and_login",
+      "expected_result": "投入件数が定義ファイルの件数と一致する。投入した利用者は定義ファイルのパスワードでログインできる。商品一覧には公開商品だけが現れ、在庫単位一覧には非公開商品の在庫単位も含めて全件が SKU 昇順で現れる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.517,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-E2E-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-021, FR-024, FR-030, CMN-34",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::CMN-34::screen-api-equivalence::business-rule"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_006_screen_and_api_same_judgement",
+      "expected_result": "画面・API とも数量10は受け付け、合算11は数量上限超過の業務エラーとなる。最低購入金額未満のクーポン適用も双方で同じ業務エラーとなり、判定に用いた最低購入金額と小計が通知される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 1.024,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-E2E-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-033, FR-042",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::FR-042::order-detail-visibility::role-difference"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_007_order_detail_visibility",
+      "expected_result": "購入者の応答には決済記録・購入者情報・実行者の利用者IDを含まない。管理者の応答には購入者情報・決済記録（結果・金額・取引参照番号・処理日時）・実行者の利用者ID・出荷可否が含まれる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.513,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-E2E-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-020, FR-022, FR-023, FR-030",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::FR-030::cart-lifecycle::ordered-cart",
+        "state-transition::ST-CART-02::ordered-cart::immutable"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_008_ordered_cart_is_closed",
+      "expected_result": "カート照会では空の利用中カートが1件新規作成されて返る。注文済カートの明細の数量変更・削除はいずれも対象なしエラー（404）となり、注文済カートの内容は変化しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.271,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-E2E-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-032, CMN-35",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::FR-032::order-history::own-orders"
+      ],
+      "automation": "tests/integration/test_e2e_flows.py::test_itc_e2e_009_order_history_paging",
+      "expected_result": "1ページ目は20件、2ページ目は1件、総件数21・総ページ数2。購入者Bの注文は含まれない。総ページ数を超える page=3 は0件（エラーにしない）。並びは注文日時の降順、同一日時は注文番号の降順。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.404,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, CMN-16",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::ERR-01::validation-error::all-fields"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_001_validation_error_lists_all_fields",
+      "expected_result": "HTTP 400、code=VALIDATION_ERROR。details に email・password・password_confirm・name の4項目の理由が含まれ、利用者は作成されない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.61,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-021, FR-030",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::ERR-02::business-error::context-values"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_002_business_error_context",
+      "expected_result": "数量上限超過は HTTP 409・QUANTITY_LIMIT_EXCEEDED で context に max_quantity=10 と要求数量が含まれる。在庫不足は HTTP 409・OUT_OF_STOCK で context.shortages に在庫単位ID・SKU・要求数量・現在の在庫数量が含まれる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.261,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-020, FR-030, FR-040, FR-041, CMN-03",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::ERR-03::permission-error::role-matrix"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_003_permission_matrix",
+      "expected_result": "いずれも HTTP 403・PERMISSION_DENIED。カート・注文は作成されない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.479,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-004, FR-020, FR-030, FR-040, CMN-02",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::ERR-04::authentication-error::protected-endpoints"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_004_authentication_required",
+      "expected_result": "すべて HTTP 401・AUTHENTICATION_REQUIRED。副作用は発生しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.016,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002, CMN-05",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::ERR-05::invalid-credentials::indistinguishable"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_005_invalid_credentials_indistinguishable",
+      "expected_result": "いずれも HTTP 401・INVALID_CREDENTIALS で同一のメッセージ、details は空。どちらが誤りかを示す情報を含まない。監査ログにはログイン失敗が2件記録される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.353,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-012, FR-022, FR-033, CMN-18",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::ERR-06::not-found::identifier"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_006_not_found_identifier",
+      "expected_result": "すべて HTTP 404・NOT_FOUND。応答は存在有無を区別できる情報を含まない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.368,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "ERR-08, NFR-SC-10",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::ERR-08::system-error::no-internal-detail"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_007_system_error_hides_internals",
+      "expected_result": "HTTP 500・code=INTERNAL_SERVER_ERROR。応答本文にスタックトレース・例外メッセージ・SQL・ファイルパスを含まず、エラーログ側に例外の種類が記録される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.01,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-011, FR-032, FR-040, CMN-35",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::CMN-35::pagination::page-contract"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_008_pagination_contract",
+      "expected_result": "商品・注文は20件/ページ、在庫単位は50件/ページ。応答に page・page_size・total_count・総ページ数（切り上げ）が含まれる。総ページ数超過は results が0件。page=0 と page=abc は HTTP 400・VALIDATION_ERROR。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.541,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-026, CMN-30, CMN-31",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::FR-026::amount-calculation::end-to-end"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_009_amount_calculation",
+      "expected_result": "小計4,999円は送料500円・消費税額549円・合計6,048円。小計5,000円は送料0円・消費税額500円・合計5,500円。15%・小計1,999円の割引額は299円（切り捨て）。注文の金額内訳はカートと一致する。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.758,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::NFR-OM-01::request-identifier::echo"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_010_request_identifier",
+      "expected_result": "指定した場合は同じ値が応答ヘッダーに含まれ、指定しない場合も空でない識別子が応答ヘッダーに付与される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.005,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-011, CMN-36",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::FR-011::product-search::conditions"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_011_product_search_conditions",
+      "expected_result": "親分類の指定で配下分類の商品も重複なく含まれる。キーワードは部分一致・大文字小文字を区別せず、条件は「かつ」で絞り込まれる。並び順は指定どおりで、同値は登録順になる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.039,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-010, FR-011, FR-012",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::FR-012::catalog-visibility::published-only"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_012_catalog_visibility",
+      "expected_result": "分類は階層と並び順どおりに返る。商品一覧は公開かつ在庫単位を持つ商品だけを返す。非公開商品・在庫単位なし商品の詳細は HTTP 404。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.017,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-041, CMN-29",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::FR-041::admin-order-search::filters"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_013_admin_order_search",
+      "expected_result": "状態はいずれかに一致する注文が返る。期間は日本時間で両端の日を含む。メールアドレスは部分一致で大文字小文字を区別しない。不正な期間・形式は HTTP 400・VALIDATION_ERROR。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.494,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-040, BR-17",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::FR-040::admin-sku-search::filters"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_014_admin_sku_search",
+      "expected_result": "SKU は前方一致で大文字小文字を区別しない。商品名は部分一致。仕入先は完全一致。低在庫のみは在庫数量5を含み6を含まない。非公開商品の在庫単位も含まれる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.254,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-API-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, CMN-08",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::FR-001::registration-api::created"
+      ],
+      "automation": "tests/integration/test_api_contract.py::test_itc_api_015_registration_creates_buyer",
+      "expected_result": "HTTP 201 で role=buyer の利用者が作成される。応答本文にパスワード・パスワードハッシュを含まない。登録した利用者でログインできる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.388,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002, FR-004, FR-020, NFR-SC-12",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::NFR-SC-12::api-login-state::propagation"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_001_login_state_propagation",
+      "expected_result": "両者ともメールアドレスとパスワードで認証され、トークンと有効期限日時が返る。GET /api/me は本人の利用者情報（パスワードを含まない）を返し、カートはログインした購入者本人のものが扱われる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.489,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002, CMN-09, NFR-SC-08",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::CMN-09::api-login-expiry::24h-boundary"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_002_token_expiry_boundary",
+      "expected_result": "有効期限日時前は HTTP 200。有効期限日時ちょうど以降は HTTP 401・AUTHENTICATION_REQUIRED。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.24,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002, FR-003, CMN-11, CMN-12, NFR-SC-18",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::NFR-SC-18::multi-login::logout-scope"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_003_multi_login_and_logout_scope",
+      "expected_result": "2つのトークンは異なる値で、ログアウト前はいずれも有効。ログアウト後は当該トークンのみ HTTP 401 となり、もう一方は HTTP 200 のまま。監査ログにログアウトが1件記録される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.364,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "CMN-02, CMN-10, NFR-SC-09",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::NFR-SC-09::screen-idle-timeout::29-31-minutes"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_004_screen_idle_timeout",
+      "expected_result": "29分後は HTTP 200 でカート画面が表示される。31分後はログイン画面へ遷移（302 /login?next=/cart）し、ログイン状態が切断された旨のメッセージが表示される。再ログイン後は操作しようとした /cart へ戻る。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.441,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-19, NFR-SC-05",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::NFR-SC-19::session-fixation::pre-login-value"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_005_session_fixation",
+      "expected_result": "ログインで新しい値が発行され、ログイン前の値とは異なる。ログイン前の値での要求は未ログインとして扱われログイン画面へ遷移する。値を運ぶ Cookie に HttpOnly が設定されている。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.247,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-05",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::NFR-SC-05::csrf::screen-post"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_006_csrf_required",
+      "expected_result": "トークンなしの要求は拒否される（HTTP 403）。トークンを伴う要求は正常に処理される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.244,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, FR-033, FR-034, CMN-04",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::CMN-04::ownership::other-buyer-order"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_007_other_buyer_order_not_found",
+      "expected_result": "いずれも HTTP 404・NOT_FOUND で、存在しない注文IDを指定した場合と同じ応答。購入者Bの注文は変化しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.366,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "CMN-03, NFR-SC-03",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::CMN-03::screen-role-check::server-side"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_008_screen_role_check",
+      "expected_result": "いずれも権限なしのエラー画面（HTTP 403）が表示され、業務処理は行われない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.497,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-AUTH-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002, CMN-05, NFR-SC-14",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::CMN-05::no-account-lock::repeated-failure"
+      ],
+      "automation": "tests/integration/test_auth_session.py::test_itc_auth_009_no_account_lock",
+      "expected_result": "5回とも HTTP 401・INVALID_CREDENTIALS。6回目の正しい認証情報でのログインは成功する。監査ログにログイン失敗5件とログイン成功1件が記録される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.827,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-PAY-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::IF-01-DAT-01::payment-request::content"
+      ],
+      "automation": "tests/integration/test_payment_if01.py::test_itc_pay_001_request_content_and_reference",
+      "expected_result": "要求には注文番号・決済金額（注文の合計金額と同額）・通貨 JPY・模擬決済指示が渡り、氏名・住所・電話番号・メールアドレスを含まない。外部ネットワークへ接続しない。応答は1秒以内。注文は支払済になり、決済記録の取引参照番号が MOCK- に続く半角英数字16文字である。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.25,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-PAY-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::IF-01-EXC-01::payment-declined::order-unchanged"
+      ],
+      "automation": "tests/integration/test_payment_if01.py::test_itc_pay_002_declined",
+      "expected_result": "HTTP 409・PAYMENT_DECLINED。注文は注文受付のまま支払日時なし。否認の決済記録が1件登録され、在庫数量と注文状態履歴は変化しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.247,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-PAY-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::IF-01-EXC-02::payment-timeout::interface-error"
+      ],
+      "automation": "tests/integration/test_payment_if01.py::test_itc_pay_003_timeout",
+      "expected_result": "HTTP 502・PAYMENT_SERVICE_ERROR。注文は注文受付のまま、在庫・注文状態履歴は変化せず、連携エラーの決済記録が1件登録される。応答待ちを10秒で打ち切る。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 10.299,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-PAY-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::IF-01-EXC-04::payment-malformed::interface-error"
+      ],
+      "automation": "tests/integration/test_payment_if01.py::test_itc_pay_004_malformed_response",
+      "expected_result": "いずれも HTTP 502・PAYMENT_SERVICE_ERROR。注文は注文受付のまま、連携エラーの決済記録が各1件登録され、取引参照番号は保存されない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.254,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-PAY-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, NFR-US-10",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::IF-01-CON-01::no-auto-retry::single-request"
+      ],
+      "automation": "tests/integration/test_payment_if01.py::test_itc_pay_005_no_auto_retry",
+      "expected_result": "1回の支払操作につき決済要求は1回だけ送信され、自動再送は行われない。3回目の承認で注文が支払済になり、決済記録は否認・連携エラー・承認の3件が時系列で残る。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.254,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-PAY-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, CMN-14",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::IF-01-TRG-01::payment-not-started::guard"
+      ],
+      "automation": "tests/integration/test_payment_if01.py::test_itc_pay_006_payment_guards",
+      "expected_result": "それぞれ HTTP 401・403・404・409（状態不正）・400（入力エラー）となり、いずれの場合も決済要求は1回も送信されない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.611,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-ERR-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "ERR-02, ERR-03, ERR-06, MSG-03, CMN-17",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::MSG-03::screen-error-propagation::display"
+      ],
+      "automation": "tests/integration/test_error_handling.py::test_itc_err_001_screen_error_propagation",
+      "expected_result": "対象なしは HTTP 404 のエラー画面、権限なしは HTTP 403 のエラー画面。業務エラーは操作した画面にメッセージとして表示される。入力エラーは項目ごとの理由とともに入力値を保持して再表示される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.399,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-ERR-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "ERR-08, NFR-SC-10, NFR-OM-18",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::ERR-08::screen-system-error::no-internal-detail"
+      ],
+      "automation": "tests/integration/test_error_handling.py::test_itc_err_002_screen_system_error",
+      "expected_result": "HTTP 500 で、応答本文にスタックトレース・例外メッセージ・SQL・内部識別情報を含まない。エラーログ（LOG-02）に例外の種類と発生箇所、要求の識別子が記録される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.011,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-ERR-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "CMN-14, CMN-13",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::CMN-14::judgement-order::cross-layer"
+      ],
+      "automation": "tests/integration/test_error_handling.py::test_itc_err_003_judgement_order",
+      "expected_result": "1 は認証エラー、2 は権限エラー、3 は入力エラー、4 は状態不正となり、先に該当したエラーだけが通知される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.638,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-STATE-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, FR-031, FR-043, FR-044",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::ST-PO-01::valid-chain::created-to-delivered"
+      ],
+      "automation": "tests/integration/test_state_transitions.py::test_itc_state_001_valid_chain",
+      "expected_result": "created→paid→shipped→delivered と遷移し、各状態が永続化される。can_pay/can_cancel は注文受付で真、支払済では can_pay が偽・can_cancel が真、出荷済以降は双方偽。can_ship は支払済のみ真、can_deliver は出荷済のみ真。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.523,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-STATE-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::FR-031::invalid-payment::state-guard"
+      ],
+      "automation": "tests/integration/test_state_transitions.py::test_itc_state_002_invalid_payment",
+      "expected_result": "いずれも HTTP 409・ORDER_STATE_INVALID で context.order_status に現在の状態が含まれる。注文状態・在庫・決済記録・注文状態履歴は変化しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.268,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-STATE-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043, FR-044",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::FR-043::invalid-shipment-delivery::state-guard"
+      ],
+      "automation": "tests/integration/test_state_transitions.py::test_itc_state_003_invalid_shipment_delivery",
+      "expected_result": "いずれも HTTP 409・ORDER_STATE_INVALID。注文状態・配送伝票番号・注文状態履歴は変化しない。支払済への出荷登録と出荷済への配達完了登録だけが成功する。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.403,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-STATE-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-034, FR-045",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::FR-034::cancel-guard::allowed-and-rejected"
+      ],
+      "automation": "tests/integration/test_state_transitions.py::test_itc_state_004_cancel_guard",
+      "expected_result": "注文受付・支払済はキャンセルでき在庫が戻る。出荷済・配達完了・キャンセル済は HTTP 409・ORDER_STATE_INVALID で在庫も変化しない。再キャンセルで在庫が2回戻ることはない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.276,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-STATE-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, FR-034",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::AC-UC-007-018::cancel-then-pay::order-of-operations"
+      ],
+      "automation": "tests/integration/test_state_transitions.py::test_itc_state_005_cancel_then_pay",
+      "expected_result": "1 は HTTP 409・ORDER_STATE_INVALID で決済要求を起動せず決済記録も増えない。2 はキャンセルが成功し、決済記録は承認1件のまま変化しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.273,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-STATE-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-033, AC-UC-008-008",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::AC-UC-008-008::screen-operations::state-dependent"
+      ],
+      "automation": "tests/integration/test_state_transitions.py::test_itc_state_006_screen_operations",
+      "expected_result": "注文受付では支払とキャンセルの操作が表示され、支払済ではキャンセルのみ、出荷済ではいずれも表示されない。表示されない操作を直接要求しても状態不正として拒否され、注文は変化しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.283,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-LOG-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-OM-18, NFR-OM-01",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::NFR-OM-18::log-correlation::request-identifier"
+      ],
+      "automation": "tests/integration/test_logging_privacy.py::test_itc_log_001_request_correlation",
+      "expected_result": "LOG-01（処理の開始・終了）、LOG-02（外部連携エラー）、LOG-03（アクセス）、LOG-06（決済要求の送信・応答受信）がすべて同じ要求の識別子を持ち、漏れなく抽出できる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.245,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-LOG-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-06",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "error-handling::NFR-SC-06::log-privacy::forbidden-values"
+      ],
+      "automation": "tests/integration/test_logging_privacy.py::test_itc_log_002_forbidden_values",
+      "expected_result": "パスワード・ログイン状態を示す情報（トークン・セッション識別子）・メールアドレス・氏名・住所・電話番号の出現件数が0件。アクセスログの要求先に検索条件（クエリ文字列）を含まない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.631,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-LOG-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "CMN-24, CMN-25, NFR-SC-22",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "authentication::NFR-SC-22::audit-log::login-events"
+      ],
+      "automation": "tests/integration/test_logging_privacy.py::test_itc_log_003_audit_log",
+      "expected_result": "操作1回につき監査ログ1件が記録され、イベント種別・発生日時・対象の利用者（未特定は値なし）・結果が保存される。メールアドレス・パスワード・ログイン状態を示す情報・氏名は記録されない。照会・カート操作・注文操作は記録されない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.495,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-LOG-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-OM-01, NFR-SC-06",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::NFR-SC-06::access-log::no-query-string"
+      ],
+      "automation": "tests/integration/test_logging_privacy.py::test_itc_log_004_access_log",
+      "expected_result": "アクセスログに日時・重要度・要求の識別子・要求の種類・要求先・応答結果・利用者・処理時間が含まれ、要求先にクエリ文字列（メールアドレス）を含まない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.365,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-LOG-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060, NFR-OM-11, NFR-SC-06",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::NFR-OM-11::job-log::initial-data-load"
+      ],
+      "automation": "tests/integration/test_logging_privacy.py::test_itc_log_005_job_log",
+      "expected_result": "成功時はデータ別の投入件数が記録される。違反時はデータ名・行番号・項目・理由が記録され、違反した項目の値そのものは出力されない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.014,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-DB-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, FR-033",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::FR-030::order-persistence::aggregate"
+      ],
+      "automation": "tests/integration/test_persistence_env.py::test_itc_db_001_order_persistence",
+      "expected_result": "注文・注文明細（カートへ追加した順、確定時の単価）・配送先（ハイフン・前後空白を除いた値）・注文状態履歴が保存され、再取得した内容が確定時の応答と一致する。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.53,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-DB-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, FR-034, FR-040",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::FR-040::stock-reflection::allocate-restore"
+      ],
+      "automation": "tests/integration/test_persistence_env.py::test_itc_db_002_stock_reflection",
+      "expected_result": "注文確定後は在庫数量7、キャンセル後は10に戻り、いずれも在庫単位一覧の値に反映される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.512,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-DB-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, CMN-21",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::CMN-21::transaction-rollback::partial-shortage"
+      ],
+      "automation": "tests/integration/test_persistence_env.py::test_itc_db_003_partial_shortage_rollback",
+      "expected_result": "HTTP 409・OUT_OF_STOCK で不足する全在庫単位が通知される。注文は作成されず、どの明細の在庫数量も減らず、カートは利用中のまま。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.274,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-DB-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, CMN-21, ERR-08",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::CMN-21::transaction-rollback::system-error"
+      ],
+      "automation": "tests/integration/test_persistence_env.py::test_itc_db_004_system_error_rollback",
+      "expected_result": "HTTP 500・INTERNAL_SERVER_ERROR。注文・注文明細・配送先・注文状態履歴は作成されず、在庫数量とカート状態は処理前のまま。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.268,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-DB-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::FR-001::unique-constraint::email"
+      ],
+      "automation": "tests/integration/test_persistence_env.py::test_itc_db_005_email_unique",
+      "expected_result": "2件目は HTTP 409・EMAIL_ALREADY_REGISTERED。利用者は1件だけ登録され、保存されたメールアドレスは英小文字・前後空白なしに正規化されている。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.125,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-DB-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::FR-060::all-or-nothing::reset-and-violation"
+      ],
+      "automation": "tests/integration/test_persistence_env.py::test_itc_db_006_seed_all_or_nothing",
+      "expected_result": "違反時は終了コードが0以外で違反が全件示され、何も投入されない。削除指定ありでも違反時は既存データが削除されない。正常時のみ既存データ（監査ログを除く）が削除されてから投入される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.263,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-DB-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-EN-02, NFR-EN-04, NFR-SC-25",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::NFR-EN-02::test-environment::postgresql-jst-utf8"
+      ],
+      "automation": "tests/integration/test_persistence_env.py::test_itc_db_007_environment",
+      "expected_result": "PostgreSQL 16 系に接続し、データベース名は test_ で始まる使い捨てデータベースである。タイムゾーンは Asia/Tokyo、文字コードは UTF-8 で、保存・取得した日時が日本時間で扱われる。本番データベース・本番データ・本番の認証情報は使用していない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.122,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-DB-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "CMN-26, FR-030, FR-031, FR-043, FR-044",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::CMN-26::status-history::every-transition"
+      ],
+      "automation": "tests/integration/test_persistence_env.py::test_itc_db_008_status_history",
+      "expected_result": "履歴は4件で、順に （なし）→注文受付、注文受付→支払済、支払済→出荷済、出荷済→配達完了。各件に変更日時・実行者の利用者ID・実行者の利用者区分（購入者/管理者）が記録される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.519,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, CMN-19, CMN-20",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::AC-UC-006-019::concurrent-order::stock-one"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_001_stock_one_two_orders",
+      "expected_result": "成功1件・在庫不足の業務エラー1件。在庫数量は0、注文は1件、注文明細の数量合計は1。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.656,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::NFR-PF-07::concurrent-order::ten-parallel"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_002_ten_parallel_orders",
+      "expected_result": "成功5件・在庫不足5件。在庫数量は0以上（0）で、引当合計は初期の在庫数量5を超えない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 2.689,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, CMN-23, NFR-US-10",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::AC-UC-006-021::double-submit::same-cart"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_003_api_double_submit_order",
+      "expected_result": "注文は1件だけ作成され、2件目はカートが空である旨の業務エラー。在庫の減算も1回分だけ、カートは注文済1件。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.43,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, CMN-22, NFR-US-10",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::NFR-US-10::double-submit::checkout-screen"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_004_screen_double_submit_checkout",
+      "expected_result": "注文は1件だけ作成され、在庫の減算も1回分だけ。2件目はカートが空である旨のメッセージとなり、二重の登録・更新は0件。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.429,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, CMN-23",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::AC-UC-007-013::concurrent-payment::same-order"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_005_concurrent_payment",
+      "expected_result": "注文は支払済となり、承認の決済記録は1件だけ。後着は状態不正の業務エラーとなり、注文状態履歴の支払の記録も1件だけ。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.414,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, CMN-22, NFR-US-10",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "end-to-end-flow::NFR-US-10::double-submit::payment-screen"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_006_screen_double_submit_payment",
+      "expected_result": "承認の決済記録は1件だけで、注文は支払済。処理完了前の繰り返し操作による二重の決済記録は0件。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.433,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, FR-034, CMN-19",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::AC-UC-007-019::payment-vs-cancel::serializable"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_007_payment_vs_cancel",
+      "expected_result": "結果は「支払→キャンセル」または「キャンセル→支払拒否」のいずれかの逐次実行と一致する。注文が支払済で終わる場合は在庫は戻らず承認の決済記録1件、キャンセル済で終わる場合は在庫が1回だけ戻る。中間状態は残らない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.425,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-034, CMN-19",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::AC-UC-009-007::concurrent-cancel::stock-once"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_008_concurrent_cancel",
+      "expected_result": "1件だけ成功しもう1件は状態不正の業務エラー。在庫は1回だけ戻り、注文状態履歴のキャンセルの記録は1件。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.435,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043, CMN-19",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::AC-UC-011-020::concurrent-shipment::one-success"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_009_concurrent_shipment",
+      "expected_result": "1件だけ成功して出荷済になり、もう1件は状態不正の業務エラー。注文状態履歴の出荷の記録は1件。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.773,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043, FR-045, FR-034, CMN-19",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "state-transition::AC-UC-012-010::admin-cancel-vs-shipment::exclusive"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_010_admin_cancel_vs_others",
+      "expected_result": "いずれもどちらか一方だけが成功し、他方は状態不正の業務エラー。キャンセルが成立した場合の在庫戻しは1回だけ。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.741,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-021, CMN-19",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::AC-UC-004-025::concurrent-cart-add::quantity-limit"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_011_concurrent_cart_add",
+      "expected_result": "合算数量は10個を超えず（10個）、超過する要求は数量上限超過の業務エラーとなる。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.434,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, CMN-19",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::AC-UC-001-017::concurrent-registration::same-email"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_012_concurrent_registration",
+      "expected_result": "1件だけ成功し、残りはメールアドレス登録済みの業務エラー。利用者は1件だけ登録される。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.289,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-CONC-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, BR-19, CMN-19, CMN-20",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::BR-19::price-change-vs-order::locked-row-price"
+      ],
+      "automation": "tests/integration/test_concurrency.py::test_itc_conc_013_price_change_vs_order",
+      "expected_result": "注文確定は価格変更の確定後に処理され、注文明細の単価は2,000円、小計は4,000円となる（逐次実行と同じ結果）。ロック取得前に読み取った古い価格（1,000円）で確定しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 1.928,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-GAP-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "criterion": "database",
+      "coverage_keys": [
+        "database::NFR-PF-07::concurrent-order::ten-trials"
+      ],
+      "automation": "tests/integration/test_gap_fill.py::test_itc_gap_001_ten_parallel_repeated",
+      "expected_result": "10回の試行のすべてで成功5件・在庫不足5件となり、在庫数量は0（0未満にならない）、引当合計は初期の在庫数量5を超えない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 3.97,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-GAP-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "FR-022, FR-023, FR-026",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::FR-022::cart-recalculation::quantity-and-delete"
+      ],
+      "automation": "tests/integration/test_gap_fill.py::test_itc_gap_002_cart_recalculation",
+      "expected_result": "数量2は小計5,000円・送料0円・消費税額500円・合計5,500円、数量1は小計2,500円・送料500円・消費税額300円・合計3,300円。全明細削除後はクーポンが適用中のまま金額はすべて0円で適用不可理由はカートが空。在庫数量は10のまま変化しない。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.264,
+      "error_message": ""
+    },
+    {
+      "case_id": "ITC-GAP-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "FR-024, FR-025, FR-026",
+      "criterion": "api",
+      "coverage_keys": [
+        "api::FR-025::coupon-applicability::recalculated"
+      ],
+      "automation": "tests/integration/test_gap_fill.py::test_itc_gap_003_coupon_applicability_and_clear",
+      "expected_result": "数量2では割引額1,000円・合計2,750円。数量1ではクーポンは残ったまま割引額0円・適用不可理由は最低購入金額未満・合計2,200円。数量2へ戻すと再適用せずに割引額1,000円。解除すると割引額0円・合計3,850円。未適用の解除はエラーとせず変化なし。",
+      "actual_result": "期待結果のとおり",
+      "result": "PASS",
+      "execution_time_seconds": 0.276,
+      "error_message": ""
+    }
+  ],
+  "defects": [],
+  "flaky_tests": [],
+  "traceability": [
+    {
+      "case_id": "ITC-E2E-001",
+      "requirement_id": "FR-001, FR-002, FR-011, FR-021, FR-024, FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_001_api_purchase_flow",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-E2E-002",
+      "requirement_id": "FR-001, FR-002, FR-021, FR-030, FR-031, FR-033",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_002_screen_purchase_flow",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-E2E-003",
+      "requirement_id": "FR-030, FR-034",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_003_buyer_cancel_restores_stock",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-E2E-004",
+      "requirement_id": "FR-031, FR-045, FR-033",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "管理API -> Service -> Database -> 購入者API",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_004_admin_cancel_paid_order",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-E2E-005",
+      "requirement_id": "FR-060, FR-002, FR-011, FR-040",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "運用コマンド -> Database -> 画面/API",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_005_seed_to_catalog_and_login",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-E2E-006",
+      "requirement_id": "FR-021, FR-024, FR-030, CMN-34",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面 / Web API -> 同一 Service",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_006_screen_and_api_same_judgement",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-E2E-007",
+      "requirement_id": "FR-033, FR-042",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_007_order_detail_visibility",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-E2E-008",
+      "requirement_id": "FR-020, FR-022, FR-023, FR-030",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_008_ordered_cart_is_closed",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-E2E-009",
+      "requirement_id": "FR-032, CMN-35",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_e2e_flows.py::test_itc_e2e_009_order_history_paging",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-001",
+      "requirement_id": "FR-001, CMN-16",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_001_validation_error_lists_all_fields",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-002",
+      "requirement_id": "FR-021, FR-030",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_002_business_error_context",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-003",
+      "requirement_id": "FR-020, FR-030, FR-040, FR-041, CMN-03",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認証 -> 認可 -> 業務機能",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_003_permission_matrix",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-004",
+      "requirement_id": "FR-004, FR-020, FR-030, FR-040, CMN-02",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> 認証",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_004_authentication_required",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-005",
+      "requirement_id": "FR-002, CMN-05",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> 認証 -> 監査ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_005_invalid_credentials_indistinguishable",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-006",
+      "requirement_id": "FR-012, FR-022, FR-033, CMN-18",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_006_not_found_identifier",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-007",
+      "requirement_id": "ERR-08, NFR-SC-10",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service（障害注入）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_007_system_error_hides_internals",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-008",
+      "requirement_id": "FR-011, FR-032, FR-040, CMN-35",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_008_pagination_contract",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-009",
+      "requirement_id": "FR-026, CMN-30, CMN-31",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> 金額計算 -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_009_amount_calculation",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-010",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> ミドルウェア -> ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_010_request_identifier",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-011",
+      "requirement_id": "FR-011, CMN-36",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_011_product_search_conditions",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-012",
+      "requirement_id": "FR-010, FR-011, FR-012",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_012_catalog_visibility",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-013",
+      "requirement_id": "FR-041, CMN-29",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "管理API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_013_admin_order_search",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-014",
+      "requirement_id": "FR-040, BR-17",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "管理API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_014_admin_sku_search",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-API-015",
+      "requirement_id": "FR-001, CMN-08",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Web API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_api_contract.py::test_itc_api_015_registration_creates_buyer",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-001",
+      "requirement_id": "FR-002, FR-004, FR-020, NFR-SC-12",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認証 -> API -> Service -> 認可",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_001_login_state_propagation",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-002",
+      "requirement_id": "FR-002, CMN-09, NFR-SC-08",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認証 -> API",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_002_token_expiry_boundary",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-003",
+      "requirement_id": "FR-002, FR-003, CMN-11, CMN-12, NFR-SC-18",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認証 -> API",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_003_multi_login_and_logout_scope",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-004",
+      "requirement_id": "CMN-02, CMN-10, NFR-SC-09",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面 -> セッション -> Service",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_004_screen_idle_timeout",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-005",
+      "requirement_id": "NFR-SC-19, NFR-SC-05",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面 -> セッション",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_005_session_fixation",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-006",
+      "requirement_id": "NFR-SC-05",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面 -> CSRF 対策",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_006_csrf_required",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-007",
+      "requirement_id": "FR-031, FR-033, FR-034, CMN-04",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認可 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_007_other_buyer_order_not_found",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-008",
+      "requirement_id": "CMN-03, NFR-SC-03",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面 -> 認可",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_008_screen_role_check",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-AUTH-009",
+      "requirement_id": "FR-002, CMN-05, NFR-SC-14",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認証 -> 監査ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_auth_session.py::test_itc_auth_009_no_account_lock",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-PAY-001",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_payment_if01.py::test_itc_pay_001_request_content_and_reference",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-PAY-002",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_payment_if01.py::test_itc_pay_002_declined",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-PAY-003",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_payment_if01.py::test_itc_pay_003_timeout",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-PAY-004",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_payment_if01.py::test_itc_pay_004_malformed_response",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-PAY-005",
+      "requirement_id": "FR-031, NFR-US-10",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_payment_if01.py::test_itc_pay_005_no_auto_retry",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-PAY-006",
+      "requirement_id": "FR-031, CMN-14",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認証/認可/入力/存在/状態 -> 決済サービス（模擬）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_payment_if01.py::test_itc_pay_006_payment_guards",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-ERR-001",
+      "requirement_id": "ERR-02, ERR-03, ERR-06, MSG-03, CMN-17",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> 画面",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_error_handling.py::test_itc_err_001_screen_error_propagation",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-ERR-002",
+      "requirement_id": "ERR-08, NFR-SC-10, NFR-OM-18",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面 -> Service（障害注入） -> ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_error_handling.py::test_itc_err_002_screen_system_error",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-ERR-003",
+      "requirement_id": "CMN-14, CMN-13",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認証 -> 認可 -> 入力 -> 存在 -> 状態 -> 業務ルール",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_error_handling.py::test_itc_err_003_judgement_order",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-STATE-001",
+      "requirement_id": "FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面/API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_state_transitions.py::test_itc_state_001_valid_chain",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-STATE-002",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_state_transitions.py::test_itc_state_002_invalid_payment",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-STATE-003",
+      "requirement_id": "FR-043, FR-044",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "管理API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_state_transitions.py::test_itc_state_003_invalid_shipment_delivery",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-STATE-004",
+      "requirement_id": "FR-034, FR-045",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_state_transitions.py::test_itc_state_004_cancel_guard",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-STATE-005",
+      "requirement_id": "FR-031, FR-034",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "API -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_state_transitions.py::test_itc_state_005_cancel_then_pay",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-STATE-006",
+      "requirement_id": "FR-033, AC-UC-008-008",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> 画面",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_state_transitions.py::test_itc_state_006_screen_operations",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-LOG-001",
+      "requirement_id": "NFR-OM-18, NFR-OM-01",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "ミドルウェア -> Service -> 決済 -> ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_logging_privacy.py::test_itc_log_001_request_correlation",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-LOG-002",
+      "requirement_id": "NFR-SC-06",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "全機能 -> ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_logging_privacy.py::test_itc_log_002_forbidden_values",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-LOG-003",
+      "requirement_id": "CMN-24, CMN-25, NFR-SC-22",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "認証/運用コマンド -> 監査ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_logging_privacy.py::test_itc_log_003_audit_log",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-LOG-004",
+      "requirement_id": "NFR-OM-01, NFR-SC-06",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "ミドルウェア -> ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_logging_privacy.py::test_itc_log_004_access_log",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-LOG-005",
+      "requirement_id": "FR-060, NFR-OM-11, NFR-SC-06",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "運用コマンド -> ログ",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_logging_privacy.py::test_itc_log_005_job_log",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-DB-001",
+      "requirement_id": "FR-030, FR-033",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> Database -> 別要求での再取得",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_persistence_env.py::test_itc_db_001_order_persistence",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-DB-002",
+      "requirement_id": "FR-030, FR-034, FR-040",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> Database -> 管理API",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_persistence_env.py::test_itc_db_002_stock_reflection",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-DB-003",
+      "requirement_id": "FR-030, CMN-21",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> Database（トランザクション）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_persistence_env.py::test_itc_db_003_partial_shortage_rollback",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-DB-004",
+      "requirement_id": "FR-030, CMN-21, ERR-08",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> Database（障害注入）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_persistence_env.py::test_itc_db_004_system_error_rollback",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-DB-005",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> Database（一意制約）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_persistence_env.py::test_itc_db_005_email_unique",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-DB-006",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "運用コマンド -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_persistence_env.py::test_itc_db_006_seed_all_or_nothing",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-DB-007",
+      "requirement_id": "NFR-EN-02, NFR-EN-04, NFR-SC-25",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "アプリケーション -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_persistence_env.py::test_itc_db_007_environment",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-DB-008",
+      "requirement_id": "CMN-26, FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_persistence_env.py::test_itc_db_008_status_history",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-001",
+      "requirement_id": "FR-030, CMN-19, CMN-20",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_001_stock_one_two_orders",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-002",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_002_ten_parallel_orders",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-003",
+      "requirement_id": "FR-030, CMN-23, NFR-US-10",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_003_api_double_submit_order",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-004",
+      "requirement_id": "FR-030, CMN-22, NFR-US-10",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面の並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_004_screen_double_submit_checkout",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-005",
+      "requirement_id": "FR-031, CMN-23",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> 決済（模擬）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_005_concurrent_payment",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-006",
+      "requirement_id": "FR-031, CMN-22, NFR-US-10",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "画面の並行要求 -> Service -> 決済（模擬）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_006_screen_double_submit_payment",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-007",
+      "requirement_id": "FR-031, FR-034, CMN-19",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_007_payment_vs_cancel",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-008",
+      "requirement_id": "FR-034, CMN-19",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_008_concurrent_cancel",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-009",
+      "requirement_id": "FR-043, CMN-19",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> 管理 Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_009_concurrent_shipment",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-010",
+      "requirement_id": "FR-043, FR-045, FR-034, CMN-19",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> 管理/購入者 Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_010_admin_cancel_vs_others",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-011",
+      "requirement_id": "FR-021, CMN-19",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_011_concurrent_cart_add",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-012",
+      "requirement_id": "FR-001, CMN-19",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_012_concurrent_registration",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-CONC-013",
+      "requirement_id": "FR-030, BR-19, CMN-19, CMN-20",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "integration_point": "並行要求 -> Service -> Database（行ロック）",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_concurrency.py::test_itc_conc_013_price_change_vs_order",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-GAP-001",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "integration_point": "並行要求 -> Service -> Database",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_gap_fill.py::test_itc_gap_001_ten_parallel_repeated",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-GAP-002",
+      "requirement_id": "FR-022, FR-023, FR-026",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "integration_point": "Web API -> Service -> 金額計算",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_gap_fill.py::test_itc_gap_002_cart_recalculation",
+      "result": "PASS"
+    },
+    {
+      "case_id": "ITC-GAP-003",
+      "requirement_id": "FR-024, FR-025, FR-026",
+      "related_adr": null,
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "integration_point": "Web API -> Service -> 金額計算",
+      "implementation": "app/ (api, web, core.services, core.models)",
+      "unit_test": "reports/unit-test/junit.xml",
+      "integration_test": "tests/integration/test_gap_fill.py::test_itc_gap_003_coupon_applicability_and_clear",
+      "result": "PASS"
+    }
+  ],
+  "test_summary": {
+    "ai_initial": {
+      "total": 74,
+      "passed": 74,
+      "failed": 0,
+      "blocked": 0
+    },
+    "ai_gap_fill": {
+      "total": 3,
+      "passed": 3,
+      "failed": 0,
+      "blocked": 0
+    },
+    "external": {
+      "provided": false,
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0
+    },
+    "total": {
+      "total": 77,
+      "passed": 77,
+      "failed": 0,
+      "blocked": 0
+    }
+  },
+  "unresolved": [],
+  "not_run_cases": []
+}

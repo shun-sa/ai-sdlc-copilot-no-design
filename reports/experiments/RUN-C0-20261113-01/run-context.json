@@ -1,0 +1,20 @@
+{
+  "run_id": "RUN-C0-20261113-01",
+  "sdlc_completed_at": null,
+  "status": "RUNNING",
+  "measurement_window": {
+    "start_phase": "IMPLEMENTATION",
+    "excluded_phases": [
+      "ARCHITECTURE",
+      "ADDR"
+    ],
+    "start": "2026-11-13T04:46:26.889789+00:00",
+    "end": null,
+    "elapsed_seconds": null,
+    "integration_result": null,
+    "quality_pass_elapsed_seconds": null,
+    "finalized": false,
+    "unallocated_seconds": null,
+    "clock_anomalies": []
+  }
+}

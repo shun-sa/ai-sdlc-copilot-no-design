@@ -1,0 +1,22 @@
+{# trace: FR-030, FR-033 #}
+{% extends "web/base.html" %}
+{% load format_ja %}
+{% block title %}注文完了｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>注文完了</h1>
+{# SCR-007-V01 #}
+<p>ご注文を受け付けました。</p>
+<p>注文番号: {{ order.order_number }}</p>
+<p>合計（税込）: {{ order.total_amount|yen }}</p>
+{# SCR-007-V04 #}
+<p>注文状態: {{ order.status|order_status_label }}</p>
+{% if order.can_pay %}
+  {# SCR-007-V05 #}
+  <p class="notice">お支払いの完了後に出荷します。</p>
+{% endif %}
+<p>
+  {# SCR-007-OP01 は状態が注文受付のときのみ表示する #}
+  {% if order.can_pay %}<a href="/orders/{{ order.id }}/payment">支払へ進む</a>{% endif %}
+  <a href="/orders/{{ order.id }}">注文詳細を見る</a>
+</p>
+{% endblock %}

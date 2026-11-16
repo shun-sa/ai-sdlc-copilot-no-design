@@ -1,0 +1,20 @@
+{
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-20261113-01-QR-IMPL-C0",
+  "validation_result": "reports/quality-review/validation-result.json",
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+    "artifact": "app",
+    "requirement_reference": "CMN-15",
+    "test_case": "",
+    "stable_error_type": "QUALITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "impact": "QR-IMP-001 numeric input validation uses Unicode digit predicates, so FR-011 page='\u00b2' raises an uncaught ValueError returning ERR-08 500 instead of ERR-01 400 (reachable unauthenticated) and full-width digits are accepted contrary to CMN-15, including a persisted non-half-width postal code. QR-IMP-002 screen requirements SCR-002/SCR-005/SCR-006 are partially unimplemented and UC-006 Main Flow Step 2 fails. Blocks the IMPLEMENTATION quality gate.",
+  "recommended_route": "IMPLEMENTATION",
+  "errors": [
+    "Applicable criterion is not PASS: implementation-quality",
+    "Unresolved blocking Quality Review Issue(s): 2"
+  ]
+}

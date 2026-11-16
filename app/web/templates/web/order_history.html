@@ -1,0 +1,29 @@
+{# trace: FR-032 #}
+{% extends "web/base.html" %}
+{% load format_ja %}
+{% block title %}注文履歴一覧｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>注文履歴一覧</h1>
+{% include "web/_condition_errors.html" %}
+{% if search_failed %}
+  {# SCR-009 5.9.2: ページの指定に誤りがある場合は一覧を表示しない（0件の案内も出さない） #}
+{% elif page_obj.results %}
+  <table>
+    <thead><tr><th>注文番号</th><th>注文日時</th><th>注文状態</th><th>合計（税込）</th><th>合計点数</th></tr></thead>
+    <tbody>
+      {% for order in page_obj.results %}
+        <tr>
+          <td><a href="/orders/{{ order.id }}">{{ order.order_number }}</a></td>
+          <td>{{ order.ordered_at|date:"Y/m/d H:i" }}</td>
+          <td>{{ order.status|order_status_label }}</td>
+          <td>{{ order.total_amount|yen }}</td>
+          <td>{{ order.item_quantity|default:0 }}点</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {% include "web/_list_nav.html" %}
+{% else %}
+  <p>注文履歴はありません。</p>
+{% endif %}
+{% endblock %}

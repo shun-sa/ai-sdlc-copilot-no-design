@@ -1,0 +1,26 @@
+{
+  "status": "PASS",
+  "test_summary": {
+    "total": 783,
+    "passed": 783,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "skipped_tests": []
+  },
+  "coverage": {
+    "statements": 98.67,
+    "branches": 97.23,
+    "functions": 99.13,
+    "lines": 98.67
+  },
+  "criteria": [
+    "boundary-value",
+    "database",
+    "exception",
+    "invalid-input",
+    "normal-case",
+    "security"
+  ],
+  "errors": []
+}

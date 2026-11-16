@@ -1,0 +1,955 @@
+{
+  "status": "PASS",
+  "quality_pass": true,
+  "phase": "IMPLEMENTATION",
+  "checks": {
+    "producer": {
+      "source": "reports/loop-control/checks/producer-IMPLEMENTATION.json",
+      "path": "reports/loop-control/evidence/592758892f826b5db1bc5a41e6c5e333c2b5f89a4c402d75dcc7f94413e0656d.json",
+      "sha256": "592758892f826b5db1bc5a41e6c5e333c2b5f89a4c402d75dcc7f94413e0656d"
+    },
+    "build": {
+      "source": "reports/loop-control/checks/build-IMPLEMENTATION.json",
+      "path": "reports/loop-control/evidence/09e6a93db26ff558bd29b78cd169826fb1de0ebc472254150034cbf0cd74b1e2.json",
+      "sha256": "09e6a93db26ff558bd29b78cd169826fb1de0ebc472254150034cbf0cd74b1e2"
+    },
+    "quality": {
+      "source": "reports/quality-review/validation-result.json",
+      "path": "reports/loop-control/evidence/740422bbbfee07649dfee37795e00244cc6d44a3c15b0c0ae4d2e0201493d168.json",
+      "sha256": "740422bbbfee07649dfee37795e00244cc6d44a3c15b0c0ae4d2e0201493d168"
+    },
+    "security": {
+      "source": "reports/security-review/validation-result.json",
+      "path": "reports/loop-control/evidence/6985ee3195f94e66a64a893cb0fb4a3ddd68335bd33212ee36e8e9d923d926f8.json",
+      "sha256": "6985ee3195f94e66a64a893cb0fb4a3ddd68335bd33212ee36e8e9d923d926f8"
+    },
+    "traceability": {
+      "source": "reports/traceability/validation-result.json",
+      "path": "reports/loop-control/evidence/af6c1d81ca7218b910f58d55e15a80b194069741c28d7fd0a14058b5348472bf.json",
+      "sha256": "af6c1d81ca7218b910f58d55e15a80b194069741c28d7fd0a14058b5348472bf"
+    }
+  },
+  "unresolved_ids": [],
+  "sources": [
+    {
+      "path": ".env",
+      "sha256": "386cd8ff9afbe91b26844aff42d2cb59fa78d5c81e7e9dc8ed9741454a885682"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "aeca985e433ad3c2879f6bc4d78d508dfbcea134474a9e0219230a3c40ab1029"
+    },
+    {
+      "path": ".github/agents/acceptance-test-executor.agent.md",
+      "sha256": "ae7c279e64ebd070783bba611a768aa631e62e6d2ddeb95231ea5ccb42c424a3"
+    },
+    {
+      "path": ".github/agents/acceptance-test-prepare.agent.md",
+      "sha256": "51e8b012d8468ebb50192aae79b011df617470434a4e4d90cd10393027892cdd"
+    },
+    {
+      "path": ".github/agents/evaluation.agent.md",
+      "sha256": "fcc5c486772d310762a412703fa75f5de01cc3183eeab1eb72096f200b8d759d"
+    },
+    {
+      "path": ".github/agents/failure-triage.agent.md",
+      "sha256": "d36a22476163490eb9094d622466e1502c451834021b3cf49b8c917d76fb5bcf"
+    },
+    {
+      "path": ".github/agents/implementation.agent.md",
+      "sha256": "20a5fa288fc8e0e658eda06c8e703b767ed1b3cd679b4db59083ee9e9236a80a"
+    },
+    {
+      "path": ".github/agents/integration-test.agent.md",
+      "sha256": "eadf392bc4b91b973ef17d9c0f90fa8a9ffe27e9da556892cdcf3d442afad722"
+    },
+    {
+      "path": ".github/agents/quality-review.agent.md",
+      "sha256": "d0ba879ea2fb300875105a19ea87c3bc83fb389f3b964682a7dc13e9e21ecbc3"
+    },
+    {
+      "path": ".github/agents/requirements.agent.md",
+      "sha256": "a2041b56ced23ba34bc4ae1513bf96aec5dc1a7666f527f56bf2eb35363f69cb"
+    },
+    {
+      "path": ".github/agents/sdlc-orchestrator.agent.md",
+      "sha256": "feeba8f7e056251514f93d7ecb9ebc4e6eaa3d9086d2e1830f2ef291bd97dd41"
+    },
+    {
+      "path": ".github/agents/security-review.agent.md",
+      "sha256": "c8c86c0e0ee18ba60587da751e4e56e712250c40b3998354e820a72a494de497"
+    },
+    {
+      "path": ".github/agents/traceability-auditor.agent.md",
+      "sha256": "aa72628c25488d47f00f1631423e987a2ef5f3376855c7ec2de5fb65f936c0b0"
+    },
+    {
+      "path": ".github/agents/unit-test.agent.md",
+      "sha256": "216c193ba19d71c87a9e7958d75526bae9e24c7095d1dc72acc0327f206eba19"
+    },
+    {
+      "path": ".github/copilot-instructions.md",
+      "sha256": "b055aeca91f2de277396b024ed00f73697477243ed3654384bd5171b7bb57c74"
+    },
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "6b9fe81d51f0f0436abfdcea14980d7b8eab6194431d0080e20af6d698fb9d0e"
+    },
+    {
+      "path": ".github/project-context/templates/project-ai-steering.md",
+      "sha256": "09e6cf3ef7a5490fd0bead21831b75e14468211a2f7fce9009701361addee059"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/SKILL.md",
+      "sha256": "aaa7de512ff3ffdb68553a25e698a1d4df4140b118a50b633959760341abffc4"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/policy/acceptance-test-policy.yaml",
+      "sha256": "813693ed694e429ca642d4338ce32e17bf652858036b8185fb244cf77c92bf73"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/scripts/acceptance_common.py",
+      "sha256": "b19d31875cd378423baadb26273566ce4b99102b441bd00ffe637b09c97a531b"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/scripts/prepare_acceptance.py",
+      "sha256": "b4523bcb3ef493c047d9a17d24f0b497303337b73e392bd365e430603625dd8d"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/scripts/run_acceptance_tests.py",
+      "sha256": "66f98de198af4cdd305513c2b7f77f7ef906617a9b9a74ed722f1684c73549ad"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/scripts/test_acceptance_test_execution.py",
+      "sha256": "12a033599cfe299657682e547946de2a96718330ee2f696da4ebc69bece03c46"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/scripts/test_prepare_acceptance.py",
+      "sha256": "8e74d061dd57f46b76927565755f820b1f8fd6736193b165d61fc1daf2b34725"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/scripts/validate_acceptance_results.py",
+      "sha256": "9d11eb51a943bb5cad57d878c7062a0dc73d80707f9ef2132d6f08aed9dd5bf3"
+    },
+    {
+      "path": ".github/skills/acceptance-test-execution/templates/acceptance-test-manifest.json",
+      "sha256": "8f16066ceef8d1ab50fe316e77384b84d9455488be1c493e8988aea30e8b44b6"
+    },
+    {
+      "path": ".github/skills/addr/scripts/design_common.py",
+      "sha256": "dd3d3744b5d4b18c9c3b1892ed431949f5fbcd0177d8a2538f6657e0c6e44f02"
+    },
+    {
+      "path": ".github/skills/addr/scripts/validate_addr.py",
+      "sha256": "33fac098f985fc3b215293db9d56130b7377f000e573eee9d163d563e8b1fe0c"
+    },
+    {
+      "path": ".github/skills/addr/templates/addr.md",
+      "sha256": "db6d28bf5d4532f5ab649eb80225abb0120f7a46410a03a25ea5b8013d58193d"
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_design_split.py",
+      "sha256": "5e54b5eb382a60d0f173323807550d81ccd59e9e1d585c305c05f5926be737e9"
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_independent_addr.py",
+      "sha256": "986f445ec84da2588f875a45667cd03e1ee53bbb576f75db9515a53e797030cd"
+    },
+    {
+      "path": ".github/skills/architecture/scripts/test_validate_adr_structure.py",
+      "sha256": "a38898cd198df1e168008668377fe6eb69aaa09949f0043694623476473c16cb"
+    },
+    {
+      "path": ".github/skills/architecture/scripts/validate_adr_structure.py",
+      "sha256": "dc656a5b4f82a5bc304c058c3e3b7cb5c8b92d4dd7351e32d722e02d3d765c4e"
+    },
+    {
+      "path": ".github/skills/architecture/scripts/validate_design.py",
+      "sha256": "3527d88b2d3b699dba0ae98c03d6a9d0bd4b457629a5b146f2086782546fc6d9"
+    },
+    {
+      "path": ".github/skills/architecture/templates/cross-artifact-consistency-analysis.template.md",
+      "sha256": "723d8ad4b1fe9bb6c93029bf4ee700595727c066c67f68557b4ed09b446fe0dc"
+    },
+    {
+      "path": ".github/skills/architecture/templates/file-definition.template.md",
+      "sha256": "529889c948afeb55191e5a971a8a07de19cffe397ca4c00728317acdf82cc47c"
+    },
+    {
+      "path": ".github/skills/architecture/templates/implementation-task-list.template.md",
+      "sha256": "1b5103f90069ddc14352d0c39efb0f8dd3d03db377d59d51e6ab607d364679f5"
+    },
+    {
+      "path": ".github/skills/evaluation/SKILL.md",
+      "sha256": "fa99f4c6dd29312ca76cd842e414f27910fd9f9294e07d3783f846193571d20b"
+    },
+    {
+      "path": ".github/skills/evaluation/policy/evaluation-policy.yaml",
+      "sha256": "9dc2c496ed49647f1d7bfd3b258d8fe6a758aa2451beb7359721d61e12a2ece6"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/aggregate_experiments.py",
+      "sha256": "95a4e6f8db0f9e7ed51533d729dac4e261dbe579e059ecf1f5311634a3eb18a8"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/evaluate_run.py",
+      "sha256": "1191dd628939e088d179cbbddeb45d69d247249d80f7c90fc4dcac110360cb8b"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/evaluation_common.py",
+      "sha256": "a2d88489f4aad7930713ec108f10c063a1995454c22158c796b1b4ea830b1af6"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/experiment_logger.py",
+      "sha256": "ea1846195e09283a2832334298db295bed9f28a1630ab8a2c29b7e95e9f41851"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/experiment_recorder.py",
+      "sha256": "e4473c2911c0a98197929c51c0db9bd61bf3a78ca2f4243609f20510934e5139"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/test_evaluation.py",
+      "sha256": "cb47df70f0d224272b8277aa3f5c6dea128cdb0d0c69b33541665f661940b1de"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/test_experiment_git_workflow.py",
+      "sha256": "27e86021b03680e6a1bddda37ffdc9c6f582be90c7fe77175670b27ca7b1caf5"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/test_experiment_recorder.py",
+      "sha256": "5b7d8b27cbbf620b9dc40b2b1ae70c20a790d52ea604e692c1ebe1a2af7ac0fd"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/test_no_design_profile.py",
+      "sha256": "f3ba154253c10bd30c8517828529a241e6a3b13a7c80818bb3794443ad1291a2"
+    },
+    {
+      "path": ".github/skills/evaluation/scripts/validate_evaluation.py",
+      "sha256": "3c33ef84f0caa1b1e2268889efa6ee9c8f8ae88d9331ccce4e374bcec9654aae"
+    },
+    {
+      "path": ".github/skills/evaluation/templates/acceptance-test-results.csv",
+      "sha256": "d9b3c4730f4a40b9dd6ace0dac96cf8c88b456feac31275404b1404cfa5d9913"
+    },
+    {
+      "path": ".github/skills/evaluation/templates/ai-usage-log.json",
+      "sha256": "0b049b97c4075b224a0baa1831bd2ff18fd64e1bd3b5384d8c36c2e61f89a471"
+    },
+    {
+      "path": ".github/skills/evaluation/templates/experiment-manifest.json",
+      "sha256": "2a71b8990c8d6d1f298fcf2cfbbbc0a52011d7fe8ac35357b492a33eaca07b96"
+    },
+    {
+      "path": ".github/skills/evaluation/templates/human-interaction-log.json",
+      "sha256": "e622cdfda7f8515fec8558ca5fa34015da92eb0b1cb3fe737caaa959c7028870"
+    },
+    {
+      "path": ".github/skills/evaluation/templates/human-traceability-matrix.csv",
+      "sha256": "10694b7112d4159853650e7ee705f05e558c3527ef54a3197f300ce813f220d3"
+    },
+    {
+      "path": ".github/skills/evaluation/templates/rework-events.json",
+      "sha256": "0d85c16534f073b28dc72a94c720f422c32f6971c6d78b8a8a481690be75d74b"
+    },
+    {
+      "path": ".github/skills/failure-triage/SKILL.md",
+      "sha256": "aee908150580b1969e59576484f378776e6fc030bc7d35dcebc963f92734382a"
+    },
+    {
+      "path": ".github/skills/failure-triage/policy/failure-triage-policy.yaml",
+      "sha256": "a13ebe458e6cf5892148ac965174f8a1d8b97ed19cfbc1362cf11dc730b6ff20"
+    },
+    {
+      "path": ".github/skills/failure-triage/policy/loop-policy.json",
+      "sha256": "8fc9ce7b9d695b25aea4dc0a8035f0de996e37ec190d8b031ef8c5a944d7194d"
+    },
+    {
+      "path": ".github/skills/failure-triage/scripts/loop_control.py",
+      "sha256": "0be1b56572cbff95288d349f9f809abb783ef47d62f28d4988ec61b5750831f5"
+    },
+    {
+      "path": ".github/skills/failure-triage/scripts/test_loop_control.py",
+      "sha256": "1bc61dd58d3c014448b492650c95da93cff5a61462fbfd12061afd830723e806"
+    },
+    {
+      "path": ".github/skills/failure-triage/scripts/test_validate_failure_triage.py",
+      "sha256": "2b70ccdfa632bb7b7a0cd2a0d4e69f370977448e94639f1976faad5d53b29db7"
+    },
+    {
+      "path": ".github/skills/failure-triage/scripts/validate_failure_triage.py",
+      "sha256": "78cfcf3a9682143dc71aedfa3da70754c97268fe08309e684fbec809582aa437"
+    },
+    {
+      "path": ".github/skills/implementation/SKILL.md",
+      "sha256": "36469bc1ac6abdb924ec35bc238dce322ebe42ccb4953a4d1470232ae79f74b2"
+    },
+    {
+      "path": ".github/skills/integration-test/SKILL.md",
+      "sha256": "4c31c1ef77016c68381f29af3b777cdfe88f5f95b6b39c3e2f8b153790305ae9"
+    },
+    {
+      "path": ".github/skills/integration-test/criteria/api.criterion.md",
+      "sha256": "9a6b1d89c808fb763318fd8ae2c03b073723332ab38556f1e2fcf383eecc569a"
+    },
+    {
+      "path": ".github/skills/integration-test/criteria/authentication.criterion.md",
+      "sha256": "e6a1823c5fa69ba9ffad97636814f3c03d3727c8034c483dad28d888e1766c08"
+    },
+    {
+      "path": ".github/skills/integration-test/criteria/database.criterion.md",
+      "sha256": "8bea29d5677188acfa8644fdb1de20a1aa3f463e1182c33ce7c754951736c8ea"
+    },
+    {
+      "path": ".github/skills/integration-test/criteria/end-to-end-flow.criterion.md",
+      "sha256": "133cbe37d086c804093ced674cd64f12be3098cbaff915e9d5c13cb7c1ea2ad6"
+    },
+    {
+      "path": ".github/skills/integration-test/criteria/error-handling.criterion.md",
+      "sha256": "170f0963c3efceda1f5527b4b7941d8a149e524577f3f3a50b8906e21ddcb0c5"
+    },
+    {
+      "path": ".github/skills/integration-test/criteria/state-transition.criterion.md",
+      "sha256": "121e34ed2d6074faeeaae8a677fcf619a0b2067613025e749715b67c33b602b6"
+    },
+    {
+      "path": ".github/skills/integration-test/policy/integration-test-policy.yaml",
+      "sha256": "be80b453dfa7112b20afd23b58c3e9529ecde5efa7d25e85df2183e45a6f2b4d"
+    },
+    {
+      "path": ".github/skills/integration-test/schemas/integration-test-case.schema.json",
+      "sha256": "a085c1262b75eae1ed7f09b080fb47f186831bb8b9c06ffeabb4268a7a3aa168"
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/normalize_external_test_cases.py",
+      "sha256": "7dd988077b9476bdc9eb4bdc0e9be4fe4c7527ad7e4528e68414e0c8d3a0b628"
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/test_validate_integration_test.py",
+      "sha256": "8546ef146ec3d16c497e257b895e3b18264bd9a3c5eeda4852fa2b32f517aba9"
+    },
+    {
+      "path": ".github/skills/integration-test/scripts/validate_integration_test.py",
+      "sha256": "7350950cc9d44d7cb2cd1472a3db2591b767d5d43606b3e626bc8c6f963c5009"
+    },
+    {
+      "path": ".github/skills/integration-test/templates/integration-test-case-template.xlsx",
+      "sha256": "c5ff1935651c4e1f8f35d7bb35909cd199b929283b941fb4182da0d5d32dc4dc"
+    },
+    {
+      "path": ".github/skills/quality-review/SKILL.md",
+      "sha256": "bba08376d42c145c29f7d5897af4567f7b73f6f96d5cb64e69c1f64ae4fbd4d1"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/architecture-quality.criterion.md",
+      "sha256": "fe33dbe1372f631bb4d8e27dc897879bf5a9b9cb5ce908bab19c9b8b63b266cb"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/cross-phase-consistency.criterion.md",
+      "sha256": "ac58fb91d067f8de84d825514e696c014ea25199a4906b8598bbc4f97dba1dd4"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/implementation-quality.criterion.md",
+      "sha256": "64343aad621e4aaae900d3ca86a6bd0472c53309e61153d9a9e0cb806b336306"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/integration-test-quality.criterion.md",
+      "sha256": "1703961ac6c7a0e25b03746f7204fda42d30b808fcc5c0d582ea816be5ab4942"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/requirements-quality.criterion.md",
+      "sha256": "a23a77891d0b81529a613644c340203c7e86accb0ecb7b5421eb44e3ebbc1fa8"
+    },
+    {
+      "path": ".github/skills/quality-review/criteria/unit-test-quality.criterion.md",
+      "sha256": "49ebc05c767d9e8b7cb6877150b6063baa3b999a8427a0aa4cc9f43dfd29b15b"
+    },
+    {
+      "path": ".github/skills/quality-review/policy/quality-review-policy.yaml",
+      "sha256": "d6c8e5c82906893d0bac58fae29cab3d4643a5da95f48c3fd6aa94b401ecf919"
+    },
+    {
+      "path": ".github/skills/quality-review/scripts/test_validate_quality_review.py",
+      "sha256": "d59ab1436c9b131c63fc0b9718f15ab6895ae8726e4e3ff5e0a788831e454116"
+    },
+    {
+      "path": ".github/skills/quality-review/scripts/validate_quality_review.py",
+      "sha256": "06ab8ce5ff0b63cdd3ea18b1ef792930aedbe32ea2de49e823c93280c8004d53"
+    },
+    {
+      "path": ".github/skills/requirements/SKILL.md",
+      "sha256": "91eb9f07c498e9df480a2b794d67ae551ee422fc4e45245ab118629bdcd787db"
+    },
+    {
+      "path": ".github/skills/requirements/scripts/test_validate_requirements_structure.py",
+      "sha256": "1f8737733c4dbfadded403e6b3c3a53474706d3fdc5a8a8bbe649cc00b531d66"
+    },
+    {
+      "path": ".github/skills/requirements/scripts/validate_requirements_structure.py",
+      "sha256": "45275e08493c1602c0160b3c7264ec2590d48bcb36b2399a22168977e611445b"
+    },
+    {
+      "path": ".github/skills/requirements/templates/business_requirements.md",
+      "sha256": "b608a590c048ae49e83c02cba10bfd49e6767343ddbf70da8732da29a2e5a556"
+    },
+    {
+      "path": ".github/skills/requirements/templates/data_requirements.md",
+      "sha256": "3af75385ea4e3578e111a296dceb5808f35311f888555da36c340fa1ddf83bf0"
+    },
+    {
+      "path": ".github/skills/requirements/templates/external_interface_requirements.md",
+      "sha256": "ab0ce9de213bf9e5495b759523ee6da690ccf75a5994dd84443fbbf0e09db491"
+    },
+    {
+      "path": ".github/skills/requirements/templates/functional_requirements.md",
+      "sha256": "0c1308e840b3c230de777c2cedff61e7033d5253cffa96a10e78845e5f21cb95"
+    },
+    {
+      "path": ".github/skills/requirements/templates/glossary.md",
+      "sha256": "1a0ee6d23c64aa26c39d28ae620f73530dd3bb5391a930570d79e4a1bd0beb49"
+    },
+    {
+      "path": ".github/skills/requirements/templates/non_functional_requirements.md",
+      "sha256": "46ccb663381bdf0eac64d542921357b69fb9d6243a1d02292ca9bdfa4ff6a476"
+    },
+    {
+      "path": ".github/skills/requirements/templates/requirements_quality_checklist.md",
+      "sha256": "d8481871fa3006c5f9f843a9fc95840a996cfaf9bc0274c7d11b2e9ef5e2a851"
+    },
+    {
+      "path": ".github/skills/requirements/templates/ui_report_requirements.md",
+      "sha256": "04678af27a7944a024f5289da7b99e09489c4cf3a367ff793557bd77c871d9f9"
+    },
+    {
+      "path": ".github/skills/requirements/templates/use_case_detail.md",
+      "sha256": "5a28937c48b2b69bf8cf118216d92db811040b867bb3b86c21e1affae49c10a4"
+    },
+    {
+      "path": ".github/skills/requirements/templates/use_case_user_story_list.md",
+      "sha256": "fe4f7c5f732483049dd8e37aa1ee36d7a43f3420a218e51306894e6e38eeaf0b"
+    },
+    {
+      "path": ".github/skills/security-review/SKILL.md",
+      "sha256": "872124282f20ddafae3388c75268072eb2c49d65be16e3b5cdabc00f015d1d20"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/authentication-authorization.criterion.md",
+      "sha256": "1b04a939e6608467563ca1ae89ae97cb76375feda8da5173a74015242f49e681"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/cross-phase-security-consistency.criterion.md",
+      "sha256": "ad68a7199c22bcc4f5175d18dd97c9fada578e5d9acba6edb80a91e616aa4b9e"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/data-protection.criterion.md",
+      "sha256": "926d0d7e7b63e4d21e576411f4680d94db8fdd94fad6f27cf28697192c11679d"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/dependency-configuration.criterion.md",
+      "sha256": "b118010a66404233e92219da450b26785e74a38d8ef7bcdf2e963f2f60b72e90"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/error-logging.criterion.md",
+      "sha256": "a3e922fbe3758d2aae9ec6c07b148a14c6f79b24bc3169d3a531f0111c21401f"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/input-validation-injection.criterion.md",
+      "sha256": "0850effc143a09f4e72c3bc4878b570f197b5602e491e94952db8802bda19e21"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/secret-credentials.criterion.md",
+      "sha256": "b4ecec54c90ad03b097a75df961e8cde2fc2136cffa152ccf59394e2b1dd2b03"
+    },
+    {
+      "path": ".github/skills/security-review/criteria/security-test-coverage.criterion.md",
+      "sha256": "2ec2e63f9ddd9972b19aa90d65f210f50bf776501fb9b25dc752fa9b4334f19a"
+    },
+    {
+      "path": ".github/skills/security-review/policy/security-review-policy.yaml",
+      "sha256": "de671caab2a1a22074335e1f6a5240555546a8965a9931d32be1a216a95f4359"
+    },
+    {
+      "path": ".github/skills/security-review/scripts/test_validate_security_review.py",
+      "sha256": "164cee54e15eb75a839636c61442a556d43ae8684ec95886ed71710712083992"
+    },
+    {
+      "path": ".github/skills/security-review/scripts/validate_security_review.py",
+      "sha256": "ac9bc300850865d888bd50cd9901d0ccc599470e42f303bce6b13ce9e5d0c6ba"
+    },
+    {
+      "path": ".github/skills/traceability-audit/SKILL.md",
+      "sha256": "c1b1aba1ceeed4c07ce667656ed99df63e1eeb4360e53e1a62a49076e66a7175"
+    },
+    {
+      "path": ".github/skills/traceability-audit/policy/traceability-policy.yaml",
+      "sha256": "5bbe278442936d7a240fb71e7e6fdf2448958c747d809d4a7ea1b90cd008dda0"
+    },
+    {
+      "path": ".github/skills/traceability-audit/scripts/test_trace_check.py",
+      "sha256": "3c37a37da60ea12b54dc89d9e33dec6903d5a923ed7f213a29eaff2f3f56282f"
+    },
+    {
+      "path": ".github/skills/traceability-audit/scripts/trace_check.py",
+      "sha256": "6066b05aa919b9725540d1b3053eb1819d9f57e7dc5bf2975516a8b36b9aa57e"
+    },
+    {
+      "path": ".github/skills/unit-test/SKILL.md",
+      "sha256": "70d971d5ef37d941f80b6700144a3c3e82a8b9a46cd41b8e483f73423730e209"
+    },
+    {
+      "path": ".github/skills/unit-test/criteria/boundary-value.criterion.md",
+      "sha256": "948dccf96b20a541c4f74623beae0e0f1212416a1287e833239f7e5cc58b5bf4"
+    },
+    {
+      "path": ".github/skills/unit-test/criteria/database.criterion.md",
+      "sha256": "5f9b02f3b1cf658c8e070d206743a890a4bf218d37a76c25019a38bccdf900c0"
+    },
+    {
+      "path": ".github/skills/unit-test/criteria/exception.criterion.md",
+      "sha256": "11b288a7d42957c99db4923e8657f8fc663d2db38410f58b52a5ef3486391a58"
+    },
+    {
+      "path": ".github/skills/unit-test/criteria/invalid-input.criterion.md",
+      "sha256": "70906e2ffc252ebe51960a61f7ff741368c81acd3a281f47936170e2a4fdcb9e"
+    },
+    {
+      "path": ".github/skills/unit-test/criteria/normal-case.criterion.md",
+      "sha256": "1609bac76d12aaa9bbe149dcbaf6524e891d1213f7e8357cca4a063b44d2fb0a"
+    },
+    {
+      "path": ".github/skills/unit-test/criteria/security.criterion.md",
+      "sha256": "d71224cb075f7fe7578527240b1ab83c47aa729cca49725c2435bc79040d7831"
+    },
+    {
+      "path": ".github/skills/unit-test/policy/unit-test-policy.yaml",
+      "sha256": "c7ae3860291395ca49092b4c6c73bbaad33f17ca48c7cc9463495f7917f6cae7"
+    },
+    {
+      "path": ".github/skills/unit-test/references.md",
+      "sha256": "077e0d24f25546a86b63a8718734c008db5f962b87b03079f9a4b4cf9414ee1d"
+    },
+    {
+      "path": ".github/skills/unit-test/scripts/test_validate_unit_test.py",
+      "sha256": "50b064801de39e72a38ca8edb0ff8510a9ecb8dec1b15cec5b0cc707ce3e1866"
+    },
+    {
+      "path": ".github/skills/unit-test/scripts/validate_unit_test.py",
+      "sha256": "2e6286e9683a8448bff8113e7eff145348261c735c29dadcb76c98d5554e5d06"
+    },
+    {
+      "path": ".github/workflow-profile.json",
+      "sha256": "b7583473fa238b67a7ec365098318eee86c2cc760a9af117dcbca33c0c9d02ed"
+    },
+    {
+      "path": ".github/workflow_profile.py",
+      "sha256": "166bd1ac88104e7df15eeb27695e39b9618286fff3c4c724768018696b8b4449"
+    },
+    {
+      "path": ".gitignore",
+      "sha256": "dbc57350d16c38dd6ffd51d05b8535be6ddffbc829a35e58efee76f35e7705ec"
+    },
+    {
+      "path": "Dockerfile",
+      "sha256": "f32b1c2b26ad173c78c9e5e9fbc721b40bca6c39cecfa9552c7f59e4f260eef4"
+    },
+    {
+      "path": "README.md",
+      "sha256": "62413791de76be254eaeb7138c37f96dae3ab610cc5f04547327655d6b0413ae"
+    },
+    {
+      "path": "app/api/__init__.py",
+      "sha256": "806c91abbfe6044ba728dc1c57549fb81c9d93d3db6442ce53119825d3e14f4d"
+    },
+    {
+      "path": "app/api/authentication.py",
+      "sha256": "fecdf41eaa5c15f37144a6841d33b004b049eb88f09726e0863eb05159cfbf9a"
+    },
+    {
+      "path": "app/api/exception_handler.py",
+      "sha256": "b78cef2ede1fed84e208652bdd6e91b53122737a48a1887241aeabf21f52f694"
+    },
+    {
+      "path": "app/api/presenters.py",
+      "sha256": "6553f4c86f9672572aa1c8c1e6688f5bb560fd2968329337d1ca69d70b18e97d"
+    },
+    {
+      "path": "app/api/urls.py",
+      "sha256": "01e95a5bdc4584457e1b3c4351b8f5ce76917d62c88a1e5e8ae66d6db90fb37f"
+    },
+    {
+      "path": "app/api/views.py",
+      "sha256": "abf344543167fcb4839225721c174f997b56b9b5c70f4fe5db4f11e0aa23f988"
+    },
+    {
+      "path": "app/config/__init__.py",
+      "sha256": "c9fdd44c4e4ed88328929921ebe7610956325ea618c159e17d444a0f46f79e7d"
+    },
+    {
+      "path": "app/config/settings.py",
+      "sha256": "9c000cec71c6389b3d6dfb09f2c951c83764720fdcb18da880adf709e7865ec0"
+    },
+    {
+      "path": "app/config/urls.py",
+      "sha256": "bc055b63b19c306c4762f871e5d14b49430a21cc41b06123e68a62e26dba3a19"
+    },
+    {
+      "path": "app/config/wsgi.py",
+      "sha256": "eb163ce43ac6b646657dcb111014df5a78d3a92767f05dde72bc8796aa23de10"
+    },
+    {
+      "path": "app/core/__init__.py",
+      "sha256": "5f383c4fbbf6088fdc5e57ccffecb3ee21f25d61b26e9d7999d5fca7e48b07f5"
+    },
+    {
+      "path": "app/core/apps.py",
+      "sha256": "d82cf15b2508e28fa0150fe0d8f671776ed928edc4d64182db65e30837bc37a1"
+    },
+    {
+      "path": "app/core/constants.py",
+      "sha256": "047607f1a6f24c5cd19f482318bf89ca273ccc429ab4eb35f19de6a97a2e2a05"
+    },
+    {
+      "path": "app/core/errors.py",
+      "sha256": "a55232f8fb21eceea04866b733115dfaf20f0a0c81a80edb4faea1948d5fd8ea"
+    },
+    {
+      "path": "app/core/logging.py",
+      "sha256": "981fabe9185b12ee22bc561a938ade73a1d16e96941b2e9feb63cdddf381f035"
+    },
+    {
+      "path": "app/core/management/__init__.py",
+      "sha256": "b540594ef3d000daa2b483cb5ef6b62a1215617c36ffcd4ed3cd290594b071d3"
+    },
+    {
+      "path": "app/core/management/commands/__init__.py",
+      "sha256": "b993a5c9a6207333c48f5e7cd698b3eb67f1f7a782bdbd8eb4eb3294cf71b3bb"
+    },
+    {
+      "path": "app/core/management/commands/load_initial_data.py",
+      "sha256": "41bef1070b6317af2935e21eea103c56ac76ef2d6e8d96d9237e176e34f123d4"
+    },
+    {
+      "path": "app/core/middleware.py",
+      "sha256": "001bb84d52950aac5efa413fcce0b3226936c274fa1f6f819a7ad33034eb82a2"
+    },
+    {
+      "path": "app/core/migrations/0001_initial.py",
+      "sha256": "306e92f0adb7b16343cad0671ea1637ad895bd49e98104780b000d0f4eacda72"
+    },
+    {
+      "path": "app/core/migrations/__init__.py",
+      "sha256": "f1aabc750bef8bbd510b8ca93d967a38ba9aae6c95a8810f291a21e3d2f38a1b"
+    },
+    {
+      "path": "app/core/models.py",
+      "sha256": "da6ea1a977ec27a77d8cefe43da30a81ac4fa010e92d7281c86df00d148d84a7"
+    },
+    {
+      "path": "app/core/pricing.py",
+      "sha256": "d7ef41b92e2e8afa1a2fd385cf9acf456ffca9b71ce67c7a115dcacb789e5203"
+    },
+    {
+      "path": "app/core/services/__init__.py",
+      "sha256": "3b259c8b786d5b347a3cc7aa382a17f5329bfa526e975451bc162edc858dcf2b"
+    },
+    {
+      "path": "app/core/services/accounts.py",
+      "sha256": "422cf94557ee56dfd4ed65d531d10dcfa1c04d5d066f265d17addc43fe9452a3"
+    },
+    {
+      "path": "app/core/services/admin_orders.py",
+      "sha256": "4daf1c7ada784255baa7090c8445a18b2898e44f999e8f5fd71dddded017886d"
+    },
+    {
+      "path": "app/core/services/audit.py",
+      "sha256": "9b717a8349c19120c4958526ac67267695ae49f3280bbc5410601960d4a88bf1"
+    },
+    {
+      "path": "app/core/services/authorization.py",
+      "sha256": "cdf0bae6bc4a1d7f6693aa39d74d02c87b48ab28b27e2c54a3cbabfde99fab7b"
+    },
+    {
+      "path": "app/core/services/carts.py",
+      "sha256": "7495e11f19fe33bf252dfd6b13ec4182b0ae557772dbb037f7b71d00999506c0"
+    },
+    {
+      "path": "app/core/services/catalog.py",
+      "sha256": "a52419808575b3785115125609d7999e2b0525db2bbabaee3a978ed51310a1a5"
+    },
+    {
+      "path": "app/core/services/common.py",
+      "sha256": "ae65042f1ed2da2a22bdaa865529d05cae8d9c63dcd40e26a9d73d87f6274346"
+    },
+    {
+      "path": "app/core/services/orders.py",
+      "sha256": "336c62a69673ab8c7d01d985e41d364265724cc63c75dac7ae42c4405ebcd0ef"
+    },
+    {
+      "path": "app/core/services/payment_gateway.py",
+      "sha256": "996d9807d155c28a0c484e092b5a09a201d7a44ca141598ffe15ecdb1aaa82b1"
+    },
+    {
+      "path": "app/core/services/seed_loader.py",
+      "sha256": "b249655adc6390974b8cdb542bdf09a5c7944779df5dd33d3253237b71881b55"
+    },
+    {
+      "path": "app/manage.py",
+      "sha256": "4787abedd0bf71747bc4d237a6a0ae873388bdd973511c02aa9f999cd1a577f3"
+    },
+    {
+      "path": "app/pyproject.toml",
+      "sha256": "1f048b5bf130838ec0ded2dcadda0cc5f23f7f1be121d6ad3923e3969a4ab8fa"
+    },
+    {
+      "path": "app/seed/initial_data.json",
+      "sha256": "ab5bbf9cadbed8609f31d6d9ec801b1a5056e13552d91035cbe53e1b41596e01"
+    },
+    {
+      "path": "app/web/__init__.py",
+      "sha256": "7e1eccef205b79ab31727a8778c75a463dfe7533ef86ca7ad5c058daf6fe0716"
+    },
+    {
+      "path": "app/web/context_processors.py",
+      "sha256": "1a2f1086edfd5a3590929b23cb350793c391d3546da5894a381e156fab25ed5c"
+    },
+    {
+      "path": "app/web/messages.py",
+      "sha256": "1ab2cc3ed64bcd74c7933a50df0898a446365864602126be76c4eef5fefb599c"
+    },
+    {
+      "path": "app/web/static/web/style.css",
+      "sha256": "c65a451da565fb0fa7d91368d879364b1fecfad00e61a5662bde197c1ffd8020"
+    },
+    {
+      "path": "app/web/templates/web/_condition_errors.html",
+      "sha256": "c52a91be53963fe6b698e9567880e116311858982f08e682f764aa0aaf3e61d7"
+    },
+    {
+      "path": "app/web/templates/web/_list_nav.html",
+      "sha256": "dfb151550eda95cd5e0aefc812f4688d2b6a95c79492d498c3e155704390bd33"
+    },
+    {
+      "path": "app/web/templates/web/admin_order_detail.html",
+      "sha256": "d23c92e15fb2d20ed4b3d912b32f444c5eb49931a1a40bca39e1b49b5a609fa5"
+    },
+    {
+      "path": "app/web/templates/web/admin_order_list.html",
+      "sha256": "99b4715cc99e06ad565f3c322dd9183fd4bf078a70c63a59ea5c5b602816b6e1"
+    },
+    {
+      "path": "app/web/templates/web/admin_sku_list.html",
+      "sha256": "2f8046f20d1de435f70231d0cb3f4afdd2c3c0b73e2070dafd1896bf5e785232"
+    },
+    {
+      "path": "app/web/templates/web/base.html",
+      "sha256": "7eb81960a3b747660893352da9420c0c21df72fc8b42cc118799d29552b1cf23"
+    },
+    {
+      "path": "app/web/templates/web/cart.html",
+      "sha256": "739c747f48f4d19f8ddc7bf28ac7d24b6068f199a6148181b627b3da655cbd9b"
+    },
+    {
+      "path": "app/web/templates/web/checkout.html",
+      "sha256": "309b1f8331a0087a89365e9e63374a07d0beb5ca9de1bd22ba95f3d90302e9f6"
+    },
+    {
+      "path": "app/web/templates/web/error.html",
+      "sha256": "3f04dd4efca73de09db76f7b6d891ff4241a318f828a572c42af4301c254ff8e"
+    },
+    {
+      "path": "app/web/templates/web/login.html",
+      "sha256": "5fe56f5485095ff54b0281ec91314229caa4e84903ac06649db0e34d4b0f06cc"
+    },
+    {
+      "path": "app/web/templates/web/order_complete.html",
+      "sha256": "f5cd438c173097ec2b30aefa1ec5be8737db7dc9199822577c6e4adc7dc241dd"
+    },
+    {
+      "path": "app/web/templates/web/order_detail.html",
+      "sha256": "aa6de01eaf9607e06f4a6a51cdc5bae8ce6e8f942b0ebf0673d35192bb50e041"
+    },
+    {
+      "path": "app/web/templates/web/order_history.html",
+      "sha256": "8d7224c42ca4f3c264b71ab953b0e15accac8fb7b2af8da175bed6288c1618c7"
+    },
+    {
+      "path": "app/web/templates/web/payment.html",
+      "sha256": "3b90a65298d2f0a20c97ee1a44dc7efe5412bb729fa4779e913cff567ade8aef"
+    },
+    {
+      "path": "app/web/templates/web/product_detail.html",
+      "sha256": "2da379eb56e03db39de8faffa2f2baaa0b08e873af301b5c59f3222017d37d95"
+    },
+    {
+      "path": "app/web/templates/web/product_list.html",
+      "sha256": "b31bef78816f4bae730ce054be6659ad30dcfc6893d4474d34166a645ce97a09"
+    },
+    {
+      "path": "app/web/templates/web/register.html",
+      "sha256": "19bec9bf50a4d2ffdb5066ddf6380392a18389abf1e5516507d502c9aa94f903"
+    },
+    {
+      "path": "app/web/templatetags/__init__.py",
+      "sha256": "a429daf3b6b9fb24fb86b61e1de8fdb5518a4dbf9f548b2d3581efec26b39c85"
+    },
+    {
+      "path": "app/web/templatetags/format_ja.py",
+      "sha256": "34ecfda3e4651ef7b72fad48bb975044d0fcea6977c28e6fa191c5986f8d12b8"
+    },
+    {
+      "path": "app/web/urls.py",
+      "sha256": "c18279bbc02d9c819d74d25a61f3043ee460d2728803e371cd9fba1d6b94669a"
+    },
+    {
+      "path": "app/web/views.py",
+      "sha256": "5059e4340a65173304cc1e4614db2469db1f22a0ca2ee0fb15ccce119287c1b4"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "7e65d644f4d3b2cf3738c56bf4b4bd7032bc769860efd3da1840be9d905c5241"
+    },
+    {
+      "path": "docs/ai-sdlc/acceptance-sheet-input.md",
+      "sha256": "1afce8564fcd625d6dca4a5b2d18fd42cd0b9eba627c606f72c57c2d272c66d6"
+    },
+    {
+      "path": "docs/ai-sdlc/agent-framework-guide.md",
+      "sha256": "1fb2bd9050acc6d53f8b25585b34933e218dab5fa61df88b25cfa185c9a82d73"
+    },
+    {
+      "path": "docs/ai-sdlc/bounded-repair-loop.md",
+      "sha256": "bcdda590ade9a11800a56ac98b150b39ead360de46297d6ce456e287996c76c4"
+    },
+    {
+      "path": "docs/ai-sdlc/design-addr-workflow.md",
+      "sha256": "3b181c6a436ef97238bec1d4bd0d474819f166dd9de981b9dd39744e138623b3"
+    },
+    {
+      "path": "docs/ai-sdlc/experiment-git-workflow.md",
+      "sha256": "5ee18690f3e9a880e0a0dabb1b8ac297e2c26f8b6ae5c70aba57f6e402f5ae31"
+    },
+    {
+      "path": "docs/ai-sdlc/experiment-measurement.md",
+      "sha256": "f282fbab80cba7e0eb2f876b5e350a83676c2fb228a74eba16e7056223fc804b"
+    },
+    {
+      "path": "docs/ai-sdlc/independent-architecture-addr.md",
+      "sha256": "ee1827ae51860d420e3bddcab524a7c70e73fc4c5606796dd8538ac87044e08e"
+    },
+    {
+      "path": "docs/ai-sdlc/inline-traceability.md",
+      "sha256": "324460d18d0927573086f48b68d9388d65555829035bf7133db3c69077b81689"
+    },
+    {
+      "path": "docs/ai-sdlc/no-design-comparison.md",
+      "sha256": "3182eed23e45dadb9d313eff540371a8f99ae8ff212fcae8ec838c88c351d341"
+    },
+    {
+      "path": "docs/ai-sdlc/token-collection-guide.md",
+      "sha256": "c06d4a0098c44d2e67e1a9877c3afb800a61aea4e47255b3ae3e7543a2dc07ed"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "3cab5e76412959acafb4949f7eb1b813ad5a042e40138c10e4104cc303dd4d34"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "d6515483fa678fa872580c5f54c05905dccd12fa3ea25cd37fa268a052cf390a"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "0143ed22642a970ba16b9c15d4dcc025b1d20b74d32ea5e2af3a9a9920ac8911"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "5bbe2928dc9605067195eeddee8a5827266cad40845c66a4e7aba5afd77353ac"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "3bd6f5fecdba050236c32ea78a2ea721970fa170dd1435a3c85261d061de26e3"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "8c91482de0aab678614c1864ea4156bb22b4ac19af59904a808fa1dc1bb06060"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "f04fdea9a4d3859323ef301250e671a506bf819eeea259eb1df92af5fcb8aabe"
+    },
+    {
+      "path": "docs/requirements/requirements_quality_checklist.md",
+      "sha256": "654a8839be9a44d257217f43ab866798bc6c51481c0bca7e2e1feb908dfbe7dc"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "8858a96b0c1c5e382d2c638ce23ab199344edc9403390078995f88faf1c66ef1"
+    },
+    {
+      "path": "docs/requirements/use-case-user-story-index.md",
+      "sha256": "da7e51f68d95a84f75b9b7ab855080a933ae96012c7a02c3a78bbeee43fa3547"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-001.md",
+      "sha256": "bec417d03d78ecdde7e1b1931bf3059971b0426f5225ec650d8d07aef1144ee6"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "sha256": "40b6f4790dae10a9b4c85191c6b324434089ab2c944796a765b7eb419fd1ea13"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-003.md",
+      "sha256": "599692345304187a8e555a878dd8b56f8a21decbaf536c795a99b44b2ce33ca7"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-004.md",
+      "sha256": "31289c924dd30d45caaf2b806cdee0dbf48dae7dfca0df0659f926ea8659bea8"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-005.md",
+      "sha256": "512bd3580a8835b627d5d3175f34e4d2775b8fe5c45f7f1710b042e294168798"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-006.md",
+      "sha256": "98e820fae5d07a4365b16a01a8d96e85524b051d26480b47a5b4ddca10848500"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-007.md",
+      "sha256": "39625b79ca694ee786b4eeea4fc7a6dc7c0f610531d7389471251a9545df194f"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-008.md",
+      "sha256": "77871958e94750a9d09ccbe3af5524c8b313e10598f1d86e4acb608bf99a0640"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-009.md",
+      "sha256": "664713981ebf2a33fcbe1d1a61a11d025bf9cbcbae3643c315c2adc8a171cc7c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-010.md",
+      "sha256": "091a004597f6ae5c5a34de22f213a65921a0b545550b7fd84a6cb41a52eaae53"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-011.md",
+      "sha256": "ae3d83305a4c9a117a849677e3fab5b2ca505ad3b941740d7a04150a0af45f06"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-012.md",
+      "sha256": "ebe027752d88003d627278517270d3cc219bb9e31723532f7f16437086fa7057"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-013.md",
+      "sha256": "7700e2c68731c00cad44261bbe037a05e75eed80f97ea2b675d0e4c65c0a0bb8"
+    },
+    {
+      "path": "docs/specifications/api-contract.md",
+      "sha256": "de9c887faab43957ac97e5c5c816174f8130c6b21e2fbf9d682b43bec407540d"
+    },
+    {
+      "path": "requirements-dev.txt",
+      "sha256": "2c83db06705b9e30cd1e9aeeeff7b823877c26fd2f0faa37a2669f82c4f67da7"
+    },
+    {
+      "path": "requirements.txt",
+      "sha256": "85c9647b9e67c955870548a5bd66afc1ea2c507b1c787ad69df2f23595cab008"
+    }
+  ]
+}

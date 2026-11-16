@@ -1,0 +1,80 @@
+{# trace: FR-004, FR-011 #}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="utf-8">
+  <title>{% block title %}{{ site_name }}{% endblock %}</title>
+  <link rel="stylesheet" href="/static/web/style.css">
+</head>
+<body>
+<header class="site-header">
+  {% if layout_is_admin %}
+    {# UI-06 管理者向けの共通表示：システム名・在庫単位一覧・注文一覧・ログアウトの4点のみ #}
+    <a class="brand" href="/manage/orders">{{ site_name }}</a>
+    <nav>
+      <a href="/manage/skus">在庫単位一覧</a>
+      <a href="/manage/orders">注文一覧</a>
+      <form method="post" action="/logout" class="inline">{% csrf_token %}
+        <button type="submit">ログアウト</button>
+      </form>
+    </nav>
+  {% else %}
+    {# UI-05 来訪者・購入者向けの共通表示（購入者はカート合計点数と氏名「○○さん」を表示する） #}
+    <a class="brand" href="/">{{ site_name }}</a>
+    <form method="get" action="/" class="inline search">
+      <label for="header-keyword">キーワード</label>
+      <input id="header-keyword" type="search" name="keyword" value="">
+      <button type="submit">検索</button>
+    </form>
+    <nav>
+      <a href="/cart">カート{% if layout_is_buyer %}（{{ layout_cart_quantity }}点）{% endif %}</a>
+      <a href="/orders">注文履歴</a>
+      {% if layout_user %}
+        <span class="user-name">{{ layout_user.name }}さん</span>
+        <form method="post" action="/logout" class="inline">{% csrf_token %}
+          <button type="submit">ログアウト</button>
+        </form>
+      {% else %}
+        <a href="/login">ログイン</a>
+      {% endif %}
+    </nav>
+  {% endif %}
+</header>
+
+{% if messages %}
+  <ul class="messages">
+    {% for message in messages %}
+      <li class="message {{ message.tags }}">{{ message }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}
+
+<main>
+  {% block content %}{% endblock %}
+</main>
+
+{# 二重送信の防止（UI-15, CMN-22）と確定前の確認（UI-12, MSG-01）。 #}
+{# 確認文は data-confirm 属性から文字列として読み出す。利用者由来の値を #}
+{# JavaScript のソースへ埋め込まないため、値がスクリプトとして解釈されない（NFR-SC-05）。 #}
+{# 業務ルールの判定はサーバー側だけで行う（FCN-09）。 #}
+<script>
+  document.addEventListener('submit', function (event) {
+    var form = event.target;
+    if (form.dataset.submitting === 'true') {
+      event.preventDefault();
+      return;
+    }
+    var question = form.getAttribute('data-confirm');
+    if (question && !window.confirm(question)) {
+      event.preventDefault();
+      return;
+    }
+    form.dataset.submitting = 'true';
+    var buttons = form.querySelectorAll('button[type=submit]');
+    for (var index = 0; index < buttons.length; index += 1) {
+      buttons[index].disabled = true;
+    }
+  });
+</script>
+</body>
+</html>

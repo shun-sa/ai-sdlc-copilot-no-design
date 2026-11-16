@@ -1,0 +1,11 @@
+{# trace: FR-012 #}
+{% extends "web/base.html" %}
+{% block title %}{{ error_title }}｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>{{ error_title }}</h1>
+<p>{{ error_message }}</p>
+<p>
+  {# SCR-901-OP01 トップへ戻る（来訪者・購入者は SCR-001、管理者は SCR-102） #}
+  {% if layout_is_admin %}<a href="/manage/orders">トップへ戻る</a>{% else %}<a href="/">トップへ戻る</a>{% endif %}
+</p>
+{% endblock %}

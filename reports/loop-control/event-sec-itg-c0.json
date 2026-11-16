@@ -1,0 +1,16 @@
+{
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-20261113-01-SEC-ITG-C0",
+  "validation_result": "reports/security-review/validation-result.json",
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "SECURITY_TEST_GAP",
+    "artifact": "tests/integration",
+    "requirement_reference": "NFR-SC-06",
+    "test_case": "",
+    "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "impact": "SEC-ITG-001: the claimed NFR-SC-06 sweep across all logs does not hold. conftest.py LogCapture attaches only to the minicommerce logger tree, so two sinks are never observed. Proven by isolated probe with the production formatter: django.db.backends at DEBUG with DEBUG=True emitted the e-mail 4 times, the name twice and the stored password hash inside SQL text for a single registration, and django.server restored to INFO emitted the admin search request line containing buyer_email. The shipped configuration is correct and gives 0 hits, but the two logger pins exist explicitly for NFR-SC-06 and no test at any scope references them, so reverting one settings line puts personal data into the logs with all 783 unit and 77 integration tests still green. Mutations I8 and I13 survived, and I13 is a regression of SEC-IMP-006, a defect that actually occurred in this run. SEC-ITG-002 LOW: _age_session hard-codes the 30 minute offset so ITC-AUTH-004 cannot detect a changed idle window, which is why mutation I3 survived. Blocks the INTEGRATION_TEST security gate.",
+  "recommended_route": "INTEGRATION_TEST"
+}

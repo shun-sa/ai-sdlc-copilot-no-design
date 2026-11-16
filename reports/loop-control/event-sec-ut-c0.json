@@ -1,0 +1,20 @@
+{
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-20261113-01-SEC-UT-C0",
+  "validation_result": "reports/security-review/validation-result.json",
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "SECURITY_TEST_GAP",
+    "artifact": "app/tests/unit",
+    "requirement_reference": "NFR-SC-05",
+    "test_case": "",
+    "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "impact": "SEC-UT-001: NFR-SC-05 (XSS/CSRF, mandatory, target 0 script executions and 0 cross-site updates) has no test at all across the 18 unit test files. Runtime mutation proved the gap: disabling Django template autoescaping globally and removing CsrfViewMiddleware each produced 0 test failures. This is the exact defect class that already occurred as SEC-IMP-001 (stored XSS through the onsubmit JS-string context), so the data-confirm fix is currently unpinned and a regression would pass silently. Blocks the UNIT_TEST security gate.",
+  "recommended_route": "UNIT_TEST",
+  "errors": [
+    "Applicable criterion is not PASS: security-test-coverage",
+    "Unresolved blocking Security Review Issue(s): 1"
+  ]
+}

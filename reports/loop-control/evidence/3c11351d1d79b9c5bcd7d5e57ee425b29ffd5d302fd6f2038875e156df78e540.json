@@ -1,0 +1,30 @@
+{
+  "status": "FAIL",
+  "audit_scope": "IMPLEMENTATION",
+  "source_baseline_sha256": "c95aa331ab99bec3306a98f920e59da97ee409b7b6991795ee13e50b76c4f44a",
+  "criteria": {
+    "discovered": [
+      "authentication-authorization",
+      "cross-phase-security-consistency",
+      "data-protection",
+      "dependency-configuration",
+      "error-logging",
+      "input-validation-injection",
+      "secret-credentials",
+      "security-test-coverage"
+    ],
+    "total": 8,
+    "pass": 6,
+    "not_applicable": 1,
+    "fail": 1
+  },
+  "issues": {
+    "total": 8,
+    "unresolved": 8,
+    "blocking": 2
+  },
+  "errors": [
+    "Applicable criterion is not PASS: input-validation-injection",
+    "Unresolved blocking Security Review Issue(s): 2"
+  ]
+}

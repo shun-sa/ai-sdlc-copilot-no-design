@@ -1,0 +1,6 @@
+{
+  "check_id": "build",
+  "command": ["python", "-c", "import os,subprocess,sys; os.environ['DJANGO_ALLOW_EPHEMERAL_SECRET_KEY']='true'; steps=[[sys.executable,'-m','ruff','check','.'],[sys.executable,'-m','compileall','-q','.'],[sys.executable,'manage.py','check'],[sys.executable,'manage.py','makemigrations','--check','--dry-run']]; sys.exit(max(subprocess.run(s,cwd='app').returncode for s in steps))"],
+  "result_path": "reports/loop-control/checks/build-IMPLEMENTATION.json",
+  "timeout_seconds": 600
+}

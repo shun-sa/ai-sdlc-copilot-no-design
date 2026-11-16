@@ -1,0 +1,14 @@
+{
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-20261113-01-QR-IMPL-003-RESOLVED",
+  "validation_result": "reports/quality-review/validation-result.json",
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "SCREEN_REQUIREMENT_NONCONFORMANCE",
+    "artifact": "app/web",
+    "requirement_reference": "UI-30",
+    "test_case": "",
+    "stable_error_type": "QUALITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "repair": "QR-IMP-003 fixed on SCR-001/009/101/102: the mandated sentence is rendered verbatim, the list and the 0-result message are suppressed in the invalid-condition state, entered values and per-field reasons are retained, and the genuine 0-result and over-last-page states still follow UI-30. A systematic sweep of all mandated verbatim texts followed and fixed 57 further non-conformances. Re-verified by Quality Review, which independently re-derived 186 quoted literals and rendered 75 screen states: no remaining non-conformance, validator exit 0, blocking 0."
+}

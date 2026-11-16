@@ -1,0 +1,29 @@
+{
+  "total": {
+    "statements": 98.67,
+    "branches": 97.23,
+    "functions": 99.13,
+    "lines": 98.67
+  },
+  "counts": {
+    "statements": {
+      "covered": 2666,
+      "total": 2702
+    },
+    "branches": {
+      "covered": 737,
+      "total": 758
+    },
+    "functions": {
+      "covered": 228,
+      "total": 230
+    },
+    "lines": {
+      "covered": 2666,
+      "total": 2702
+    }
+  },
+  "source": "reports/unit-test/coverage.json",
+  "tool": "7.17.3",
+  "branch_coverage_enabled": true
+}

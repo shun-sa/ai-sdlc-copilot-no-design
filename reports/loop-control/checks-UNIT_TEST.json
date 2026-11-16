@@ -1,0 +1,7 @@
+{
+  "producer": "reports/loop-control/checks/producer-UNIT_TEST.json",
+  "unit_test": "reports/unit-test/validation-result.json",
+  "quality": "reports/quality-review/validation-result.json",
+  "security": "reports/security-review/validation-result.json",
+  "traceability": "reports/traceability/validation-result.json"
+}

@@ -1,0 +1,6 @@
+{
+  "check_id": "requirements",
+  "command": ["python", ".github/skills/requirements/scripts/validate_requirements_structure.py", "--root", "."],
+  "result_path": "reports/loop-control/checks/requirements-REQUIREMENTS.json",
+  "timeout_seconds": 300
+}

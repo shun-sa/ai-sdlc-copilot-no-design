@@ -1,0 +1,14 @@
+{
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-20261113-01-TRACE-INT-RESOLVED",
+  "validation_result": "reports/traceability/validation-result.json",
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "INVALID_INTEGRATION_PLAN",
+    "artifact": "reports/integration-test/integration-test-plan.json",
+    "requirement_reference": "",
+    "test_case": "",
+    "stable_error_type": "TRACEABILITY_C01_C06_VIOLATION"
+  },
+  "repair": "All 120 errors closed in cycle 1. C01: non-requirement identifiers were relocated out of requirement_id into the notes field rather than deleted, verified case by case against the frozen snapshot - zero non-requirement IDs remain, all 54 relocated references are still present, and no case lost a real requirement ID. Two cases that would have been left empty gained requirement IDs verified against the requests the tests actually issue. C06: three file headers were extended where the annotation was correct and the header incomplete, and ten private helpers were annotated with factual subsets. Traceability re-audit returns PASS with C01/C05/C06/C07/C11 all clean against a stable, hash-baselined work tree."
+}

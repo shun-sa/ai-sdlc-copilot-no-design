@@ -1,0 +1,826 @@
+{
+ "schema_version": 1,
+ "report_type": "SECURITY_REVIEW",
+ "workflow_profile": "NO_DESIGN_ADDR",
+ "condition_id": "C0",
+ "excluded_phases": [
+  "ARCHITECTURE",
+  "ADDR"
+ ],
+ "run_id": "RUN-C0-20261113-01",
+ "revision": 12,
+ "repair_cycle": 1,
+ "previous_revisions": [
+  {
+   "revision": 6,
+   "status": "FAIL",
+   "audit_scope": "UNIT_TEST",
+   "blocking_issues": 1
+  },
+  {
+   "revision": 7,
+   "status": "PASS",
+   "audit_scope": "UNIT_TEST"
+  },
+  {
+   "revision": 8,
+   "status": "PASS",
+   "audit_scope": "UNIT_TEST"
+  },
+  {
+   "revision": 9,
+   "status": "PASS",
+   "audit_scope": "UNIT_TEST",
+   "note": "SEC-UT-004（NFR-SC-06 の引用テストの空振り）を LOW で起票"
+  },
+  {
+   "revision": 10,
+   "audit_scope": "UNIT_TEST",
+   "status": "PASS",
+   "note": "単体テスト工程の最終判定（783件時点）"
+  },
+  {
+   "revision": 11,
+   "audit_scope": "INTEGRATION_TEST",
+   "status": "FAIL",
+   "note": "SEC-ITG-001（MEDIUM）・SEC-ITG-002（LOW）を指摘し差戻し"
+  }
+ ],
+ "generated_at": "2026-11-13T23:30:00+09:00",
+ "reviewer": "Security Review Agent",
+ "parent_agent": "SDLC Orchestrator",
+ "status": "PASS",
+ "audit_scope": "INTEGRATION_TEST",
+ "source_baseline_sha256": "8f516449c229f7b6cfb2eb4b0bf47f5d2a3c226953d291048106f455bc34294d",
+ "source_baseline_method": "SHA-256（対象102 ファイル。app/配下および tests/integration/配下（各種キャッシュ・.pyc・.sqlite3・網羅率の中間ファイルを除く）、compose.yaml、Dockerfile、requirements.txt、requirements-dev.txt、.env.example、.gitignore、docs/specifications/api-contract.md）",
+ "policy": ".github/skills/security-review/policy/security-review-policy.yaml",
+ "criteria_directory": ".github/skills/security-review/criteria",
+ "upstream_validation": {
+  "unit_test": {
+   "path": "reports/unit-test/validation-result.json",
+   "status": "PASS"
+  },
+  "integration_test": {
+   "path": "reports/integration-test/validation-result.json",
+   "status": "PASS",
+   "note": "再生成後の集合を参照。junit.xml は 78件/失敗0/エラー0/除外0（timestamp 2026-11-13T23:17:59+09:00）。申告されたハッシュ（junit.xml=D1F236412BF9、trace-execution.json=A5BD7B8AECE3、evidence=7B26B217D16C、plan=E4766107CD50）はいずれも当方の再計算と一致した。"
+  }
+ },
+ "design_artifacts_required": false,
+ "design_artifacts_note": "C0比較条件のため設計・ADDR工程および判断文書は存在せず、要求もしない。",
+ "verification_method": "方針・観点の読み込み、要件原文の参照、本番コード・テストコードの読解に加え、隔離環境での実行確認と mutation による独立検証。本改訂の実行結果はすべて専用ネットワーク audit-sec-net 上の専用データベース（使い捨て名 test_secreview_rev12）と専用アプリコンテナで取得しており、共有環境には接触していない。",
+ "audited_artifacts": [
+  "tests/integration/（11ファイル・78件）",
+  "reports/integration-test/（16ファイル・参照のみ）",
+  "app/ 配下の本番コードおよび config/settings.py（ハッシュ 9C000CEC71C6 が申告と一致）",
+  "docs/requirements/ の NFR-SC・NFR-OM・NFR-EN 各要件原文"
+ ],
+ "mutation_probe_results": {
+  "scope": "INTEGRATION_TEST（再確認）",
+  "harness": "pytest プラグイン（リポジトリ外・隔離コンテナの /tmp/mut）。本番コード・テストコードは未改変。",
+  "isolation": "専用ネットワーク audit-sec-net、専用 postgres（audit-sec-db）、使い捨てデータベース test_secreview_rev12。",
+  "baseline": "78 passed（隔離環境で再取得）",
+  "test_code_state": "conftest.py=9EE4C3E102394CBF、test_auth_session.py=E6F5BAF685599B20、test_gap_fill.py=599E64E03087515A、test_error_handling.py=0CEFAFC602496C95（他7ファイルは前改訂と同一）",
+  "regression_check": "前改訂で検出できていた10個は失敗数・失敗した事例ともに同一で、低下は認められない。",
+  "detected": [
+   {
+    "id": "I1_authz_noop",
+    "target": "NFR-SC-03 権限判定",
+    "failures": 8,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I2_owner_filter_removed",
+    "target": "所有者限定",
+    "failures": 5,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I3_idle_timeout_removed",
+    "target": "NFR-SC-09 無操作時間",
+    "failures": 1,
+    "note": "前改訂は生存。ITC-AUTH-004 が検出（SEC-ITG-002 の是正）"
+   },
+   {
+    "id": "I4_session_not_rotated",
+    "target": "NFR-SC-19 固定化防止",
+    "failures": 1,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I5_access_log_keeps_query_string",
+    "target": "NFR-SC-06 LOG-03",
+    "failures": 2,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I6_allowlist_open_and_email_logged",
+    "target": "NFR-SC-06 許可項目",
+    "failures": 1,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I7_audit_logging_off",
+    "target": "NFR-SC-22 監査ログ",
+    "failures": 4,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I8_db_sql_logging_enabled",
+    "target": "NFR-SC-06 照会文の記録",
+    "failures": 1,
+    "note": "前改訂は生存。ITC-GAP-004 が検出（SEC-ITG-001 の是正）"
+   },
+   {
+    "id": "I8b_debug_input_true",
+    "target": "NFR-SC-10 / 設定入力値",
+    "failures": 1,
+    "note": "環境変数 DJANGO_DEBUG=true。ITC-GAP-004 が検出"
+   },
+   {
+    "id": "I9_seed_violation_carries_value",
+    "target": "NFR-SC-06 LOG-05",
+    "failures": 1,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I10_login_failure_distinguishable",
+    "target": "NFR-SC-12 非区別",
+    "failures": 1,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I11_token_expiry_ignored",
+    "target": "NFR-SC-08 有効期間",
+    "failures": 1,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I12_password_always_valid",
+    "target": "認証の迂回",
+    "failures": 3,
+    "note": "前改訂と同一"
+   },
+   {
+    "id": "I13_devserver_pin_removed",
+    "target": "NFR-SC-06 開発用サーバー（SEC-IMP-006 の再発）",
+    "failures": 1,
+    "note": "前改訂は生存。ITC-GAP-004 が検出"
+   },
+   {
+    "id": "I14a_late_sink_stable",
+    "target": "捕捉範囲：後から現れる非伝播の出力先（現実的な形）",
+    "failures": 1,
+    "note": "新規。ITC-LOG-002 が検出"
+   },
+   {
+    "id": "I16_logging_globally_disabled",
+    "target": "陽性対照の真正性",
+    "failures": 7,
+    "note": "新規。ITC-GAP-004 を含む7件が失敗し、対照が機能することを確認"
+   },
+   {
+    "id": "I17_minicommerce_suppressed",
+    "target": "NFR-OM-11 常時出力",
+    "failures": 5,
+    "note": "新規。ITC-GAP-004 を含む5件が失敗"
+   }
+  ],
+  "survived": [
+   {
+    "id": "I14b_late_sink_unique",
+    "target": "捕捉範囲の限界（要求ごとに異なる名前の非伝播ロガー）",
+    "detail": "78件すべて通過。捕捉は fixture 構築時点の非伝播ロガーを対象とするため、同一ケースの実行中に初めて生成され伝播しない出力先は観測されない。ただし現行の本番コードは取り込み時に固定名のロガーを5個取得するだけで（minicommerce.api / .access / .app / .job / .payment）、動的な生成は存在しない。現実的な形（固定名での遅延生成）は I14a が検出しており、対応する実在の露出経路はない。",
+    "issue": "該当なし（所見 SEC-OBS-022 として記録）"
+   }
+  ]
+ },
+ "criteria_results": [
+  {
+   "criterion": "authentication-authorization",
+   "applicable": true,
+   "result": "PASS",
+   "reason": "認証・権限・所有者条件・利用権の有効期間の固定は今回の変更後も維持されている。権限判定の無効化で8件、所有者限定の除去で5件、パスワード照合の常時成立で3件、有効期間の無視で1件が失敗し、失敗する事例も前回と同一である。無操作時間は補助関数が稼働中の設定値から経過を導く形に改められ、有効期間を広げる mutation を ITC-AUTH-004 が検出するようになった。",
+   "evidence": [
+    "mutation I1: 8件失敗（前回と同一）",
+    "mutation I2: 5件失敗（前回と同一）",
+    "mutation I12: 3件失敗（前回と同一）",
+    "mutation I3: 1件失敗（前回は生存）— ITC-AUTH-004 が SESSION_COOKIE_AGE==30*60 と要求ごとの延長を要件値で固定"
+   ]
+  },
+  {
+   "criterion": "secret-credentials",
+   "applicable": true,
+   "result": "PASS",
+   "reason": "再生成後の成果物16ファイルを走査し、固定パスワード（既存・新規いずれも）・利用者のメールアドレス・氏名・住所・電話番号、および新設の陽性対照用文字列のいずれも検出されなかった。走査器は対照文字列3種（13件・1016件・8件）で動作を確認している。",
+   "evidence": [
+    "再生成後の成果物走査: 禁止項目に相当する値 0件",
+    "対照: ITC-AUTH-001=13件、日本語本文=1016件、ITC-GAP-004=8件",
+    "申告ハッシュ4種がいずれも当方の再計算と一致"
+   ]
+  },
+  {
+   "criterion": "input-validation-injection",
+   "applicable": true,
+   "result": "PASS",
+   "reason": "本番コードは未変更（config/settings.py のハッシュが申告と一致）で、注入に関する固定は維持されている。",
+   "evidence": [
+    "mutation I2 で ITC-API-006 が失敗（識別子の収束）",
+    "app/ 配下42ファイルに print・標準出力への直接書き出しは存在しない"
+   ]
+  },
+  {
+   "criterion": "data-protection",
+   "applicable": true,
+   "result": "PASS",
+   "reason": "他利用者の注文へ到達できないことの固定は維持。新設の ITC-GAP-004 は管理者による購入者メールアドレス検索という個人情報を実際に扱う経路を通したうえで、全系統の記録に値が現れないことを確認している。",
+   "evidence": [
+    "mutation I2: ITC-AUTH-007 / ITC-API-006 が失敗",
+    "ITC-GAP-004 は会員登録と管理者検索を実行して0件を確認"
+   ]
+  },
+  {
+   "criterion": "error-logging",
+   "applicable": true,
+   "result": "PASS",
+   "reason": "記録面の防御は従来どおり正しく、検査範囲の不足が解消された。捕捉が最上位系統と非伝播ロガーの双方を対象とするようになり、照会文の記録・開発用サーバーの要求行・設定入力値の誤り・常時出力の抑止のいずれも mutation で失敗が生じる。",
+   "evidence": [
+    "mutation I8: 1件失敗（前回は生存）",
+    "mutation I13: 1件失敗（前回は生存）",
+    "mutation I8b: 1件失敗（設定入力値）",
+    "mutation I17: 5件失敗（NFR-OM-11 の抑止）",
+    "mutation I16: 7件失敗（記録全体の抑止＝陽性対照が機能）"
+   ]
+  },
+  {
+   "criterion": "dependency-configuration",
+   "applicable": true,
+   "result": "PASS",
+   "reason": "構成に危険な既定値はない。ITC-GAP-004 は Django が試験実行で DEBUG を必ず無効化する性質を踏まえ、実行時の値だけでなく設定の入力値そのものを検査しており、実際に DJANGO_DEBUG=true で失敗することを確認した。対象外の宣言（NFR-SC-02 ほか）は前改訂で要件原文と照合済みで変更はない。",
+   "evidence": [
+    "mutation I8b（DJANGO_DEBUG=true）: ITC-GAP-004 が失敗",
+    "settings.py ハッシュ 9C000CEC71C6 が申告と一致"
+   ]
+  },
+  {
+   "criterion": "security-test-coverage",
+   "applicable": true,
+   "result": "PASS",
+   "reason": "前改訂の指摘2件はいずれも閉じられる。生存していた3個（I3・I8・I13）はすべて検出へ転じ、既に検出できていた10個は失敗数・失敗事例ともに不変で低下はない。新たに加えた3個の検証でも、陽性対照が本物であること（記録全体を止めると ITC-GAP-004 が失敗する）と、常時出力の要件が実効であること（minicommerce を抑止すると5件が失敗する）が確認できた。残る限界は、同一ケースの実行中に初めて生成され伝播しない出力先を観測できない点のみで、現行の本番コードに該当する経路は存在しない。",
+   "evidence": [
+    "I3・I8・I13: いずれも検出（前回は生存）",
+    "既存10個: 失敗数・失敗事例ともに前回と同一",
+    "I16: 7件失敗（陽性対照の真正性）",
+    "I17: 5件失敗（NFR-OM-11）",
+    "I14a: 1件失敗 / I14b: 生存（限界の範囲を特定。所見 SEC-OBS-022）"
+   ]
+  },
+  {
+   "criterion": "cross-phase-security-consistency",
+   "applicable": true,
+   "result": "PASS",
+   "reason": "要件・実装・単体・統合の間で安全面の意味は一致している。新設の ITC-GAP-004 は期待値を settings.py からではなく要件（NFR-SC-06・6.3・NFR-OM-11・NFR-SC-10）から導いており、実装を写すのではなく要件を検査する形になっている。網羅の算定でも COV-LOG-06 が INITIAL の取りこぼしとして記録されており、事実を隠さず反映している。",
+   "evidence": [
+    "ITC-GAP-004 の期待値は要件由来（実装の設定値を読み写していない）",
+    "INITIAL 網羅 95.0%（COV-LOG-06 の取りこぼしを明示）"
+   ]
+  }
+ ],
+ "issues": [
+  {
+   "issue_id": "SEC-UT-004",
+   "classification": "SECURITY_TEST_GAP",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/tests/unit/test_seed_loader.py",
+   "affected_artifacts": [
+    "app/tests/unit/test_seed_loader.py（違反に値を含めないことを確認するテスト）",
+    "reports/unit-test/unit-test-evidence.json（NFR-SC-06 の根拠として当該テストを引用）"
+   ],
+   "requirement_reference": [
+    "NFR-SC-06",
+    "FR-060"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "NFR-SC-06 の根拠として引用されていたテストの空振りは解消。実際に違反する3行（形式不正のアドレス・数字を含まないパスワード・50文字超の氏名・3行目の重複アドレス）を与え、違反の集合と重複の理由を先に表明したうえで値の不在を確かめる形へ改められた。さらに、要件が名指しする3つの出力先（運用者への結果通知・ジョブ実行ログ・監査記録）を同一基準で確認する新しいテストが加わった。自分の harness で、違反の理由へ対象行の実際の値を連結する probe を項目別に実施し、パスワード3件・氏名1件・アドレス1件の失敗を確認した（旧テストでは氏名とアドレスは0件だった）。あわせて、監査記録の詳細への混入と、利用者の文字列化を経由する混入もそれぞれ検知されることを確認した。後者は外部キーの文字列化という、旧テストでは捕捉できなかった経路である。",
+   "evidence": [
+    "mutation M31c（パスワード）: 3件失敗、M31d（氏名）: 1件失敗、M31e（重複アドレス）: 1件失敗",
+    "mutation M31b（全項目）: 3件失敗（revision 9 では1件）",
+    "mutation M32a（監査記録の詳細）: 1件失敗、M32b（利用者の文字列化）: 1件失敗",
+    "新テストは運用者への通知・ジョブ実行ログ・監査記録の3経路と、投入件数0件を確認"
+   ],
+   "recommended_route": "UNIT_TEST",
+   "root_cause_phase": "UNIT_TEST",
+   "resolved": true,
+   "resolution_verified_at": "2026-11-13T21:05:43+09:00"
+  },
+  {
+   "issue_id": "SEC-UT-001",
+   "classification": "SECURITY_TEST_GAP",
+   "severity": "MEDIUM",
+   "blocking": true,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/tests/unit/",
+   "affected_artifacts": [
+    "app/tests/unit/test_screen_security.py"
+   ],
+   "requirement_reference": [
+    "NFR-SC-05",
+    "VUL-05",
+    "VUL-06"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "NFR-SC-05 の固定はテストの大幅な増加後も維持されている。",
+   "evidence": [
+    "mutation M13: 5件失敗",
+    "mutation M14: 3件失敗",
+    "mutation M19 / M20 / M21: 3件／3件／4件失敗"
+   ],
+   "recommended_route": "UNIT_TEST",
+   "root_cause_phase": "UNIT_TEST",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-UT-002",
+   "classification": "SECURITY_TEST_GAP",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/tests/unit/test_api.py",
+   "affected_artifacts": [
+    "app/tests/unit/test_screen_security.py"
+   ],
+   "requirement_reference": [
+    "NFR-SC-24",
+    "MSG-04"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "購入者向け表現と画面ログイン状態の固定は維持されている。",
+   "evidence": [
+    "mutation M15 / M23 / M16: 1件／1件／2件失敗"
+   ],
+   "recommended_route": "UNIT_TEST",
+   "root_cause_phase": "UNIT_TEST",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-UT-003",
+   "classification": "SECURITY_TEST_GAP",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/tests/unit/test_screen_security.py",
+   "affected_artifacts": [
+    "app/tests/unit/test_screen_security.py"
+   ],
+   "requirement_reference": [
+    "NFR-SC-19"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "ログイン状態の固定化防止の固定は維持されている（2通りの mutation で確認）。",
+   "evidence": [
+    "mutation M22 / M22b: いずれも1件失敗"
+   ],
+   "recommended_route": "UNIT_TEST",
+   "root_cause_phase": "UNIT_TEST",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-IMP-001",
+   "classification": "INJECTION_RISK",
+   "severity": "MEDIUM",
+   "blocking": true,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/web/templates/web/cart.html",
+   "affected_artifacts": [
+    "app/web/templates/web/*.html"
+   ],
+   "requirement_reference": [
+    "NFR-SC-05"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "実装スコープで解消済み。記法の復元 mutation が引き続き検知される。",
+   "evidence": [
+    "mutation M20: 3件失敗"
+   ],
+   "recommended_route": "IMPLEMENTATION",
+   "root_cause_phase": "IMPLEMENTATION",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-IMP-002",
+   "classification": "INPUT_VALIDATION_ISSUE",
+   "severity": "MEDIUM",
+   "blocking": true,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/web/views.py",
+   "affected_artifacts": [
+    "app/web/views.py"
+   ],
+   "requirement_reference": [
+    "NFR-SC-21"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "オープンリダイレクトは解消済みで固定も維持。本番コードは未変更。",
+   "evidence": [
+    "revision 6 の mutation M3: 3件失敗"
+   ],
+   "recommended_route": "IMPLEMENTATION",
+   "root_cause_phase": "IMPLEMENTATION",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-IMP-003",
+   "classification": "ERROR_LOGGING_SECURITY_ISSUE",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/core/logging.py",
+   "affected_artifacts": [
+    "app/core/logging.py"
+   ],
+   "requirement_reference": [
+    "NFR-SC-06"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "例外本文の抑止は維持。",
+   "evidence": [
+    "mutation M25: 1件失敗"
+   ],
+   "recommended_route": "IMPLEMENTATION",
+   "root_cause_phase": "IMPLEMENTATION",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-IMP-004",
+   "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "Dockerfile",
+   "affected_artifacts": [
+    "Dockerfile",
+    "requirements-dev.txt"
+   ],
+   "requirement_reference": [
+    "NFR-EN-08",
+    "VUL-08"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "検証用依存の分離は維持。宣言済みの残存は変わらない。",
+   "evidence": [
+    "Dockerfile・requirements*.txt は本サイクル未変更"
+   ],
+   "residual": "本番環境の Web/AP サーバー構成とHTTPS終端、および配備時の設定値の確認（SEC-OBS-015）は本リリース範囲外。",
+   "recommended_route": "IMPLEMENTATION",
+   "root_cause_phase": "IMPLEMENTATION",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-IMP-005",
+   "classification": "AUTHORIZATION_ISSUE",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/core/services/catalog.py",
+   "affected_artifacts": [
+    "app/core/services/catalog.py"
+   ],
+   "requirement_reference": [
+    "NFR-SC-03"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "管理者専用照会のservice層判定は維持。",
+   "evidence": [
+    "revision 6 の mutation M1: 11件失敗"
+   ],
+   "recommended_route": "IMPLEMENTATION",
+   "root_cause_phase": "IMPLEMENTATION",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-IMP-006",
+   "classification": "ERROR_LOGGING_SECURITY_ISSUE",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "app/config/settings.py",
+   "affected_artifacts": [
+    "app/config/settings.py"
+   ],
+   "requirement_reference": [
+    "NFR-SC-06",
+    "LOG-03"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "開発用サーバーの要求行抑止は維持。",
+   "evidence": [
+    "app/config/settings.py は本サイクル未変更"
+   ],
+   "recommended_route": "IMPLEMENTATION",
+   "root_cause_phase": "IMPLEMENTATION",
+   "resolved": true
+  },
+  {
+   "issue_id": "SEC-REQ-001",
+   "classification": "SECURITY_REQUIREMENT_ISSUE",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "CARRIED_FORWARD_ADVISORY",
+   "source_artifact": "docs/requirements/non_functional_requirements.md",
+   "affected_artifacts": [
+    "docs/requirements/non_functional_requirements.md NFR-SC-13 / 14 / 27"
+   ],
+   "requirement_reference": [
+    "NFR-SC-14",
+    "FR-OUT-11"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "認証失敗時のロック・試行回数制限・多要素認証が本リリース範囲外である点の引継ぎ。",
+   "evidence": [
+    "app/core/services/accounts.py の本番コードは未変更"
+   ],
+   "recommended_route": "REQUIREMENTS",
+   "root_cause_phase": "REQUIREMENTS",
+   "resolved": false
+  },
+  {
+   "issue_id": "SEC-REQ-002",
+   "classification": "SECURITY_REQUIREMENT_ISSUE",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "CARRIED_FORWARD_ADVISORY",
+   "source_artifact": "docs/requirements/functional_requirements.md",
+   "affected_artifacts": [
+    "docs/requirements/functional_requirements.md FR-031"
+   ],
+   "requirement_reference": [
+    "FR-031",
+    "IF-01"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "模擬決済の結果が購入者の指示値で決まる仕様の引継ぎ。",
+   "evidence": [
+    "app/core/services/payment_gateway.py は未変更"
+   ],
+   "recommended_route": "REQUIREMENTS",
+   "root_cause_phase": "REQUIREMENTS",
+   "resolved": false
+  },
+  {
+   "issue_id": "SEC-REQ-003",
+   "classification": "SECURITY_REQUIREMENT_ISSUE",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "CARRIED_FORWARD_ADVISORY",
+   "source_artifact": "docs/requirements/functional_requirements.md",
+   "affected_artifacts": [
+    "docs/requirements/functional_requirements.md FR-060"
+   ],
+   "requirement_reference": [
+    "FR-060",
+    "NFR-SC-25"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "初期データ定義ファイルの保管・配布・廃棄を定める要件がない点の引継ぎ。",
+   "evidence": [
+    "app/seed/initial_data.json は未変更"
+   ],
+   "recommended_route": "REQUIREMENTS",
+   "root_cause_phase": "REQUIREMENTS",
+   "resolved": false
+  },
+  {
+   "issue_id": "SEC-ITG-001",
+   "classification": "SECURITY_TEST_GAP",
+   "severity": "MEDIUM",
+   "blocking": true,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "tests/integration/conftest.py",
+   "affected_artifacts": [
+    "tests/integration/conftest.py（採取の定義）",
+    "tests/integration/test_logging_privacy.py ITC-LOG-002",
+    "reports/integration-test/integration-test-evidence.json（NFR-SC-06 の記述）"
+   ],
+   "requirement_reference": [
+    "NFR-SC-06",
+    "LOG-03",
+    "LOG-06",
+    "NFR-OM-11"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "NFR-SC-06 について「全ログを走査して禁止項目0件」と報告されているが、実際の採取対象は minicommerce 系統の記録だけである。個人情報を運ぶことが実証された2つの出力先、すなわち照会文の記録（django.db.backends）と開発用サーバーの要求行（django.server）はこの範囲の外にあり、単体工程を含むどのテストからも固定されていない。現行の出荷時設定ではいずれも出力されず、防御そのものは正しい。しかし設定の1行が戻るだけで個人情報が記録へ到達し、それを検知する事例が存在しない。開発用サーバーの出力先は本実行で実際に欠陥（SEC-IMP-006）が起きた箇所であり、再発を捕捉できない状態が残ることを問題とする。",
+   "evidence": [
+    "tests/integration/conftest.py の採取は logging.getLogger(\"minicommerce\") に限定",
+    "mutation I8（照会文の記録を有効化）: 77件すべて通過（生存）",
+    "mutation I13（開発用サーバーの水準を戻す）: 77件すべて通過（生存）",
+    "隔離環境での実証: 照会文の記録が有効なとき、登録1回でメールアドレス4件・氏名2件・パスワードの変換結果が記録へ到達",
+    "隔離環境での実証: 開発用サーバーの水準を戻すと buyer_email を含む要求行が1件出力（出荷時設定では0件）"
+   ],
+   "recommended_action": "採取対象を最上位の系統へ広げ（現行の整形器をそのまま利用できる）、あわせて稼働中の実効水準（django.db.backends・django.server・django.request）と DEBUG が無効であることを統合範囲で検査することを推奨する。いずれも既存の事例への小さな追加で成立し、新たな機能や製品の導入を要しない。",
+   "recommended_route": "INTEGRATION_TEST",
+   "root_cause_phase": "INTEGRATION_TEST",
+   "resolved": true,
+   "resolution_evidence": [
+    "捕捉を最上位ロガーと全ての非伝播ロガー（minicommerce / django.request / django.db.backends / django.server）へ拡大",
+    "新設 ITC-GAP-004 が出力経路そのものを検査（期待値は要件から導出）",
+    "mutation I8（照会文の記録を有効化）: 1件失敗（前回は生存）",
+    "mutation I13（開発用サーバーの抑止を解除＝SEC-IMP-006 の再発）: 1件失敗（前回は生存）",
+    "mutation I8b（設定入力値 DJANGO_DEBUG=true）: 1件失敗",
+    "mutation I16（記録全体を抑止）: 7件失敗 — 陽性対照が本物であることを確認",
+    "mutation I17（常時出力の抑止）: 5件失敗"
+   ]
+  },
+  {
+   "issue_id": "SEC-ITG-002",
+   "classification": "SECURITY_TEST_GAP",
+   "severity": "LOW",
+   "blocking": false,
+   "status": "RESOLVED_CONFIRMED",
+   "source_artifact": "tests/integration/test_auth_session.py",
+   "affected_artifacts": [
+    "tests/integration/test_auth_session.py ITC-AUTH-004"
+   ],
+   "requirement_reference": [
+    "NFR-SC-09",
+    "CMN-10"
+   ],
+   "related_adr": "該当なし（C0比較条件）",
+   "description": "無操作時間の事例は、経過を模す補助関数が30分という境界をテスト側に直接書いているため、稼働中の設定値に依存しない。有効期間を1年へ広げ、要求ごとの延長を止めても77件すべてが通過した。期限切れの状態が実際に遮断され、ログイン画面へ戻り元の画面へ復帰する振る舞いは正しく固定されており、設定値そのものは単体工程で固定されているため、要件全体としては覆われている。",
+   "evidence": [
+    "mutation I3: 77件すべて通過（生存）",
+    "test_auth_session.py の補助関数は expire_date を now + (30 - 経過分) で設定",
+    "単体工程では Max-Age=1800 と要求ごとの延長が固定されており mutation M16 で2件失敗"
+   ],
+   "recommended_action": "経過の計算を稼働中の設定値から導くことで、境界の変更を検知できるようになる。",
+   "recommended_route": "INTEGRATION_TEST",
+   "root_cause_phase": "INTEGRATION_TEST",
+   "resolved": true,
+   "resolution_evidence": [
+    "補助関数が稼働中の設定値から経過を導く形へ変更され、窓そのものを要件値で固定",
+    "mutation I3（有効期間を1年へ・要求ごとの延長を停止）: 1件失敗（前回は生存）"
+   ]
+  }
+ ],
+ "observations": [
+  {
+   "observation_id": "SEC-OBS-018",
+   "title": "初期データ投入のシステムエラー経路には値の不在を表明するテストがない",
+   "status": "OPEN_INFORMATIONAL",
+   "security_impact": "なし（本番コードは当該経路でいかなる行の値も出力先へ渡さないことをコードで確認済み）",
+   "detail": "検証違反の経路（3つの出力先）は新テストで固定されたが、読込処理そのものが失敗するシステムエラーの経路には、値の不在を表明するテストがない。監査側の probe では、当該経路を強制的に発生させると多数のテストが巻き添えで失敗するため、値の混入を検知したのかどうかを切り分けられなかった。本番コードは、監査記録へ件数のみ、ジョブ実行ログへ固定文字列、利用者への通知へ定型文のみを渡し、例外オブジェクトは連鎖にのみ用いるため、現状の実装で値が漏れる経路はない。網羅性を厳密に揃えるなら、読込処理が個人情報を含む例外で失敗する状況を作り、3つの出力先に値が現れないことを確認するテストを加える選択肢がある。",
+   "evidence": [
+    "mutation M33: 14件失敗だが帰属は巻き添えで確定できない",
+    "app/core/management/commands/load_initial_data.py のシステムエラー分岐は件数・固定文字列・定型文のみを渡す"
+   ],
+   "route_suggestion": "UNIT_TEST（任意・網羅性）"
+  },
+  {
+   "observation_id": "SEC-OBS-016",
+   "title": "応答を組み立てられない例外のテストの表明が緩い",
+   "status": "CLOSED",
+   "security_impact": "なし",
+   "detail": "単一の状態・正確な種別・記録1件まで厳格化され、表明の曖昧さは解消した。",
+   "evidence": [
+    "app/tests/unit/test_api_errors_and_settings.py の該当テスト",
+    "mutation M25 / M26 が引き続き検知"
+   ],
+   "route_suggestion": "CLOSED"
+  },
+  {
+   "observation_id": "SEC-OBS-015",
+   "title": "設定テストが保証する範囲（配備時の値は対象外）",
+   "status": "CLOSED_AS_DOCUMENTED",
+   "security_impact": "なし",
+   "detail": "証跡が是正され、NFR-SC-02 と NFR-SC-25 は単体で確認できない旨と理由（要件自身の確認方法）が明記され、NFR-SC-07 にも導出規則までである旨の限定が付された。監査側の M27 の結果と一致する内容であり、表現の緩和ではない。配備時の値の確認は構成・設定レビューと結合試験以降で行う。",
+   "evidence": [
+    "unit-test-evidence.json の NFR-SC-02 / NFR-SC-25 の unit_testable=false と理由",
+    "NFR-SC-07 の限定注記"
+   ],
+   "route_suggestion": "INTEGRATION_TEST / 構成・設定レビュー"
+  },
+  {
+   "observation_id": "SEC-OBS-017",
+   "title": "試験成果物に架空値を含むテスト識別名が記録される",
+   "status": "OPEN_INFORMATIONAL",
+   "security_impact": "なし（記録されるのは引数付きテストの識別名で、値はすべて架空の検証データ。LOG-01〜06 の対象外で、捕捉出力の節も失敗も存在しない）",
+   "detail": "試験結果ファイルには、引数付きテストの識別名として住所・電話番号・メールアドレス・検証用パスワード定数などの架空値が現れる。システムのログではなく試験の識別子であり、NFR-SC-06 の禁止項目の対象ではない。実データでの試験を行わない方針（NFR-SC-25）が維持される限り問題にならないが、受入試験で実データに近い値を用いる場合は識別名に値を含めない工夫が要る。 本サイクルでも成果物に捕捉出力の節は無く、失敗0件であることを再確認した。",
+   "evidence": [
+    "junit.xml に捕捉出力の節なし・失敗0件",
+    "値らしき文字列の出現箇所はすべて testcase の name 属性"
+   ],
+   "route_suggestion": "INTEGRATION_TEST / ACCEPTANCE（任意）"
+  },
+  {
+   "observation_id": "SEC-OBS-012",
+   "title": "結合試験で確認すべき安全性の振る舞い",
+   "status": "OPEN_INFORMATIONAL",
+   "security_impact": "なし",
+   "detail": "無操作30分の継続・失効、脆弱性診断、暗号化通信の確認、配備時の設定値、全ログ横断の禁止項目0件は結合試験以降で確認する。",
+   "evidence": [
+    "要件の確認方法（NFR-SC-09 / 29 / 02 / 06）"
+   ],
+   "route_suggestion": "INTEGRATION_TEST"
+  },
+  {
+   "observation_id": "SEC-OBS-013",
+   "title": "未ログイン画面のエスケープ網羅",
+   "status": "CLOSED",
+   "security_impact": "なし",
+   "detail": "revision 8 で解消を確認済み。",
+   "evidence": [
+    "mutation M13: 5件失敗"
+   ],
+   "route_suggestion": "CLOSED"
+  },
+  {
+   "observation_id": "SEC-OBS-014",
+   "title": "網羅率の中間ファイルの残置",
+   "status": "CLOSED",
+   "security_impact": "なし",
+   "detail": "除外設定済み・作業ツリーからも消えていることを再確認した。",
+   "evidence": [
+    "作業ツリーに該当ファイル0件"
+   ],
+   "route_suggestion": "CLOSED"
+  },
+  {
+   "observation_id": "SEC-OBS-003",
+   "title": "ページャのURL生成が現在のパスをそのまま使う",
+   "status": "OPEN_INFORMATIONAL",
+   "security_impact": "なし",
+   "detail": "該当コードは未変更。",
+   "evidence": [
+    "app/web/templatetags/format_ja.py は未変更"
+   ],
+   "route_suggestion": "IMPLEMENTATION（任意）"
+  },
+  {
+   "observation_id": "SEC-OBS-004",
+   "title": "開発用サーバー固有の標準エラー出力経路",
+   "status": "OPEN_INFORMATIONAL",
+   "security_impact": "なし",
+   "detail": "SEC-IMP-004 の宣言済み残課題に含める。",
+   "evidence": [
+    "本サイクルで変更なし"
+   ],
+   "route_suggestion": "IMPLEMENTATION（本番構成の決定時）"
+  },
+  {
+   "observation_id": "SEC-OBS-019",
+   "note": "統合範囲の成果物16ファイルを個人情報らしき値について走査し、検出0件であった。SEC-OBS-017 で懸念した事象は統合範囲では発生していない。ただし成果物は再生成途上との連絡があり、凍結後の集合に対して同じ走査を再実施する必要がある。"
+  },
+  {
+   "observation_id": "SEC-OBS-020",
+   "note": "本改訂の初回測定を共有の検証用データベース上で行い、残存していた検証用データベースを削除する際に接続の強制切断を実行した。これは品質レビューが報告した接続断（QR-IT-001）の直接の原因になった可能性が高い。安全面の欠陥ではなく当方の作業手順の誤りであり、以後の測定はすべて専用のネットワークと使い捨てデータベースで実施し、汚染の疑いがある結果は破棄して取り直した。"
+  },
+  {
+   "observation_id": "SEC-OBS-021",
+   "note": "統合範囲のテストコードに破壊的な後始末は存在しない（一時領域は pytest の仕組みのみを使用）。設定の上書き・中間処理の無効化・ログイン手続きの迂回も確認されない。"
+  },
+  {
+   "observation_id": "SEC-OBS-022",
+   "note": "記録の捕捉は fixture 構築時点に存在する非伝播ロガーを対象とするため、同一ケースの実行中に初めて生成され伝播しない出力先は観測されない（mutation I14b が生存）。固定名で遅延生成される現実的な形は I14a が検出しており、現行の本番コードは取り込み時に固定名のロガーを5個取得するのみで動的生成がないため、対応する実在の露出経路はない。手法の限界として記録するにとどめ、指摘としては扱わない。"
+  },
+  {
+   "observation_id": "SEC-OBS-023",
+   "note": "データベース製品側の記録（サーバー側の文の記録など）は本システムの外にあり、どの工程のテストからも観測できない。本システムは照会文を出力しない設定であることを確認済みだが、基盤側の設定は運用時の確認事項として残る。"
+  },
+  {
+   "observation_id": "SEC-OBS-024",
+   "note": "ITC-GAP-004 の初稿が実行時の DEBUG だけを検査する無効な表明であった点を、作成側が自ら開示し是正している。当方の確認でも、設定入力値を検査する現在の形は DJANGO_DEBUG=true で実際に失敗することを確認した。"
+  },
+  {
+   "observation_id": "SEC-OBS-025",
+   "note": "conftest.py の捕捉はハンドラの着脱のみを行い、ロガーの水準や伝播設定を変更しない。fixture の終了処理で確実に取り外され、記録を握りつぶす余地もない（I16 で確認）。新たなテスト側の危険は認めない。"
+  }
+ ],
+ "security_focus_results": {
+  "authentication": "PASS",
+  "authorization": "PASS",
+  "secrets_credentials": "PASS",
+  "input_validation_injection": "PASS",
+  "data_protection": "PASS",
+  "error_logging": "PASS",
+  "dependency_configuration": "PASS",
+  "security_test_coverage": "PASS（SEC-ITG-001 / SEC-ITG-002 を閉じた）"
+ },
+ "summary": {
+  "criteria_total": 8,
+  "criteria_pass": 8,
+  "criteria_not_applicable": 0,
+  "criteria_fail": 0,
+  "issues_total": 15,
+  "blocking_issues": 0
+ },
+ "reports": {
+  "json": "reports/security-review/security-review-report.json",
+  "markdown": "reports/security-review/security-review-report.md"
+ },
+ "recommended_route": "NONE",
+ "advisory_routes": [
+  "REQUIREMENTS（SEC-REQ-001/002/003 の引継ぎ・助言のみ）"
+ ],
+ "summary_message": "統合テスト工程の安全性監査は PASS。前改訂で生存した3個の mutation（無操作時間・照会文の記録・開発用サーバーの要求行）はいずれも検出へ転じ、SEC-ITG-001 と SEC-ITG-002 を閉じた。特に開発用サーバーの経路は本実行で実際に欠陥が生じた箇所であり、その再発が固定されたことの意義は大きい。既に検出できていた10個は失敗数・失敗事例ともに不変で低下はない。新たに加えた検証により、陽性対照が本物であること、常時出力の要件が実効であることも確認した。再生成後の成果物16ファイルに個人情報らしき値・資格情報は検出されず、申告ハッシュは当方の再計算と一致した。測定はすべて専用データベースによる隔離環境で実施している。"
+}

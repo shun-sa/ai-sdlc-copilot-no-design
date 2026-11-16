@@ -1,0 +1,31 @@
+{# trace: FR-011, FR-032, FR-040, FR-041 #}
+{# 一覧の件数表示とページ移動（UI-13）。SCR-001-V04/V10、SCR-009-V01/V07、 #}
+{# SCR-101-V01/V11、SCR-102-V01/V09 で共通に使う。 #}
+{% load format_ja %}
+{% if page_obj.results %}
+  {% display_from page_obj as row_from %}
+  {% display_to page_obj as row_to %}
+  <p class="list-summary">全{{ page_obj.total_count }}件（{{ row_from }}〜{{ row_to }}件目を表示）</p>
+{% endif %}
+
+{% if page_obj.total_pages > 1 %}
+  <nav class="pager" aria-label="ページ移動">
+    {% if page_obj.page > 1 %}
+      <a href="{% page_url 1 %}">先頭ページ</a>
+      <a href="{% page_url page_obj.page|add:'-1' %}">前のページ</a>
+    {% endif %}
+    {% pager_numbers page_obj as numbers %}
+    {% for number in numbers %}
+      {% if number == page_obj.page %}
+        {# UI-13「表示中のページが何ページ目かを文字で識別できること」 #}
+        <strong class="current-page" aria-current="page">{{ number }}ページ目</strong>
+      {% else %}
+        <a href="{% page_url number %}">{{ number }}</a>
+      {% endif %}
+    {% endfor %}
+    {% if page_obj.page < page_obj.total_pages %}
+      <a href="{% page_url page_obj.page|add:'1' %}">次のページ</a>
+      <a href="{% page_url page_obj.total_pages %}">最終ページ</a>
+    {% endif %}
+  </nav>
+{% endif %}

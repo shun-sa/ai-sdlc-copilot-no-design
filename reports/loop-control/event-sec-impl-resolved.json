@@ -1,0 +1,14 @@
+{
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-20261113-01-SEC-IMPL-RESOLVED",
+  "validation_result": "reports/security-review/validation-result.json",
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "INPUT_VALIDATION_INJECTION",
+    "artifact": "app/web",
+    "requirement_reference": "NFR-SC-05",
+    "test_case": "",
+    "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "repair": "SEC-IMP-001 stored XSS removed by moving confirmation text out of inline-JS string literals into autoescaped data-confirm attributes read via getAttribute; SEC-IMP-002 open redirect closed by a single safe_internal_path checkpoint applied to all four redirect sinks. Re-verified by Security Review rev.5: 25 redirect payloads rejected, no on* handlers in any template, validator exit 0, blocking 0."
+}

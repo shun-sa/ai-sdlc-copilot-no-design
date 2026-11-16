@@ -1,0 +1,127 @@
+{# trace: FR-020, FR-022, FR-023, FR-024, FR-025, FR-026 #}
+{% extends "web/base.html" %}
+{% load format_ja %}
+{% block title %}カート｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>カート</h1>
+
+{% if cart.lines %}
+  {# SCR-005-V01〜V08 #}
+  <table>
+    <thead>
+      <tr><th>商品名</th><th>規格名</th><th>SKU</th><th>単価</th><th>数量</th><th>明細金額</th><th>在庫数量</th><th>操作</th></tr>
+    </thead>
+    <tbody>
+      {% for line in cart.lines %}
+        <tr>
+          <td>
+            <a href="/products/{{ line.sku.product_id }}">{{ line.sku.product.product_name }}</a>
+            {% if line.item.quantity > line.stock_quantity %}
+              {# SCR-005-V08 #}
+              <p class="field-error">在庫が不足しています（現在の在庫数量：{{ line.stock_quantity }}個）。数量を変更してください。</p>
+            {% endif %}
+          </td>
+          <td>{{ line.sku.variant_name }}</td>
+          <td>{{ line.sku.sku }}</td>
+          <td>{{ line.unit_price_incl_tax|yen }}（税込）／{{ line.unit_price|yen }}（税抜）</td>
+          <td>
+            <form method="post" action="/cart/items/{{ line.item.id }}/quantity" class="inline">{% csrf_token %}
+              <label for="quantity-{{ line.item.id }}">数量<span class="required">（必須）</span></label>
+              <input id="quantity-{{ line.item.id }}" type="number" name="quantity" value="{{ line.item.quantity }}" min="1" max="{{ max_quantity }}">
+              <button type="submit">数量を変更</button>
+            </form>
+          </td>
+          <td>{{ line.line_amount|yen }}（税抜）</td>
+          <td>{{ line.stock_quantity }}個</td>
+          <td>
+            <form method="post" action="/cart/items/{{ line.item.id }}/delete" class="inline"
+                  data-confirm="{{ line.sku.product.product_name }}（{{ line.sku.variant_name }}）をカートから削除します。よろしいですか？">{% csrf_token %}
+              <button type="submit">削除</button>
+            </form>
+          </td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {# SCR-005-V09 #}
+  <p>合計点数: {{ cart.total_quantity }}点</p>
+  {# SCR-005-V23 #}
+  <p class="notice">在庫は注文確定時に確保します。価格は注文確定時点の価格で確定します。</p>
+{% else %}
+  {# SCR-005-V24 #}
+  <p>カートに商品がありません。</p>
+{% endif %}
+
+<section>
+  <h2>クーポン</h2>
+  {% if cart.coupon %}
+    {# SCR-005-V10〜V15 #}
+    <table>
+      <tbody>
+        <tr><th>クーポンコード</th><td>{{ cart.coupon.coupon_code }}</td></tr>
+        <tr><th>クーポン名</th><td>{{ cart.coupon.coupon_name }}</td></tr>
+        <tr>
+          <th>割引内容</th>
+          <td>
+            {% if cart.coupon.discount_type == "rate" %}{{ cart.coupon.discount_value }}%引き{% else %}{{ cart.coupon.discount_value|yen }}引き{% endif %}
+          </td>
+        </tr>
+        <tr>
+          <th>最低購入金額</th>
+          <td>{% if cart.coupon.min_purchase_amount %}小計{{ cart.coupon.min_purchase_amount|yen }}以上で利用可{% else %}条件なし{% endif %}</td>
+        </tr>
+        <tr>
+          <th>有効期間</th>
+          <td>{{ cart.coupon.valid_from|date:"Y/m/d H:i" }} 〜 {{ cart.coupon.valid_to|date:"Y/m/d H:i" }}</td>
+        </tr>
+        <tr>
+          <th>適用状況</th>
+          <td>
+            {% if cart.coupon_applicable %}
+              適用中
+            {% else %}
+              <span class="field-error">
+                適用条件を満たしていません（{{ cart.coupon_unavailable_reason|coupon_reason_sentence }}）。
+                このままでは注文を確定できません。クーポンを解除するか、条件を満たしてください。
+              </span>
+            {% endif %}
+          </td>
+        </tr>
+      </tbody>
+    </table>
+    {# SCR-005-OP04（適用中はコード入力を表示しない。SCR-005-NT04） #}
+    <form method="post" action="/cart/coupon/clear" class="inline">{% csrf_token %}
+      <button type="submit">解除する</button>
+    </form>
+  {% else %}
+    {# SCR-005-IN02 / OP03 #}
+    <form method="post" action="/cart/coupon" class="inline">{% csrf_token %}
+      <label for="coupon_code">クーポンコード</label>
+      <input id="coupon_code" type="text" name="coupon_code" maxlength="20">
+      <button type="submit">適用する</button>
+    </form>
+  {% endif %}
+</section>
+
+<section>
+  <h2>金額</h2>
+  {# SCR-005-V16〜V21（UI-26 の順） #}
+  <table class="amounts">
+    <tbody>
+      <tr><th>小計（税抜）</th><td class="value">{{ cart.amounts.subtotal|yen }}</td></tr>
+      <tr><th>割引額</th><td class="value">{{ cart.amounts.discount_amount|yen }}</td></tr>
+      <tr><th>割引後小計</th><td class="value">{{ cart.amounts.discounted_subtotal|yen }}</td></tr>
+      <tr><th>送料</th><td class="value">{{ cart.amounts.shipping_fee|yen }}</td></tr>
+      <tr><th>消費税額</th><td class="value">{{ cart.amounts.tax_amount|yen }}</td></tr>
+      <tr><th>合計（税込）</th><td class="value">{{ cart.amounts.total_amount|yen }}</td></tr>
+    </tbody>
+  </table>
+  {# SCR-005-V22 #}
+  <p class="notice">割引後小計が5,000円以上の場合、送料は無料です（5,000円未満は送料500円）。</p>
+</section>
+
+<p>
+  <a href="/">買い物を続ける</a>
+  {% if cart.lines %}<a href="/checkout">注文手続きへ進む</a>{% endif %}
+</p>
+{% endblock %}

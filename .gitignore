@@ -1,2 +1,26 @@
 */__pycache__/
+__pycache__/
 *.pyc
+
+# Secrets must never be committed (NFR-SC-07)
+.env
+.env.*
+!.env.example
+
+# Local tooling artifacts
+.pytest_cache/
+.ruff_cache/
+
+# Test/coverage run artefacts (the measured results live in reports/, which is committed)
+.coverage
+.coverage.*
+coverage.xml
+htmlcov/
+
+# Throw-away scratch of review/mutation harnesses at the repository root.
+# Intended artefacts never start with an underscore, and nothing under
+# reports/, docs/, app/ or .github/ is ignored by this rule.
+/_*.py
+/_*.json
+/_*.txt
+/_*.log

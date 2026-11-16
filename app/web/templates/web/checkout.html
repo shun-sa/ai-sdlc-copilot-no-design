@@ -1,0 +1,106 @@
+{# trace: FR-020, FR-026, FR-030 #}
+{% extends "web/base.html" %}
+{% load format_ja %}
+{% block title %}注文手続き｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>注文手続き（配送先入力・確認）</h1>
+
+<section>
+  <h2>注文内容</h2>
+  {# SCR-006-V01 #}
+  <table>
+    <thead><tr><th>商品名</th><th>規格名</th><th>SKU</th><th>単価</th><th>数量</th><th>明細金額</th></tr></thead>
+    <tbody>
+      {% for line in cart.lines %}
+        <tr>
+          <td>{{ line.sku.product.product_name }}</td>
+          <td>{{ line.sku.variant_name }}</td>
+          <td>{{ line.sku.sku }}</td>
+          <td>{{ line.unit_price_incl_tax|yen }}（税込）／{{ line.unit_price|yen }}（税抜）</td>
+          <td>{{ line.item.quantity }}</td>
+          <td>{{ line.line_amount|yen }}（税抜）</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+  {# SCR-006-V02 #}
+  <p>合計点数: {{ cart.total_quantity }}点</p>
+
+  <h3>適用中クーポン</h3>
+  {# SCR-006-V03 #}
+  {% if cart.coupon %}
+    <p>
+      {{ cart.coupon.coupon_code }}／{{ cart.coupon.coupon_name }}／割引内容
+      {% if cart.coupon.discount_type == "rate" %}{{ cart.coupon.discount_value }}%引き{% else %}{{ cart.coupon.discount_value|yen }}引き{% endif %}／適用状況
+      {% if cart.coupon_applicable %}適用中{% else %}適用条件を満たしていません（{{ cart.coupon_unavailable_reason|coupon_reason_sentence }}）{% endif %}
+    </p>
+    {% if coupon_notice %}
+      {# SCR-006-V04 #}
+      <p class="field-error">{{ coupon_notice }}</p>
+    {% endif %}
+  {% else %}
+    <p>クーポンなし</p>
+  {% endif %}
+
+  <h3>金額</h3>
+  {# SCR-006-V05（UI-26 の順） #}
+  <table class="amounts">
+    <tbody>
+      <tr><th>小計（税抜）</th><td class="value">{{ cart.amounts.subtotal|yen }}</td></tr>
+      <tr><th>割引額</th><td class="value">{{ cart.amounts.discount_amount|yen }}</td></tr>
+      <tr><th>割引後小計</th><td class="value">{{ cart.amounts.discounted_subtotal|yen }}</td></tr>
+      <tr><th>送料</th><td class="value">{{ cart.amounts.shipping_fee|yen }}</td></tr>
+      <tr><th>消費税額</th><td class="value">{{ cart.amounts.tax_amount|yen }}</td></tr>
+      <tr><th>合計（税込）</th><td class="value">{{ cart.amounts.total_amount|yen }}</td></tr>
+    </tbody>
+  </table>
+  {# SCR-006-V06 #}
+  <p class="notice">注文を確定すると在庫を確保します。金額は注文確定時点の価格で確定します。</p>
+</section>
+
+<section>
+  <h2>配送先</h2>
+  {# SCR-006-IN01〜IN06 / OP01（確認文は data-confirm から読み出す） #}
+  <form method="post" action="/checkout"
+        data-confirm="合計（税込）{{ cart.amounts.total_amount|yen }}で注文を確定します。よろしいですか？">{% csrf_token %}
+    <p>
+      <label for="recipient_name">受取人氏名<span class="required">（必須）</span></label><br>
+      <input id="recipient_name" type="text" name="recipient_name" value="{{ values.recipient_name }}" maxlength="50" required>
+      {% if field_errors.recipient_name %}<span class="field-error">{{ field_errors.recipient_name|join:" " }}</span>{% endif %}
+    </p>
+    <p>
+      <label for="postal_code">郵便番号<span class="required">（必須）</span></label><br>
+      <input id="postal_code" type="text" name="postal_code" value="{{ values.postal_code }}" maxlength="8" required>
+      {% if field_errors.postal_code %}<span class="field-error">{{ field_errors.postal_code|join:" " }}</span>{% endif %}
+    </p>
+    <p>
+      <label for="prefecture_code">都道府県<span class="required">（必須）</span></label><br>
+      <select id="prefecture_code" name="prefecture_code" required>
+        <option value="">選択してください</option>
+        {% for code, label in prefectures %}
+          <option value="{{ code }}" {% if code == values.prefecture_code %}selected{% endif %}>{{ label }}</option>
+        {% endfor %}
+      </select>
+      {% if field_errors.prefecture_code %}<span class="field-error">{{ field_errors.prefecture_code|join:" " }}</span>{% endif %}
+    </p>
+    <p>
+      <label for="address1">住所1（市区町村・番地）<span class="required">（必須）</span></label><br>
+      <input id="address1" type="text" name="address1" value="{{ values.address1 }}" maxlength="100" required>
+      {% if field_errors.address1 %}<span class="field-error">{{ field_errors.address1|join:" " }}</span>{% endif %}
+    </p>
+    <p>
+      <label for="address2">住所2（建物名・部屋番号）</label><br>
+      <input id="address2" type="text" name="address2" value="{{ values.address2 }}" maxlength="100">
+      {% if field_errors.address2 %}<span class="field-error">{{ field_errors.address2|join:" " }}</span>{% endif %}
+    </p>
+    <p>
+      <label for="phone_number">電話番号<span class="required">（必須）</span></label><br>
+      <input id="phone_number" type="text" name="phone_number" value="{{ values.phone_number }}" maxlength="13" required>
+      {% if field_errors.phone_number %}<span class="field-error">{{ field_errors.phone_number|join:" " }}</span>{% endif %}
+    </p>
+    <p><button type="submit">注文を確定する</button></p>
+  </form>
+</section>
+
+<p><a href="/cart">カートに戻る</a></p>
+{% endblock %}

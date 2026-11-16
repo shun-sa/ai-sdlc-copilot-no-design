@@ -1,0 +1,988 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-C0-20261113-01",
+  "generated_at": "2026-11-13T23:18:54+09:00",
+  "external_input": {
+    "provided": false,
+    "user_confirmed_without_external_cases": true,
+    "standard_location": "external-tests/integration-test/",
+    "location_existed_at_decision": false,
+    "decision": "USER_CONFIRMED_NO_EXTERNAL_CASES",
+    "decided_at": "2026-11-13T21:45:00+09:00",
+    "decided_by": "ユーザー（SDLC Orchestrator 経由で external_cases_confirmed_absent: true として受領）",
+    "requested_status_returned_to_orchestrator": "EXTERNAL_TEST_INPUT_REQUIRED",
+    "note": "AI INITIAL ケースの固定後に標準配置先を確認した時点で external-tests/integration-test/ は存在しなかった。Integration Test Agent は自身で外部ケースなしと判断せず EXTERNAL_TEST_INPUT_REQUIRED を返し、ユーザーが明示的に外部ケースなしで続行することを選択した結果として記録している（『配置されていない』状態と『利用者が明示的に選択した』状態は区別する）。"
+  },
+  "note": "外部ケースが存在しないため EXTERNAL 側は空である。COMMON=0 / EXTERNAL_ONLY=0 は『双方が確認した』という意味ではなく、『比較対象が存在しない』という意味である。",
+  "summary": {
+    "common": 0,
+    "ai_only": 76,
+    "external_only": 0,
+    "missing": 4,
+    "ai_initial_case_count": 74,
+    "ai_gap_fill_case_count": 4,
+    "external_case_count": 0
+  },
+  "items": [
+    {
+      "coverage_key": "api::CMN-35::pagination::page-contract",
+      "coverage_id": "COV-API-08",
+      "requirement_id": "FR-011, FR-032, FR-040, CMN-35, NFR-PF-08",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-008"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::ERR-01::validation-error::all-fields",
+      "coverage_id": "COV-API-01",
+      "requirement_id": "FR-001, CMN-16, ERR-01",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::ERR-02::business-error::context-values",
+      "coverage_id": "COV-API-02",
+      "requirement_id": "FR-021, FR-030, ERR-02, MSG-05",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::ERR-03::permission-error::role-matrix",
+      "coverage_id": "COV-API-03",
+      "requirement_id": "FR-020, FR-040, CMN-03, ERR-03",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::ERR-04::authentication-error::protected-endpoints",
+      "coverage_id": "COV-API-04",
+      "requirement_id": "FR-004, FR-020, FR-030, FR-040, CMN-02, ERR-04",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::ERR-05::invalid-credentials::indistinguishable",
+      "coverage_id": "COV-API-05",
+      "requirement_id": "FR-002, CMN-05, ERR-05",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::ERR-06::not-found::identifier",
+      "coverage_id": "COV-API-06",
+      "requirement_id": "FR-012, FR-022, FR-033, CMN-18, ERR-06",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-006"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::ERR-08::system-error::no-internal-detail",
+      "coverage_id": "COV-API-07",
+      "requirement_id": "ERR-08, NFR-SC-10",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-007"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::FR-001::registration-api::created",
+      "coverage_id": "COV-API-15",
+      "requirement_id": "FR-001, CMN-08",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-015"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::FR-011::product-search::conditions",
+      "coverage_id": "COV-API-11",
+      "requirement_id": "FR-011, CMN-36, AC-UC-003-004",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-011"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::FR-012::catalog-visibility::published-only",
+      "coverage_id": "COV-API-12",
+      "requirement_id": "FR-010, FR-011, FR-012",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-012"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::FR-022::cart-recalculation::quantity-and-delete",
+      "coverage_id": "COV-CART-01",
+      "requirement_id": "FR-022, FR-023, FR-026, AC-UC-004-015, AC-UC-004-016",
+      "criterion": "api",
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "ITC-GAP-002"
+      ],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::FR-025::coupon-applicability::recalculated",
+      "coverage_id": "COV-CART-02",
+      "requirement_id": "FR-024, FR-025, FR-026, AC-UC-005-018, AC-UC-005-020, AC-UC-005-021",
+      "criterion": "api",
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "ITC-GAP-003"
+      ],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::FR-026::amount-calculation::end-to-end",
+      "coverage_id": "COV-API-09",
+      "requirement_id": "FR-026, CMN-30, CMN-31, BR-07, BR-08",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-009"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::FR-040::admin-sku-search::filters",
+      "coverage_id": "COV-API-14",
+      "requirement_id": "FR-040, BR-17, AC-UC-010-005",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-014"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::FR-041::admin-order-search::filters",
+      "coverage_id": "COV-API-13",
+      "requirement_id": "FR-041, CMN-29, AC-UC-011-004",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-013"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::NFR-OM-01::request-identifier::echo",
+      "coverage_id": "COV-API-10",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-API-010"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "api::NFR-SC-06::access-log::no-query-string",
+      "coverage_id": "COV-LOG-04",
+      "requirement_id": "NFR-SC-06, NFR-OM-01",
+      "criterion": "api",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-LOG-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::CMN-03::screen-role-check::server-side",
+      "coverage_id": "COV-AUTH-08",
+      "requirement_id": "CMN-03, NFR-SC-03, FCN-09",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-008"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::CMN-04::ownership::other-buyer-order",
+      "coverage_id": "COV-AUTH-07",
+      "requirement_id": "FR-031, FR-033, FR-034, CMN-04, PRM-01",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-007"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::CMN-05::no-account-lock::repeated-failure",
+      "coverage_id": "COV-AUTH-09",
+      "requirement_id": "FR-002, CMN-05, NFR-SC-14, FR-OUT-11",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-009"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::CMN-09::api-login-expiry::24h-boundary",
+      "coverage_id": "COV-AUTH-02",
+      "requirement_id": "FR-002, CMN-09, NFR-SC-08",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::NFR-SC-05::csrf::screen-post",
+      "coverage_id": "COV-AUTH-06",
+      "requirement_id": "NFR-SC-05, NFR-LG-07",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-006"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::NFR-SC-09::screen-idle-timeout::29-31-minutes",
+      "coverage_id": "COV-AUTH-04",
+      "requirement_id": "CMN-02, CMN-10, NFR-SC-09",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::NFR-SC-12::api-login-state::propagation",
+      "coverage_id": "COV-AUTH-01",
+      "requirement_id": "FR-002, FR-004, FR-020, NFR-SC-12, NFR-SC-08",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::NFR-SC-18::multi-login::logout-scope",
+      "coverage_id": "COV-AUTH-03",
+      "requirement_id": "FR-002, FR-003, CMN-11, CMN-12, NFR-SC-18",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::NFR-SC-19::session-fixation::pre-login-value",
+      "coverage_id": "COV-AUTH-05",
+      "requirement_id": "NFR-SC-19, NFR-SC-05",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-AUTH-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "authentication::NFR-SC-22::audit-log::login-events",
+      "coverage_id": "COV-LOG-03",
+      "requirement_id": "CMN-24, CMN-25, NFR-SC-22",
+      "criterion": "authentication",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-LOG-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::AC-UC-001-017::concurrent-registration::same-email",
+      "coverage_id": "COV-CON-12",
+      "requirement_id": "FR-001, CMN-19",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-012"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::AC-UC-004-025::concurrent-cart-add::quantity-limit",
+      "coverage_id": "COV-CON-11",
+      "requirement_id": "FR-021, BR-01, CMN-19",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-011"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::AC-UC-006-019::concurrent-order::stock-one",
+      "coverage_id": "COV-CON-01",
+      "requirement_id": "FR-030, CMN-19, CMN-20, BR-10",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::AC-UC-009-007::concurrent-cancel::stock-once",
+      "coverage_id": "COV-CON-08",
+      "requirement_id": "FR-034, CMN-19, BR-14",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-008"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::BR-19::price-change-vs-order::locked-row-price",
+      "coverage_id": "COV-CON-13",
+      "requirement_id": "FR-030, BR-19, CMN-19, CMN-20, NFR-PF-07",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-013"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::CMN-21::transaction-rollback::partial-shortage",
+      "coverage_id": "COV-DB-03",
+      "requirement_id": "FR-030, CMN-21, AC-UC-006-015",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-DB-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::CMN-21::transaction-rollback::system-error",
+      "coverage_id": "COV-DB-04",
+      "requirement_id": "FR-030, CMN-21, ERR-08, AC-UC-006-022",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-DB-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::CMN-26::status-history::every-transition",
+      "coverage_id": "COV-DB-08",
+      "requirement_id": "CMN-26, LOG-07, FR-030, FR-031, FR-043, FR-044",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-DB-008"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::FR-001::unique-constraint::email",
+      "coverage_id": "COV-DB-05",
+      "requirement_id": "FR-001, D-01-02, ERR-02",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-DB-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::FR-030::order-persistence::aggregate",
+      "coverage_id": "COV-DB-01",
+      "requirement_id": "FR-030, FR-033, D-10, D-11, D-12",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-DB-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::FR-040::stock-reflection::allocate-restore",
+      "coverage_id": "COV-DB-02",
+      "requirement_id": "FR-030, FR-034, FR-040, CMN-38, AC-UC-010-008",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-DB-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::FR-060::all-or-nothing::reset-and-violation",
+      "coverage_id": "COV-DB-06",
+      "requirement_id": "FR-060, AC-UC-013-004, AC-UC-013-006, AC-UC-013-007",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-DB-006"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::NFR-EN-02::test-environment::postgresql-jst-utf8",
+      "coverage_id": "COV-DB-07",
+      "requirement_id": "NFR-EN-02, NFR-EN-04, NFR-SC-25",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-DB-007"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::NFR-OM-11::job-log::initial-data-load",
+      "coverage_id": "COV-LOG-05",
+      "requirement_id": "FR-060, NFR-OM-11, NFR-SC-06",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-LOG-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::NFR-PF-07::concurrent-order::ten-parallel",
+      "coverage_id": "COV-CON-02",
+      "requirement_id": "FR-030, NFR-PF-07, NFR-LG-06",
+      "criterion": "database",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "database::NFR-PF-07::concurrent-order::ten-trials",
+      "coverage_id": "COV-CON-14",
+      "requirement_id": "FR-030, NFR-PF-07, NFR-LG-06",
+      "criterion": "database",
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "ITC-GAP-001"
+      ],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::CMN-34::screen-api-equivalence::business-rule",
+      "coverage_id": "COV-E2E-06",
+      "requirement_id": "FR-021, FR-024, FR-030, CMN-34, FCN-09, NFR-LG-06",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-006"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-024::coupon-to-order::discount-recorded",
+      "coverage_id": "COV-E2E-08",
+      "requirement_id": "FR-024, FR-026, FR-030, BR-19",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-030::api-purchase-flow::happy-path",
+      "coverage_id": "COV-E2E-01",
+      "requirement_id": "FR-001, FR-002, FR-011, FR-021, FR-030, FR-031, FR-043, FR-044",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-030::cart-lifecycle::ordered-cart",
+      "coverage_id": "COV-E2E-09",
+      "requirement_id": "FR-020, FR-030, ST-CART-01, ST-CART-02",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-008"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-030::screen-purchase-flow::happy-path",
+      "coverage_id": "COV-E2E-02",
+      "requirement_id": "FR-001, FR-002, FR-021, FR-030, FR-031, FR-033",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-032::order-history::own-orders",
+      "coverage_id": "COV-E2E-10",
+      "requirement_id": "FR-032, CMN-35, NFR-PF-08",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-009"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-034::order-cancel-flow::stock-restored",
+      "coverage_id": "COV-E2E-03",
+      "requirement_id": "FR-030, FR-034, CMN-26",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-042::order-detail-visibility::role-difference",
+      "coverage_id": "COV-E2E-07",
+      "requirement_id": "FR-033, FR-042, MSG-04",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-007"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-045::admin-cancel-paid::payment-record-kept",
+      "coverage_id": "COV-E2E-04",
+      "requirement_id": "FR-031, FR-045, FCN-05",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::FR-060::seed-to-catalog::initial-data",
+      "coverage_id": "COV-E2E-05",
+      "requirement_id": "FR-060, FR-011, FR-040, FCN-03",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::NFR-OM-18::log-correlation::request-identifier",
+      "coverage_id": "COV-LOG-01",
+      "requirement_id": "NFR-OM-18, NFR-OM-01, NFR-OM-11",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-LOG-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::NFR-US-10::double-submit::checkout-screen",
+      "coverage_id": "COV-CON-04",
+      "requirement_id": "FR-030, CMN-22, NFR-US-10",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "end-to-end-flow::NFR-US-10::double-submit::payment-screen",
+      "coverage_id": "COV-CON-06",
+      "requirement_id": "FR-031, CMN-22, NFR-US-10",
+      "criterion": "end-to-end-flow",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-006"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::CMN-14::judgement-order::cross-layer",
+      "coverage_id": "COV-ERR-09",
+      "requirement_id": "CMN-14, CMN-13",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-ERR-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::ERR-08::screen-system-error::no-internal-detail",
+      "coverage_id": "COV-ERR-08",
+      "requirement_id": "ERR-08, NFR-SC-10, NFR-OM-18",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-ERR-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::IF-01-CON-01::no-auto-retry::single-request",
+      "coverage_id": "COV-ERR-04",
+      "requirement_id": "FR-031, NFR-US-10",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-PAY-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::IF-01-DAT-01::payment-request::content",
+      "coverage_id": "COV-ERR-05",
+      "requirement_id": "FR-031, IF-01-SEC-04, NFR-EN-05",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-PAY-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::IF-01-EXC-01::payment-declined::order-unchanged",
+      "coverage_id": "COV-ERR-01",
+      "requirement_id": "FR-031, ERR-02",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-PAY-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::IF-01-EXC-02::payment-timeout::interface-error",
+      "coverage_id": "COV-ERR-02",
+      "requirement_id": "FR-031, ERR-07, NFR-OM-11",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-PAY-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::IF-01-EXC-04::payment-malformed::interface-error",
+      "coverage_id": "COV-ERR-03",
+      "requirement_id": "FR-031, ERR-07",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-PAY-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::IF-01-TRG-01::payment-not-started::guard",
+      "coverage_id": "COV-ERR-06",
+      "requirement_id": "FR-031, IF-01-SEC-02, CMN-14",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-PAY-006"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::MSG-03::screen-error-propagation::display",
+      "coverage_id": "COV-ERR-07",
+      "requirement_id": "ERR-02, ERR-03, ERR-06, MSG-03, CMN-17",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-ERR-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::NFR-SC-06::log-output-paths::not-enabled",
+      "coverage_id": "COV-LOG-06",
+      "requirement_id": "NFR-SC-06, NFR-OM-11, NFR-SC-10, LOG-01, LOG-03",
+      "criterion": "error-handling",
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "ITC-GAP-004"
+      ],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "error-handling::NFR-SC-06::log-privacy::forbidden-values",
+      "coverage_id": "COV-LOG-02",
+      "requirement_id": "NFR-SC-06, NFR-LG-01",
+      "criterion": "error-handling",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-LOG-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::AC-UC-006-021::double-submit::same-cart",
+      "coverage_id": "COV-CON-03",
+      "requirement_id": "FR-030, CMN-23, NFR-US-10",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::AC-UC-007-013::concurrent-payment::same-order",
+      "coverage_id": "COV-CON-05",
+      "requirement_id": "FR-031, IF-01-CON-01, CMN-23",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::AC-UC-007-018::cancel-then-pay::order-of-operations",
+      "coverage_id": "COV-ST-05",
+      "requirement_id": "FR-031, FR-034, IF-01-CON-01",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-STATE-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::AC-UC-007-019::payment-vs-cancel::serializable",
+      "coverage_id": "COV-CON-07",
+      "requirement_id": "FR-031, FR-034, CMN-19",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-007"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::AC-UC-008-008::screen-operations::state-dependent",
+      "coverage_id": "COV-ST-07",
+      "requirement_id": "FR-033, AC-UC-008-008, MSG-01",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-STATE-006"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::AC-UC-011-020::concurrent-shipment::one-success",
+      "coverage_id": "COV-CON-09",
+      "requirement_id": "FR-043, CMN-19",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-009"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::AC-UC-012-010::admin-cancel-vs-shipment::exclusive",
+      "coverage_id": "COV-CON-10",
+      "requirement_id": "FR-043, FR-045, FR-034, CMN-19",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-CONC-010"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::FR-031::invalid-payment::state-guard",
+      "coverage_id": "COV-ST-02",
+      "requirement_id": "FR-031, ST-PO-02, ERR-02",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-STATE-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::FR-034::cancel-guard::allowed-and-rejected",
+      "coverage_id": "COV-ST-04",
+      "requirement_id": "FR-034, FR-045, ST-PO-03, ST-PO-04",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-STATE-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::FR-043::invalid-shipment-delivery::state-guard",
+      "coverage_id": "COV-ST-03",
+      "requirement_id": "FR-043, FR-044, ST-PO-05, ST-PO-06",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-STATE-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::ST-CART-02::ordered-cart::immutable",
+      "coverage_id": "COV-ST-06",
+      "requirement_id": "FR-022, FR-023, ST-CART-02, AC-UC-004-014",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-E2E-008"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    },
+    {
+      "coverage_key": "state-transition::ST-PO-01::valid-chain::created-to-delivered",
+      "coverage_id": "COV-ST-01",
+      "requirement_id": "FR-030, FR-031, FR-043, FR-044",
+      "criterion": "state-transition",
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "ITC-STATE-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": []
+    }
+  ]
+}

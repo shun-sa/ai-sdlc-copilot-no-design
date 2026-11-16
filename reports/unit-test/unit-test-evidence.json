@@ -1,0 +1,1787 @@
+{
+  "phase": "UNIT_TEST",
+  "run_id": "RUN-C0-20261113-01",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "test_command": [
+    "docker compose exec -T app pytest tests/unit --cov --cov-branch --cov-report=term --junit-xml=/tmp/unit-test/junit.xml --junit-prefix=app",
+    "docker compose exec -T app coverage json -o /tmp/unit-test/coverage.json"
+  ],
+  "execution_event_id": "unit-exec-11",
+  "test_summary": {
+    "total": 783,
+    "passed": 783,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "coverage": {
+    "statements": 98.67,
+    "branches": 97.23,
+    "functions": 99.13,
+    "lines": 98.67,
+    "raw_branch_counts": {
+      "covered": 737,
+      "total": 758
+    },
+    "source": "reports/unit-test/coverage.json",
+    "uncovered_branch_notes": [
+      "未到達は21分岐。内訳を全件示す（網羅率のための無意味なテストは追加しない）。",
+      "web/views.py（15）: ①各画面の『共通エラー以外だった場合』の分岐9件（product_detail 139 / cart_screen 233 / cart_remove 310 / cart_clear_coupon 342 / checkout 358 / order_complete 437 / payment_screen 451 / order_detail 525 / admin_order_detail 654）。これらが呼ぶサービスは認証・権限・対象なししか送出しないため、要件上到達しない防御的な分岐（例外を握り潰さないための raise）。②公開画面で認証・権限・対象なしが起きない分岐2件（product_list 113 / register 178）。③表示判定の後に他の要求が状態を変えた場合だけ通る分岐4件（checkout 408/410、payment_screen 477/479）。この4件が表す利用者から見た振る舞い（SCR-006-OP01 連続操作の2回目以降、SCR-008 5.8.2 の状態不正）は test_web.py::test_confirming_twice_from_the_screen_creates_one_order_and_returns_to_the_cart と ::test_paying_twice_from_the_screen_is_refused_with_the_state_message で確認済みで、両画面が表示判定でも同じ結果を返すため分岐自体は同時実行時のみ到達する（結合テストの範囲）。",
+      "api/exception_handler.py 49（1）: DRF が APIException に対して応答を返さない場合の分岐。DRF は APIException に必ず応答を返すため到達しない。",
+      "api/presenters.py 180（1）: 配送先が無い注文の分岐。FR-030 手順15 が注文確定時に必ず配送先を1件登録するため、要件上存在しない状態。",
+      "core/logging.py 116（1）: 例外値を伴わない例外情報が渡された場合の分岐（logging の内部仕様に対する防御）。",
+      "core/services/catalog.py 90（1）: 子の分類が無くなったときに break で抜けるため、while 条件が偽になる経路には到達しない。",
+      "core/services/common.py 164（1）: PostgreSQL 以外のデータベースを使う場合の分岐。NFR-EN-02 が PostgreSQL 16 を定めているため検証環境・本番環境では到達しない。",
+      "core/services/orders.py 182（1）: 確定時に数量11以上の明細を検出する分岐。データ要件 D-09 の制約（数量1〜10）により11以上のカート明細は保持できないため到達しない（制約自体は test_models.py::test_one_cart_line_per_sku_and_quantity_between_one_and_ten で確認）。"
+    ]
+  },
+  "criteria_coverage": [
+    {
+      "criterion": "normal-case",
+      "applicable": true,
+      "result": "PASS",
+      "note": "FR-001〜FR-060 の代表的な正常系（登録・ログイン・検索・カート・注文確定・支払・出荷/配達/キャンセル・一括投入）を要件の期待結果で確認した。"
+    },
+    {
+      "criterion": "boundary-value",
+      "applicable": true,
+      "result": "PASS",
+      "note": "数量上限10個(BR-01)、送料5,000円(BR-07)、最低購入金額(BR-03)、有効期間の両端(BR-04)、税の切り捨て(BR-08/BR-17)、文字数(氏名50/住所100/メール254/クーポン20/伝票30)、ページ番号(CMN-35)、ログイン状態24時間(CMN-09)、低在庫5個、応答待ち10秒(IF-01-PRF-05) を内側・境界・外側で確認した。"
+    },
+    {
+      "criterion": "invalid-input",
+      "applicable": true,
+      "result": "PASS",
+      "note": "未入力・形式違反・全角数字・範囲外・禁止された組合せ・業務ルール違反（数量超過、在庫不足、クーポン条件、状態不正）を ERR-01/ERR-02 の期待結果で確認し、不正な状態変更が起きないことを併せて確認した。"
+    },
+    {
+      "criterion": "exception",
+      "applicable": true,
+      "result": "PASS",
+      "note": "決済サービス（模擬）のタイムアウト・接続不可・応答不正（IF-01-EXC-02〜04）をスタブで再現し、ERR-07 への変換、注文状態の不変、決済記録（連携エラー）の登録、自動再送なし、LOG-02/LOG-06 の記録を確認した。システムエラーの記録は middleware/exception handler で確認した。"
+    },
+    {
+      "criterion": "database",
+      "applicable": true,
+      "result": "PASS",
+      "note": "使い捨てのテストDB（pytest-django が作成する test_minicommerce、PostgreSQL 16 コンテナ）のみを使用。Production DB・共有DBへは接続しない。SQL/ORM マッピング・制約（一意性、在庫0未満禁止、数量1〜10、承認済み決済1件）・トランザクション（部分更新を残さない）を実DBで確認した。"
+    },
+    {
+      "criterion": "security",
+      "applicable": true,
+      "result": "PASS",
+      "note": "認証・権限（CMN-02/CMN-03/BR-16）、所有判定（CMN-04）、パスワードの一方向ハッシュ（NFR-SC-01/CMN-06）、パスワード方針（NFR-SC-16）、ログイン状態の推測困難性と失効（NFR-SC-08）、画面のログイン状態の保護（NFR-SC-09/NFR-SC-19）、XSS・CSRF 対策（NFR-SC-05: 攻撃値を含む商品名・規格名・氏名・配送先を購入者/管理者の全画面で表示しスクリプトが実行されないこと、トークンのない更新要求が拒否されデータが変化しないこと）、個人情報・社外秘の出力範囲（NFR-SC-24/MSG-04）、利用者作成経路の限定（NFR-SC-15）、ログへの禁止項目の非出力（NFR-SC-06）、内部詳細を返さないこと（NFR-SC-10）、外部遷移先の拒否（CWE-601）を確認した。テストデータは架空の値のみ。"
+    }
+  ],
+  "requirement_coverage": [
+    {
+      "requirement": "FR-001",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_registration_creates_a_buyer_with_the_normalized_values",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_member_registration_returns_201_with_the_user",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_web.py",
+          "test": "test_registration_screen_completes_and_redirects_to_the_login_screen",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-002",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_login_succeeds_and_writes_the_audit_log",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_login_returns_a_token_with_its_expiry",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-003",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_logout_revokes_only_the_login_state_of_the_request",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_logout_ends_the_login_state",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-004",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_current_user_requires_a_login_state",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-010",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_categories_are_returned_in_tree_order_with_their_depth",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-011",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_sort_orders_and_the_tie_break_by_registration_order",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_product_list_uses_twenty_rows_per_page",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-012",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_product_detail_lists_the_skus_in_ascending_sku_order",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_unpublished_missing_and_sku_less_products_are_not_found",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-020",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_viewing_the_cart_creates_one_empty_active_cart",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-021",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_adding_an_item_creates_a_line_and_leaves_the_stock_untouched",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_adding_the_same_sku_sums_the_quantity_up_to_ten",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_invalid_sku_identifier_is_an_input_error",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_invalid_quantity_is_an_input_error",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_both_invalid_identifier_and_quantity_are_reported_together",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-022",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_changing_the_quantity_recalculates_the_amounts",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_invalid_quantity_of_a_change_is_an_input_error",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_invalid_quantity_is_judged_before_the_cart_item_is_looked_up",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-023",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_removing_a_line_recalculates_the_amounts_and_keeps_the_stock",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-024",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_coupon_code_is_normalized_before_the_judgement",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_only_one_coupon_can_be_applied",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-025",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_clearing_the_coupon_recalculates_without_the_discount",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-026",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_worked_examples_of_fr026",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_every_amount_is_a_non_negative_integer_yen",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-030",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_confirming_an_order_allocates_stock_and_closes_the_cart",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_invalid_shipping_fields_are_input_errors",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-031",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_approved_payment_moves_the_order_to_paid",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_payment_service_failure_records_an_error_and_keeps_the_order",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-032",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_order_history_lists_only_the_own_orders_newest_first",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-033",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_order_detail_contains_items_history_and_flags",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_order_detail_payload_contains_the_applied_coupon",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_buyer_order_detail_returns_only_the_specified_content",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-034",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_cancelling_restores_the_stock_of_every_line",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-040",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_sku_list_contains_unpublished_products_in_sku_order",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_sku_list_and_suppliers_are_for_administrators_only",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-041",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_search_returns_every_buyers_order_newest_first",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_search_by_order_date_includes_both_ends_in_japanese_time",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_buyer_email_condition_has_a_length_limit",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_invalid_search_conditions_are_input_errors",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-042",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_admin_detail_shows_any_buyers_order_with_payments",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-043",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_shipment_registration_moves_a_paid_order_to_shipped",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_tracking_number_boundaries",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-044",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_delivery_registration_moves_a_shipped_order_to_delivered",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-045",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_administrator_cancellation_restores_the_stock",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "FR-060",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_loading_stores_every_row_and_reports_the_counts",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_a_single_violation_prevents_every_row_from_being_stored",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_a_failed_load_reports_the_violation_without_the_personal_data",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_duplicate_keys_inside_the_file_report_the_later_row",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_the_first_occurrence_of_a_business_key_is_never_a_violation",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_validation.py",
+          "test": "test_product_rows_are_validated_field_by_field",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_validation.py",
+          "test": "test_sku_rows_are_validated_field_by_field",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_validation.py",
+          "test": "test_coupon_rows_are_validated_field_by_field",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_validation.py",
+          "test": "test_a_category_with_an_unknown_parent_is_a_reference_violation",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_validation.py",
+          "test": "test_a_category_tree_is_stored_with_its_parent",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-01",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_adding_beyond_ten_is_refused_and_keeps_the_current_quantity",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_models.py",
+          "test": "test_one_cart_line_per_sku_and_quantity_between_one_and_ten",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-02",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_only_one_coupon_can_be_applied",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-03",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_minimum_purchase_amount_boundary_on_apply",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_minimum_purchase_amount_boundary",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-04",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_coupon_validity_period_includes_both_ends",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_coupon_end_boundary",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-05",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_the_same_coupon_can_be_used_by_several_buyers",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-06",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_fixed_discount_never_exceeds_the_subtotal",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_rate_discount_truncates_fractions_below_one_yen",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-07",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_shipping_fee_boundary_at_five_thousand_yen",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_shipping_is_judged_on_the_discounted_subtotal_not_the_subtotal",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-08",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_consumption_tax_is_truncated_ten_percent_of_subtotal_plus_shipping",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-09",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_total_is_discounted_subtotal_plus_shipping_plus_tax",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-10",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_stock_shortage_reports_every_short_sku_and_allocates_nothing",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_adding_an_item_creates_a_line_and_leaves_the_stock_untouched",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-11",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_stock_is_allowed_to_reach_exactly_zero",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_models.py",
+          "test": "test_stock_quantity_can_never_become_negative",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-12",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_shipment_of_an_order_in_another_state_is_refused",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_models.py",
+          "test": "test_operation_flags_follow_the_state_transition_table",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-13",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_cancelling_is_refused_after_shipment",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-14",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_cancelling_twice_restores_the_stock_only_once",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-15",
+      "unit_testable": false,
+      "reason": "返金は本システム外でEC運営担当が行う業務（BEX-04, FCN-05）。単体テストでは、支払済注文のキャンセルで決済記録が変化しないこと（test_orders.py::test_cancelling_a_paid_order_does_not_change_the_payment_record）と画面の返金案内の表示までを確認し、返金そのものは運用手順で確認する。"
+    },
+    {
+      "requirement": "BR-16",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_payment_requires_a_signed_in_buyer",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_admin_orders.py",
+          "test": "test_administrator_functions_require_an_administrator",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-17",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_tax_included_price_truncates_fractions",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-18",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_coupon_period_is_re_evaluated_at_confirmation",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_minimum_purchase_amount_is_re_evaluated_at_confirmation",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "BR-19",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_order_items_copy_the_values_of_the_moment_of_confirmation",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_cart_lines_use_the_price_at_the_moment_of_the_enquiry",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-01",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_email_normalization_helper_trims_and_lowercases",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_user_provisioning.py",
+          "test": "test_every_stored_user_has_a_timestamp_and_a_normalised_address",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-02",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_authorization.py",
+          "test": "test_ensure_buyer_requires_authentication",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-03",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_authorization.py",
+          "test": "test_ensure_buyer_rejects_an_administrator_with_a_permission_error",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-04",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_order_detail_of_another_buyer_is_not_found",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-05",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_unknown_email_and_wrong_password_are_not_distinguished",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-06",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_password_is_stored_as_an_irreversible_hash",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-08",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_registration_creates_a_buyer_with_the_normalized_values",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_user_provisioning.py",
+          "test": "test_member_registration_always_creates_a_buyer",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_user_provisioning.py",
+          "test": "test_screen_registration_always_creates_a_buyer",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-09",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_api_token_expires_exactly_at_the_expiry_moment",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-10",
+      "unit_testable": false,
+      "reason": "画面のログイン状態は無操作30分で切断する経時動作であり、設定値（SESSION_COOKIE_AGE）と実行環境の挙動に依存する。単体テストでは認証エラー時の遷移（test_web.py::test_cart_screen_requires_a_login_and_returns_after_it）までを確認し、経過時間の切断は結合・運用テストで確認する。"
+    },
+    {
+      "requirement": "CMN-11",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_multiple_logins_keep_every_login_state_valid",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-12",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_logout_revokes_only_the_login_state_of_the_request",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-13",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_input_error_body_lists_every_field",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-14",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_input_is_judged_before_the_existence_of_the_sku",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_invalid_instruction_is_an_input_error_judged_before_the_state",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_authorization.py",
+          "test": "test_authentication_is_judged_before_authorization",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-15",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_common.py",
+          "test": "test_trim_removes_leading_and_trailing_whitespace",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_common.py",
+          "test": "test_is_ascii_digits_accepts_half_width_digits_only",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-16",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_all_invalid_fields_are_reported_together",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_every_invalid_shipping_field_is_reported_together",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-17",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web.py",
+          "test": "test_registration_screen_keeps_the_input_except_the_password",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_web.py",
+          "test": "test_checkout_screen_keeps_the_input_when_the_address_is_invalid",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-18",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_order_detail_rejects_an_identifier_that_cannot_be_read",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-19",
+      "unit_testable": false,
+      "reason": "同時実行そのものの再現は結合テストの範囲。単体テストでは逐次実行と同じ結果になるための制約（test_models.py::test_a_buyer_has_at_most_one_active_cart, test_only_one_approved_payment_record_per_order, test_stock_quantity_can_never_become_negative）と、競合時に返す業務エラーの種類を確認した。"
+    },
+    {
+      "requirement": "CMN-21",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_unpublished_product_blocks_the_confirmation",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_declined_payment_keeps_the_order_created_and_records_the_attempt",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-23",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_confirming_the_same_cart_twice_creates_only_one_order",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-24",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_login_failure_is_recorded_in_the_audit_log",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_audit_log_records_the_successful_load_without_personal_data",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-25",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_audit_log_never_stores_credentials_or_personal_data",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-26",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_order_records_the_first_status_history_row",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-29",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_common.py",
+          "test": "test_now_is_japanese_time_truncated_to_seconds",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_common.py",
+          "test": "test_to_iso_uses_the_japanese_offset_and_keeps_none",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-30",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_rate_discount_truncates_fractions_below_one_yen",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-31",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_consumption_tax_is_truncated_ten_percent_of_subtotal_plus_shipping",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-32",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_cart_endpoints_return_the_cart_representation",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-35",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_common.py",
+          "test": "test_parse_page_defaults_to_one_and_rejects_values_below_one",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_common.py",
+          "test": "test_paginate_returns_an_empty_page_beyond_the_last_page",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-36",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_product_detail_lists_the_skus_in_ascending_sku_order",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-38",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_carts.py",
+          "test": "test_adding_an_item_creates_a_line_and_leaves_the_stock_untouched",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_reset_deletes_existing_data_except_the_audit_log",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "CMN-39",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_rows_are_stored_in_the_order_of_the_definition_file",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "ERR-01",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_errors.py",
+          "test": "test_validation_error_lists_every_invalid_field",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_input_error_body_lists_every_field",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "ERR-02",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_errors.py",
+          "test": "test_every_business_error_kind_of_err02_is_available",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_cart_business_error_body_carries_the_judgement_values",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "ERR-03",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_administrator_endpoints_reject_a_buyer",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "ERR-04",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_current_user_requires_a_login_state",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "ERR-05",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_wrong_credentials_return_401",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "ERR-06",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_unknown_product_returns_404",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "ERR-07",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_errors.py",
+          "test": "test_payment_errors_are_distinguished_from_each_other",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_payment_service_failure_records_an_error_and_keeps_the_order",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "ERR-08",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_errors.py",
+          "test": "test_user_message_never_exposes_internal_details",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_a_system_error_is_written_to_the_error_log",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "LOG-01",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_start_and_end_of_the_processing_are_logged_with_one_identifier",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_a_business_error_is_recorded_with_its_kind",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "LOG-02",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_a_system_error_is_written_to_the_error_log",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_a_timeout_is_logged_as_an_interface_error",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "LOG-03",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_the_access_log_never_contains_the_search_conditions",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "LOG-04",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_login_failure_of_an_unknown_email_records_no_user",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "LOG-05",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_job_log_reports_the_counts_without_values",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "LOG-06",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_both_the_request_and_the_response_are_logged",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "LOG-07",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_models.py",
+          "test": "test_order_status_history_is_ordered_by_change_time",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_order_records_the_first_status_history_row",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "IF-01",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_transaction_reference_has_the_required_format",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_response_later_than_ten_seconds_is_a_timeout",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_malformed_responses_are_rejected",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_the_request_is_never_sent_twice",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-01",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_password_is_stored_as_an_irreversible_hash",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_loaded_users_can_sign_in_with_the_given_password",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-03",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_sku_list_and_suppliers_are_for_administrators_only",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-04",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_common.py",
+          "test": "test_parse_int_returns_none_for_values_that_are_not_integers",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_web.py",
+          "test": "test_login_screen_refuses_an_external_redirect_target",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-05",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_buyer_screens_escape_values_that_contain_a_script",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_administrator_screens_escape_values_that_contain_a_script",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_confirmation_text_is_carried_by_an_escaped_attribute",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_screens_do_not_build_script_from_request_values",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_buyer_updates_without_a_csrf_token_are_rejected_and_change_nothing",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_administrator_updates_without_a_csrf_token_are_rejected_and_change_nothing",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_screens_open_to_visitors_reject_an_update_without_a_csrf_token",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_an_update_from_the_own_screen_with_a_valid_token_is_accepted",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_every_updating_form_carries_a_token",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_updating_operations_are_not_executed_by_a_read_request",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-09",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_screen_login_state_cookie_is_protected",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_idle_period_is_measured_from_the_last_request",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-19",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_screen_login_state_cookie_is_protected",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_pre_login_login_state_value_is_regenerated_and_invalidated",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api_errors_and_settings.py",
+          "test": "test_cookies_are_marked_secure_when_the_site_is_served_over_https",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-07",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api_errors_and_settings.py",
+          "test": "test_the_secret_key_must_be_supplied_by_the_environment",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api_errors_and_settings.py",
+          "test": "test_allowed_hosts_are_read_from_the_environment",
+          "result": "PASS"
+        }
+      ],
+      "note": "確認対象は設定モジュールが環境変数から値を取り込み、秘密情報を既定値で持たないこと。配置された環境の実際の値・権限・到達範囲は構成・設定レビューの範囲（SEC-OBS-015）。"
+    },
+    {
+      "requirement": "NFR-SC-02",
+      "unit_testable": false,
+      "reason": "本番は HTTPS のみとする要件で、確認方法は運用時の測定（本番環境構築時の TLS 設定確認）と構成・設定レビュー。単体テストで確認できるのは設定モジュールの導出規則（DJANGO_SECURE_COOKIES が真のとき Secure 属性を付与する）までであり、稼働中の構成を保証するものではない（app/tests/unit/test_api_errors_and_settings.py::test_cookies_are_marked_secure_when_the_site_is_served_over_https）。"
+    },
+    {
+      "requirement": "NFR-SC-25",
+      "unit_testable": false,
+      "reason": "本番で開発用の設定を有効にしないことの確認方法は構成・設定レビュー。単体テストで確認できるのは設定モジュールの導出規則（一時鍵は DEBUG または明示の許可があるときだけ生成する）までであり、稼働中の設定値を保証するものではない（app/tests/unit/test_api_errors_and_settings.py::test_the_verification_environment_may_use_a_generated_key）。"
+    },
+    {
+      "requirement": "NFR-SC-24",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_buyer_order_detail_returns_only_the_specified_content",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_buyer_order_list_returns_only_the_specified_content",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_payment_record_is_shown_to_the_administrator_only",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_screen_security.py",
+          "test": "test_the_payment_request_carries_no_personal_data",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-06",
+      "note": "SEC-UT-004 の指摘により根拠を訂正した。旧 test_violations_never_contain_the_offending_value は違反の起きない行を与えていたため違反0件・判定対象が空文字列であり、NFR-SC-06 を確かめていなかった。違反が確実に起きる行へ変更し、違反の発生を先に確認したうえで値の非出力を判定する形に改めた。初期データ一括投入の結果通知・LOG-05・監査ログの3経路を test_a_failed_load_reports_the_violation_without_the_personal_data で確認する。",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_forbidden_fields_are_not_written_even_when_supplied",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_payment_logs_never_contain_forbidden_fields",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_violations_never_contain_the_offending_value",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_a_failed_load_reports_the_violation_without_the_personal_data",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_job_log_reports_the_counts_without_values",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_audit_log_never_stores_credentials_or_personal_data",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-08",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_only_the_hash_of_the_token_is_stored",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_api.py",
+          "test": "test_malformed_or_unknown_tokens_are_rejected",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-10",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_errors.py",
+          "test": "test_user_message_never_exposes_internal_details",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_exception_logging_keeps_the_type_and_location_but_not_the_message",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-16",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_password_policy_boundaries",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_password_equal_to_the_email_is_rejected",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_the_password_policy_reasons_are_reported_one_rule_at_a_time",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_a_password_that_merely_resembles_the_email_is_accepted",
+          "result": "PASS"
+        }
+      ],
+      "note": "QR-UT-003 の指摘により修正。従来の test_password_equal_to_the_email_is_rejected は数字を含まない値を使っていたため『数字を1文字以上』の条件が先に成立し、メールアドレス一致の条件に到達していなかった。数字を含む値（buyer1.new@example.test）に改め、返る理由が『パスワードにメールアドレスと同じ値は使用できません。』であることまで確認する。条件ごとの単独判定は test_the_password_policy_reasons_are_reported_one_rule_at_a_time で確認する。"
+    },
+    {
+      "requirement": "NFR-SC-15",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_user_provisioning.py",
+          "test": "test_member_registration_always_creates_a_buyer",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_user_provisioning.py",
+          "test": "test_administrators_exist_only_through_the_bulk_load",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_user_provisioning.py",
+          "test": "test_no_generic_user_creation_helper_bypasses_the_specified_paths",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-22",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "test_login_succeeds_and_writes_the_audit_log",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-01",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_each_event_is_one_json_object_with_the_required_fields",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-04",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_seed_loader.py",
+          "test": "test_reset_deletes_existing_data_except_the_audit_log",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-11",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_both_the_request_and_the_response_are_logged",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-18",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_start_and_end_of_the_processing_are_logged_with_one_identifier",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_logging.py",
+          "test": "test_an_incoming_request_identifier_is_kept",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-PF-08",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "test_sku_list_uses_fifty_rows_per_page",
+          "result": "PASS"
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "test_order_history_uses_twenty_rows_per_page",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-EN-05",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_payment_gateway.py",
+          "test": "test_no_network_connection_is_opened",
+          "result": "PASS"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-LG-02",
+      "tests": [
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "test_tax_included_price_truncates_fractions",
+          "result": "PASS"
+        }
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "id": "UT-IMPL-001",
+      "classification": "IMPLEMENTATION_ERROR",
+      "severity": "LOW",
+      "related_requirement": "D-01（登録日時は必須）, CMN-01（メールアドレス全体の英小文字化）, CMN-08 / NFR-SC-15（管理者はFR-060でのみ作成）",
+      "failing_test": "本件は要件を検証するテストの失敗ではなく、app/core/models.py::UserManager.create_user を単体テストから呼び出した際の IntegrityError（created_at が NULL）として検出した。",
+      "cause": "どの機能からも呼ばれない利用者作成ヘルパーが D-01 の登録日時を設定せず、Django の BaseUserManager.normalize_email がドメイン部のみを小文字化するため CMN-01 を満たしていなかった。",
+      "action": "Unit Test 工程では修正せず IMPLEMENTATION へ差し戻した。Implementation は当該ヘルパーを削除し（利用者の作成経路を FR-001 と FR-060 の2つに限定）、UserManager は use_in_migrations と get_by_natural_key のみを保持した。",
+      "resolved": true,
+      "verified_by_unit_test": [
+        "app/tests/unit/test_user_provisioning.py::test_registration_path_sets_the_timestamp_and_lower_cases_the_whole_address",
+        "app/tests/unit/test_user_provisioning.py::test_bulk_load_path_sets_the_timestamp_and_lower_cases_the_whole_address",
+        "app/tests/unit/test_user_provisioning.py::test_every_stored_user_has_a_timestamp_and_a_normalised_address",
+        "app/tests/unit/test_user_provisioning.py::test_no_generic_user_creation_helper_bypasses_the_specified_paths",
+        "app/tests/unit/test_user_provisioning.py::test_failed_login_of_an_unknown_email_creates_no_user",
+        "app/tests/unit/test_user_provisioning.py::test_the_login_path_still_resolves_a_user_by_the_natural_key"
+      ],
+      "regression_test": "app/tests/unit/test_user_provisioning.py（11件）。利用者を作成する全経路（FR-001 サービス・Web API・画面、FR-060 一括投入）で D-01 の登録日時が設定され、CMN-01 の全体英小文字化が成立することを確認し、検証・監査を伴わない第3の作成経路（汎用作成ヘルパー）が存在しないこと、管理者が FR-060 以外で作られないことを確認する。",
+      "rerun": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_detail": {
+        "target_test": "tests/unit/test_user_provisioning.py（11件 PASS）",
+        "related_tests": "tests/unit/test_accounts.py, tests/unit/test_models.py, tests/unit/test_seed_loader.py（120件 PASS）",
+        "full_suite": "tests/unit 全体 617件 PASS（記録実行 unit-exec-3）"
+      }
+    }
+  ],
+  "implementation_findings": [],
+  "database_tests": [
+    {
+      "target": "core/pricing.py（金額計算のドメインロジック）",
+      "strategy": "NOT_APPLICABLE",
+      "database_type": "none",
+      "production_database_used": false,
+      "shared_database_used": false,
+      "note": "DBを一切使用しない純粋な計算であるため、DBテストは不要。"
+    },
+    {
+      "target": "core/services/*（ORM を直接用いる Service / Domain 層）",
+      "strategy": "CONTAINER",
+      "database_type": "PostgreSQL 16（Docker Compose の db サービス）",
+      "production_database_used": false,
+      "shared_database_used": false,
+      "note": "本システムは Repository 層を持たず、Service が ORM で永続化を行うため、SQL・ORMマッピング・制約・トランザクションの挙動を含めて使い捨てのテストDB（pytest-django が作成する test_minicommerce。各テストはトランザクションで巻き戻す）で検証した。Production 認証情報・Production データは使用していない。"
+    },
+    {
+      "target": "core/models.py（D-01〜D-15 の制約）",
+      "strategy": "CONTAINER",
+      "database_type": "PostgreSQL 16（Docker Compose の db サービス）",
+      "production_database_used": false,
+      "shared_database_used": false,
+      "note": "一意制約・CHECK制約（在庫0未満禁止、数量1〜10、承認済み決済1件、分類階層1〜3）は実DBでのみ確認できるため、使い捨てのテストDBで検証した。"
+    },
+    {
+      "target": "core/services/payment_gateway.py（EXT-01 模擬決済）",
+      "strategy": "MOCK",
+      "database_type": "none",
+      "production_database_used": false,
+      "shared_database_used": false,
+      "note": "外部連携のタイムアウト・応答不正・呼び出し失敗はスタブで再現し、実通信は行わない（NFR-EN-05）。決済記録の永続化は CONTAINER 側のテストで確認した。"
+    }
+  ],
+  "flaky_tests": [],
+  "notes": [
+    "テスト実行は実験記録器（experiment_recorder.py run-unit, event-id unit-exec-11）経由で行い、同一実行の coverage.json / junit.xml を固定証跡として保存した。unit-exec-1〜10 の証跡は過去の版のものであり、現行の実行証拠としては使用しない。",
+    "実行版は trace_check.py --record-test-run unit_test で reports/unit-test/trace-execution.json に記録済み。",
+    "Production DB・共有DB・本番相当の個人情報は使用していない（テストデータはすべて架空の値）。",
+    "UT-IMPL-001 の修正（app/core/models.py の利用者作成ヘルパー削除）を単体テスト工程で検証した: create_user / create_superuser が存在しないこと、get_by_natural_key と use_in_migrations が残り migration と照合経路が成立すること（manage.py makemigrations --check は No changes detected）、同種不具合の掃き出し（必須日時を設定しない永続化経路・ローカル部を小文字化しない正規化経路が他に無いこと）。",
+    "SEC-UT-001（NFR-SC-05 の未検証）への対応として app/tests/unit/test_screen_security.py を追加し、本番コードを変更しない実行時変異（コンテナ内 /tmp のpytestプラグイン）で検出力を確認した: 自動エスケープ無効化で4件、CsrfViewMiddleware 削除で3件、購入者向け注文詳細への個人情報追加で1件、セッションCookie弱体化で2件が失敗する。",
+    "QR-UT-001 への対応として app/tests/unit/test_screen_texts.py を追加し、画面要件の文言を直接記載して判定するよう変更した（実装定数との比較をやめた）。",
+    "QR-UT-002 への対応として、決済ログの禁止項目の判定を LogRecord 属性の差分比較から本番整形器（JsonLinesFormatter）の出力1行の判定へ変更し、テスト実行環境の内部仕様に依存しないようにした。",
+    "SEC-UT-003（セッション固定化が固定できていない）への対応として、ログイン前のログイン状態を実際に1件作ってから再生成と旧値の無効化を判定するよう改めた。実行時変異（SessionBase.cycle_key を無効化）で、変異時に失敗し無変異で成功することを確認済み。",
+    "SEC-OBS-013 への対応として、会員登録（SCR-003）・ログイン（SCR-004）・エラー画面（SCR-901、共通表示の氏名）を攻撃値での描画対象に追加した。",
+    "QR-UT-001 残件への対応として、件数行・UI-30 の0件メッセージ5種・UI-16 のログイン切れ文・SCR-003-V01/V02・SCR-004-V03・SCR-005-V12/V13/V15/V16・UI-25 の価格表記・SCR-005-OP02 と SCR-006-OP01 の確認文・SCR-103-OP01 を要件の文言で固定した。",
+    "SEC-OBS-014 への対応として .gitignore に .coverage / .coverage.* / coverage.xml / htmlcov を追加し、作業ツリーの app/.coverage を削除した（reports/ 配下は除外しない）。",
+    "分岐網羅率は 87.34% → 97.23%（662/758 → 737/758）。api/exception_handler.py は 8/18 → 17/18、config/settings.py は 2/6 → 6/6、web/views.py は 58/96 → 81/96、core/services/seed_loader.py は 128/152 → 152/152。いずれも要件の振る舞い（ERR-01〜ERR-08 の変換、NFR-SC-07 の設定の導出、各画面の認証・権限・対象なしの扱いと失敗時の文言、FR-060 6.26.3 の項目別の値域・参照整合性）を確認するテストの追加による。",
+    "QR-UT-003 への対応: 要件の規則を削除しても通ってしまう5件を、規則ごとのテストで固定した。(1) NFR-SC-16 パスワード＝メールアドレスの禁止（従来は数字を含まない値を使っていたため別の条件が先に成立していた。evidence の NFR-SC-16 の根拠も訂正）(2) FR-021 在庫単位IDの整数条件 (3) FR-022 数量の整数条件・1以上条件 (4) FR-041 購入者メールアドレスの254文字条件 (5) FR-033 6.18.5 ⑩ 注文のクーポン情報。いずれも本番コードのコピー（コンテナ内 /tmp/mutant）で当該条件を無効化し、対応テストが失敗することを確認した。",
+    "QR-UT-003 の同種点検として、入力が複数の条件に同時に違反していないかを全パラメータ化テストで見直し、会員登録（パスワード方針・メールアドレス）・カート（数量）・注文確定（配送先19ケース）・管理者の注文検索・商品検索・在庫単位検索の各ケースについて、どの条件が成立したかを理由の文言で確認するよう強化した。",
+    "QR-UT-004 への対応: 未到達分岐は全件を coverage.uncovered_branch_notes に分類して記載した。二重送信（SCR-006-OP01 連続操作の2回目以降、SCR-008 5.8.2）は同時実行ではなく要件どおりの振る舞いとして確認する test を追加し、本番コードのコピーで両方の経路を無効化すると失敗することを確認した。例外ハンドラーの判定は選言的な期待値をやめ、応答状態・本文項目・内部詳細の非開示を一意に確認する形へ改めた。ページ件数の確認は設定のテストから一覧の件数のテストへ移した。",
+    "SEC-OBS-015 への対応: 設定に関するテストは設定モジュールの導出規則の確認であって、稼働中の本番設定を保証するものではない。NFR-SC-02・NFR-SC-25 は unit_testable=false（確認方法は運用時の測定・構成設定レビュー）として記載し、NFR-SC-07 にも同趣旨の限定を明記した。",
+    "SEC-UT-004 への対応: test_violations_never_contain_the_offending_value は違反の起きない行を与えていたため、違反0件・空文字列に対する判定になっていた（値を隠す仕組みを確かめていなかった）。違反が確実に起きる行（形式不正のメールアドレス・数字を含まないパスワード・50文字超の氏名・重複するメールアドレス）へ変更し、(1)違反が実際に発生していること、(2)その提示に値が含まれないこと、の順で判定する。結果通知・LOG-05・監査ログの3経路を確かめる test_a_failed_load_reports_the_violation_without_the_personal_data を追加した。本番コードのコピーで違反理由へ値を連結する変異（M31c/M31d/M31e）を加え、いずれも失敗することを確認した。",
+    "SEC-UT-004 と同種の点検（「設定が何も生み出していないのに不在を判定している」形）を全テストに対して実施した。実行時にすべての不在判定の対象と、判定を含む繰り返しの対象の中身を記録し、常に空だった箇所を洗い出した（85箇所中10箇所。うち7箇所は真偽値・None を対象とする not 判定で対象が空になり得ない形、3箇所は表示文言の一覧に対する判定）。この点検で test_audit_log_never_stores_credentials_or_personal_data が同じ欠陥であることを発見した（ログイン系の監査ログは detail が空のため、3件の判定が空文字列に対して行われていた）。保存された全項目の値を対象に判定し、ログイン成功・失敗・ログアウトの3件が実在することを先に確認する形へ改めた。監査ログへメールアドレスを書き込む変異（M32a）と、利用者の文字列表現にメールアドレスを含める変異（M32b）で失敗することを確認した。表示文言の一覧に対する3箇所には、空にならない画面本文に対する判定を追加した。",
+    "SEC-OBS-017（JUnit の test id に検証用の架空の値が現れること）は単体テスト工程では措置不要と判断した。値はすべて架空であり（Project AI Steering 11、VDC-01〜VDC-06）、受入工程で現実的なデータを用いる場合は同じ扱いができないため、工程間の申し送りとして記録する。",
+    "QR-UT-005 への対応: 業務キーの定義ファイル内の重複判定（E-060-05）は仕入先の1種類だけを確かめていたため、他の4種類の判定を削除しても気づけなかった。test_duplicate_keys_inside_the_file_report_the_later_row を利用者・仕入先・商品分類・商品・在庫単位・クーポンの6種類のパラメータ化テストへ拡張し、2行目だけが違反となること（最初に現れた行は違反としないこと）を種類ごとに確かめる。3行同じ場合に2行目・3行目が違反となることも追加した。本番コードのコピーで各重複判定を無効化し、6種類すべてで対応するパラメータが失敗することを確認した。分岐網羅は 152/152 のままであり、網羅率では検出できない欠落であった点を記録する。",
+    "NFR-SC-02・NFR-SC-25 の trace 注記を test_api_errors_and_settings.py から削除した（SEC-OBS-015 の続き）。evidence では unit_testable=false としている一方、注記が残っていると trace_check 上は試験済みと数えられ、2つの成果物の主張が食い違うため。要件の確認方法（運用時の測定・構成設定レビュー）に合わせ、該当テストは NFR-SC-07・NFR-SC-09・NFR-SC-19 の確認として位置づけ直した。C10 の警告は 108件→110件となるが、これが実態に即した件数である。NFR-SC-07 は導出規則を実際に確認しているため注記を維持する。",
+    "H31（注文確定時の単価を行の固定後に読むか固定前に読むか）と、checkout・支払の同時実行に関する未到達分岐は結合テスト工程へ引き継ぐ。単一スレッドでは結果が同じであり、単体テストでは差を確認できない。"
+  ]
+}

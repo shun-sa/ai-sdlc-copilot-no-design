@@ -1,0 +1,1495 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-C0-20261113-01",
+  "phase": "INTEGRATION_TEST",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "generated_at": "2026-11-13T22:12:35+09:00",
+  "external_input": {
+    "provided": false,
+    "user_confirmed_without_external_cases": true,
+    "standard_location": "external-tests/integration-test/",
+    "location_existed_at_decision": false,
+    "decision": "USER_CONFIRMED_NO_EXTERNAL_CASES",
+    "decided_at": "2026-11-13T21:45:00+09:00",
+    "decided_by": "ユーザー（SDLC Orchestrator 経由で external_cases_confirmed_absent: true として受領）",
+    "requested_status_returned_to_orchestrator": "EXTERNAL_TEST_INPUT_REQUIRED",
+    "note": "AI INITIAL ケースの固定後に標準配置先を確認した時点で external-tests/integration-test/ は存在しなかった。Integration Test Agent は自身で外部ケースなしと判断せず EXTERNAL_TEST_INPUT_REQUIRED を返し、ユーザーが明示的に外部ケースなしで続行することを選択した結果として記録している（『配置されていない』状態と『利用者が明示的に選択した』状態は区別する）。"
+  },
+  "case_counts": {
+    "ai_initial": 74,
+    "ai_gap_fill": 3,
+    "external": 0,
+    "total": 77
+  },
+  "test_environment": {
+    "description": "docker compose（app + db）。使い捨て試験データベース test_minicommerce",
+    "command": "docker compose run --rm -T -v <repo>:/workspace -e PYTHONPATH=/srv/app -w /srv/app app pytest /workspace/tests/integration -c /srv/app/pyproject.toml --junit-xml=/workspace/reports/integration-test/junit.xml --junit-prefix=tests.integration"
+  },
+  "cases": [
+    {
+      "case_id": "ITC-E2E-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "Web API の購入フロー一気通貫（会員登録→ログイン→検索→カート→クーポン→注文確定→支払→出荷→配達完了）",
+      "requirement_id": "FR-001, FR-002, FR-011, FR-021, FR-024, FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "precondition": "商品分類・公開商品・在庫単位（在庫数量10、税抜3,000円）・有効なクーポンを登録済み。購入者は未登録。",
+      "input": "会員登録の入力、ログイン、商品検索条件、カート明細（数量2）、クーポンコード、配送先6項目、模擬決済指示=承認、配送伝票番号",
+      "steps": "1) POST /api/members 2) POST /api/auth/login 3) GET /api/products 4) GET /api/products/{id} 5) POST /api/cart/items 6) POST /api/cart/coupon 7) POST /api/orders 8) POST /api/orders/{id}/payment 9) 管理者で POST /api/admin/orders/{id}/shipment 10) POST /api/admin/orders/{id}/delivery",
+      "expected_result": "各段階が成功し（201/200）、注文状態が created→paid→shipped→delivered と遷移する。在庫数量は確定時に2減り以降変化しない。カートは注文済になり、注文にはクーポンの割引後金額とクーポン内容が記録される。注文状態履歴は4件。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::FR-030::api-purchase-flow::happy-path",
+        "end-to-end-flow::FR-024::coupon-to-order::discount-recorded"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_001_api_purchase_flow"
+    },
+    {
+      "case_id": "ITC-E2E-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面の購入フロー一気通貫（SCR-003→SCR-004→SCR-001/002→SCR-005→SCR-006→SCR-007→SCR-008→SCR-010）",
+      "requirement_id": "FR-001, FR-002, FR-021, FR-030, FR-031, FR-033",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "precondition": "ITC-E2E-001 と同じ商品・在庫データ。購入者は未登録。",
+      "input": "会員登録フォーム、ログインフォーム、カート追加フォーム、配送先フォーム、模擬決済指示=承認",
+      "steps": "1) POST /register 2) POST /login 3) GET / と GET /products/{id} 4) POST /cart/items 5) GET /cart 6) POST /checkout 7) GET /orders/{id}/complete 8) POST /orders/{id}/payment 9) GET /orders/{id}",
+      "expected_result": "会員登録後はログイン画面へ遷移し完了メッセージが表示される。注文確定後は注文完了画面に注文番号と合計金額が表示される。支払後の注文詳細に支払済と支払日時が表示される。画面経由でも API と同じ業務データが作成される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::FR-030::screen-purchase-flow::happy-path"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_002_screen_purchase_flow"
+    },
+    {
+      "case_id": "ITC-E2E-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文受付の注文を購入者がキャンセルし在庫が戻る",
+      "requirement_id": "FR-030, FR-034",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "precondition": "購入者の注文（注文受付、明細2件）が存在し、在庫は引当済み。",
+      "input": "注文ID",
+      "steps": "1) POST /api/orders で注文を作成 2) 在庫数量を確認 3) POST /api/orders/{id}/cancellation 4) 注文詳細と在庫数量を再確認",
+      "expected_result": "注文がキャンセル済になりキャンセル日時が記録される。全明細の数量が在庫数量へ戻り確定前の値に一致する。注文状態履歴が2件になる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::FR-034::order-cancel-flow::stock-restored"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_003_buyer_cancel_restores_stock"
+    },
+    {
+      "case_id": "ITC-E2E-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "支払済の注文を管理者がキャンセルしても決済記録は変化せず購入者が結果を確認できる",
+      "requirement_id": "FR-031, FR-045, FR-033",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "precondition": "購入者の注文が支払済（承認の決済記録1件）。",
+      "input": "注文ID",
+      "steps": "1) 支払（承認）を実行 2) 管理者で POST /api/admin/orders/{id}/cancellation 3) 管理者の注文詳細を照会 4) 購入者の注文詳細を照会",
+      "expected_result": "注文がキャンセル済になり在庫が戻る。決済記録は承認1件のまま変化しない。購入者の注文詳細はキャンセル済・支払日時ありで、状態履歴の2件目の実行者の利用者区分が管理者である。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::FR-045::admin-cancel-paid::payment-record-kept"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_004_admin_cancel_paid_order"
+    },
+    {
+      "case_id": "ITC-E2E-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "初期データ一括投入の結果が認証・商品一覧・在庫単位一覧へ反映される",
+      "requirement_id": "FR-060, FR-002, FR-011, FR-040",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "precondition": "データベースは空。架空の定義ファイル（管理者1・購入者1・仕入先1・分類2・商品2（うち非公開1）・在庫単位2・クーポン1）を用意する。",
+      "input": "定義ファイル（JSON, UTF-8）",
+      "steps": "1) python manage.py load_initial_data <file> 2) 投入件数を確認 3) 投入した購入者・管理者でログイン 4) GET /api/products 5) 管理者で GET /api/admin/skus",
+      "expected_result": "投入件数が定義ファイルの件数と一致する。投入した利用者は定義ファイルのパスワードでログインできる。商品一覧には公開商品だけが現れ、在庫単位一覧には非公開商品の在庫単位も含めて全件が SKU 昇順で現れる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::FR-060::seed-to-catalog::initial-data"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_005_seed_to_catalog_and_login"
+    },
+    {
+      "case_id": "ITC-E2E-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同じ業務ルールの境界を画面と Web API のどちらから操作しても同じ判定になる",
+      "requirement_id": "FR-021, FR-024, FR-030, CMN-34",
+      "related_adr": null,
+      "test_category": "業務ルール",
+      "criterion": "end-to-end-flow",
+      "precondition": "在庫数量20の在庫単位と最低購入金額のあるクーポンを登録済み。購入者2名（画面用・API用）。",
+      "input": "数量10/11、最低購入金額に1円足りない小計",
+      "steps": "1) 画面と API のそれぞれで数量10を追加→11になる追加を要求 2) 画面と API のそれぞれで最低購入金額未満のクーポン適用を要求",
+      "expected_result": "画面・API とも数量10は受け付け、合算11は数量上限超過の業務エラーとなる。最低購入金額未満のクーポン適用も双方で同じ業務エラーとなり、判定に用いた最低購入金額と小計が通知される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::CMN-34::screen-api-equivalence::business-rule"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_006_screen_and_api_same_judgement"
+    },
+    {
+      "case_id": "ITC-E2E-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文詳細の内容が利用者区分により異なる（決済記録・実行者の利用者ID）",
+      "requirement_id": "FR-033, FR-042",
+      "related_adr": null,
+      "test_category": "表示制御",
+      "criterion": "end-to-end-flow",
+      "precondition": "支払済の注文1件（承認の決済記録1件）。",
+      "input": "注文ID",
+      "steps": "1) 購入者で GET /api/orders/{id} 2) 管理者で GET /api/admin/orders/{id}",
+      "expected_result": "購入者の応答には決済記録・購入者情報・実行者の利用者IDを含まない。管理者の応答には購入者情報・決済記録（結果・金額・取引参照番号・処理日時）・実行者の利用者ID・出荷可否が含まれる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::FR-042::order-detail-visibility::role-difference"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_007_order_detail_visibility"
+    },
+    {
+      "case_id": "ITC-E2E-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文確定後のカートは再利用されず、注文済カートの明細は変更できない",
+      "requirement_id": "FR-020, FR-022, FR-023, FR-030",
+      "related_adr": null,
+      "test_category": "状態継続",
+      "criterion": "end-to-end-flow",
+      "precondition": "注文確定済みの購入者（注文済カート1件）。",
+      "input": "注文済カートの明細ID",
+      "steps": "1) 注文確定 2) GET /api/cart 3) PATCH /api/cart/items/{注文済カートの明細ID} 4) DELETE /api/cart/items/{同ID}",
+      "expected_result": "カート照会では空の利用中カートが1件新規作成されて返る。注文済カートの明細の数量変更・削除はいずれも対象なしエラー（404）となり、注文済カートの内容は変化しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::FR-030::cart-lifecycle::ordered-cart",
+        "state-transition::ST-CART-02::ordered-cart::immutable"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_008_ordered_cart_is_closed"
+    },
+    {
+      "case_id": "ITC-E2E-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文履歴に自分の注文だけが降順・分割表示で返る",
+      "requirement_id": "FR-032, CMN-35",
+      "related_adr": null,
+      "test_category": "一覧",
+      "criterion": "end-to-end-flow",
+      "precondition": "購入者Aの注文21件と購入者Bの注文1件。",
+      "input": "ページ番号1/2/3",
+      "steps": "1) 購入者Aで GET /api/orders 2) page=2 3) page=3",
+      "expected_result": "1ページ目は20件、2ページ目は1件、総件数21・総ページ数2。購入者Bの注文は含まれない。総ページ数を超える page=3 は0件（エラーにしない）。並びは注文日時の降順、同一日時は注文番号の降順。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::FR-032::order-history::own-orders"
+      ],
+      "notes": "automation: tests/integration/test_e2e_flows.py::test_itc_e2e_009_order_history_paging"
+    },
+    {
+      "case_id": "ITC-API-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "入力エラー（ERR-01）は HTTP 400 で全項目の理由を返す",
+      "requirement_id": "FR-001, CMN-16",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "api",
+      "precondition": "利用者未登録。",
+      "input": "メールアドレス形式不正・パスワード7文字・確認パスワード不一致・氏名未入力",
+      "steps": "1) POST /api/members に複数不備のある本文を送る",
+      "expected_result": "HTTP 400、code=VALIDATION_ERROR。details に email・password・password_confirm・name の4項目の理由が含まれ、利用者は作成されない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::ERR-01::validation-error::all-fields"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_001_validation_error_lists_all_fields"
+    },
+    {
+      "case_id": "ITC-API-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "業務エラー（ERR-02）は HTTP 409 で判定に用いた値を返す",
+      "requirement_id": "FR-021, FR-030",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "api",
+      "precondition": "在庫数量3の在庫単位。購入者はログイン済み。",
+      "input": "数量11の追加、在庫数量を超える注文確定",
+      "steps": "1) POST /api/cart/items に quantity=11 2) 在庫数量3の在庫単位を数量3でカートへ入れ、在庫を1に変更してから POST /api/orders",
+      "expected_result": "数量上限超過は HTTP 409・QUANTITY_LIMIT_EXCEEDED で context に max_quantity=10 と要求数量が含まれる。在庫不足は HTTP 409・OUT_OF_STOCK で context.shortages に在庫単位ID・SKU・要求数量・現在の在庫数量が含まれる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::ERR-02::business-error::context-values"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_002_business_error_context"
+    },
+    {
+      "case_id": "ITC-API-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "権限エラー（ERR-03）は双方向で HTTP 403",
+      "requirement_id": "FR-020, FR-030, FR-040, FR-041, CMN-03",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "api",
+      "precondition": "購入者1名・管理者1名がログイン済み。",
+      "input": "各ロールのトークン",
+      "steps": "1) 購入者で GET /api/admin/skus, GET /api/admin/orders 2) 管理者で GET /api/cart, POST /api/orders",
+      "expected_result": "いずれも HTTP 403・PERMISSION_DENIED。カート・注文は作成されない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::ERR-03::permission-error::role-matrix"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_003_permission_matrix"
+    },
+    {
+      "case_id": "ITC-API-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "認証エラー（ERR-04）は認証が必要な全エンドポイントで HTTP 401",
+      "requirement_id": "FR-004, FR-020, FR-030, FR-040, CMN-02",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "api",
+      "precondition": "データ準備不要。",
+      "input": "認証ヘッダーなし／不正な値",
+      "steps": "1) 認証が必要な各エンドポイントへ認証ヘッダーなしで要求 2) 発行されていない値を Bearer で指定して要求",
+      "expected_result": "すべて HTTP 401・AUTHENTICATION_REQUIRED。副作用は発生しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::ERR-04::authentication-error::protected-endpoints"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_004_authentication_required"
+    },
+    {
+      "case_id": "ITC-API-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "認証失敗（ERR-05）は誤パスワードと未登録メールアドレスを区別しない",
+      "requirement_id": "FR-002, CMN-05",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "api",
+      "precondition": "購入者1名が登録済み。",
+      "input": "誤パスワード／未登録メールアドレス",
+      "steps": "1) 誤パスワードで POST /api/auth/login 2) 未登録メールアドレスで POST /api/auth/login",
+      "expected_result": "いずれも HTTP 401・INVALID_CREDENTIALS で同一のメッセージ、details は空。どちらが誤りかを示す情報を含まない。監査ログにはログイン失敗が2件記録される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::ERR-05::invalid-credentials::indistinguishable"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_005_invalid_credentials_indistinguishable"
+    },
+    {
+      "case_id": "ITC-API-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "対象なしエラー（ERR-06）は存在しない識別子と解釈できない値の双方で HTTP 404",
+      "requirement_id": "FR-012, FR-022, FR-033, CMN-18",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "api",
+      "precondition": "購入者ログイン済み。他の購入者の注文1件。",
+      "input": "存在しないID、abc などの非整数、他人の注文ID",
+      "steps": "1) GET /api/products/999999 と /api/products/abc 2) PATCH /api/cart/items/abc 3) GET /api/orders/{他人の注文ID}",
+      "expected_result": "すべて HTTP 404・NOT_FOUND。応答は存在有無を区別できる情報を含まない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::ERR-06::not-found::identifier"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_006_not_found_identifier"
+    },
+    {
+      "case_id": "ITC-API-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "システムエラー（ERR-08）は HTTP 500 で内部情報を返さない",
+      "requirement_id": "ERR-08, NFR-SC-10",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "api",
+      "precondition": "商品検索の Service で例外を発生させる（障害注入）。",
+      "input": "検索要求",
+      "steps": "1) 業務処理が RuntimeError を送出する状態で GET /api/products",
+      "expected_result": "HTTP 500・code=INTERNAL_SERVER_ERROR。応答本文にスタックトレース・例外メッセージ・SQL・ファイルパスを含まず、エラーログ側に例外の種類が記録される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::ERR-08::system-error::no-internal-detail"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_007_system_error_hides_internals"
+    },
+    {
+      "case_id": "ITC-API-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "一覧の分割表示（CMN-35）の契約を3機能で確認する",
+      "requirement_id": "FR-011, FR-032, FR-040, CMN-35",
+      "related_adr": null,
+      "test_category": "一覧",
+      "criterion": "api",
+      "precondition": "商品21件、注文21件、在庫単位51件を登録済み。",
+      "input": "page=1/2/999/0/abc",
+      "steps": "1) GET /api/products 2) GET /api/orders 3) GET /api/admin/skus を各ページ番号で要求",
+      "expected_result": "商品・注文は20件/ページ、在庫単位は50件/ページ。応答に page・page_size・total_count・総ページ数（切り上げ）が含まれる。総ページ数超過は results が0件。page=0 と page=abc は HTTP 400・VALIDATION_ERROR。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::CMN-35::pagination::page-contract"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_008_pagination_contract"
+    },
+    {
+      "case_id": "ITC-API-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "金額計算（FR-026）がカートから注文まで一貫する",
+      "requirement_id": "FR-026, CMN-30, CMN-31",
+      "related_adr": null,
+      "test_category": "金額計算",
+      "criterion": "api",
+      "precondition": "税抜4,999円と5,000円になる在庫単位、15%の定率クーポン。",
+      "input": "数量・クーポンコード",
+      "steps": "1) 小計4,999円のカートを照会 2) 数量変更で小計5,000円にして照会 3) 定率15%クーポンを小計1,999円のカートへ適用 4) そのまま注文確定",
+      "expected_result": "小計4,999円は送料500円・消費税額549円・合計6,048円。小計5,000円は送料0円・消費税額500円・合計5,500円。15%・小計1,999円の割引額は299円（切り捨て）。注文の金額内訳はカートと一致する。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::FR-026::amount-calculation::end-to-end"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_009_amount_calculation"
+    },
+    {
+      "case_id": "ITC-API-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "要求の識別子が応答へ引き継がれる",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "related_adr": null,
+      "test_category": "横断",
+      "criterion": "api",
+      "precondition": "データ準備不要。",
+      "input": "X-Request-ID ヘッダーあり／なし",
+      "steps": "1) X-Request-ID を指定して GET /api/categories 2) 指定せずに同じ要求",
+      "expected_result": "指定した場合は同じ値が応答ヘッダーに含まれ、指定しない場合も空でない識別子が応答ヘッダーに付与される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::NFR-OM-01::request-identifier::echo"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_010_request_identifier"
+    },
+    {
+      "case_id": "ITC-API-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "商品一覧検索の条件が「かつ」で絞り込まれ並び順どおりに返る",
+      "requirement_id": "FR-011, CMN-36",
+      "related_adr": null,
+      "test_category": "検索",
+      "criterion": "api",
+      "precondition": "親分類と子分類、キーワードが一致する商品・しない商品を登録済み。",
+      "input": "category_id（親）、keyword、sort=price_asc/price_desc/name/newest",
+      "steps": "1) 親分類だけを指定 2) 親分類＋キーワード 3) 各並び順で要求",
+      "expected_result": "親分類の指定で配下分類の商品も重複なく含まれる。キーワードは部分一致・大文字小文字を区別せず、条件は「かつ」で絞り込まれる。並び順は指定どおりで、同値は登録順になる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::FR-011::product-search::conditions"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_011_product_search_conditions"
+    },
+    {
+      "case_id": "ITC-API-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "商品分類一覧・商品一覧・商品詳細の公開制御",
+      "requirement_id": "FR-010, FR-011, FR-012",
+      "related_adr": null,
+      "test_category": "表示制御",
+      "criterion": "api",
+      "precondition": "公開商品・非公開商品・在庫単位を持たない商品、親子分類を登録済み。",
+      "input": "分類ID・商品ID",
+      "steps": "1) GET /api/categories 2) GET /api/products 3) 非公開商品と在庫単位なし商品の GET /api/products/{id}",
+      "expected_result": "分類は階層と並び順どおりに返る。商品一覧は公開かつ在庫単位を持つ商品だけを返す。非公開商品・在庫単位なし商品の詳細は HTTP 404。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::FR-012::catalog-visibility::published-only"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_012_catalog_visibility"
+    },
+    {
+      "case_id": "ITC-API-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "管理者の注文一覧検索の条件（状態複数・注文日期間・メールアドレス部分一致）",
+      "requirement_id": "FR-041, CMN-29",
+      "related_adr": null,
+      "test_category": "検索",
+      "criterion": "api",
+      "precondition": "異なる状態・注文日・購入者の注文を複数登録済み。管理者ログイン済み。",
+      "input": "status（複数）、ordered_from/ordered_to、buyer_email、不正な期間",
+      "steps": "1) status を2つ指定 2) 注文日の期間を指定 3) メールアドレスの一部を指定 4) 開始日>終了日 と日付形式不正を指定",
+      "expected_result": "状態はいずれかに一致する注文が返る。期間は日本時間で両端の日を含む。メールアドレスは部分一致で大文字小文字を区別しない。不正な期間・形式は HTTP 400・VALIDATION_ERROR。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::FR-041::admin-order-search::filters"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_013_admin_order_search"
+    },
+    {
+      "case_id": "ITC-API-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "在庫単位一覧の検索条件と低在庫判定",
+      "requirement_id": "FR-040, BR-17",
+      "related_adr": null,
+      "test_category": "検索",
+      "criterion": "api",
+      "precondition": "在庫数量5・6の在庫単位、非公開商品の在庫単位、仕入先2件を登録済み。管理者ログイン済み。",
+      "input": "sku、product_name、supplier_id、low_stock_only=true",
+      "steps": "1) SKU の前方一致（小文字指定） 2) 商品名の部分一致 3) 仕入先の完全一致 4) 低在庫のみ",
+      "expected_result": "SKU は前方一致で大文字小文字を区別しない。商品名は部分一致。仕入先は完全一致。低在庫のみは在庫数量5を含み6を含まない。非公開商品の在庫単位も含まれる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::FR-040::admin-sku-search::filters"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_014_admin_sku_search"
+    },
+    {
+      "case_id": "ITC-API-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "会員登録 API は購入者を作成しパスワードを返さない",
+      "requirement_id": "FR-001, CMN-08",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "api",
+      "precondition": "利用者未登録。",
+      "input": "正しい会員登録の入力",
+      "steps": "1) POST /api/members 2) 応答本文を確認 3) 登録した利用者で POST /api/auth/login",
+      "expected_result": "HTTP 201 で role=buyer の利用者が作成される。応答本文にパスワード・パスワードハッシュを含まない。登録した利用者でログインできる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::FR-001::registration-api::created"
+      ],
+      "notes": "automation: tests/integration/test_api_contract.py::test_itc_api_015_registration_creates_buyer"
+    },
+    {
+      "case_id": "ITC-AUTH-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "メールアドレスとパスワードによる認証とログイン状態の伝播",
+      "requirement_id": "FR-002, FR-004, FR-020, NFR-SC-12",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "authentication",
+      "precondition": "購入者1名・管理者1名が登録済み。",
+      "input": "正しいメールアドレスとパスワード",
+      "steps": "1) 購入者・管理者それぞれで POST /api/auth/login 2) GET /api/me 3) 購入者で GET /api/cart",
+      "expected_result": "両者ともメールアドレスとパスワードで認証され、トークンと有効期限日時が返る。GET /api/me は本人の利用者情報（パスワードを含まない）を返し、カートはログインした購入者本人のものが扱われる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::NFR-SC-12::api-login-state::propagation"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_001_login_state_propagation"
+    },
+    {
+      "case_id": "ITC-AUTH-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "Web API のログイン状態は24時間で失効する（境界）",
+      "requirement_id": "FR-002, CMN-09, NFR-SC-08",
+      "related_adr": null,
+      "test_category": "境界値",
+      "criterion": "authentication",
+      "precondition": "購入者がログイン済み。",
+      "input": "有効期限日時の前後の時刻",
+      "steps": "1) ログインしてトークンを取得 2) 有効期限日時の直前の状態で GET /api/me 3) 有効期限日時ちょうど以降の状態で GET /api/me",
+      "expected_result": "有効期限日時前は HTTP 200。有効期限日時ちょうど以降は HTTP 401・AUTHENTICATION_REQUIRED。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::CMN-09::api-login-expiry::24h-boundary"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_002_token_expiry_boundary"
+    },
+    {
+      "case_id": "ITC-AUTH-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "多重ログインを認め、ログアウトは要求したログイン状態だけを解除する",
+      "requirement_id": "FR-002, FR-003, CMN-11, CMN-12, NFR-SC-18",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "authentication",
+      "precondition": "購入者1名が登録済み。",
+      "input": "2回のログイン",
+      "steps": "1) 同一購入者で2回ログインし2つのトークンを得る 2) 双方で GET /api/me 3) 1つ目のトークンで POST /api/auth/logout 4) 双方で GET /api/me",
+      "expected_result": "2つのトークンは異なる値で、ログアウト前はいずれも有効。ログアウト後は当該トークンのみ HTTP 401 となり、もう一方は HTTP 200 のまま。監査ログにログアウトが1件記録される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::NFR-SC-18::multi-login::logout-scope"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_003_multi_login_and_logout_scope"
+    },
+    {
+      "case_id": "ITC-AUTH-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面のログイン状態は無操作30分で切断される（29分継続・31分切断）",
+      "requirement_id": "CMN-02, CMN-10, NFR-SC-09",
+      "related_adr": null,
+      "test_category": "境界値",
+      "criterion": "authentication",
+      "precondition": "購入者が画面でログイン済み。",
+      "input": "最終操作からの経過時間 29分/31分",
+      "steps": "1) 画面でログイン 2) 無操作29分に相当する状態で GET /cart 3) 無操作31分に相当する状態で GET /cart 4) 再ログインして遷移先を確認",
+      "expected_result": "29分後は HTTP 200 でカート画面が表示される。31分後はログイン画面へ遷移（302 /login?next=/cart）し、ログイン状態が切断された旨のメッセージが表示される。再ログイン後は操作しようとした /cart へ戻る。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::NFR-SC-09::screen-idle-timeout::29-31-minutes"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_004_screen_idle_timeout"
+    },
+    {
+      "case_id": "ITC-AUTH-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "ログイン前のログイン状態を示す値はログイン後に無効であり、スクリプトから参照できない",
+      "requirement_id": "NFR-SC-19, NFR-SC-05",
+      "related_adr": null,
+      "test_category": "セキュリティ",
+      "criterion": "authentication",
+      "precondition": "購入者が登録済み。未ログインで画面へアクセス済み。",
+      "input": "ログイン前のセッション識別子",
+      "steps": "1) 未ログインで画面を操作しログイン前の値を記録 2) POST /login でログイン 3) ログイン後の値と比較 4) ログイン前の値だけを提示して /cart を要求",
+      "expected_result": "ログインで新しい値が発行され、ログイン前の値とは異なる。ログイン前の値での要求は未ログインとして扱われログイン画面へ遷移する。値を運ぶ Cookie に HttpOnly が設定されている。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::NFR-SC-19::session-fixation::pre-login-value"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_005_session_fixation"
+    },
+    {
+      "case_id": "ITC-AUTH-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面の更新操作は CSRF トークンを伴う要求だけが処理される",
+      "requirement_id": "NFR-SC-05",
+      "related_adr": null,
+      "test_category": "セキュリティ",
+      "criterion": "authentication",
+      "precondition": "購入者が登録済み。",
+      "input": "トークンなしの POST / トークンありの POST",
+      "steps": "1) CSRF 検証を行う条件でトークンなしの POST /login を送信 2) トークンを伴う POST /login を送信",
+      "expected_result": "トークンなしの要求は拒否される（HTTP 403）。トークンを伴う要求は正常に処理される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::NFR-SC-05::csrf::screen-post"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_006_csrf_required"
+    },
+    {
+      "case_id": "ITC-AUTH-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "他の購入者の注文は存在しない注文と同じ対象なしエラーになる",
+      "requirement_id": "FR-031, FR-033, FR-034, CMN-04",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "authentication",
+      "precondition": "購入者Bの注文（注文受付）1件。購入者Aがログイン済み。",
+      "input": "購入者Bの注文ID",
+      "steps": "1) 購入者Aで GET /api/orders/{Bの注文ID} 2) POST /api/orders/{Bの注文ID}/payment 3) POST /api/orders/{Bの注文ID}/cancellation",
+      "expected_result": "いずれも HTTP 404・NOT_FOUND で、存在しない注文IDを指定した場合と同じ応答。購入者Bの注文は変化しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::CMN-04::ownership::other-buyer-order"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_007_other_buyer_order_not_found"
+    },
+    {
+      "case_id": "ITC-AUTH-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面でも利用者区分による権限判定をシステムが行う",
+      "requirement_id": "CMN-03, NFR-SC-03",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "authentication",
+      "precondition": "管理者と購入者が画面でログイン済み。",
+      "input": "画面のURL",
+      "steps": "1) 管理者で GET /cart と POST /checkout 2) 購入者で GET /manage/orders と POST /manage/orders/{id}/shipment",
+      "expected_result": "いずれも権限なしのエラー画面（HTTP 403）が表示され、業務処理は行われない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::CMN-03::screen-role-check::server-side"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_008_screen_role_check"
+    },
+    {
+      "case_id": "ITC-AUTH-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "認証失敗を繰り返してもアカウントはロックされない",
+      "requirement_id": "FR-002, CMN-05, NFR-SC-14",
+      "related_adr": null,
+      "test_category": "業務ルール",
+      "criterion": "authentication",
+      "precondition": "購入者1名が登録済み。",
+      "input": "誤パスワード5回→正しいパスワード",
+      "steps": "1) 誤パスワードで5回ログインを要求 2) 正しいパスワードでログインを要求",
+      "expected_result": "5回とも HTTP 401・INVALID_CREDENTIALS。6回目の正しい認証情報でのログインは成功する。監査ログにログイン失敗5件とログイン成功1件が記録される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::CMN-05::no-account-lock::repeated-failure"
+      ],
+      "notes": "automation: tests/integration/test_auth_session.py::test_itc_auth_009_no_account_lock"
+    },
+    {
+      "case_id": "ITC-PAY-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "決済要求の内容と承認時の取引参照番号・応答時間",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "test_category": "連携仕様",
+      "criterion": "error-handling",
+      "precondition": "注文受付の注文1件（合計金額が確定済み）。購入者ログイン済み。",
+      "input": "模擬決済指示=承認",
+      "steps": "1) POST /api/orders/{id}/payment を instruction=approve で要求 2) 決済サービス（模擬）が受け取った要求内容と応答時間を確認",
+      "expected_result": "要求には注文番号・決済金額（注文の合計金額と同額）・通貨 JPY・模擬決済指示が渡り、氏名・住所・電話番号・メールアドレスを含まない。外部ネットワークへ接続しない。応答は1秒以内。注文は支払済になり、決済記録の取引参照番号が MOCK- に続く半角英数字16文字である。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::IF-01-DAT-01::payment-request::content"
+      ],
+      "notes": "automation: tests/integration/test_payment_if01.py::test_itc_pay_001_request_content_and_reference"
+    },
+    {
+      "case_id": "ITC-PAY-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "否認では注文受付のまま否認の決済記録が残る",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "precondition": "注文受付の注文1件。購入者ログイン済み。",
+      "input": "模擬決済指示=否認",
+      "steps": "1) POST /api/orders/{id}/payment を instruction=decline で要求 2) 注文・決済記録・在庫・注文状態履歴を確認",
+      "expected_result": "HTTP 409・PAYMENT_DECLINED。注文は注文受付のまま支払日時なし。否認の決済記録が1件登録され、在庫数量と注文状態履歴は変化しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::IF-01-EXC-01::payment-declined::order-unchanged"
+      ],
+      "notes": "automation: tests/integration/test_payment_if01.py::test_itc_pay_002_declined"
+    },
+    {
+      "case_id": "ITC-PAY-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "応答が10秒を超える場合は外部連携エラーとして扱う",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "precondition": "注文受付の注文1件。決済サービス（模擬）の応答を10秒超に遅延させる。",
+      "input": "模擬決済指示=承認",
+      "steps": "1) 応答が10秒を超える状態で POST /api/orders/{id}/payment 2) 注文・決済記録・在庫を確認",
+      "expected_result": "HTTP 502・PAYMENT_SERVICE_ERROR。注文は注文受付のまま、在庫・注文状態履歴は変化せず、連携エラーの決済記録が1件登録される。応答待ちを10秒で打ち切る。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::IF-01-EXC-02::payment-timeout::interface-error"
+      ],
+      "notes": "automation: tests/integration/test_payment_if01.py::test_itc_pay_003_timeout"
+    },
+    {
+      "case_id": "ITC-PAY-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "応答不正は外部連携エラーとして扱う",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "precondition": "注文受付の注文2件。決済サービス（模擬）が不正な応答を返す。",
+      "input": "結果が承認・否認以外／取引参照番号の書式不正",
+      "steps": "1) 結果が承認でも否認でもない応答で支払を要求 2) 承認かつ取引参照番号の書式が不正な応答で支払を要求",
+      "expected_result": "いずれも HTTP 502・PAYMENT_SERVICE_ERROR。注文は注文受付のまま、連携エラーの決済記録が各1件登録され、取引参照番号は保存されない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::IF-01-EXC-04::payment-malformed::interface-error"
+      ],
+      "notes": "automation: tests/integration/test_payment_if01.py::test_itc_pay_004_malformed_response"
+    },
+    {
+      "case_id": "ITC-PAY-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "自動再送を行わず、再実行は新たな支払として扱う",
+      "requirement_id": "FR-031, NFR-US-10",
+      "related_adr": null,
+      "test_category": "業務ルール",
+      "criterion": "error-handling",
+      "precondition": "注文受付の注文1件。",
+      "input": "否認→連携エラー→承認の順で支払を要求",
+      "steps": "1) 否認で支払を要求し決済要求の送信回数を数える 2) 連携エラーで支払を要求し送信回数を数える 3) 承認で支払を要求",
+      "expected_result": "1回の支払操作につき決済要求は1回だけ送信され、自動再送は行われない。3回目の承認で注文が支払済になり、決済記録は否認・連携エラー・承認の3件が時系列で残る。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::IF-01-CON-01::no-auto-retry::single-request"
+      ],
+      "notes": "automation: tests/integration/test_payment_if01.py::test_itc_pay_005_no_auto_retry"
+    },
+    {
+      "case_id": "ITC-PAY-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "IF-01 を起動しない条件（未ログイン・管理者・他人の注文・状態不正・入力不正）",
+      "requirement_id": "FR-031, CMN-14",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "precondition": "購入者Aの注文（注文受付・支払済）、購入者Bの注文。管理者1名。",
+      "input": "各条件の要求",
+      "steps": "1) 未ログイン 2) 管理者 3) 他の購入者の注文 4) 支払済の注文 5) 模擬決済指示が approve/decline 以外 の各条件で支払を要求",
+      "expected_result": "それぞれ HTTP 401・403・404・409（状態不正）・400（入力エラー）となり、いずれの場合も決済要求は1回も送信されない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::IF-01-TRG-01::payment-not-started::guard"
+      ],
+      "notes": "automation: tests/integration/test_payment_if01.py::test_itc_pay_006_payment_guards"
+    },
+    {
+      "case_id": "ITC-ERR-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面でのエラー通知先（権限・対象なしはエラー画面、業務エラーは操作画面）",
+      "requirement_id": "ERR-02, ERR-03, ERR-06, MSG-03, CMN-17",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "precondition": "購入者・管理者が画面でログイン済み。他の購入者の注文1件。",
+      "input": "存在しない注文ID、数量上限を超える入力",
+      "steps": "1) 購入者で GET /orders/{他人の注文ID} 2) 購入者で GET /manage/orders 3) 数量上限を超える値で POST /cart/items 4) 不備のある配送先で POST /checkout",
+      "expected_result": "対象なしは HTTP 404 のエラー画面、権限なしは HTTP 403 のエラー画面。業務エラーは操作した画面にメッセージとして表示される。入力エラーは項目ごとの理由とともに入力値を保持して再表示される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::MSG-03::screen-error-propagation::display"
+      ],
+      "notes": "automation: tests/integration/test_error_handling.py::test_itc_err_001_screen_error_propagation"
+    },
+    {
+      "case_id": "ITC-ERR-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面のシステムエラーは内部情報を出さずエラーログに記録される",
+      "requirement_id": "ERR-08, NFR-SC-10, NFR-OM-18",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "precondition": "画面が使用する Service で例外を発生させる（障害注入）。",
+      "input": "商品一覧画面の要求",
+      "steps": "1) 業務処理が RuntimeError を送出する状態で GET / を要求 2) 応答本文とログを確認",
+      "expected_result": "HTTP 500 で、応答本文にスタックトレース・例外メッセージ・SQL・内部識別情報を含まない。エラーログ（LOG-02）に例外の種類と発生箇所、要求の識別子が記録される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::ERR-08::screen-system-error::no-internal-detail"
+      ],
+      "notes": "automation: tests/integration/test_error_handling.py::test_itc_err_002_screen_system_error"
+    },
+    {
+      "case_id": "ITC-ERR-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "判定順序（認証→権限→入力→存在→状態→業務ルール）が層をまたいでも守られる",
+      "requirement_id": "CMN-14, CMN-13",
+      "related_adr": null,
+      "test_category": "判定順序",
+      "criterion": "error-handling",
+      "precondition": "購入者Aの支払済の注文、購入者Bの注文、管理者。",
+      "input": "複数の誤りを同時に含む要求",
+      "steps": "1) 未ログイン＋不正な入力＋存在しない注文 2) 管理者＋不正な入力 3) 不正な入力＋他人の注文 4) 支払済の注文＋状態不正＋在庫条件",
+      "expected_result": "1 は認証エラー、2 は権限エラー、3 は入力エラー、4 は状態不正となり、先に該当したエラーだけが通知される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::CMN-14::judgement-order::cross-layer"
+      ],
+      "notes": "automation: tests/integration/test_error_handling.py::test_itc_err_003_judgement_order"
+    },
+    {
+      "case_id": "ITC-STATE-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文状態の正常遷移と操作可否の変化",
+      "requirement_id": "FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "state-transition",
+      "precondition": "注文受付の注文1件。購入者・管理者ログイン済み。",
+      "input": "各遷移の要求",
+      "steps": "1) 支払（承認） 2) 出荷登録 3) 配達完了登録 4) 各段階で注文詳細の操作可否を確認",
+      "expected_result": "created→paid→shipped→delivered と遷移し、各状態が永続化される。can_pay/can_cancel は注文受付で真、支払済では can_pay が偽・can_cancel が真、出荷済以降は双方偽。can_ship は支払済のみ真、can_deliver は出荷済のみ真。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::ST-PO-01::valid-chain::created-to-delivered"
+      ],
+      "notes": "automation: tests/integration/test_state_transitions.py::test_itc_state_001_valid_chain"
+    },
+    {
+      "case_id": "ITC-STATE-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文受付以外への支払は状態不正となる",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "state-transition",
+      "precondition": "支払済・出荷済・配達完了・キャンセル済の注文を各1件。",
+      "input": "注文ID",
+      "steps": "1) 各状態の注文へ POST /api/orders/{id}/payment",
+      "expected_result": "いずれも HTTP 409・ORDER_STATE_INVALID で context.order_status に現在の状態が含まれる。注文状態・在庫・決済記録・注文状態履歴は変化しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::FR-031::invalid-payment::state-guard"
+      ],
+      "notes": "automation: tests/integration/test_state_transitions.py::test_itc_state_002_invalid_payment"
+    },
+    {
+      "case_id": "ITC-STATE-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "出荷登録・配達完了登録の状態条件",
+      "requirement_id": "FR-043, FR-044",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "state-transition",
+      "precondition": "注文受付・支払済・出荷済・配達完了・キャンセル済の注文。管理者ログイン済み。",
+      "input": "注文ID・配送伝票番号",
+      "steps": "1) 支払済以外の注文へ出荷登録 2) 出荷済以外の注文へ配達完了登録",
+      "expected_result": "いずれも HTTP 409・ORDER_STATE_INVALID。注文状態・配送伝票番号・注文状態履歴は変化しない。支払済への出荷登録と出荷済への配達完了登録だけが成功する。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::FR-043::invalid-shipment-delivery::state-guard"
+      ],
+      "notes": "automation: tests/integration/test_state_transitions.py::test_itc_state_003_invalid_shipment_delivery"
+    },
+    {
+      "case_id": "ITC-STATE-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "キャンセル可能な状態と不可能な状態（在庫戻しは1回だけ）",
+      "requirement_id": "FR-034, FR-045",
+      "related_adr": null,
+      "test_category": "業務ルール",
+      "criterion": "state-transition",
+      "precondition": "注文受付・支払済・出荷済・配達完了・キャンセル済の注文。",
+      "input": "注文ID",
+      "steps": "1) 注文受付の注文をキャンセル 2) 支払済の注文をキャンセル 3) 出荷済・配達完了・キャンセル済の注文をキャンセル 4) キャンセル済の注文を再度キャンセル",
+      "expected_result": "注文受付・支払済はキャンセルでき在庫が戻る。出荷済・配達完了・キャンセル済は HTTP 409・ORDER_STATE_INVALID で在庫も変化しない。再キャンセルで在庫が2回戻ることはない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::FR-034::cancel-guard::allowed-and-rejected"
+      ],
+      "notes": "automation: tests/integration/test_state_transitions.py::test_itc_state_004_cancel_guard"
+    },
+    {
+      "case_id": "ITC-STATE-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "キャンセル確定後の支払は状態不正、支払確定後のキャンセルは成功する",
+      "requirement_id": "FR-031, FR-034",
+      "related_adr": null,
+      "test_category": "業務ルール",
+      "criterion": "state-transition",
+      "precondition": "注文受付の注文2件。",
+      "input": "注文ID",
+      "steps": "1) 注文1をキャンセルしてから支払を要求 2) 注文2を支払ってからキャンセルを要求",
+      "expected_result": "1 は HTTP 409・ORDER_STATE_INVALID で決済要求を起動せず決済記録も増えない。2 はキャンセルが成功し、決済記録は承認1件のまま変化しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::AC-UC-007-018::cancel-then-pay::order-of-operations"
+      ],
+      "notes": "automation: tests/integration/test_state_transitions.py::test_itc_state_005_cancel_then_pay"
+    },
+    {
+      "case_id": "ITC-STATE-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文状態に応じて画面に表示される操作が一致する",
+      "requirement_id": "FR-033, AC-UC-008-008",
+      "related_adr": null,
+      "test_category": "表示制御",
+      "criterion": "state-transition",
+      "precondition": "注文受付・支払済・出荷済の注文。購入者が画面でログイン済み。",
+      "input": "注文ID",
+      "steps": "1) 各状態で GET /orders/{id} を表示 2) 表示されない操作（出荷済のキャンセル）を直接要求",
+      "expected_result": "注文受付では支払とキャンセルの操作が表示され、支払済ではキャンセルのみ、出荷済ではいずれも表示されない。表示されない操作を直接要求しても状態不正として拒否され、注文は変化しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::AC-UC-008-008::screen-operations::state-dependent"
+      ],
+      "notes": "automation: tests/integration/test_state_transitions.py::test_itc_state_006_screen_operations"
+    },
+    {
+      "case_id": "ITC-LOG-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "1件の支払要求を要求の識別子で LOG-01/02/03/06 から追跡できる",
+      "requirement_id": "NFR-OM-18, NFR-OM-01",
+      "related_adr": null,
+      "test_category": "横断",
+      "criterion": "end-to-end-flow",
+      "precondition": "注文受付の注文1件。決済サービス（模擬）が不正応答を返す状態。",
+      "input": "X-Request-ID を指定した支払要求",
+      "steps": "1) X-Request-ID を指定して支払を要求（連携エラーになる条件） 2) 出力された全ログを当該識別子で抽出",
+      "expected_result": "LOG-01（処理の開始・終了）、LOG-02（外部連携エラー）、LOG-03（アクセス）、LOG-06（決済要求の送信・応答受信）がすべて同じ要求の識別子を持ち、漏れなく抽出できる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::NFR-OM-18::log-correlation::request-identifier"
+      ],
+      "notes": "automation: tests/integration/test_logging_privacy.py::test_itc_log_001_request_correlation"
+    },
+    {
+      "case_id": "ITC-LOG-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "全ログに禁止項目（パスワード・ログイン状態・メールアドレス・氏名・住所・電話番号）が出力されない",
+      "requirement_id": "NFR-SC-06",
+      "related_adr": null,
+      "test_category": "セキュリティ",
+      "criterion": "error-handling",
+      "precondition": "架空の購入者情報・配送先・初期データ定義ファイルを用意する。",
+      "input": "試験で使う禁止項目の値一式",
+      "steps": "1) 会員登録・ログイン・カート操作・注文確定・支払・管理者の注文検索（メールアドレス条件）・初期データ一括投入を実行 2) 出力された全ログ行を禁止項目の値で検索",
+      "expected_result": "パスワード・ログイン状態を示す情報（トークン・セッション識別子）・メールアドレス・氏名・住所・電話番号の出現件数が0件。アクセスログの要求先に検索条件（クエリ文字列）を含まない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "error-handling::NFR-SC-06::log-privacy::forbidden-values"
+      ],
+      "notes": "automation: tests/integration/test_logging_privacy.py::test_itc_log_002_forbidden_values"
+    },
+    {
+      "case_id": "ITC-LOG-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "監査ログにログイン成功・失敗・ログアウト・初期データ一括投入が記録される",
+      "requirement_id": "CMN-24, CMN-25, NFR-SC-22",
+      "related_adr": null,
+      "test_category": "横断",
+      "criterion": "authentication",
+      "precondition": "購入者1名が登録済み。初期データ定義ファイルを用意する。",
+      "input": "各操作",
+      "steps": "1) ログイン成功 2) ログイン失敗（登録済み／未登録の双方） 3) ログアウト 4) 初期データ一括投入 5) 監査ログを確認",
+      "expected_result": "操作1回につき監査ログ1件が記録され、イベント種別・発生日時・対象の利用者（未特定は値なし）・結果が保存される。メールアドレス・パスワード・ログイン状態を示す情報・氏名は記録されない。照会・カート操作・注文操作は記録されない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "authentication::NFR-SC-22::audit-log::login-events"
+      ],
+      "notes": "automation: tests/integration/test_logging_privacy.py::test_itc_log_003_audit_log"
+    },
+    {
+      "case_id": "ITC-LOG-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "アクセスログに必須項目が含まれ要求先に検索条件を含まない",
+      "requirement_id": "NFR-OM-01, NFR-SC-06",
+      "related_adr": null,
+      "test_category": "セキュリティ",
+      "criterion": "api",
+      "precondition": "管理者ログイン済み。注文が1件以上。",
+      "input": "buyer_email を含む検索要求",
+      "steps": "1) 管理者で購入者メールアドレスを条件に GET /api/admin/orders 2) アクセスログを確認",
+      "expected_result": "アクセスログに日時・重要度・要求の識別子・要求の種類・要求先・応答結果・利用者・処理時間が含まれ、要求先にクエリ文字列（メールアドレス）を含まない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::NFR-SC-06::access-log::no-query-string"
+      ],
+      "notes": "automation: tests/integration/test_logging_privacy.py::test_itc_log_004_access_log"
+    },
+    {
+      "case_id": "ITC-LOG-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "初期データ一括投入のジョブ実行ログに件数と違反内容が記録される",
+      "requirement_id": "FR-060, NFR-OM-11, NFR-SC-06",
+      "related_adr": null,
+      "test_category": "横断",
+      "criterion": "database",
+      "precondition": "正常な定義ファイルと違反を含む定義ファイルを用意する。",
+      "input": "定義ファイル2種",
+      "steps": "1) 正常な定義ファイルで投入 2) 違反を含む定義ファイルで投入 3) ジョブ実行ログを確認",
+      "expected_result": "成功時はデータ別の投入件数が記録される。違反時はデータ名・行番号・項目・理由が記録され、違反した項目の値そのものは出力されない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::NFR-OM-11::job-log::initial-data-load"
+      ],
+      "notes": "automation: tests/integration/test_logging_privacy.py::test_itc_log_005_job_log"
+    },
+    {
+      "case_id": "ITC-DB-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文確定で作成したデータが再取得しても一致する",
+      "requirement_id": "FR-030, FR-033",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "database",
+      "precondition": "明細2件（カートへ追加した順）とクーポン適用中のカート。",
+      "input": "配送先6項目",
+      "steps": "1) 注文確定 2) 別の要求で GET /api/orders/{id} 3) 管理者で GET /api/admin/orders/{id}",
+      "expected_result": "注文・注文明細（カートへ追加した順、確定時の単価）・配送先（ハイフン・前後空白を除いた値）・注文状態履歴が保存され、再取得した内容が確定時の応答と一致する。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::FR-030::order-persistence::aggregate"
+      ],
+      "notes": "automation: tests/integration/test_persistence_env.py::test_itc_db_001_order_persistence"
+    },
+    {
+      "case_id": "ITC-DB-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "在庫の引当・戻しが在庫単位一覧へ反映される",
+      "requirement_id": "FR-030, FR-034, FR-040",
+      "related_adr": null,
+      "test_category": "正常系",
+      "criterion": "database",
+      "precondition": "在庫数量10の在庫単位。購入者・管理者ログイン済み。",
+      "input": "数量3の注文",
+      "steps": "1) 管理者で在庫数量を確認 2) 数量3で注文確定 3) 在庫単位一覧を確認 4) 注文をキャンセル 5) 在庫単位一覧を確認",
+      "expected_result": "注文確定後は在庫数量7、キャンセル後は10に戻り、いずれも在庫単位一覧の値に反映される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::FR-040::stock-reflection::allocate-restore"
+      ],
+      "notes": "automation: tests/integration/test_persistence_env.py::test_itc_db_002_stock_reflection"
+    },
+    {
+      "case_id": "ITC-DB-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "1明細の在庫不足で注文全体が成立せず何も変更されない",
+      "requirement_id": "FR-030, CMN-21",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "database",
+      "precondition": "在庫十分な在庫単位と在庫不足の在庫単位を含むカート（明細3件）。",
+      "input": "注文確定の要求",
+      "steps": "1) 在庫・カート状態を記録 2) POST /api/orders 3) 在庫・注文・カートを再確認",
+      "expected_result": "HTTP 409・OUT_OF_STOCK で不足する全在庫単位が通知される。注文は作成されず、どの明細の在庫数量も減らず、カートは利用中のまま。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::CMN-21::transaction-rollback::partial-shortage"
+      ],
+      "notes": "automation: tests/integration/test_persistence_env.py::test_itc_db_003_partial_shortage_rollback"
+    },
+    {
+      "case_id": "ITC-DB-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文確定の途中でシステムエラーが発生しても何も変更されない",
+      "requirement_id": "FR-030, CMN-21, ERR-08",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "database",
+      "precondition": "確定可能なカート。注文状態履歴の記録で例外を発生させる（障害注入）。",
+      "input": "注文確定の要求",
+      "steps": "1) 在庫・カート・注文件数を記録 2) 障害注入状態で POST /api/orders 3) 再確認",
+      "expected_result": "HTTP 500・INTERNAL_SERVER_ERROR。注文・注文明細・配送先・注文状態履歴は作成されず、在庫数量とカート状態は処理前のまま。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::CMN-21::transaction-rollback::system-error"
+      ],
+      "notes": "automation: tests/integration/test_persistence_env.py::test_itc_db_004_system_error_rollback"
+    },
+    {
+      "case_id": "ITC-DB-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "正規化後に同一となるメールアドレスは1件しか登録できない",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "database",
+      "precondition": "利用者未登録。",
+      "input": "同じメールアドレスの大文字・前後空白違い",
+      "steps": "1) POST /api/members で登録 2) 大文字・前後空白を含む同一アドレスで再登録",
+      "expected_result": "2件目は HTTP 409・EMAIL_ALREADY_REGISTERED。利用者は1件だけ登録され、保存されたメールアドレスは英小文字・前後空白なしに正規化されている。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::FR-001::unique-constraint::email"
+      ],
+      "notes": "automation: tests/integration/test_persistence_env.py::test_itc_db_005_email_unique"
+    },
+    {
+      "case_id": "ITC-DB-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "初期データ一括投入は違反があれば全件投入せず既存データも削除しない",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "test_category": "異常系",
+      "criterion": "database",
+      "precondition": "既存データ（利用者・商品・在庫単位・注文）が存在する。",
+      "input": "違反1件を含む定義ファイル、既存削除の指定あり／なし",
+      "steps": "1) 既存データを作成 2) 違反を含む定義ファイルを削除指定なしで投入 3) 同じ定義ファイルを削除指定ありで投入 4) 正常な定義ファイルを削除指定ありで投入",
+      "expected_result": "違反時は終了コードが0以外で違反が全件示され、何も投入されない。削除指定ありでも違反時は既存データが削除されない。正常時のみ既存データ（監査ログを除く）が削除されてから投入される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::FR-060::all-or-nothing::reset-and-violation"
+      ],
+      "notes": "automation: tests/integration/test_persistence_env.py::test_itc_db_006_seed_all_or_nothing"
+    },
+    {
+      "case_id": "ITC-DB-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "結合試験環境が使い捨ての PostgreSQL 16・日本時間・UTF-8 である",
+      "requirement_id": "NFR-EN-02, NFR-EN-04, NFR-SC-25",
+      "related_adr": null,
+      "test_category": "環境",
+      "criterion": "database",
+      "precondition": "結合試験用の使い捨てデータベースへ接続している。",
+      "input": "接続情報",
+      "steps": "1) データベースの種類・バージョン・接続先データベース名を確認 2) タイムゾーンと文字コードを確認 3) 保存した日時の扱いを確認",
+      "expected_result": "PostgreSQL 16 系に接続し、データベース名は test_ で始まる使い捨てデータベースである。タイムゾーンは Asia/Tokyo、文字コードは UTF-8 で、保存・取得した日時が日本時間で扱われる。本番データベース・本番データ・本番の認証情報は使用していない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::NFR-EN-02::test-environment::postgresql-jst-utf8"
+      ],
+      "notes": "automation: tests/integration/test_persistence_env.py::test_itc_db_007_environment"
+    },
+    {
+      "case_id": "ITC-DB-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "注文状態の全遷移で注文状態履歴が1件ずつ記録される",
+      "requirement_id": "CMN-26, FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "test_category": "横断",
+      "criterion": "database",
+      "precondition": "注文受付の注文1件。",
+      "input": "各遷移の要求",
+      "steps": "1) 注文確定 2) 支払 3) 出荷登録 4) 配達完了登録 5) 注文状態履歴を確認",
+      "expected_result": "履歴は4件で、順に （なし）→注文受付、注文受付→支払済、支払済→出荷済、出荷済→配達完了。各件に変更日時・実行者の利用者ID・実行者の利用者区分（購入者/管理者）が記録される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::CMN-26::status-history::every-transition"
+      ],
+      "notes": "automation: tests/integration/test_persistence_env.py::test_itc_db_008_status_history"
+    },
+    {
+      "case_id": "ITC-CONC-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "在庫数量1の在庫単位への2件同時の注文確定は1件だけ成功する",
+      "requirement_id": "FR-030, CMN-19, CMN-20",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "database",
+      "precondition": "在庫数量1の在庫単位を1個ずつカートに入れた購入者2名。",
+      "input": "同時送信の注文確定2件",
+      "steps": "1) 2名の注文確定を同時に送信 2) 結果・在庫数量・注文件数を確認",
+      "expected_result": "成功1件・在庫不足の業務エラー1件。在庫数量は0、注文は1件、注文明細の数量合計は1。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::AC-UC-006-019::concurrent-order::stock-one"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_001_stock_one_two_orders"
+    },
+    {
+      "case_id": "ITC-CONC-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "在庫数量5の在庫単位への10並列の注文確定で引当合計が在庫を超えない",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "database",
+      "precondition": "在庫数量5の在庫単位を1個ずつカートに入れた購入者10名。",
+      "input": "同時送信の注文確定10件",
+      "steps": "1) 10名の注文確定を同時に送信 2) 成功・在庫不足の件数、在庫数量、注文明細の数量合計を確認",
+      "expected_result": "成功5件・在庫不足5件。在庫数量は0以上（0）で、引当合計は初期の在庫数量5を超えない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::NFR-PF-07::concurrent-order::ten-parallel"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_002_ten_parallel_orders"
+    },
+    {
+      "case_id": "ITC-CONC-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同一カートの注文確定を同時に2回要求しても注文は1件だけ",
+      "requirement_id": "FR-030, CMN-23, NFR-US-10",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "precondition": "明細のある利用中カート1件。",
+      "input": "同時送信の注文確定2件",
+      "steps": "1) 同一購入者・同一カートで注文確定を同時に2回送信 2) 注文件数・在庫・カート状態を確認",
+      "expected_result": "注文は1件だけ作成され、2件目はカートが空である旨の業務エラー。在庫の減算も1回分だけ、カートは注文済1件。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::AC-UC-006-021::double-submit::same-cart"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_003_api_double_submit_order"
+    },
+    {
+      "case_id": "ITC-CONC-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面の注文確定を処理完了前に繰り返し操作しても二重に確定しない",
+      "requirement_id": "FR-030, CMN-22, NFR-US-10",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "end-to-end-flow",
+      "precondition": "画面でログイン済みの購入者と明細のあるカート。",
+      "input": "同一セッションからの同時 POST /checkout 2件",
+      "steps": "1) 同じセッションで POST /checkout を同時に2回送信 2) 注文件数・在庫を確認",
+      "expected_result": "注文は1件だけ作成され、在庫の減算も1回分だけ。2件目はカートが空である旨のメッセージとなり、二重の登録・更新は0件。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::NFR-US-10::double-submit::checkout-screen"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_004_screen_double_submit_checkout"
+    },
+    {
+      "case_id": "ITC-CONC-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同一注文への同時支払で承認の決済記録は1件だけ",
+      "requirement_id": "FR-031, CMN-23",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "precondition": "注文受付の注文1件。",
+      "input": "同時送信の支払2件（いずれも承認）",
+      "steps": "1) 同一注文への支払を同時に2回送信 2) 注文状態・決済記録を確認",
+      "expected_result": "注文は支払済となり、承認の決済記録は1件だけ。後着は状態不正の業務エラーとなり、注文状態履歴の支払の記録も1件だけ。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::AC-UC-007-013::concurrent-payment::same-order"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_005_concurrent_payment"
+    },
+    {
+      "case_id": "ITC-CONC-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "画面の支払を繰り返し操作しても決済要求は1回分だけ",
+      "requirement_id": "FR-031, CMN-22, NFR-US-10",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "end-to-end-flow",
+      "precondition": "画面でログイン済みの購入者と注文受付の注文1件。",
+      "input": "同一セッションからの同時 POST /orders/{id}/payment 2件",
+      "steps": "1) 同じセッションで支払を同時に2回送信 2) 決済要求の送信回数・決済記録・注文状態を確認",
+      "expected_result": "承認の決済記録は1件だけで、注文は支払済。処理完了前の繰り返し操作による二重の決済記録は0件。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "end-to-end-flow::NFR-US-10::double-submit::payment-screen"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_006_screen_double_submit_payment"
+    },
+    {
+      "case_id": "ITC-CONC-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同一注文への支払とキャンセルの同時実行は逐次実行と同じ結果になる",
+      "requirement_id": "FR-031, FR-034, CMN-19",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "precondition": "注文受付の注文1件（在庫引当済み）。",
+      "input": "同時送信の支払1件・キャンセル1件",
+      "steps": "1) 支払とキャンセルを同時に送信 2) 注文状態・決済記録・在庫・注文状態履歴を確認",
+      "expected_result": "結果は「支払→キャンセル」または「キャンセル→支払拒否」のいずれかの逐次実行と一致する。注文が支払済で終わる場合は在庫は戻らず承認の決済記録1件、キャンセル済で終わる場合は在庫が1回だけ戻る。中間状態は残らない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::AC-UC-007-019::payment-vs-cancel::serializable"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_007_payment_vs_cancel"
+    },
+    {
+      "case_id": "ITC-CONC-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同一注文への同時キャンセルで在庫は1回だけ戻る",
+      "requirement_id": "FR-034, CMN-19",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "database",
+      "precondition": "注文受付の注文1件（明細の数量2）。",
+      "input": "同時送信のキャンセル2件",
+      "steps": "1) 同一注文のキャンセルを同時に2回送信 2) 在庫数量・注文状態・履歴を確認",
+      "expected_result": "1件だけ成功しもう1件は状態不正の業務エラー。在庫は1回だけ戻り、注文状態履歴のキャンセルの記録は1件。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::AC-UC-009-007::concurrent-cancel::stock-once"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_008_concurrent_cancel"
+    },
+    {
+      "case_id": "ITC-CONC-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同一注文への同時の出荷登録は1件だけ成功する",
+      "requirement_id": "FR-043, CMN-19",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "precondition": "支払済の注文1件。管理者2名。",
+      "input": "同時送信の出荷登録2件",
+      "steps": "1) 同一注文への出荷登録を同時に2回送信 2) 注文状態・配送伝票番号・履歴を確認",
+      "expected_result": "1件だけ成功して出荷済になり、もう1件は状態不正の業務エラー。注文状態履歴の出荷の記録は1件。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::AC-UC-011-020::concurrent-shipment::one-success"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_009_concurrent_shipment"
+    },
+    {
+      "case_id": "ITC-CONC-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "管理者キャンセルと出荷登録／購入者キャンセルの同時実行は一方だけ成功する",
+      "requirement_id": "FR-043, FR-045, FR-034, CMN-19",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "precondition": "支払済の注文1件と注文受付の注文1件。管理者・購入者ログイン済み。",
+      "input": "同時送信の2操作",
+      "steps": "1) 支払済の注文へ管理者キャンセルと出荷登録を同時送信 2) 注文受付の注文へ管理者キャンセルと購入者キャンセルを同時送信",
+      "expected_result": "いずれもどちらか一方だけが成功し、他方は状態不正の業務エラー。キャンセルが成立した場合の在庫戻しは1回だけ。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "state-transition::AC-UC-012-010::admin-cancel-vs-shipment::exclusive"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_010_admin_cancel_vs_others"
+    },
+    {
+      "case_id": "ITC-CONC-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同一在庫単位の同時追加でも合算数量は10個を超えない",
+      "requirement_id": "FR-021, CMN-19",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "database",
+      "precondition": "在庫数量20の在庫単位。購入者のカートに当該在庫単位の明細（数量8）。",
+      "input": "同時送信の数量2の追加3件",
+      "steps": "1) 数量2の追加を同時に3回送信 2) カート明細の数量を確認",
+      "expected_result": "合算数量は10個を超えず（10個）、超過する要求は数量上限超過の業務エラーとなる。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::AC-UC-004-025::concurrent-cart-add::quantity-limit"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_011_concurrent_cart_add"
+    },
+    {
+      "case_id": "ITC-CONC-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "同一メールアドレスの同時会員登録は1件だけ成功する",
+      "requirement_id": "FR-001, CMN-19",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "database",
+      "precondition": "利用者未登録。",
+      "input": "同じメールアドレスの登録要求3件",
+      "steps": "1) 同一メールアドレスの会員登録を同時に3回送信 2) 利用者件数を確認",
+      "expected_result": "1件だけ成功し、残りはメールアドレス登録済みの業務エラー。利用者は1件だけ登録される。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::AC-UC-001-017::concurrent-registration::same-email"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_012_concurrent_registration"
+    },
+    {
+      "case_id": "ITC-CONC-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "title": "価格変更と注文確定の競合でも逐次実行と同じ単価で確定する",
+      "requirement_id": "FR-030, BR-19, CMN-19, CMN-20",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "database",
+      "precondition": "在庫数量10・税抜1,000円の在庫単位を数量2でカートに入れた購入者。",
+      "input": "価格を2,000円へ変更するトランザクションと注文確定",
+      "steps": "1) 別トランザクションで当該在庫単位の行をロックしたまま価格を2,000円へ変更 2) ロック中に注文確定を開始し待たせる 3) 価格変更を確定しロックを解放 4) 注文確定の結果を確認",
+      "expected_result": "注文確定は価格変更の確定後に処理され、注文明細の単価は2,000円、小計は4,000円となる（逐次実行と同じ結果）。ロック取得前に読み取った古い価格（1,000円）で確定しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::BR-19::price-change-vs-order::locked-row-price"
+      ],
+      "notes": "automation: tests/integration/test_concurrency.py::test_itc_conc_013_price_change_vs_order"
+    },
+    {
+      "case_id": "ITC-GAP-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "title": "10並列の注文確定を10回繰り返しても引当合計が在庫数量を超えない",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "test_category": "同時実行",
+      "criterion": "database",
+      "precondition": "在庫数量5の在庫単位と購入者10名。各試行の前に在庫数量を5へ戻し、各購入者の利用中カートに当該在庫単位を1個入れる。",
+      "input": "10並列の注文確定を10回",
+      "steps": "1) 在庫数量を5に初期化し10名のカートを作成 2) 10件の注文確定を同時に送信 3) 成功件数・在庫不足件数・在庫数量・引当合計を確認 4) 1〜3を10回繰り返す",
+      "expected_result": "10回の試行のすべてで成功5件・在庫不足5件となり、在庫数量は0（0未満にならない）、引当合計は初期の在庫数量5を超えない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "database::NFR-PF-07::concurrent-order::ten-trials"
+      ],
+      "notes": "automation: tests/integration/test_gap_fill.py::test_itc_gap_001_ten_parallel_repeated"
+    },
+    {
+      "case_id": "ITC-GAP-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "title": "数量変更・明細削除で金額を再計算し、全明細削除でもクーポンは維持される",
+      "requirement_id": "FR-022, FR-023, FR-026",
+      "related_adr": null,
+      "test_category": "金額計算",
+      "criterion": "api",
+      "precondition": "税抜2,500円・在庫数量10の在庫単位と定率10%クーポン。購入者はログイン済み。",
+      "input": "数量2→1、明細削除、クーポン適用",
+      "steps": "1) 数量2で追加し金額内訳を確認 2) 数量1へ変更し金額内訳を確認 3) クーポンを適用して明細を削除 4) カートと在庫数量を確認",
+      "expected_result": "数量2は小計5,000円・送料0円・消費税額500円・合計5,500円、数量1は小計2,500円・送料500円・消費税額300円・合計3,300円。全明細削除後はクーポンが適用中のまま金額はすべて0円で適用不可理由はカートが空。在庫数量は10のまま変化しない。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::FR-022::cart-recalculation::quantity-and-delete"
+      ],
+      "notes": "automation: tests/integration/test_gap_fill.py::test_itc_gap_002_cart_recalculation"
+    },
+    {
+      "case_id": "ITC-GAP-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "title": "クーポンの適用可否の再判定と解除",
+      "requirement_id": "FR-024, FR-025, FR-026",
+      "related_adr": null,
+      "test_category": "業務ルール",
+      "criterion": "api",
+      "precondition": "税抜1,500円の在庫単位と定額1,000円・最低購入金額3,000円のクーポン。購入者はログイン済み。",
+      "input": "数量2→1→2、クーポン解除、未適用時の解除",
+      "steps": "1) 数量2でクーポンを適用 2) 数量1へ変更 3) 数量2へ戻す 4) クーポンを解除 5) 未適用の状態で再度解除",
+      "expected_result": "数量2では割引額1,000円・合計2,750円。数量1ではクーポンは残ったまま割引額0円・適用不可理由は最低購入金額未満・合計2,200円。数量2へ戻すと再適用せずに割引額1,000円。解除すると割引額0円・合計3,850円。未適用の解除はエラーとせず変化なし。",
+      "execution_type": "AUTOMATABLE",
+      "coverage_keys": [
+        "api::FR-025::coupon-applicability::recalculated"
+      ],
+      "notes": "automation: tests/integration/test_gap_fill.py::test_itc_gap_003_coupon_applicability_and_clear"
+    }
+  ]
+}

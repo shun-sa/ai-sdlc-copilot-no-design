@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "check_id": "producer",
+  "audit_scope": "UNIT_TEST",
+  "phase": "UNIT_TEST",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "run_id": "RUN-C0-20261113-01",
+  "producer_agent": "UnitTest",
+  "errors": [],
+  "artifacts": [
+    "app/tests/unit/",
+    "reports/unit-test/junit.xml",
+    "reports/unit-test/coverage.json",
+    "reports/unit-test/coverage-summary.json",
+    "reports/unit-test/unit-test-evidence.json",
+    "reports/unit-test/validation-result.json",
+    "reports/unit-test/trace-execution.json"
+  ],
+  "tests_total": 783,
+  "tests_passed": 783,
+  "tests_failed": 0,
+  "tests_skipped": 0,
+  "branch_coverage_percent": 97.23,
+  "branch_coverage_threshold": 80,
+  "recorder_event": "unit-exec-11",
+  "notes": "Expected results derived from requirements and UC acceptance criteria. Execution recorded through the experiment recorder with branch coverage, executed version recorded immediately after the real JUnit run. All assurance findings this phase were test defects; zero production-code defects were found by the unit test phase beyond UT-IMPL-001, which Implementation resolved by removing dead code."
+}

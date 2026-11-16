@@ -1,0 +1,63 @@
+{# trace: FR-012, FR-021 #}
+{% extends "web/base.html" %}
+{% load format_ja %}
+{% block title %}商品詳細｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>{{ detail.product.product_name }}</h1>
+<p>商品コード: {{ detail.product.product_code }}</p>
+<p>商品分類:
+  {% for category in detail.categories %}<a href="/?category_id={{ category.id }}">{{ category.category_name }}</a>{% if not forloop.last %}、{% endif %}{% empty %}－{% endfor %}
+</p>
+<p class="description">{% if detail.product.description %}{{ detail.product.description|linebreaksbr }}{% else %}－{% endif %}</p>
+
+<h2>規格（在庫単位）</h2>
+<table>
+  <thead>
+    <tr><th>SKU</th><th>規格名</th><th>価格</th><th>在庫数量</th><th>在庫状況</th></tr>
+  </thead>
+  <tbody>
+    {% for view in detail.skus %}
+      <tr>
+        <td>{{ view.sku.sku }}</td>
+        <td>{{ view.sku.variant_name }}</td>
+        <td>{{ view.price_incl_tax|yen }}（税込）／{{ view.sku.price|yen }}（税抜）</td>
+        <td>{{ view.sku.stock_quantity }}個</td>
+        <td>{% if view.in_stock %}在庫あり{% else %}<span class="out-of-stock">在庫切れ</span>{% endif %}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+{% if not layout_is_admin %}
+  {% if all_out_of_stock %}
+    {# SCR-002-V11 #}
+    <p class="notice out-of-stock">この商品は現在すべての規格が在庫切れのため、カートに入れられません。</p>
+  {% endif %}
+  {# SCR-002-IN01 / IN02 / OP01（管理者には表示しない。来訪者の操作は SCR-004 へ） #}
+  <form method="post" action="/cart/items" class="add-to-cart">{% csrf_token %}
+    <input type="hidden" name="return_to" value="{{ return_to }}">
+    <p>
+      <label for="sku_id">規格<span class="required">（必須）</span></label>
+      <select id="sku_id" name="sku_id" {% if all_out_of_stock %}disabled{% endif %} required>
+        {% for view in detail.skus %}
+          <option value="{{ view.sku.id }}"
+                  {% if not view.in_stock %}disabled{% endif %}
+                  {% if view.sku.id == default_sku_id %}selected{% endif %}>
+            {{ view.sku.variant_name }}{% if not view.in_stock %}（在庫切れ）{% endif %}
+          </option>
+        {% endfor %}
+      </select>
+    </p>
+    <p>
+      <label for="quantity">数量<span class="required">（必須）</span></label>
+      <input id="quantity" type="number" name="quantity" value="1" min="1" max="{{ max_quantity }}"
+             {% if all_out_of_stock %}disabled{% endif %} required>
+    </p>
+    <p>
+      <button type="submit" {% if all_out_of_stock %}disabled{% endif %}>カートに入れる</button>
+    </p>
+  </form>
+{% endif %}
+
+<p><a href="/">商品一覧へ戻る</a></p>
+{% endblock %}

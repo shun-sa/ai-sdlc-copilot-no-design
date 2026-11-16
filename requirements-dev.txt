@@ -1,0 +1,7 @@
+# Verification environment only (ENV-01): test runner and static analysis.
+# Not installed in a production image (build with INSTALL_DEV_TOOLS=false).
+-r requirements.txt
+pytest==8.4.2
+pytest-django==4.11.1
+pytest-cov==6.0.0
+ruff==0.17.1

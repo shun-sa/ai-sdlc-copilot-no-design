@@ -1,0 +1,46 @@
+{
+  "commands": [
+    [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "app",
+      "pytest",
+      "tests/unit",
+      "--cov",
+      "--cov-branch",
+      "--cov-report=term",
+      "--junit-xml=/tmp/unit-test/junit.xml",
+      "--junit-prefix=app"
+    ],
+    [
+      "docker",
+      "compose",
+      "exec",
+      "-T",
+      "app",
+      "coverage",
+      "json",
+      "-o",
+      "/tmp/unit-test/coverage.json"
+    ],
+    [
+      "docker",
+      "compose",
+      "cp",
+      "app:/tmp/unit-test/junit.xml",
+      "reports/unit-test/junit.xml"
+    ],
+    [
+      "docker",
+      "compose",
+      "cp",
+      "app:/tmp/unit-test/coverage.json",
+      "reports/unit-test/coverage.json"
+    ]
+  ],
+  "coverage": "reports/unit-test/coverage.json",
+  "junit": "reports/unit-test/junit.xml",
+  "timeout_seconds": 900
+}

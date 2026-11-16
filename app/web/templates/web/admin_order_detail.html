@@ -1,0 +1,143 @@
+{# trace: FR-042, FR-043, FR-044, FR-045 #}
+{% extends "web/base.html" %}
+{% load format_ja %}
+{% block title %}注文詳細（管理）｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>注文詳細（管理）</h1>
+
+<table>
+  <tbody>
+    <tr><th>注文番号</th><td>{{ order.order_number }}</td></tr>
+    <tr><th>注文状態</th><td>{{ order.status|order_status_label }}</td></tr>
+    <tr><th>購入者</th><td>{{ order.buyer.name }}（{{ order.buyer.email }}／利用者ID {{ order.buyer_id }}）</td></tr>
+    <tr><th>注文日時</th><td>{{ order.ordered_at|date:"Y/m/d H:i" }}</td></tr>
+    <tr><th>支払日時</th><td>{% if order.paid_at %}{{ order.paid_at|date:"Y/m/d H:i" }}{% else %}－{% endif %}</td></tr>
+    <tr><th>出荷日時</th><td>{% if order.shipped_at %}{{ order.shipped_at|date:"Y/m/d H:i" }}{% else %}－{% endif %}</td></tr>
+    <tr><th>配達完了日時</th><td>{% if order.delivered_at %}{{ order.delivered_at|date:"Y/m/d H:i" }}{% else %}－{% endif %}</td></tr>
+    <tr><th>キャンセル日時</th><td>{% if order.cancelled_at %}{{ order.cancelled_at|date:"Y/m/d H:i" }}{% else %}－{% endif %}</td></tr>
+    <tr><th>配送伝票番号</th><td>{{ order.tracking_number|dash }}</td></tr>
+  </tbody>
+</table>
+
+<h2>明細</h2>
+{# SCR-103-V06（SCR-010-V09 と同じ項目・形式） #}
+<table>
+  <thead><tr><th>SKU</th><th>商品名</th><th>規格名</th><th>単価</th><th>数量</th><th>明細金額</th></tr></thead>
+  <tbody>
+    {% for item in order.items.all %}
+      <tr>
+        <td>{{ item.sku_code }}</td>
+        <td>{{ item.product_name }}</td>
+        <td>{{ item.variant_name }}</td>
+        <td>{{ item.unit_price_incl_tax|yen }}（税込）／{{ item.unit_price|yen }}（税抜）</td>
+        <td>{{ item.quantity }}</td>
+        <td>{{ item.line_amount|yen }}（税抜）</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>クーポン</h2>
+{# SCR-103-V07（SCR-010-V10 と同じ項目・形式） #}
+{% if order.coupon_code %}
+  <p>
+    {{ order.coupon_code }}／割引内容
+    {% if order.discount_type == "rate" %}{{ order.discount_value }}%引き{% else %}{{ order.discount_value|yen }}引き{% endif %}
+  </p>
+{% else %}
+  <p>クーポンなし</p>
+{% endif %}
+
+<h2>金額</h2>
+{# SCR-103-V08（UI-26 の順） #}
+<table class="amounts">
+  <tbody>
+    <tr><th>小計（税抜）</th><td class="value">{{ order.subtotal|yen }}</td></tr>
+    <tr><th>割引額</th><td class="value">{{ order.discount_amount|yen }}</td></tr>
+    <tr><th>割引後小計</th><td class="value">{{ order.discounted_subtotal|yen }}</td></tr>
+    <tr><th>送料</th><td class="value">{{ order.shipping_fee|yen }}</td></tr>
+    <tr><th>消費税額</th><td class="value">{{ order.tax_amount|yen }}</td></tr>
+    <tr><th>合計（税込）</th><td class="value">{{ order.total_amount|yen }}</td></tr>
+  </tbody>
+</table>
+
+<h2>配送先</h2>
+{# SCR-103-V09（SCR-010-V12 と同じ項目・形式） #}
+<table>
+  <tbody>
+    <tr><th>受取人氏名</th><td>{{ order.shipping_address.recipient_name }}</td></tr>
+    <tr><th>郵便番号</th><td>{{ order.shipping_address.postal_code|postal_code_display }}</td></tr>
+    <tr><th>都道府県</th><td>{{ order.shipping_address.prefecture_name }}</td></tr>
+    <tr><th>住所1（市区町村・番地）</th><td>{{ order.shipping_address.address1 }}</td></tr>
+    <tr><th>住所2（建物名・部屋番号）</th><td>{{ order.shipping_address.address2|dash }}</td></tr>
+    <tr><th>電話番号</th><td>{{ order.shipping_address.phone_number }}</td></tr>
+  </tbody>
+</table>
+
+<h2>決済記録</h2>
+{% if order.payments.all %}
+  <table>
+    <thead><tr><th>決済結果</th><th>決済金額</th><th>取引参照番号</th><th>処理日時</th></tr></thead>
+    <tbody>
+      {% for payment in order.payments.all %}
+        <tr>
+          <td>{{ payment.result|payment_result_label }}</td>
+          <td>{{ payment.amount|yen }}</td>
+          <td>{{ payment.transaction_reference|dash }}</td>
+          <td>{{ payment.processed_at|date:"Y/m/d H:i" }}</td>
+        </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p>決済記録はありません。</p>
+{% endif %}
+
+<h2>状態履歴</h2>
+<table>
+  <thead><tr><th>変更前状態</th><th>変更後状態</th><th>変更日時</th><th>実行者区分</th><th>実行者の利用者ID</th></tr></thead>
+  <tbody>
+    {% for history in order.status_history.all %}
+      <tr>
+        <td>{% if history.from_status %}{{ history.from_status|order_status_label }}{% else %}－{% endif %}</td>
+        <td>{{ history.to_status|order_status_label }}</td>
+        <td>{{ history.changed_at|date:"Y/m/d H:i" }}</td>
+        <td>{{ history.actor_role|role_label }}</td>
+        <td>{{ history.actor_id }}</td>
+      </tr>
+    {% endfor %}
+  </tbody>
+</table>
+
+<h2>操作</h2>
+{% if show_refund_notice %}
+  {# SCR-103-V12 #}
+  <p class="notice">支払済の注文です。キャンセルした場合、返金は本システム外で5営業日以内に行ってください。</p>
+{% endif %}
+{% if order.can_ship %}
+  {# SCR-103-OP01 #}
+  <form method="post" action="/manage/orders/{{ order.id }}/shipment"
+        data-confirm="注文 {{ order.order_number }} を出荷済にします。よろしいですか？">{% csrf_token %}
+    <label for="tracking_number">配送伝票番号</label>
+    <input id="tracking_number" type="text" name="tracking_number" value="{{ values.tracking_number }}" maxlength="30">
+    {% if field_errors.tracking_number %}<p class="field-error">{{ field_errors.tracking_number|join:" " }}</p>{% endif %}
+    <button type="submit">出荷登録</button>
+  </form>
+{% endif %}
+{% if order.can_deliver %}
+  {# SCR-103-OP02 #}
+  <form method="post" action="/manage/orders/{{ order.id }}/delivery"
+        data-confirm="注文 {{ order.order_number }} を配達完了にします。よろしいですか？">{% csrf_token %}
+    <button type="submit">配達完了登録</button>
+  </form>
+{% endif %}
+{% if order.can_cancel %}
+  {# SCR-103-OP03（支払済は返金の案内を併記する） #}
+  <form method="post" action="/manage/orders/{{ order.id }}/cancellation"
+        data-confirm="注文 {{ order.order_number }} をキャンセルし、在庫を戻します。よろしいですか？{% if show_refund_notice %}返金は本システム外で5営業日以内に行ってください。{% endif %}">{% csrf_token %}
+    <button type="submit">キャンセル</button>
+  </form>
+{% endif %}
+
+<p><a href="/manage/orders">注文一覧へ戻る</a></p>
+{% endblock %}

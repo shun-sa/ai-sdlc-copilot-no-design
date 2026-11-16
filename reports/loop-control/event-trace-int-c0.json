@@ -1,0 +1,16 @@
+{
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-20261113-01-TRACE-INT-C0",
+  "validation_result": "reports/traceability/validation-result.json",
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "INVALID_INTEGRATION_PLAN",
+    "artifact": "reports/integration-test/integration-test-plan.json",
+    "requirement_reference": "",
+    "test_case": "",
+    "stable_error_type": "TRACEABILITY_C01_C06_VIOLATION"
+  },
+  "impact": "C01 107 errors: the integration plan requirement_id field mixes non-requirement identifiers into 41 of 77 cases (54 references, 36 distinct) - CMN common-specification ids, ERR error-specification ids, MSG, BR and one acceptance-criterion id AC-UC-008-008. All of them exist in the requirement documents, so nothing is fabricated, but they are outside the requirement id namespace the skill requires for this field. C06 13 errors: 3 integration test definitions carry annotations that are not a subset of their file header and 10 private helpers lack definition annotations. All 120 errors are owned by INTEGRATION_TEST; related_adr is null on all 77 cases as required, execution evidence is fresh and the 77/77 result is unaffected.",
+  "recommended_route": "INTEGRATION_TEST"
+}

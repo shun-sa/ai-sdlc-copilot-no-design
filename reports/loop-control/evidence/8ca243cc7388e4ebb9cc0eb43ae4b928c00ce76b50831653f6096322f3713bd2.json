@@ -1,0 +1,28 @@
+{
+  "source_baseline_sha256": null,
+  "status": "FAIL",
+  "audit_scope": "IMPLEMENTATION",
+  "criteria": {
+    "discovered": [
+      "architecture-quality",
+      "cross-phase-consistency",
+      "implementation-quality",
+      "integration-test-quality",
+      "requirements-quality",
+      "unit-test-quality"
+    ],
+    "total": 6,
+    "pass": 2,
+    "not_applicable": 3,
+    "fail": 1
+  },
+  "issues": {
+    "total": 5,
+    "unresolved": 3,
+    "blocking": 1
+  },
+  "errors": [
+    "Applicable criterion is not PASS: implementation-quality",
+    "Unresolved blocking Quality Review Issue(s): 1"
+  ]
+}

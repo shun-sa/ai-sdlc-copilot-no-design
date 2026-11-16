@@ -1,0 +1,431 @@
+{
+  "version": 1,
+  "issues": {
+    "UNRESOLVED-b39b28271dac3780": {
+      "issue_id": "UNRESOLVED-b39b28271dac3780",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "INPUT_VALIDATION_INJECTION",
+        "artifact": "app/web",
+        "requirement_reference": "NFR-SC-05",
+        "test_case": "",
+        "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+      },
+      "impact": "SEC-IMP-001 stored XSS via names interpolated into a JavaScript string literal in cart.html onsubmit (persistent vector through FR-060 seed data) and SEC-IMP-002 open redirect via the post-login next parameter accepting scheme-relative //host. Blocks the IMPLEMENTATION security gate (NFR-SC-05 / VUL-05, CWE-601).",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-SEC-IMPL-C0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: input-validation-injection",
+            "Unresolved blocking Security Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/3c11351d1d79b9c5bcd7d5e57ee425b29ffd5d302fd6f2038875e156df78e540.json",
+            "sha256": "3c11351d1d79b9c5bcd7d5e57ee425b29ffd5d302fd6f2038875e156df78e540"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-SEC-IMPL-RESOLVED",
+          "repair": "SEC-IMP-001 stored XSS removed by moving confirmation text out of inline-JS string literals into autoescaped data-confirm attributes read via getAttribute; SEC-IMP-002 open redirect closed by a single safe_internal_path checkpoint applied to all four redirect sinks. Re-verified by Security Review rev.5: 25 redirect payloads rejected, no on* handlers in any template, validator exit 0, blocking 0.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/6985ee3195f94e66a64a893cb0fb4a3ddd68335bd33212ee36e8e9d923d926f8.json",
+            "sha256": "6985ee3195f94e66a64a893cb0fb4a3ddd68335bd33212ee36e8e9d923d926f8"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-d8dec79c8dfcfd4e": {
+      "issue_id": "UNRESOLVED-d8dec79c8dfcfd4e",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+        "artifact": "app",
+        "requirement_reference": "CMN-15",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_BLOCKING_ISSUE"
+      },
+      "impact": "QR-IMP-001 numeric input validation uses Unicode digit predicates, so FR-011 page='²' raises an uncaught ValueError returning ERR-08 500 instead of ERR-01 400 (reachable unauthenticated) and full-width digits are accepted contrary to CMN-15, including a persisted non-half-width postal code. QR-IMP-002 screen requirements SCR-002/SCR-005/SCR-006 are partially unimplemented and UC-006 Main Flow Step 2 fails. Blocks the IMPLEMENTATION quality gate.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-QR-IMPL-C0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: implementation-quality",
+            "Unresolved blocking Quality Review Issue(s): 2"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/7efcd624ce53d6f81f856174d09eadaf6c6eef150413ac8c69a825a82bc33429.json",
+            "sha256": "7efcd624ce53d6f81f856174d09eadaf6c6eef150413ac8c69a825a82bc33429"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-QR-IMPL-RESOLVED",
+          "repair": "QR-IMP-001 numeric validation restricted to half-width ASCII digits at the single shared point so malformed input yields ERR-01 400 instead of ERR-08 500; QR-IMP-002 missing SCR-002/005/006 screen elements implemented. Re-verified by Quality Review: zero Unicode-digit predicates remain in app/, no 500 across hostile numeric probes, UC-006 Main Flow Step 2 passes, validator exit 0, blocking 0.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/740422bbbfee07649dfee37795e00244cc6d44a3c15b0c0ae4d2e0201493d168.json",
+            "sha256": "740422bbbfee07649dfee37795e00244cc6d44a3c15b0c0ae4d2e0201493d168"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-8966d4ade75a0d91": {
+      "issue_id": "UNRESOLVED-8966d4ade75a0d91",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "SCREEN_REQUIREMENT_NONCONFORMANCE",
+        "artifact": "app/web",
+        "requirement_reference": "UI-30",
+        "test_case": "",
+        "stable_error_type": "QUALITY_REVIEW_BLOCKING_ISSUE"
+      },
+      "impact": "QR-IMP-003: the verbatim sentence mandated by ui_report_requirements.md 5.1.2 / 5.9.2 / 5.11.2 / 5.12.2 and SCR-001-OP02/OP04, SCR-101-OP01 is absent on all four list screens, and the 0-result message is rendered in the invalid-condition state although the requirement says the list must not be displayed. Blocks the IMPLEMENTATION quality gate.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-QR-IMPL-003-C0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: implementation-quality",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/8ca243cc7388e4ebb9cc0eb43ae4b928c00ce76b50831653f6096322f3713bd2.json",
+            "sha256": "8ca243cc7388e4ebb9cc0eb43ae4b928c00ce76b50831653f6096322f3713bd2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-QR-IMPL-003-RESOLVED",
+          "repair": "QR-IMP-003 fixed on SCR-001/009/101/102: the mandated sentence is rendered verbatim, the list and the 0-result message are suppressed in the invalid-condition state, entered values and per-field reasons are retained, and the genuine 0-result and over-last-page states still follow UI-30. A systematic sweep of all mandated verbatim texts followed and fixed 57 further non-conformances. Re-verified by Quality Review, which independently re-derived 186 quoted literals and rendered 75 screen states: no remaining non-conformance, validator exit 0, blocking 0.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/740422bbbfee07649dfee37795e00244cc6d44a3c15b0c0ae4d2e0201493d168.json",
+            "sha256": "740422bbbfee07649dfee37795e00244cc6d44a3c15b0c0ae4d2e0201493d168"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-bbb14c8f922bd218": {
+      "issue_id": "UNRESOLVED-bbb14c8f922bd218",
+      "signature": {
+        "origin_phase": "UNIT_TEST",
+        "classification": "SECURITY_TEST_GAP",
+        "artifact": "app/tests/unit",
+        "requirement_reference": "NFR-SC-05",
+        "test_case": "",
+        "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+      },
+      "impact": "SEC-UT-001: NFR-SC-05 (XSS/CSRF, mandatory, target 0 script executions and 0 cross-site updates) has no test at all across the 18 unit test files. Runtime mutation proved the gap: disabling Django template autoescaping globally and removing CsrfViewMiddleware each produced 0 test failures. This is the exact defect class that already occurred as SEC-IMP-001 (stored XSS through the onsubmit JS-string context), so the data-confirm fix is currently unpinned and a regression would pass silently. Blocks the UNIT_TEST security gate.",
+      "recommended_route": "UNIT_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-SEC-UT-C0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: security-test-coverage",
+            "Unresolved blocking Security Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/ba9c51a5d8c1f76042f7749109a6db6bb822119157962931325e0c3134a34c1c.json",
+            "sha256": "ba9c51a5d8c1f76042f7749109a6db6bb822119157962931325e0c3134a34c1c"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-SEC-UT-RESOLVED",
+          "repair": "SEC-UT-001 closed by app/tests/unit/test_screen_security.py, derived from the NFR-SC-05 verification method: script-bearing values rendered across 11 screens asserting no raw tag, no generated event-handler attribute, no user value inside script bodies and that the value is still present escaped; the data-confirm shape pinned; CSRF rejection of 12 update routes asserted with data-unchanged checks plus a positive control that a valid token is accepted. Independently re-verified by Security Review rev.10: M13 5 failures, M14 3, M15 1, M16 2, plus M19 partial escaping, M20 reinstating the original SEC-IMP-001 shape and M21 reject-everything all detected. Validator exit 0, blocking 0.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/8eb7321db36e59bf0dcb655d9189aee150705f50f6084d8c00b5de1937b3dddf.json",
+            "sha256": "8eb7321db36e59bf0dcb655d9189aee150705f50f6084d8c00b5de1937b3dddf"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-b136ce5f955d5ec5": {
+      "issue_id": "UNRESOLVED-b136ce5f955d5ec5",
+      "signature": {
+        "origin_phase": "UNIT_TEST",
+        "classification": "MISSING_BEHAVIOR_COVERAGE",
+        "artifact": "app/tests/unit",
+        "requirement_reference": "NFR-SC-16",
+        "test_case": "test_password_equal_to_the_email_is_rejected",
+        "stable_error_type": "QUALITY_REVIEW_BLOCKING_ISSUE"
+      },
+      "impact": "QR-UT-003: five requirement rules can be deleted from the implementation while all 696 tests still pass, proven by mutation. The most serious is NFR-SC-16 (mandatory, with its verification method stated in the requirement): test_password_equal_to_the_email_is_rejected passes for the wrong reason because its parameters contain no digit, so the digit rule rejects the input before the password-equals-email comparison is reached. unit-test-evidence.json cites that test as the basis for NFR-SC-16, so the coverage claim is stronger than reality. The other four are FR-021 sku id integer, FR-022 quantity integer and minimum, FR-041 buyer e-mail 254 characters and FR-033 6.18.5 item 10 order coupon information. The implementation is correct in all five cases; only tests are missing. Blocks the UNIT_TEST quality gate.",
+      "recommended_route": "UNIT_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-QR-UT-003-C0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: unit-test-quality",
+            "Unresolved blocking Quality Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/9a6bab7460907eda4cf7984d90530a017c5ccc96619f5d935ea5529da0ca0c64.json",
+            "sha256": "9a6bab7460907eda4cf7984d90530a017c5ccc96619f5d935ea5529da0ca0c64"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-QR-UT-003-RESOLVED",
+          "repair": "QR-UT-003 closed. The NFR-SC-16 test now uses a digit-bearing address so it reaches the password-equals-email comparison instead of being rejected earlier by the digit rule, and asserts the exact reason text; the unit-test-evidence entry was corrected to record why the previous claim overstated coverage. FR-021, FR-022, FR-041 and FR-033 6.18.5 item 10 each gained a test that fails when the rule is deleted. Every parameterised validation test was strengthened to assert which rule fired. Quality Review re-verified all five on its own mutation harness (5/5 detected) and confirmed parameter reachability by calling the production validators directly. Validator exit 0, blocking 0.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/quality-review/validation-result.json",
+            "path": "reports/loop-control/evidence/66a13ac16dcd790e5e22a79439acedd17c2af6fc89993da389f5c0f2b2413e39.json",
+            "sha256": "66a13ac16dcd790e5e22a79439acedd17c2af6fc89993da389f5c0f2b2413e39"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-9fdbc8a864ef9c2f": {
+      "issue_id": "UNRESOLVED-9fdbc8a864ef9c2f",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "INVALID_INTEGRATION_PLAN",
+        "artifact": "reports/integration-test/integration-test-plan.json",
+        "requirement_reference": "",
+        "test_case": "",
+        "stable_error_type": "TRACEABILITY_C01_C06_VIOLATION"
+      },
+      "impact": "C01 107 errors: the integration plan requirement_id field mixes non-requirement identifiers into 41 of 77 cases (54 references, 36 distinct) - CMN common-specification ids, ERR error-specification ids, MSG, BR and one acceptance-criterion id AC-UC-008-008. All of them exist in the requirement documents, so nothing is fabricated, but they are outside the requirement id namespace the skill requires for this field. C06 13 errors: 3 integration test definitions carry annotations that are not a subset of their file header and 10 private helpers lack definition annotations. All 120 errors are owned by INTEGRATION_TEST; related_adr is null on all 77 cases as required, execution evidence is fresh and the 77/77 result is unaffected.",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-TRACE-INT-C0",
+          "repair": "",
+          "errors": [
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-001: 'CMN-16' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-001: CMN-16 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-003: 'CMN-03' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-003: CMN-03 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-004: 'CMN-02' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-004: CMN-02 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-005: 'CMN-05' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-005: CMN-05 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-006: 'CMN-18' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-006: CMN-18 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-007: 'ERR-08' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-007: ERR-08 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-008: 'CMN-35' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-008: CMN-35 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-009: 'CMN-30' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-009: 'CMN-31' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-009: CMN-30 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-009: CMN-31 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-011: 'CMN-36' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-011: CMN-36 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-013: 'CMN-29' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-013: CMN-29 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-014: 'BR-17' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-014: BR-17 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-015: 'CMN-08' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-API-015: CMN-08 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-002: 'CMN-09' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-002: CMN-09 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-003: 'CMN-11' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-003: 'CMN-12' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-003: CMN-11 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-003: CMN-12 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-004: 'CMN-02' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-004: 'CMN-10' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-004: CMN-02 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-004: CMN-10 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-007: 'CMN-04' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-007: CMN-04 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-008: 'CMN-03' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-008: CMN-03 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-009: 'CMN-05' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-AUTH-009: CMN-05 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-001: 'CMN-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-001: 'CMN-20' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-001: CMN-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-001: CMN-20 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-003: 'CMN-23' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-003: CMN-23 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-004: 'CMN-22' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-004: CMN-22 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-005: 'CMN-23' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-005: CMN-23 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-006: 'CMN-22' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-006: CMN-22 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-007: 'CMN-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-007: CMN-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-008: 'CMN-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-008: CMN-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-009: 'CMN-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-009: CMN-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-010: 'CMN-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-010: CMN-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-011: 'CMN-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-011: CMN-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-012: 'CMN-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-012: CMN-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-013: 'BR-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-013: 'CMN-19' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-013: 'CMN-20' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-013: BR-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-013: CMN-19 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-CONC-013: CMN-20 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-DB-003: 'CMN-21' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-DB-003: CMN-21 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-DB-004: 'CMN-21' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-DB-004: 'ERR-08' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-DB-004: CMN-21 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-DB-004: ERR-08 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-DB-008: 'CMN-26' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-DB-008: CMN-26 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-E2E-006: 'CMN-34' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-E2E-006: CMN-34 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-E2E-009: 'CMN-35' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-E2E-009: CMN-35 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: 'CMN-17' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: 'ERR-02' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: 'ERR-03' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: 'ERR-06' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: 'MSG-03' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: CMN-17 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: ERR-02 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: ERR-03 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: ERR-06 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-001: MSG-03 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-002: 'ERR-08' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-002: ERR-08 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-003: 'CMN-13' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-003: 'CMN-14' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-003: CMN-13 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-ERR-003: CMN-14 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-LOG-003: 'CMN-24' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-LOG-003: 'CMN-25' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-LOG-003: CMN-24 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-LOG-003: CMN-25 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-PAY-006: 'CMN-14' はIDの形式になっていません。（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-PAY-006: CMN-14 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C01] reports/integration-test/integration-test-plan.json#ITC-STATE-006: AC-UC-008-008 is not a requirement ID（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_api_contract.py:21: _buyer_client の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_api_contract.py:97: test_itc_api_004_authentication_required の注釈 FR-004 がファイル先頭の注釈にありません。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_auth_session.py:26: _session_row の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_auth_session.py:30: _age_session の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_concurrency.py:22: _status_codes の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_concurrency.py:26: _error_codes の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_concurrency.py:34: _buyer_with_cart の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_e2e_flows.py:21: _catalog の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_e2e_flows.py:356: test_itc_e2e_008_ordered_cart_is_closed の注釈 FR-020, FR-022, FR-023 がファイル先頭の注釈にありません。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_logging_privacy.py:75: test_itc_log_002_forbidden_values の注釈 FR-001 がファイル先頭の注釈にありません。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_payment_if01.py:23: MockRecorder の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_payment_if01.py:44: _order の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）",
+            "[C06] tests/integration/test_state_transitions.py:17: _states の直前に trace注釈がありません（ファイルに複数のIDがあるため必要）。（差し戻し先: INTEGRATION_TEST）"
+          ],
+          "evidence": {
+            "source": "reports/traceability/validation-result.json",
+            "path": "reports/loop-control/evidence/12b9e662d714ef6ca699965fdde5a73bfd9ca33246326ad3a5745bec774ee2de.json",
+            "sha256": "12b9e662d714ef6ca699965fdde5a73bfd9ca33246326ad3a5745bec774ee2de"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-TRACE-INT-RESOLVED",
+          "repair": "All 120 errors closed in cycle 1. C01: non-requirement identifiers were relocated out of requirement_id into the notes field rather than deleted, verified case by case against the frozen snapshot - zero non-requirement IDs remain, all 54 relocated references are still present, and no case lost a real requirement ID. Two cases that would have been left empty gained requirement IDs verified against the requests the tests actually issue. C06: three file headers were extended where the annotation was correct and the header incomplete, and ten private helpers were annotated with factual subsets. Traceability re-audit returns PASS with C01/C05/C06/C07/C11 all clean against a stable, hash-baselined work tree.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/traceability/validation-result.json",
+            "path": "reports/loop-control/evidence/8d35f9e2a4fcbad295fbd84c6d0b4ed1e8da528d210ba2ce62cbe2190bdba33f.json",
+            "sha256": "8d35f9e2a4fcbad295fbd84c6d0b4ed1e8da528d210ba2ce62cbe2190bdba33f"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-3fd80596620fa927": {
+      "issue_id": "UNRESOLVED-3fd80596620fa927",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "SECURITY_TEST_GAP",
+        "artifact": "tests/integration",
+        "requirement_reference": "NFR-SC-06",
+        "test_case": "",
+        "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+      },
+      "impact": "SEC-ITG-001: the claimed NFR-SC-06 sweep across all logs does not hold. conftest.py LogCapture attaches only to the minicommerce logger tree, so two sinks are never observed. Proven by isolated probe with the production formatter: django.db.backends at DEBUG with DEBUG=True emitted the e-mail 4 times, the name twice and the stored password hash inside SQL text for a single registration, and django.server restored to INFO emitted the admin search request line containing buyer_email. The shipped configuration is correct and gives 0 hits, but the two logger pins exist explicitly for NFR-SC-06 and no test at any scope references them, so reverting one settings line puts personal data into the logs with all 783 unit and 77 integration tests still green. Mutations I8 and I13 survived, and I13 is a regression of SEC-IMP-006, a defect that actually occurred in this run. SEC-ITG-002 LOW: _age_session hard-codes the 30 minute offset so ITC-AUTH-004 cannot detect a changed idle window, which is why mutation I3 survived. Blocks the INTEGRATION_TEST security gate.",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-SEC-ITG-C0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: security-test-coverage",
+            "Unresolved blocking Security Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/636f3b9cda023e20b430f9ec6c2d7831b0117eaea11e637b7f96ea6d4f7528ab.json",
+            "sha256": "636f3b9cda023e20b430f9ec6c2d7831b0117eaea11e637b7f96ea6d4f7528ab"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-20261113-01-SEC-ITG-RESOLVED",
+          "repair": "SEC-ITG-001 closed. LogCapture now attaches to the root logger and to every logger configured with propagate=False, so the sweep observes the sinks it previously missed. New GAP_FILL case ITC-GAP-004 with coverage key COV-LOG-06, derived from NFR-SC-06 plus the 6.3 log specifications plus NFR-OM-11 and NFR-SC-10 rather than from settings, asserts the DEBUG configuration input, the pinned levels of django.db.backends and django.server, that minicommerce remains enabled so logs are always written, a canary positive control through both a non-propagating and a propagating logger, and behavioural absence of personal data after a registration and an admin e-mail search. SEC-ITG-002 closed by deriving the idle offset from the running setting while pinning the window to the requirement value. Security Review rev.12 re-verified by mutation: I8, I13 and I3 now fail where they previously survived, the ten earlier mutations are unchanged in both count and failing case, and three new probes confirm the canary is a real positive control and that NFR-OM-11 cannot be gamed by silencing logging. Validator exit 0, 8 of 8 criteria PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/1d5eec386d1f4aa3bbd5e6ec755c66a48fb9bf59376c6afe36955ef6c34301f4.json",
+            "sha256": "1d5eec386d1f4aa3bbd5e6ec755c66a48fb9bf59376c6afe36955ef6c34301f4"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,20 @@
+{
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-20261113-01-SEC-IMPL-C0",
+  "validation_result": "reports/security-review/validation-result.json",
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "INPUT_VALIDATION_INJECTION",
+    "artifact": "app/web",
+    "requirement_reference": "NFR-SC-05",
+    "test_case": "",
+    "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "impact": "SEC-IMP-001 stored XSS via names interpolated into a JavaScript string literal in cart.html onsubmit (persistent vector through FR-060 seed data) and SEC-IMP-002 open redirect via the post-login next parameter accepting scheme-relative //host. Blocks the IMPLEMENTATION security gate (NFR-SC-05 / VUL-05, CWE-601).",
+  "recommended_route": "IMPLEMENTATION",
+  "errors": [
+    "Applicable criterion is not PASS: input-validation-injection",
+    "Unresolved blocking Security Review Issue(s): 2"
+  ]
+}

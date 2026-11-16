@@ -1,0 +1,29 @@
+{# trace: FR-031 #}
+{% extends "web/base.html" %}
+{% load format_ja %}
+{% block title %}支払（模擬決済）｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>支払（模擬決済）</h1>
+{# SCR-008-V01〜V03 #}
+<p>注文番号: {{ order.order_number }}</p>
+<p>合計（税込）: {{ order.total_amount|yen }}</p>
+<p>注文状態: {{ order.status|order_status_label }}</p>
+{# SCR-008-V04 #}
+<p class="notice">本リリースの支払は模擬決済です。実際の決済・請求は行われません。</p>
+
+<form method="post" action="/orders/{{ order.id }}/payment">{% csrf_token %}
+  <fieldset>
+    <legend>模擬決済の結果<span class="required">（必須）</span></legend>
+    {% for value, label in instructions %}
+      <label>
+        <input type="radio" name="instruction" value="{{ value }}" {% if forloop.first %}checked{% endif %}>
+        {{ label }}
+      </label>
+    {% endfor %}
+    {% if field_errors.instruction %}<p class="field-error">{{ field_errors.instruction|join:" " }}</p>{% endif %}
+  </fieldset>
+  <p><button type="submit">支払う</button></p>
+</form>
+
+<p><a href="/orders/{{ order.id }}">注文詳細へ戻る</a></p>
+{% endblock %}

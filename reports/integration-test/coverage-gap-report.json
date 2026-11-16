@@ -1,0 +1,1000 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-C0-20261113-01",
+  "generated_at": "2026-11-13T23:18:54+09:00",
+  "external_cases_provided": false,
+  "comparison_note": "外部結合試験項目表は利用者の明示的な選択により提供されていない。COMMON / EXTERNAL_ONLY は比較対象が存在しないため常に0件であり、AI ケースのCoverageが独立した第三者のケース集合で裏付けられたことを意味しない。ケースの網羅性の確認は Required Coverage との差分のみに依存している。",
+  "required_coverage": [
+    {
+      "coverage_id": "COV-E2E-01",
+      "coverage_key": "end-to-end-flow::FR-030::api-purchase-flow::happy-path",
+      "requirement_id": "FR-001, FR-002, FR-011, FR-021, FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "condition": "会員登録からログイン・商品検索・カート追加・注文確定・支払（承認）・出荷登録・配達完了までを Web API で連続実行する",
+      "expected_behavior": "各機能が連携して成立し、注文状態が 注文受付→支払済→出荷済→配達完了 と遷移し、在庫数量は確定時に減算されたまま戻らず、カートは注文済になる"
+    },
+    {
+      "coverage_id": "COV-E2E-02",
+      "coverage_key": "end-to-end-flow::FR-030::screen-purchase-flow::happy-path",
+      "requirement_id": "FR-001, FR-002, FR-021, FR-030, FR-031, FR-033",
+      "related_adr": null,
+      "integration_point": "画面 -> Service -> Database",
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "condition": "同じ業務フローを画面（SCR-003/004/001/002/005/006/007/008/010）から実行する",
+      "expected_behavior": "画面でも同じ業務結果になり、注文完了画面に注文番号と合計金額が表示され、支払完了後に注文詳細で支払済が確認できる（MSG-02）"
+    },
+    {
+      "coverage_id": "COV-E2E-03",
+      "coverage_key": "end-to-end-flow::FR-034::order-cancel-flow::stock-restored",
+      "requirement_id": "FR-030, FR-034, CMN-26",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "condition": "注文受付の注文を購入者がキャンセルする",
+      "expected_behavior": "注文がキャンセル済になり、全明細の数量が在庫数量へ戻り、注文状態履歴が1件追加される"
+    },
+    {
+      "coverage_id": "COV-E2E-04",
+      "coverage_key": "end-to-end-flow::FR-045::admin-cancel-paid::payment-record-kept",
+      "requirement_id": "FR-031, FR-045, FCN-05",
+      "related_adr": null,
+      "integration_point": "管理API -> Service -> Database -> 購入者API",
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "condition": "支払済の注文を管理者がキャンセルし、購入者が注文詳細を照会する",
+      "expected_behavior": "注文がキャンセル済になり在庫が戻る。決済記録は変更されない。購入者の注文詳細にキャンセル済と履歴（実行者の利用者区分=管理者）が反映される"
+    },
+    {
+      "coverage_id": "COV-E2E-05",
+      "coverage_key": "end-to-end-flow::FR-060::seed-to-catalog::initial-data",
+      "requirement_id": "FR-060, FR-011, FR-040, FCN-03",
+      "related_adr": null,
+      "integration_point": "運用コマンド -> Database -> 画面/API",
+      "test_category": "正常系",
+      "criterion": "end-to-end-flow",
+      "condition": "初期データ一括投入で利用者・商品・在庫単位・クーポンを投入した後、投入した利用者でログインし商品一覧・在庫単位一覧を照会する",
+      "expected_behavior": "投入件数が定義ファイルと一致し、投入した管理者・購入者でログインでき、公開商品だけが商品一覧に、非公開を含む全在庫単位が在庫単位一覧に表示される"
+    },
+    {
+      "coverage_id": "COV-E2E-06",
+      "coverage_key": "end-to-end-flow::CMN-34::screen-api-equivalence::business-rule",
+      "requirement_id": "FR-021, FR-024, FR-030, CMN-34, FCN-09, NFR-LG-06",
+      "related_adr": null,
+      "integration_point": "画面 / Web API -> 同一 Service",
+      "test_category": "業務ルール",
+      "criterion": "end-to-end-flow",
+      "condition": "数量上限・クーポン最低購入金額の境界を画面と Web API の双方から操作する",
+      "expected_behavior": "同じ境界で同じ判定・同じ業務エラーとなり、画面を経由しない要求でも業務ルールを回避できない"
+    },
+    {
+      "coverage_id": "COV-E2E-07",
+      "coverage_key": "end-to-end-flow::FR-042::order-detail-visibility::role-difference",
+      "requirement_id": "FR-033, FR-042, MSG-04",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "表示制御",
+      "criterion": "end-to-end-flow",
+      "condition": "同一注文を購入者と管理者がそれぞれ照会する",
+      "expected_behavior": "購入者の注文詳細には決済記録・実行者の利用者IDを含めず、管理者の注文詳細には購入者情報・決済記録・実行者の利用者IDを含める"
+    },
+    {
+      "coverage_id": "COV-E2E-08",
+      "coverage_key": "end-to-end-flow::FR-024::coupon-to-order::discount-recorded",
+      "requirement_id": "FR-024, FR-026, FR-030, BR-19",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "金額計算",
+      "criterion": "end-to-end-flow",
+      "condition": "クーポン適用中のカートで注文を確定する",
+      "expected_behavior": "割引後の金額内訳とクーポンの内容（コード・割引方式・割引値）が注文に記録され、確定後の価格変更の影響を受けない"
+    },
+    {
+      "coverage_id": "COV-E2E-09",
+      "coverage_key": "end-to-end-flow::FR-030::cart-lifecycle::ordered-cart",
+      "requirement_id": "FR-020, FR-030, ST-CART-01, ST-CART-02",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "状態継続",
+      "criterion": "end-to-end-flow",
+      "condition": "注文確定後に同じ購入者がカートを照会・操作する",
+      "expected_behavior": "注文済カートは再利用されず、空の利用中カートが1件作成される。注文済カートの明細への変更・削除は対象なしエラーとなる"
+    },
+    {
+      "coverage_id": "COV-E2E-10",
+      "coverage_key": "end-to-end-flow::FR-032::order-history::own-orders",
+      "requirement_id": "FR-032, CMN-35, NFR-PF-08",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "一覧",
+      "criterion": "end-to-end-flow",
+      "condition": "複数注文を作成した後に注文履歴を照会する",
+      "expected_behavior": "自分の注文だけが注文日時の降順（同一日時は注文番号の降順）で1ページ20件に分割して返る"
+    },
+    {
+      "coverage_id": "COV-API-01",
+      "coverage_key": "api::ERR-01::validation-error::all-fields",
+      "requirement_id": "FR-001, CMN-16, ERR-01",
+      "related_adr": null,
+      "integration_point": "Web API -> Service",
+      "test_category": "異常系",
+      "criterion": "api",
+      "condition": "複数項目に不備のある会員登録要求を送信する",
+      "expected_behavior": "HTTP 400 と VALIDATION_ERROR が返り、不備のある全項目の項目名と理由が details に列挙される"
+    },
+    {
+      "coverage_id": "COV-API-02",
+      "coverage_key": "api::ERR-02::business-error::context-values",
+      "requirement_id": "FR-021, FR-030, ERR-02, MSG-05",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "異常系",
+      "criterion": "api",
+      "condition": "数量上限超過・在庫不足となる要求を送信する",
+      "expected_behavior": "HTTP 409 と業務エラーコードが返り、判定に用いた値（上限数量・現在数量・要求数量、不足する在庫単位ごとの値）が context に含まれる"
+    },
+    {
+      "coverage_id": "COV-API-03",
+      "coverage_key": "api::ERR-03::permission-error::role-matrix",
+      "requirement_id": "FR-020, FR-040, CMN-03, ERR-03",
+      "related_adr": null,
+      "integration_point": "認証 -> 認可 -> 業務機能",
+      "test_category": "異常系",
+      "criterion": "api",
+      "condition": "購入者が管理者機能を、管理者が購入者機能を要求する",
+      "expected_behavior": "いずれも HTTP 403 と PERMISSION_DENIED が返り、業務処理もデータ変更も行われない"
+    },
+    {
+      "coverage_id": "COV-API-04",
+      "coverage_key": "api::ERR-04::authentication-error::protected-endpoints",
+      "requirement_id": "FR-004, FR-020, FR-030, FR-040, CMN-02, ERR-04",
+      "related_adr": null,
+      "integration_point": "Web API -> 認証",
+      "test_category": "異常系",
+      "criterion": "api",
+      "condition": "認証が必要な全エンドポイントへ未ログインで要求する",
+      "expected_behavior": "すべて HTTP 401 と AUTHENTICATION_REQUIRED が返る"
+    },
+    {
+      "coverage_id": "COV-API-05",
+      "coverage_key": "api::ERR-05::invalid-credentials::indistinguishable",
+      "requirement_id": "FR-002, CMN-05, ERR-05",
+      "related_adr": null,
+      "integration_point": "Web API -> 認証 -> 監査ログ",
+      "test_category": "異常系",
+      "criterion": "api",
+      "condition": "誤パスワードと未登録メールアドレスでログインを要求する",
+      "expected_behavior": "いずれも HTTP 401 と同一のコード・メッセージが返り、どちらが誤りか区別できる情報を含まない"
+    },
+    {
+      "coverage_id": "COV-API-06",
+      "coverage_key": "api::ERR-06::not-found::identifier",
+      "requirement_id": "FR-012, FR-022, FR-033, CMN-18, ERR-06",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "異常系",
+      "criterion": "api",
+      "condition": "存在しない識別子、および識別子として解釈できない値を指定する",
+      "expected_behavior": "いずれも HTTP 404 と NOT_FOUND が返り、存在有無を区別できる情報を含まない"
+    },
+    {
+      "coverage_id": "COV-API-07",
+      "coverage_key": "api::ERR-08::system-error::no-internal-detail",
+      "requirement_id": "ERR-08, NFR-SC-10",
+      "related_adr": null,
+      "integration_point": "Web API -> Service（障害注入）",
+      "test_category": "異常系",
+      "criterion": "api",
+      "condition": "業務処理中に想定外の例外が発生する",
+      "expected_behavior": "HTTP 500 と INTERNAL_SERVER_ERROR が返り、応答本文にスタックトレース・SQL・内部識別情報を含まない"
+    },
+    {
+      "coverage_id": "COV-API-08",
+      "coverage_key": "api::CMN-35::pagination::page-contract",
+      "requirement_id": "FR-011, FR-032, FR-040, CMN-35, NFR-PF-08",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "一覧",
+      "criterion": "api",
+      "condition": "商品一覧20件/ページ、注文履歴20件/ページ、在庫単位一覧50件/ページで分割表示し、総ページ数超過・不正ページを指定する",
+      "expected_behavior": "各応答に page・page_size・total_count・total_pages が含まれ、総ページ数超過は0件、1未満・非整数のページ番号は入力エラーとなる"
+    },
+    {
+      "coverage_id": "COV-API-09",
+      "coverage_key": "api::FR-026::amount-calculation::end-to-end",
+      "requirement_id": "FR-026, CMN-30, CMN-31, BR-07, BR-08",
+      "related_adr": null,
+      "integration_point": "Web API -> 金額計算 -> Database",
+      "test_category": "金額計算",
+      "criterion": "api",
+      "condition": "カートの小計が送料無料境界（4,999円/5,000円）をまたぎ、定率クーポンの端数が発生する条件で金額を照会し注文を確定する",
+      "expected_behavior": "小計・割引額（1円未満切り捨て）・割引後小計・送料・消費税額（1円未満切り捨て）・合計が要件どおりに算出され、カートと注文で一致する"
+    },
+    {
+      "coverage_id": "COV-API-10",
+      "coverage_key": "api::NFR-OM-01::request-identifier::echo",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "Web API -> ミドルウェア -> ログ",
+      "test_category": "横断",
+      "criterion": "api",
+      "condition": "要求ヘッダーに要求の識別子を指定した場合と指定しない場合で要求する",
+      "expected_behavior": "指定した識別子が応答ヘッダーへ引き継がれ、指定しない場合も応答ヘッダーに識別子が付与される"
+    },
+    {
+      "coverage_id": "COV-API-11",
+      "coverage_key": "api::FR-011::product-search::conditions",
+      "requirement_id": "FR-011, CMN-36, AC-UC-003-004",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "検索",
+      "criterion": "api",
+      "condition": "分類（配下分類を含む）・キーワード（部分一致・大文字小文字無視）・並び順を組み合わせて検索する",
+      "expected_behavior": "条件は「かつ」で絞り込まれ、重複せず、指定した並び順で返る"
+    },
+    {
+      "coverage_id": "COV-API-12",
+      "coverage_key": "api::FR-012::catalog-visibility::published-only",
+      "requirement_id": "FR-010, FR-011, FR-012",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "表示制御",
+      "criterion": "api",
+      "condition": "非公開商品・在庫単位を持たない商品を含む状態で商品分類一覧・商品一覧・商品詳細を照会する",
+      "expected_behavior": "商品分類は階層・並び順どおりに返り、非公開商品と在庫単位なしの商品は一覧に現れず、詳細は対象なしとなる"
+    },
+    {
+      "coverage_id": "COV-API-13",
+      "coverage_key": "api::FR-041::admin-order-search::filters",
+      "requirement_id": "FR-041, CMN-29, AC-UC-011-004",
+      "related_adr": null,
+      "integration_point": "管理API -> Service -> Database",
+      "test_category": "検索",
+      "criterion": "api",
+      "condition": "注文状態の複数指定・注文日の期間（日本時間、両端を含む）・購入者メールアドレスの部分一致で検索する",
+      "expected_behavior": "条件が「かつ」で絞り込まれ、期間は日本時間の両端の日を含み、開始日が終了日より後・日付形式不正は入力エラーとなる"
+    },
+    {
+      "coverage_id": "COV-API-14",
+      "coverage_key": "api::FR-040::admin-sku-search::filters",
+      "requirement_id": "FR-040, BR-17, AC-UC-010-005",
+      "related_adr": null,
+      "integration_point": "管理API -> Service -> Database",
+      "test_category": "検索",
+      "criterion": "api",
+      "condition": "SKU前方一致・商品名部分一致・仕入先完全一致・低在庫のみ（在庫数量5を含み6を含まない）で検索する",
+      "expected_behavior": "条件どおりに絞り込まれ、非公開商品の在庫単位も含めて SKU 昇順で返る"
+    },
+    {
+      "coverage_id": "COV-API-15",
+      "coverage_key": "api::FR-001::registration-api::created",
+      "requirement_id": "FR-001, CMN-08",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> Database",
+      "test_category": "正常系",
+      "criterion": "api",
+      "condition": "正しい入力で会員登録を要求する",
+      "expected_behavior": "HTTP 201 で購入者として登録され、応答にパスワードを含まず、登録した利用者でログインできる"
+    },
+    {
+      "coverage_id": "COV-AUTH-01",
+      "coverage_key": "authentication::NFR-SC-12::api-login-state::propagation",
+      "requirement_id": "FR-002, FR-004, FR-020, NFR-SC-12, NFR-SC-08",
+      "related_adr": null,
+      "integration_point": "認証 -> API -> Service -> 認可",
+      "test_category": "正常系",
+      "criterion": "authentication",
+      "condition": "メールアドレスとパスワードでログインして得たログイン状態で、認証が必要な機能を要求する",
+      "expected_behavior": "購入者・管理者はメールアドレスとパスワードで認証され、ログイン状態が API から Service・認可判定まで伝播し、本人の情報・本人のカートが扱われる"
+    },
+    {
+      "coverage_id": "COV-AUTH-02",
+      "coverage_key": "authentication::CMN-09::api-login-expiry::24h-boundary",
+      "requirement_id": "FR-002, CMN-09, NFR-SC-08",
+      "related_adr": null,
+      "integration_point": "認証 -> API",
+      "test_category": "境界値",
+      "criterion": "authentication",
+      "condition": "ログインから24時間の有効期限日時の前後でログイン状態を使用する",
+      "expected_behavior": "有効期限日時前は利用でき、有効期限日時ちょうど以降は認証エラーとなる"
+    },
+    {
+      "coverage_id": "COV-AUTH-03",
+      "coverage_key": "authentication::NFR-SC-18::multi-login::logout-scope",
+      "requirement_id": "FR-002, FR-003, CMN-11, CMN-12, NFR-SC-18",
+      "related_adr": null,
+      "integration_point": "認証 -> API",
+      "test_category": "正常系",
+      "criterion": "authentication",
+      "condition": "同一利用者で2回ログインし、一方だけログアウトする",
+      "expected_behavior": "2つのログイン状態がいずれも有効で、ログアウトは要求したログイン状態だけを解除し、他方は有効のまま"
+    },
+    {
+      "coverage_id": "COV-AUTH-04",
+      "coverage_key": "authentication::NFR-SC-09::screen-idle-timeout::29-31-minutes",
+      "requirement_id": "CMN-02, CMN-10, NFR-SC-09",
+      "related_adr": null,
+      "integration_point": "画面 -> セッション -> Service",
+      "test_category": "境界値",
+      "criterion": "authentication",
+      "condition": "画面の最終操作から29分後と31分後に画面を操作する",
+      "expected_behavior": "29分後はログイン状態が継続し、31分後はログイン状態が切断されてログイン画面へ遷移し、ログイン後は操作しようとした画面へ戻る"
+    },
+    {
+      "coverage_id": "COV-AUTH-05",
+      "coverage_key": "authentication::NFR-SC-19::session-fixation::pre-login-value",
+      "requirement_id": "NFR-SC-19, NFR-SC-05",
+      "related_adr": null,
+      "integration_point": "画面 -> セッション",
+      "test_category": "セキュリティ",
+      "criterion": "authentication",
+      "condition": "ログイン前に使用していた画面のログイン状態を示す値で、ログイン後に要求する",
+      "expected_behavior": "ログインで新しい値が発行され、ログイン前の値での要求は未ログインとして扱われる。値はスクリプトから参照できない設定で送出される"
+    },
+    {
+      "coverage_id": "COV-AUTH-06",
+      "coverage_key": "authentication::NFR-SC-05::csrf::screen-post",
+      "requirement_id": "NFR-SC-05, NFR-LG-07",
+      "related_adr": null,
+      "integration_point": "画面 -> CSRF 対策",
+      "test_category": "セキュリティ",
+      "criterion": "authentication",
+      "condition": "画面の更新操作をトークンなしで送信する",
+      "expected_behavior": "要求が拒否され、トークンを伴う要求だけが処理される"
+    },
+    {
+      "coverage_id": "COV-AUTH-07",
+      "coverage_key": "authentication::CMN-04::ownership::other-buyer-order",
+      "requirement_id": "FR-031, FR-033, FR-034, CMN-04, PRM-01",
+      "related_adr": null,
+      "integration_point": "認可 -> Service -> Database",
+      "test_category": "異常系",
+      "criterion": "authentication",
+      "condition": "他の購入者の注文を指定して照会・支払・キャンセルを要求する",
+      "expected_behavior": "存在しない注文と同じ対象なしエラーとなり、注文の存在有無を明かさない"
+    },
+    {
+      "coverage_id": "COV-AUTH-08",
+      "coverage_key": "authentication::CMN-03::screen-role-check::server-side",
+      "requirement_id": "CMN-03, NFR-SC-03, FCN-09",
+      "related_adr": null,
+      "integration_point": "画面 -> 認可",
+      "test_category": "異常系",
+      "criterion": "authentication",
+      "condition": "管理者が購入者向け画面を、購入者が管理者向け画面を直接操作する",
+      "expected_behavior": "画面の表示内容にかかわらずシステムが利用者区分で判定し、権限なしのエラー画面（HTTP 403）を表示する"
+    },
+    {
+      "coverage_id": "COV-AUTH-09",
+      "coverage_key": "authentication::CMN-05::no-account-lock::repeated-failure",
+      "requirement_id": "FR-002, CMN-05, NFR-SC-14, FR-OUT-11",
+      "related_adr": null,
+      "integration_point": "認証 -> 監査ログ",
+      "test_category": "業務ルール",
+      "criterion": "authentication",
+      "condition": "同一利用者で認証失敗を連続させた後、正しい認証情報でログインする",
+      "expected_behavior": "アカウントはロックされず、正しい認証情報でログインできる。失敗はすべて監査ログに記録される"
+    },
+    {
+      "coverage_id": "COV-ERR-01",
+      "coverage_key": "error-handling::IF-01-EXC-01::payment-declined::order-unchanged",
+      "requirement_id": "FR-031, ERR-02",
+      "related_adr": null,
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "condition": "模擬決済指示に否認を指定して支払を要求する",
+      "expected_behavior": "決済否認の業務エラー（HTTP 409）となり、注文は注文受付のまま、否認の決済記録が1件登録される"
+    },
+    {
+      "coverage_id": "COV-ERR-02",
+      "coverage_key": "error-handling::IF-01-EXC-02::payment-timeout::interface-error",
+      "requirement_id": "FR-031, ERR-07, NFR-OM-11",
+      "related_adr": null,
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "condition": "決済サービス（模擬）の応答が10秒を超える",
+      "expected_behavior": "外部連携エラー（HTTP 502）となり、注文は注文受付・在庫・注文状態履歴とも変化せず、連携エラーの決済記録が1件登録され、ログに記録される"
+    },
+    {
+      "coverage_id": "COV-ERR-03",
+      "coverage_key": "error-handling::IF-01-EXC-04::payment-malformed::interface-error",
+      "requirement_id": "FR-031, ERR-07",
+      "related_adr": null,
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "condition": "決済サービス（模擬）が不正な応答（結果が承認・否認以外、承認だが取引参照番号の書式不正）を返す",
+      "expected_behavior": "いずれも外部連携エラー（HTTP 502）となり、注文は注文受付のまま、連携エラーの決済記録が登録される"
+    },
+    {
+      "coverage_id": "COV-ERR-04",
+      "coverage_key": "error-handling::IF-01-CON-01::no-auto-retry::single-request",
+      "requirement_id": "FR-031, NFR-US-10",
+      "related_adr": null,
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "test_category": "業務ルール",
+      "criterion": "error-handling",
+      "condition": "否認・連携エラーが発生した支払操作の後、購入者が再度支払う",
+      "expected_behavior": "1回の支払操作につき決済要求は1回だけ送信され自動再送しない。再実行は新たな支払として扱われ承認できる"
+    },
+    {
+      "coverage_id": "COV-ERR-05",
+      "coverage_key": "error-handling::IF-01-DAT-01::payment-request::content",
+      "requirement_id": "FR-031, IF-01-SEC-04, NFR-EN-05",
+      "related_adr": null,
+      "integration_point": "Service -> 決済サービス（模擬）",
+      "test_category": "連携仕様",
+      "criterion": "error-handling",
+      "condition": "支払を承認で実行する",
+      "expected_behavior": "決済要求に注文番号・決済金額（注文の合計金額）・通貨（日本円）・模擬決済指示が渡り、個人情報を含まず、外部ネットワークへ接続せず、承認時は MOCK- に続く半角英数字16文字の取引参照番号が決済記録に保存される"
+    },
+    {
+      "coverage_id": "COV-ERR-06",
+      "coverage_key": "error-handling::IF-01-TRG-01::payment-not-started::guard",
+      "requirement_id": "FR-031, IF-01-SEC-02, CMN-14",
+      "related_adr": null,
+      "integration_point": "認証/認可/入力/存在/状態 -> 決済サービス（模擬）",
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "condition": "未ログイン・管理者・他の購入者の注文・注文受付以外の状態・模擬決済指示が不正の各条件で支払を要求する",
+      "expected_behavior": "いずれも決済要求を起動せず、認証エラー・権限エラー・対象なし・状態不正・入力エラーのうち該当するエラーを返す"
+    },
+    {
+      "coverage_id": "COV-ERR-07",
+      "coverage_key": "error-handling::MSG-03::screen-error-propagation::display",
+      "requirement_id": "ERR-02, ERR-03, ERR-06, MSG-03, CMN-17",
+      "related_adr": null,
+      "integration_point": "Service -> 画面",
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "condition": "画面操作で権限エラー・対象なしエラー・業務エラーを発生させる",
+      "expected_behavior": "権限エラー・対象なしエラーはエラー画面（403/404）で、業務エラーは操作した画面でメッセージとして通知され、入力値が保持される"
+    },
+    {
+      "coverage_id": "COV-ERR-08",
+      "coverage_key": "error-handling::ERR-08::screen-system-error::no-internal-detail",
+      "requirement_id": "ERR-08, NFR-SC-10, NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "画面 -> Service（障害注入） -> ログ",
+      "test_category": "異常系",
+      "criterion": "error-handling",
+      "condition": "画面の処理中に想定外の例外が発生する",
+      "expected_behavior": "内部の詳細を含まない応答（HTTP 500）となり、エラーログに例外の種類と発生箇所が記録される"
+    },
+    {
+      "coverage_id": "COV-ERR-09",
+      "coverage_key": "error-handling::CMN-14::judgement-order::cross-layer",
+      "requirement_id": "CMN-14, CMN-13",
+      "related_adr": null,
+      "integration_point": "認証 -> 認可 -> 入力 -> 存在 -> 状態 -> 業務ルール",
+      "test_category": "判定順序",
+      "criterion": "error-handling",
+      "condition": "複数のエラー条件に同時に該当する要求を送信する",
+      "expected_behavior": "①認証 ②権限 ③入力 ④対象の存在・所有 ⑤状態 ⑥業務ルール の順に先に該当したエラーだけが通知される"
+    },
+    {
+      "coverage_id": "COV-LOG-01",
+      "coverage_key": "end-to-end-flow::NFR-OM-18::log-correlation::request-identifier",
+      "requirement_id": "NFR-OM-18, NFR-OM-01, NFR-OM-11",
+      "related_adr": null,
+      "integration_point": "ミドルウェア -> Service -> 決済 -> ログ",
+      "test_category": "横断",
+      "criterion": "end-to-end-flow",
+      "condition": "1件の支払要求について出力されたログを要求の識別子で抽出する",
+      "expected_behavior": "LOG-01（処理の開始・終了）、LOG-02（連携エラー）、LOG-03（アクセス）、LOG-06（外部連携）が同一の要求の識別子で関連付けて追跡できる"
+    },
+    {
+      "coverage_id": "COV-LOG-02",
+      "coverage_key": "error-handling::NFR-SC-06::log-privacy::forbidden-values",
+      "requirement_id": "NFR-SC-06, NFR-LG-01",
+      "related_adr": null,
+      "integration_point": "全機能 -> ログ",
+      "test_category": "セキュリティ",
+      "criterion": "error-handling",
+      "condition": "会員登録・ログイン・注文確定・管理者の注文検索・初期データ一括投入を実行した後の全ログを、試験で使った禁止項目の値で検索する",
+      "expected_behavior": "パスワード・ログイン状態を示す情報・メールアドレス・氏名・住所・電話番号の出力は0件であり、アクセスログの要求先に検索条件を含まない"
+    },
+    {
+      "coverage_id": "COV-LOG-03",
+      "coverage_key": "authentication::NFR-SC-22::audit-log::login-events",
+      "requirement_id": "CMN-24, CMN-25, NFR-SC-22",
+      "related_adr": null,
+      "integration_point": "認証/運用コマンド -> 監査ログ",
+      "test_category": "横断",
+      "criterion": "authentication",
+      "condition": "ログイン成功・ログイン失敗・ログアウト・初期データ一括投入を実行する",
+      "expected_behavior": "監査ログに操作1回につき1件、イベント種別・対象の利用者・結果が記録され、メールアドレス・パスワード・ログイン状態を示す情報・個人情報は記録されない"
+    },
+    {
+      "coverage_id": "COV-LOG-04",
+      "coverage_key": "api::NFR-SC-06::access-log::no-query-string",
+      "requirement_id": "NFR-SC-06, NFR-OM-01",
+      "related_adr": null,
+      "integration_point": "ミドルウェア -> ログ",
+      "test_category": "セキュリティ",
+      "criterion": "api",
+      "condition": "検索条件（購入者メールアドレスを含む）を指定した要求を送信する",
+      "expected_behavior": "アクセスログに日時・要求の識別子・要求の種類・要求先・応答結果・利用者・処理時間が記録され、要求先に検索条件を含まない"
+    },
+    {
+      "coverage_id": "COV-LOG-05",
+      "coverage_key": "database::NFR-OM-11::job-log::initial-data-load",
+      "requirement_id": "FR-060, NFR-OM-11, NFR-SC-06",
+      "related_adr": null,
+      "integration_point": "運用コマンド -> ログ",
+      "test_category": "横断",
+      "criterion": "database",
+      "condition": "初期データ一括投入を成功・違反ありの両方で実行する",
+      "expected_behavior": "ジョブ実行ログにデータ別の投入件数が、違反時はデータ名・行番号・項目・理由が記録され、項目の値は出力されない"
+    },
+    {
+      "coverage_id": "COV-DB-01",
+      "coverage_key": "database::FR-030::order-persistence::aggregate",
+      "requirement_id": "FR-030, FR-033, D-10, D-11, D-12",
+      "related_adr": null,
+      "integration_point": "Service -> Database -> 別要求での再取得",
+      "test_category": "正常系",
+      "criterion": "database",
+      "condition": "注文確定で作成したデータを別の要求で再取得する",
+      "expected_behavior": "注文・注文明細（カートへ追加した順）・配送先・注文状態履歴が保存され、再取得した内容が確定時の内容と一致する"
+    },
+    {
+      "coverage_id": "COV-DB-02",
+      "coverage_key": "database::FR-040::stock-reflection::allocate-restore",
+      "requirement_id": "FR-030, FR-034, FR-040, CMN-38, AC-UC-010-008",
+      "related_adr": null,
+      "integration_point": "Service -> Database -> 管理API",
+      "test_category": "正常系",
+      "criterion": "database",
+      "condition": "注文確定とキャンセルの後に在庫単位一覧を照会する",
+      "expected_behavior": "確定で減算、キャンセルで加算された在庫数量が在庫単位一覧に反映される"
+    },
+    {
+      "coverage_id": "COV-DB-03",
+      "coverage_key": "database::CMN-21::transaction-rollback::partial-shortage",
+      "requirement_id": "FR-030, CMN-21, AC-UC-006-015",
+      "related_adr": null,
+      "integration_point": "Service -> Database（トランザクション）",
+      "test_category": "異常系",
+      "criterion": "database",
+      "condition": "複数明細のうち1明細だけ在庫が不足する状態で注文を確定する",
+      "expected_behavior": "在庫不足の業務エラーとなり、注文は作成されず、どの明細の在庫数量も減らず、カートは利用中のまま"
+    },
+    {
+      "coverage_id": "COV-DB-04",
+      "coverage_key": "database::CMN-21::transaction-rollback::system-error",
+      "requirement_id": "FR-030, CMN-21, ERR-08, AC-UC-006-022",
+      "related_adr": null,
+      "integration_point": "Service -> Database（障害注入）",
+      "test_category": "異常系",
+      "criterion": "database",
+      "condition": "注文確定処理の途中でシステムエラーが発生する",
+      "expected_behavior": "システムエラーを通知し、注文・在庫数量・カート状態・注文状態履歴のいずれも処理前から変化しない"
+    },
+    {
+      "coverage_id": "COV-DB-05",
+      "coverage_key": "database::FR-001::unique-constraint::email",
+      "requirement_id": "FR-001, D-01-02, ERR-02",
+      "related_adr": null,
+      "integration_point": "Service -> Database（一意制約）",
+      "test_category": "異常系",
+      "criterion": "database",
+      "condition": "正規化後に同一となるメールアドレスで会員登録を繰り返す",
+      "expected_behavior": "2件目はメールアドレス登録済みの業務エラーとなり、利用者は1件だけ登録される"
+    },
+    {
+      "coverage_id": "COV-DB-06",
+      "coverage_key": "database::FR-060::all-or-nothing::reset-and-violation",
+      "requirement_id": "FR-060, AC-UC-013-004, AC-UC-013-006, AC-UC-013-007",
+      "related_adr": null,
+      "integration_point": "運用コマンド -> Database",
+      "test_category": "異常系",
+      "criterion": "database",
+      "condition": "違反を含む定義ファイルを、既存データを削除する指定の有無それぞれで投入する",
+      "expected_behavior": "違反が1件でもあれば全件投入されず違反が全件示される。削除する指定でも違反があれば既存データは削除されない"
+    },
+    {
+      "coverage_id": "COV-DB-07",
+      "coverage_key": "database::NFR-EN-02::test-environment::postgresql-jst-utf8",
+      "requirement_id": "NFR-EN-02, NFR-EN-04, NFR-SC-25",
+      "related_adr": null,
+      "integration_point": "アプリケーション -> Database",
+      "test_category": "環境",
+      "criterion": "database",
+      "condition": "結合試験で使用するデータベース接続と時刻・文字コードの設定を確認する",
+      "expected_behavior": "PostgreSQL 16 の使い捨て試験データベースへ接続し、タイムゾーンは日本時間、文字コードは UTF-8 であり、本番データベース・本番データ・本番の認証情報を使用していない"
+    },
+    {
+      "coverage_id": "COV-DB-08",
+      "coverage_key": "database::CMN-26::status-history::every-transition",
+      "requirement_id": "CMN-26, LOG-07, FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "Service -> Database",
+      "test_category": "横断",
+      "criterion": "database",
+      "condition": "注文確定・支払・出荷登録・配達完了の各遷移を実行する",
+      "expected_behavior": "遷移ごとに注文状態履歴が1件記録され、変更前後の状態・変更日時・実行者の利用者ID・利用者区分が保存される"
+    },
+    {
+      "coverage_id": "COV-ST-01",
+      "coverage_key": "state-transition::ST-PO-01::valid-chain::created-to-delivered",
+      "requirement_id": "FR-030, FR-031, FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "画面/API -> Service -> Database",
+      "test_category": "正常系",
+      "criterion": "state-transition",
+      "condition": "注文受付→支払済→出荷済→配達完了 の各遷移を順に実行する",
+      "expected_behavior": "各遷移が成立して状態が永続化され、支払可否・キャンセル可否・出荷可否・配達完了可否が新しい状態に応じて変化する"
+    },
+    {
+      "coverage_id": "COV-ST-02",
+      "coverage_key": "state-transition::FR-031::invalid-payment::state-guard",
+      "requirement_id": "FR-031, ST-PO-02, ERR-02",
+      "related_adr": null,
+      "integration_point": "API -> Service -> Database",
+      "test_category": "異常系",
+      "criterion": "state-transition",
+      "condition": "支払済・出荷済・配達完了・キャンセル済の注文へ支払を要求する",
+      "expected_behavior": "いずれも状態不正の業務エラー（HTTP 409、現在の注文状態を通知）となり、注文状態・在庫・決済記録・注文状態履歴を変更しない"
+    },
+    {
+      "coverage_id": "COV-ST-03",
+      "coverage_key": "state-transition::FR-043::invalid-shipment-delivery::state-guard",
+      "requirement_id": "FR-043, FR-044, ST-PO-05, ST-PO-06",
+      "related_adr": null,
+      "integration_point": "管理API -> Service -> Database",
+      "test_category": "異常系",
+      "criterion": "state-transition",
+      "condition": "支払済以外の注文へ出荷登録、出荷済以外の注文へ配達完了登録を要求する",
+      "expected_behavior": "いずれも状態不正の業務エラーとなり、注文状態・配送伝票番号・注文状態履歴を変更しない"
+    },
+    {
+      "coverage_id": "COV-ST-04",
+      "coverage_key": "state-transition::FR-034::cancel-guard::allowed-and-rejected",
+      "requirement_id": "FR-034, FR-045, ST-PO-03, ST-PO-04",
+      "related_adr": null,
+      "integration_point": "API -> Service -> Database",
+      "test_category": "業務ルール",
+      "criterion": "state-transition",
+      "condition": "注文受付・支払済の注文をキャンセルし、出荷済・配達完了・キャンセル済の注文のキャンセルを要求する",
+      "expected_behavior": "注文受付・支払済はキャンセルでき在庫が1回だけ戻る。出荷済・配達完了・キャンセル済は状態不正となり在庫も変わらない"
+    },
+    {
+      "coverage_id": "COV-ST-05",
+      "coverage_key": "state-transition::AC-UC-007-018::cancel-then-pay::order-of-operations",
+      "requirement_id": "FR-031, FR-034, IF-01-CON-01",
+      "related_adr": null,
+      "integration_point": "API -> Service -> Database",
+      "test_category": "業務ルール",
+      "criterion": "state-transition",
+      "condition": "キャンセル確定後に支払を、支払確定後にキャンセルを要求する",
+      "expected_behavior": "キャンセル後の支払は状態不正となり決済要求を起動しない。支払後のキャンセルは成功し決済記録は変化しない"
+    },
+    {
+      "coverage_id": "COV-ST-06",
+      "coverage_key": "state-transition::ST-CART-02::ordered-cart::immutable",
+      "requirement_id": "FR-022, FR-023, ST-CART-02, AC-UC-004-014",
+      "related_adr": null,
+      "integration_point": "API -> Service -> Database",
+      "test_category": "異常系",
+      "criterion": "state-transition",
+      "condition": "注文済カートの明細の数量変更・削除を要求する",
+      "expected_behavior": "対象なしエラーとなり、注文済カートの内容は変化しない"
+    },
+    {
+      "coverage_id": "COV-ST-07",
+      "coverage_key": "state-transition::AC-UC-008-008::screen-operations::state-dependent",
+      "requirement_id": "FR-033, AC-UC-008-008, MSG-01",
+      "related_adr": null,
+      "integration_point": "Service -> 画面",
+      "test_category": "表示制御",
+      "criterion": "state-transition",
+      "condition": "注文状態ごとに注文詳細画面を表示する",
+      "expected_behavior": "支払可否・キャンセル可否と画面に表示される操作が一致し、できない操作を要求しても状態不正として拒否される"
+    },
+    {
+      "coverage_id": "COV-CON-01",
+      "coverage_key": "database::AC-UC-006-019::concurrent-order::stock-one",
+      "requirement_id": "FR-030, CMN-19, CMN-20, BR-10",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "database",
+      "condition": "在庫数量1の在庫単位を2名の購入者が同時に注文確定する",
+      "expected_behavior": "1件だけ成功し、もう1件は在庫不足の業務エラーとなり、在庫数量は0になる"
+    },
+    {
+      "coverage_id": "COV-CON-02",
+      "coverage_key": "database::NFR-PF-07::concurrent-order::ten-parallel",
+      "requirement_id": "FR-030, NFR-PF-07, NFR-LG-06",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "database",
+      "condition": "在庫数量5の同一在庫単位に対して10件の注文確定を同時に要求する",
+      "expected_behavior": "成功5件・在庫不足5件となり、在庫数量は0未満にならず、引当合計が初期の在庫数量を超えない"
+    },
+    {
+      "coverage_id": "COV-CON-03",
+      "coverage_key": "state-transition::AC-UC-006-021::double-submit::same-cart",
+      "requirement_id": "FR-030, CMN-23, NFR-US-10",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "condition": "同一カートの注文確定を同時に2回要求する",
+      "expected_behavior": "注文は1件だけ作成され、2件目はカートが空である旨の業務エラーとなる"
+    },
+    {
+      "coverage_id": "COV-CON-04",
+      "coverage_key": "end-to-end-flow::NFR-US-10::double-submit::checkout-screen",
+      "requirement_id": "FR-030, CMN-22, NFR-US-10",
+      "related_adr": null,
+      "integration_point": "画面の並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "end-to-end-flow",
+      "condition": "画面の注文確定を処理完了前に繰り返し操作する",
+      "expected_behavior": "注文は1件だけ作成され、在庫の減算も1回分だけ反映される"
+    },
+    {
+      "coverage_id": "COV-CON-05",
+      "coverage_key": "state-transition::AC-UC-007-013::concurrent-payment::same-order",
+      "requirement_id": "FR-031, IF-01-CON-01, CMN-23",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> 決済（模擬）",
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "condition": "同一注文への支払を同時に2回要求する",
+      "expected_behavior": "承認の決済記録は1件だけ登録され、注文は支払済になり、後着は状態不正の業務エラーとなる"
+    },
+    {
+      "coverage_id": "COV-CON-06",
+      "coverage_key": "end-to-end-flow::NFR-US-10::double-submit::payment-screen",
+      "requirement_id": "FR-031, CMN-22, NFR-US-10",
+      "related_adr": null,
+      "integration_point": "画面の並行要求 -> Service -> 決済（模擬）",
+      "test_category": "同時実行",
+      "criterion": "end-to-end-flow",
+      "condition": "画面の支払を処理完了前に繰り返し操作する",
+      "expected_behavior": "決済要求は1回分だけ送信され、承認の決済記録は1件だけ登録される"
+    },
+    {
+      "coverage_id": "COV-CON-07",
+      "coverage_key": "state-transition::AC-UC-007-019::payment-vs-cancel::serializable",
+      "requirement_id": "FR-031, FR-034, CMN-19",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "condition": "同一注文への支払とキャンセルを同時に要求する",
+      "expected_behavior": "逐次実行したいずれかの順序の結果と一致し、中間状態や二重の在庫戻しが残らない"
+    },
+    {
+      "coverage_id": "COV-CON-08",
+      "coverage_key": "database::AC-UC-009-007::concurrent-cancel::stock-once",
+      "requirement_id": "FR-034, CMN-19, BR-14",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "database",
+      "condition": "同一注文へのキャンセルを同時に2回要求する",
+      "expected_behavior": "1件だけ成功し、在庫は1回だけ戻り、もう1件は状態不正の業務エラーとなる"
+    },
+    {
+      "coverage_id": "COV-CON-09",
+      "coverage_key": "state-transition::AC-UC-011-020::concurrent-shipment::one-success",
+      "requirement_id": "FR-043, CMN-19",
+      "related_adr": null,
+      "integration_point": "並行要求 -> 管理 Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "condition": "同一注文への出荷登録を同時に2回要求する",
+      "expected_behavior": "1件だけ成功して出荷済になり、もう1件は状態不正の業務エラーとなる"
+    },
+    {
+      "coverage_id": "COV-CON-10",
+      "coverage_key": "state-transition::AC-UC-012-010::admin-cancel-vs-shipment::exclusive",
+      "requirement_id": "FR-043, FR-045, FR-034, CMN-19",
+      "related_adr": null,
+      "integration_point": "並行要求 -> 管理/購入者 Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "state-transition",
+      "condition": "管理者キャンセルと出荷登録、管理者キャンセルと購入者キャンセルをそれぞれ同時に要求する",
+      "expected_behavior": "どちらか一方だけが成功し、在庫戻しは1回だけ行われる"
+    },
+    {
+      "coverage_id": "COV-CON-11",
+      "coverage_key": "database::AC-UC-004-025::concurrent-cart-add::quantity-limit",
+      "requirement_id": "FR-021, BR-01, CMN-19",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "database",
+      "condition": "同一在庫単位の明細追加を同時に複数要求する",
+      "expected_behavior": "合算数量は上限の10個を超えず、超過分は数量上限超過の業務エラーとなる"
+    },
+    {
+      "coverage_id": "COV-CON-12",
+      "coverage_key": "database::AC-UC-001-017::concurrent-registration::same-email",
+      "requirement_id": "FR-001, CMN-19",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "database",
+      "condition": "同一メールアドレスの会員登録を同時に要求する",
+      "expected_behavior": "1件だけ成功し、他はメールアドレス登録済みの業務エラーとなる"
+    },
+    {
+      "coverage_id": "COV-CON-13",
+      "coverage_key": "database::BR-19::price-change-vs-order::locked-row-price",
+      "requirement_id": "FR-030, BR-19, CMN-19, CMN-20, NFR-PF-07",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database（行ロック）",
+      "test_category": "同時実行",
+      "criterion": "database",
+      "condition": "注文確定の在庫単位の行ロック待ちの間に、先行トランザクションが同じ在庫単位の価格を変更して確定する",
+      "expected_behavior": "注文の単価・金額は逐次実行と同じ結果（先に確定した価格変更後の価格）となり、ロック取得前に読み取った価格が使われない"
+    },
+    {
+      "coverage_id": "COV-CON-14",
+      "coverage_key": "database::NFR-PF-07::concurrent-order::ten-trials",
+      "requirement_id": "FR-030, NFR-PF-07, NFR-LG-06",
+      "related_adr": null,
+      "integration_point": "並行要求 -> Service -> Database",
+      "test_category": "同時実行",
+      "criterion": "database",
+      "condition": "在庫数量5の同一在庫単位への10並列の注文確定を10回繰り返す（NFR-PF-07 の測定条件）",
+      "expected_behavior": "10回の試行のすべてで成功5件・在庫不足5件となり、在庫数量が0未満にならず、引当合計が初期の在庫数量を超えない"
+    },
+    {
+      "coverage_id": "COV-CART-01",
+      "coverage_key": "api::FR-022::cart-recalculation::quantity-and-delete",
+      "requirement_id": "FR-022, FR-023, FR-026, AC-UC-004-015, AC-UC-004-016",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> 金額計算",
+      "test_category": "金額計算",
+      "criterion": "api",
+      "condition": "カート明細の数量変更・削除を行い、全明細を削除した状態でクーポンの扱いを確認する",
+      "expected_behavior": "数量変更・削除のたびに金額内訳を再計算し、在庫数量は変化しない。全明細を削除してもクーポンの適用は維持され、金額はすべて0円・適用不可理由はカートが空となる"
+    },
+    {
+      "coverage_id": "COV-CART-02",
+      "coverage_key": "api::FR-025::coupon-applicability::recalculated",
+      "requirement_id": "FR-024, FR-025, FR-026, AC-UC-005-018, AC-UC-005-020, AC-UC-005-021",
+      "related_adr": null,
+      "integration_point": "Web API -> Service -> 金額計算",
+      "test_category": "業務ルール",
+      "criterion": "api",
+      "condition": "適用中のクーポンの条件を下回る数量変更・再度満たす数量変更・クーポン解除・未適用時の解除を行う",
+      "expected_behavior": "条件を下回るとクーポンは残ったまま割引額0円・適用不可となり、再び満たすと再適用なしで割引額を算出する。解除すると割引額0円で再計算し、未適用の解除はエラーとしない"
+    },
+    {
+      "coverage_id": "COV-LOG-06",
+      "coverage_key": "error-handling::NFR-SC-06::log-output-paths::not-enabled",
+      "requirement_id": "NFR-SC-06, NFR-OM-11, NFR-SC-10, LOG-01, LOG-03",
+      "related_adr": null,
+      "integration_point": "ログ設定 -> 全ロガー",
+      "test_category": "セキュリティ",
+      "criterion": "error-handling",
+      "condition": "禁止項目を出力し得る経路（SQL文を出力するデータベースログ、検索条件を含む要求行を出力する開発サーバーログ）が有効になっていないこと、および LOG-01〜LOG-06 を出力する経路が抑止されていないことを、全ロガーを観測して確認する",
+      "expected_behavior": "データベースの操作に渡した値を含む SQL 文の出力経路と、検索条件を含む要求先の出力経路がいずれも無効であり、アプリケーションログの出力経路は有効である。実際の操作後も全ロガーの出力に禁止項目が0件である"
+    }
+  ],
+  "initial_metrics": {
+    "required": 80,
+    "common": 0,
+    "ai_only": 76,
+    "external_only": 0,
+    "missing": 4,
+    "ai_initial_coverage_rate": 95.0,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 95.0,
+    "frozen_before_external_lookup": true
+  },
+  "final_metrics": {
+    "covered": 80,
+    "missing": 0,
+    "final_coverage_rate": 100.0,
+    "gap_fill_case_count": 4
+  },
+  "gaps": [
+    {
+      "gap_id": "GAP-001",
+      "coverage_key": "api::FR-022::cart-recalculation::quantity-and-delete",
+      "coverage_id": "COV-CART-01",
+      "requirement_id": "FR-022, FR-023, FR-026, AC-UC-004-015, AC-UC-004-016",
+      "criterion": "api",
+      "missing": "カート明細の数量変更・削除を行い、全明細を削除した状態でクーポンの扱いを確認する / 数量変更・削除のたびに金額内訳を再計算し、在庫数量は変化しない。全明細を削除してもクーポンの適用は維持され、金額はすべて0円・適用不可理由はカートが空となる",
+      "ai_initial": false,
+      "external": "NOT_PROVIDED",
+      "detected_by": "Required Coverage と AI INITIAL ケースの比較（外部ケースは利用者判断により不提供）",
+      "filled_by_gap_fill_cases": [
+        "ITC-GAP-002"
+      ]
+    },
+    {
+      "gap_id": "GAP-002",
+      "coverage_key": "api::FR-025::coupon-applicability::recalculated",
+      "coverage_id": "COV-CART-02",
+      "requirement_id": "FR-024, FR-025, FR-026, AC-UC-005-018, AC-UC-005-020, AC-UC-005-021",
+      "criterion": "api",
+      "missing": "適用中のクーポンの条件を下回る数量変更・再度満たす数量変更・クーポン解除・未適用時の解除を行う / 条件を下回るとクーポンは残ったまま割引額0円・適用不可となり、再び満たすと再適用なしで割引額を算出する。解除すると割引額0円で再計算し、未適用の解除はエラーとしない",
+      "ai_initial": false,
+      "external": "NOT_PROVIDED",
+      "detected_by": "Required Coverage と AI INITIAL ケースの比較（外部ケースは利用者判断により不提供）",
+      "filled_by_gap_fill_cases": [
+        "ITC-GAP-003"
+      ]
+    },
+    {
+      "gap_id": "GAP-003",
+      "coverage_key": "database::NFR-PF-07::concurrent-order::ten-trials",
+      "coverage_id": "COV-CON-14",
+      "requirement_id": "FR-030, NFR-PF-07, NFR-LG-06",
+      "criterion": "database",
+      "missing": "在庫数量5の同一在庫単位への10並列の注文確定を10回繰り返す（NFR-PF-07 の測定条件） / 10回の試行のすべてで成功5件・在庫不足5件となり、在庫数量が0未満にならず、引当合計が初期の在庫数量を超えない",
+      "ai_initial": false,
+      "external": "NOT_PROVIDED",
+      "detected_by": "Required Coverage と AI INITIAL ケースの比較（外部ケースは利用者判断により不提供）",
+      "filled_by_gap_fill_cases": [
+        "ITC-GAP-001"
+      ]
+    },
+    {
+      "gap_id": "GAP-004",
+      "coverage_key": "error-handling::NFR-SC-06::log-output-paths::not-enabled",
+      "coverage_id": "COV-LOG-06",
+      "requirement_id": "NFR-SC-06, NFR-OM-11, NFR-SC-10, LOG-01, LOG-03",
+      "criterion": "error-handling",
+      "missing": "禁止項目を出力し得る経路（SQL文を出力するデータベースログ、検索条件を含む要求行を出力する開発サーバーログ）が有効になっていないこと、および LOG-01〜LOG-06 を出力する経路が抑止されていないことを、全ロガーを観測して確認する / データベースの操作に渡した値を含む SQL 文の出力経路と、検索条件を含む要求先の出力経路がいずれも無効であり、アプリケーションログの出力経路は有効である。実際の操作後も全ロガーの出力に禁止項目が0件である",
+      "ai_initial": false,
+      "external": "NOT_PROVIDED",
+      "detected_by": "Required Coverage と AI INITIAL ケースの比較（外部ケースは利用者判断により不提供）",
+      "filled_by_gap_fill_cases": [
+        "ITC-GAP-004"
+      ]
+    }
+  ],
+  "out_of_scope_requirements": [
+    {
+      "requirement_id": "NFR-SC-02",
+      "reason": "本番環境の TLS 1.2 以上の通信を対象とする要件であり、検証方法が『構成・設定レビュー／運用時に測定』と要件側で定められている（DIF-08：ENV-01 は HTTP）。結合試験の自動実行で代替しない。",
+      "assigned_verification": "構成・設定レビュー（本番環境構築時）"
+    },
+    {
+      "requirement_id": "NFR-SC-25",
+      "reason": "本番以外の環境で本番データを使用しないことの確認であり、検証方法が構成・設定レビュー。ただし結合試験が使い捨て試験データベース・架空データのみを使用している事実は ITC-DB-007 で記録した。",
+      "assigned_verification": "構成・設定レビュー（ITC-DB-007 が補助的証跡）"
+    },
+    {
+      "requirement_id": "NFR-PF-01",
+      "reason": "ピーク同時利用者150人・3年後データ量での応答時間測定であり、負荷試験の測定条件を満たす環境が必要。結合試験の単発要求では目標値を判定できない。",
+      "assigned_verification": "性能テスト（負荷環境）"
+    },
+    {
+      "requirement_id": "NFR-EN-01, NFR-EN-03, NFR-EN-09",
+      "reason": "開発言語・実行基盤・フレームワークの指定であり、検証方法は構成・設定レビュー。結合試験は当該構成（Python/Django/Docker Compose）上で実行しており、実行環境としての事実のみ記録した。",
+      "assigned_verification": "構成・設定レビュー"
+    }
+  ],
+  "scope_notes": [
+    {
+      "requirement_id": "NFR-EN-02, NFR-EN-04",
+      "note": "データベース製品・版・タイムゾーン・文字コードは実行中の接続から確認できるため、結合試験（ITC-DB-007）で検証対象とした。"
+    },
+    {
+      "requirement_id": "NFR-PF-07",
+      "note": "整合性側（在庫数量が0未満にならない／引当合計が初期在庫以下／成功5件・在庫不足5件）はITC-CONC-002 と ITC-GAP-001（10並列×10回）で検証した。応答時間の目標値は性能テストの範囲。"
+    },
+    {
+      "requirement_id": "NFR-SC-12, NFR-SC-18",
+      "note": "本工程までコードにもテストにも要件ID注釈がなかったため、結合試験で明示的に検証対象とした（ITC-AUTH-001：メールアドレス＋パスワードによる認証、ITC-AUTH-003：多重ログインとログアウト範囲）。test_auth_session.py の注釈に NFR-SC-12 / NFR-SC-18 を記載している。"
+    }
+  ]
+}

@@ -1,0 +1,14 @@
+{
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-20261113-01-SEC-ITG-RESOLVED",
+  "validation_result": "reports/security-review/validation-result.json",
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "SECURITY_TEST_GAP",
+    "artifact": "tests/integration",
+    "requirement_reference": "NFR-SC-06",
+    "test_case": "",
+    "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "repair": "SEC-ITG-001 closed. LogCapture now attaches to the root logger and to every logger configured with propagate=False, so the sweep observes the sinks it previously missed. New GAP_FILL case ITC-GAP-004 with coverage key COV-LOG-06, derived from NFR-SC-06 plus the 6.3 log specifications plus NFR-OM-11 and NFR-SC-10 rather than from settings, asserts the DEBUG configuration input, the pinned levels of django.db.backends and django.server, that minicommerce remains enabled so logs are always written, a canary positive control through both a non-propagating and a propagating logger, and behavioural absence of personal data after a registration and an admin e-mail search. SEC-ITG-002 closed by deriving the idle offset from the running setting while pinning the window to the requirement value. Security Review rev.12 re-verified by mutation: I8, I13 and I3 now fail where they previously survived, the ten earlier mutations are unchanged in both count and failing case, and three new probes confirm the canary is a real positive control and that NFR-OM-11 cannot be gamed by silencing logging. Validator exit 0, 8 of 8 criteria PASS."
+}

@@ -1,0 +1,14 @@
+{
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-20261113-01-SEC-UT-RESOLVED",
+  "validation_result": "reports/security-review/validation-result.json",
+  "signature": {
+    "origin_phase": "UNIT_TEST",
+    "classification": "SECURITY_TEST_GAP",
+    "artifact": "app/tests/unit",
+    "requirement_reference": "NFR-SC-05",
+    "test_case": "",
+    "stable_error_type": "SECURITY_REVIEW_BLOCKING_ISSUE"
+  },
+  "repair": "SEC-UT-001 closed by app/tests/unit/test_screen_security.py, derived from the NFR-SC-05 verification method: script-bearing values rendered across 11 screens asserting no raw tag, no generated event-handler attribute, no user value inside script bodies and that the value is still present escaped; the data-confirm shape pinned; CSRF rejection of 12 update routes asserted with data-unchanged checks plus a positive control that a valid token is accepted. Independently re-verified by Security Review rev.10: M13 5 failures, M14 3, M15 1, M16 2, plus M19 partial escaping, M20 reinstating the original SEC-IMP-001 shape and M21 reject-everything all detected. Validator exit 0, blocking 0."
+}

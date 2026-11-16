@@ -1,0 +1,34 @@
+{# trace: FR-001 #}
+{% extends "web/base.html" %}
+{% block title %}会員登録｜{{ site_name }}{% endblock %}
+{% block content %}
+<h1>会員登録</h1>
+{# SCR-003-V01 #}
+<p class="notice">会員登録後、ログイン画面からログインしてください。</p>
+{# SCR-003-V02 #}
+<p class="notice">8〜64文字で、英字と数字をそれぞれ1文字以上含めてください。メールアドレスと同じ文字列（英字の大文字・小文字の違いは区別しない）は使用できません。</p>
+<form method="post" action="/register">{% csrf_token %}
+  <p>
+    <label for="email">メールアドレス<span class="required">（必須）</span></label><br>
+    <input id="email" type="email" name="email" value="{{ values.email }}" maxlength="254" required>
+    {% if field_errors.email %}<span class="field-error">{{ field_errors.email|join:" " }}</span>{% endif %}
+  </p>
+  <p>
+    <label for="password">パスワード<span class="required">（必須）</span></label><br>
+    <input id="password" type="password" name="password" required>
+    {% if field_errors.password %}<span class="field-error">{{ field_errors.password|join:" " }}</span>{% endif %}
+  </p>
+  <p>
+    <label for="password_confirm">パスワード（確認）<span class="required">（必須）</span></label><br>
+    <input id="password_confirm" type="password" name="password_confirm" required>
+    {% if field_errors.password_confirm %}<span class="field-error">{{ field_errors.password_confirm|join:" " }}</span>{% endif %}
+  </p>
+  <p>
+    <label for="name">氏名<span class="required">（必須）</span></label><br>
+    <input id="name" type="text" name="name" value="{{ values.name }}" maxlength="50" required>
+    {% if field_errors.name %}<span class="field-error">{{ field_errors.name|join:" " }}</span>{% endif %}
+  </p>
+  <p><button type="submit">登録する</button></p>
+</form>
+<p><a href="/login">ログイン画面へ</a></p>
+{% endblock %}

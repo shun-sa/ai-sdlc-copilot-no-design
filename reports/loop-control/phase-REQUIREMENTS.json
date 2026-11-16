@@ -1,0 +1,179 @@
+{
+  "status": "PASS",
+  "quality_pass": true,
+  "phase": "REQUIREMENTS",
+  "checks": {
+    "producer": {
+      "source": "reports/loop-control/checks/producer-REQUIREMENTS.json",
+      "path": "reports/loop-control/evidence/0d366930657ddc1b8ce08bf3d82a93fe2154adb567a61b643ad84f21f9839119.json",
+      "sha256": "0d366930657ddc1b8ce08bf3d82a93fe2154adb567a61b643ad84f21f9839119"
+    },
+    "requirements": {
+      "source": "reports/loop-control/checks/requirements-REQUIREMENTS.json",
+      "path": "reports/loop-control/evidence/bbe404bbbe798da6cd789da3b68d60e71fc2619b3fa36d634af8ea425e107010.json",
+      "sha256": "bbe404bbbe798da6cd789da3b68d60e71fc2619b3fa36d634af8ea425e107010"
+    },
+    "quality": {
+      "source": "reports/quality-review/validation-result.json",
+      "path": "reports/loop-control/evidence/36ff334529aa4d89521f9c086ccdf4710b79639a53db0dc1862db7ace6dadeb6.json",
+      "sha256": "36ff334529aa4d89521f9c086ccdf4710b79639a53db0dc1862db7ace6dadeb6"
+    },
+    "security": {
+      "source": "reports/security-review/validation-result.json",
+      "path": "reports/loop-control/evidence/12dbbc9bf8c02e768d795d525b1e9729fa7178843afdf16bd8abf3556874fb73.json",
+      "sha256": "12dbbc9bf8c02e768d795d525b1e9729fa7178843afdf16bd8abf3556874fb73"
+    },
+    "traceability": {
+      "source": "reports/traceability/validation-result.json",
+      "path": "reports/loop-control/evidence/be23a71b1563a096b6af398d84bb4af404b00ed4cb1e604010e042a7cc0b1954.json",
+      "sha256": "be23a71b1563a096b6af398d84bb4af404b00ed4cb1e604010e042a7cc0b1954"
+    }
+  },
+  "unresolved_ids": [],
+  "sources": [
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "6b9fe81d51f0f0436abfdcea14980d7b8eab6194431d0080e20af6d698fb9d0e"
+    },
+    {
+      "path": ".github/project-context/templates/project-ai-steering.md",
+      "sha256": "09e6cf3ef7a5490fd0bead21831b75e14468211a2f7fce9009701361addee059"
+    },
+    {
+      "path": ".github/skills/failure-triage/policy/loop-policy.json",
+      "sha256": "8fc9ce7b9d695b25aea4dc0a8035f0de996e37ec190d8b031ef8c5a944d7194d"
+    },
+    {
+      "path": ".github/skills/requirements/templates/business_requirements.md",
+      "sha256": "b608a590c048ae49e83c02cba10bfd49e6767343ddbf70da8732da29a2e5a556"
+    },
+    {
+      "path": ".github/skills/requirements/templates/data_requirements.md",
+      "sha256": "3af75385ea4e3578e111a296dceb5808f35311f888555da36c340fa1ddf83bf0"
+    },
+    {
+      "path": ".github/skills/requirements/templates/external_interface_requirements.md",
+      "sha256": "ab0ce9de213bf9e5495b759523ee6da690ccf75a5994dd84443fbbf0e09db491"
+    },
+    {
+      "path": ".github/skills/requirements/templates/functional_requirements.md",
+      "sha256": "0c1308e840b3c230de777c2cedff61e7033d5253cffa96a10e78845e5f21cb95"
+    },
+    {
+      "path": ".github/skills/requirements/templates/glossary.md",
+      "sha256": "1a0ee6d23c64aa26c39d28ae620f73530dd3bb5391a930570d79e4a1bd0beb49"
+    },
+    {
+      "path": ".github/skills/requirements/templates/non_functional_requirements.md",
+      "sha256": "46ccb663381bdf0eac64d542921357b69fb9d6243a1d02292ca9bdfa4ff6a476"
+    },
+    {
+      "path": ".github/skills/requirements/templates/requirements_quality_checklist.md",
+      "sha256": "d8481871fa3006c5f9f843a9fc95840a996cfaf9bc0274c7d11b2e9ef5e2a851"
+    },
+    {
+      "path": ".github/skills/requirements/templates/ui_report_requirements.md",
+      "sha256": "04678af27a7944a024f5289da7b99e09489c4cf3a367ff793557bd77c871d9f9"
+    },
+    {
+      "path": ".github/skills/requirements/templates/use_case_detail.md",
+      "sha256": "5a28937c48b2b69bf8cf118216d92db811040b867bb3b86c21e1affae49c10a4"
+    },
+    {
+      "path": ".github/skills/requirements/templates/use_case_user_story_list.md",
+      "sha256": "fe4f7c5f732483049dd8e37aa1ee36d7a43f3420a218e51306894e6e38eeaf0b"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "3cab5e76412959acafb4949f7eb1b813ad5a042e40138c10e4104cc303dd4d34"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "d6515483fa678fa872580c5f54c05905dccd12fa3ea25cd37fa268a052cf390a"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "0143ed22642a970ba16b9c15d4dcc025b1d20b74d32ea5e2af3a9a9920ac8911"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "5bbe2928dc9605067195eeddee8a5827266cad40845c66a4e7aba5afd77353ac"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "3bd6f5fecdba050236c32ea78a2ea721970fa170dd1435a3c85261d061de26e3"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "8c91482de0aab678614c1864ea4156bb22b4ac19af59904a808fa1dc1bb06060"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "f04fdea9a4d3859323ef301250e671a506bf819eeea259eb1df92af5fcb8aabe"
+    },
+    {
+      "path": "docs/requirements/requirements_quality_checklist.md",
+      "sha256": "654a8839be9a44d257217f43ab866798bc6c51481c0bca7e2e1feb908dfbe7dc"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "8858a96b0c1c5e382d2c638ce23ab199344edc9403390078995f88faf1c66ef1"
+    },
+    {
+      "path": "docs/requirements/use-case-user-story-index.md",
+      "sha256": "da7e51f68d95a84f75b9b7ab855080a933ae96012c7a02c3a78bbeee43fa3547"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-001.md",
+      "sha256": "bec417d03d78ecdde7e1b1931bf3059971b0426f5225ec650d8d07aef1144ee6"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "sha256": "40b6f4790dae10a9b4c85191c6b324434089ab2c944796a765b7eb419fd1ea13"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-003.md",
+      "sha256": "599692345304187a8e555a878dd8b56f8a21decbaf536c795a99b44b2ce33ca7"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-004.md",
+      "sha256": "31289c924dd30d45caaf2b806cdee0dbf48dae7dfca0df0659f926ea8659bea8"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-005.md",
+      "sha256": "512bd3580a8835b627d5d3175f34e4d2775b8fe5c45f7f1710b042e294168798"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-006.md",
+      "sha256": "98e820fae5d07a4365b16a01a8d96e85524b051d26480b47a5b4ddca10848500"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-007.md",
+      "sha256": "39625b79ca694ee786b4eeea4fc7a6dc7c0f610531d7389471251a9545df194f"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-008.md",
+      "sha256": "77871958e94750a9d09ccbe3af5524c8b313e10598f1d86e4acb608bf99a0640"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-009.md",
+      "sha256": "664713981ebf2a33fcbe1d1a61a11d025bf9cbcbae3643c315c2adc8a171cc7c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-010.md",
+      "sha256": "091a004597f6ae5c5a34de22f213a65921a0b545550b7fd84a6cb41a52eaae53"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-011.md",
+      "sha256": "ae3d83305a4c9a117a849677e3fab5b2ca505ad3b941740d7a04150a0af45f06"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-012.md",
+      "sha256": "ebe027752d88003d627278517270d3cc219bb9e31723532f7f16437086fa7057"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-013.md",
+      "sha256": "7700e2c68731c00cad44261bbe037a05e75eed80f97ea2b675d0e4c65c0a0bb8"
+    }
+  ]
+}

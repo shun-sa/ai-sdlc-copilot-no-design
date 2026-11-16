@@ -1,0 +1,167 @@
+{
+  "description": "MiniCommerce 初期データ定義ファイルの例（FR-060）。検証環境用の架空データのみを記載しています。本番相当の個人情報・実在のパスワードは記載しません。",
+  "users": [
+    {
+      "email": "ec.staff1@example.com",
+      "password": "SampleAdmin1pass",
+      "name": "青葉 管理太郎",
+      "role": "admin"
+    },
+    {
+      "email": "ec.staff2@example.com",
+      "password": "SampleAdmin2pass",
+      "name": "青葉 運営花子",
+      "role": "admin"
+    },
+    {
+      "email": "shipping1@example.com",
+      "password": "SampleShip1pass",
+      "name": "物流 発送一郎",
+      "role": "admin"
+    },
+    {
+      "email": "buyer1@example.com",
+      "password": "SampleBuyer1pass",
+      "name": "見本 購入子",
+      "role": "buyer"
+    }
+  ],
+  "suppliers": [
+    { "supplier_code": "SUP-001", "supplier_name": "架空キッチン用品卸" },
+    { "supplier_code": "SUP-002", "supplier_name": "架空リビング雑貨商会" }
+  ],
+  "categories": [
+    { "category_code": "kitchen", "category_name": "キッチン用品", "sort_order": 10 },
+    {
+      "category_code": "kitchen-tools",
+      "category_name": "調理道具",
+      "parent_category_code": "kitchen",
+      "sort_order": 10
+    },
+    {
+      "category_code": "kitchen-tableware",
+      "category_name": "食器",
+      "parent_category_code": "kitchen",
+      "sort_order": 20
+    },
+    { "category_code": "living", "category_name": "生活雑貨", "sort_order": 20 },
+    {
+      "category_code": "living-storage",
+      "category_name": "収納",
+      "parent_category_code": "living",
+      "sort_order": 10
+    }
+  ],
+  "products": [
+    {
+      "product_code": "KC-0101",
+      "product_name": "ステンレス片手鍋",
+      "description": "毎日の調理に使いやすい18cmの片手鍋です。",
+      "is_published": true,
+      "category_codes": ["kitchen-tools"],
+      "registered_at": "2027-03-01T10:00:00+09:00"
+    },
+    {
+      "product_code": "KC-0102",
+      "product_name": "木製カッティングボード",
+      "description": "天然木のカッティングボードです。",
+      "is_published": true,
+      "category_codes": ["kitchen-tools"],
+      "registered_at": "2027-03-02T10:00:00+09:00"
+    },
+    {
+      "product_code": "KC-0201",
+      "product_name": "白磁プレート",
+      "description": "和洋どちらにも使える白磁のプレートです。",
+      "is_published": true,
+      "category_codes": ["kitchen-tableware"],
+      "registered_at": "2027-03-03T10:00:00+09:00"
+    },
+    {
+      "product_code": "LV-0101",
+      "product_name": "折りたたみ収納ボックス",
+      "description": "使わないときは折りたためる収納ボックスです。",
+      "is_published": true,
+      "category_codes": ["living-storage", "living"],
+      "registered_at": "2027-03-04T10:00:00+09:00"
+    },
+    {
+      "product_code": "LV-0102",
+      "product_name": "販売準備中のひざ掛け",
+      "description": "公開前の商品です（非公開の確認用）。",
+      "is_published": false,
+      "category_codes": ["living"],
+      "registered_at": "2027-03-05T10:00:00+09:00"
+    }
+  ],
+  "skus": [
+    {
+      "sku": "KC-0101-18",
+      "product_code": "KC-0101",
+      "supplier_code": "SUP-001",
+      "variant_name": "18cm",
+      "price": 3200,
+      "stock_quantity": 25
+    },
+    {
+      "sku": "KC-0101-20",
+      "product_code": "KC-0101",
+      "supplier_code": "SUP-001",
+      "variant_name": "20cm",
+      "price": 3600,
+      "stock_quantity": 4
+    },
+    {
+      "sku": "KC-0102-M",
+      "product_code": "KC-0102",
+      "supplier_code": "SUP-001",
+      "variant_name": "M",
+      "price": 2400,
+      "stock_quantity": 12
+    },
+    {
+      "sku": "KC-0201-WH",
+      "product_code": "KC-0201",
+      "supplier_code": "SUP-002",
+      "variant_name": "ホワイト／22cm",
+      "price": 1500,
+      "stock_quantity": 40
+    },
+    {
+      "sku": "LV-0101-BL",
+      "product_code": "LV-0101",
+      "supplier_code": "SUP-002",
+      "variant_name": "ブルー／M",
+      "price": 1800,
+      "stock_quantity": 0
+    },
+    {
+      "sku": "LV-0102-GY",
+      "product_code": "LV-0102",
+      "supplier_code": "SUP-002",
+      "variant_name": "グレー",
+      "price": 2800,
+      "stock_quantity": 10
+    }
+  ],
+  "coupons": [
+    {
+      "coupon_code": "SPRING1000",
+      "coupon_name": "春の1,000円引き",
+      "discount_type": "fixed",
+      "discount_value": 1000,
+      "min_purchase_amount": 5000,
+      "valid_from": "2027-04-01T00:00:00+09:00",
+      "valid_to": "2027-04-30T23:59:59+09:00"
+    },
+    {
+      "coupon_code": "WELCOME10",
+      "coupon_name": "はじめての方10%引き",
+      "discount_type": "rate",
+      "discount_value": 10,
+      "min_purchase_amount": 3000,
+      "valid_from": "2027-04-01T00:00:00+09:00",
+      "valid_to": "2027-12-31T23:59:59+09:00"
+    }
+  ]
+}

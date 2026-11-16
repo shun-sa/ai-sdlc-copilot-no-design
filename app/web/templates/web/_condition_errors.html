@@ -1,0 +1,11 @@
+{# trace: FR-011, FR-032, FR-040, FR-041 #}
+{# 検索条件に誤りがある場合の表示（SCR-001 5.1.2 / SCR-009 5.9.2 / #}
+{# SCR-101 5.11.2 / SCR-102 5.12.2）。定型文は画面上部のメッセージ領域に出し、 #}
+{# ここでは条件を満たさない項目名と理由を示す。一覧は表示しない。 #}
+{% if condition_items %}
+  <ul class="condition-errors">
+    {% for label, reason in condition_items %}
+      <li class="field-error">{{ label }}：{{ reason }}</li>
+    {% endfor %}
+  </ul>
+{% endif %}

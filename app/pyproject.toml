@@ -1,0 +1,37 @@
+# MiniCommerce application tooling configuration.
+# ruff: zero findings required (NFR-OM-07, NFR-EN-11).
+# pytest + pytest-django: test files are named test_*.py (Project AI Steering 3/5.1).
+
+[tool.ruff]
+# Japanese user-facing messages are measured by display width by ruff, so the
+# limit is a little above the usual 100/110 columns used for ASCII-only code.
+line-length = 130
+target-version = "py312"
+extend-exclude = ["core/migrations"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I"]
+
+[tool.ruff.lint.isort]
+known-first-party = ["api", "config", "core", "web"]
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]
+addopts = "-q"
+
+# Branch coverage of the application code (Unit Test Policy: branches >= 80%).
+# Measured scope and exclusions are fixed before the measurement run.
+[tool.coverage.run]
+branch = true
+source = ["api", "config", "core", "web"]
+omit = [
+    "*/migrations/*",
+    "*/tests/*",
+    "config/wsgi.py",
+    "manage.py",
+]
+
+[tool.coverage.report]
+show_missing = true
+skip_empty = true

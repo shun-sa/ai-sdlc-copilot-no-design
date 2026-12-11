@@ -72,8 +72,9 @@ NOT_APPLICABLEとできる。
 Production Codeの状態遷移実装に問題がある場合は
 IMPLEMENTATION_ERRORとして扱う。
 
-状態モデルそのものが不明確な場合は
-REQUIREMENT_ERRORまたはADR_REQUIREDとして扱う。
+期待動作や外部契約が要件から確定できない場合はREQUIREMENT_ERRORとしてRequirementsへ返す。
+要求が確定しており内部の実現方式や実装に不備がある場合はIMPLEMENTATION_ERRORとしてImplementationへ返す。
+C0では設計・ADDR工程への差し戻しや判断成果物の追加を要求しない。
 
 ## Evidence
 

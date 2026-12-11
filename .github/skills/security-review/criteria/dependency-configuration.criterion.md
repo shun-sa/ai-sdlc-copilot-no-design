@@ -7,8 +7,6 @@ Security Controlが弱体化していないことを確認する。
 
 ## Applies To
 
-- ARCHITECTURE
-- ADDR
 - IMPLEMENTATION
 - UNIT_TEST
 - INTEGRATION_TEST
@@ -22,7 +20,7 @@ Security Controlが弱体化していないことを確認する。
 - Debug Security Bypassが残っていない
 - Test用BypassがProductionへ混入していない
 - Environment依存Security設定が不適切にHard Codeされていない
-- Dependency利用がADRと矛盾しない
+- Dependency利用が要件の明示的な制約と矛盾しない
 
 ## Pass Conditions
 

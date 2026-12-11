@@ -16,7 +16,7 @@ target: vscode
 # Role
 
 `.github/skills/traceability-audit/SKILL.md` に従います。
-Orchestratorのaudit_scopeでC01〜C11を実行し、現在の正本から派生成果物を生成します。
+Orchestratorのaudit_scopeでC01〜C12を実行し、現在の正本から派生成果物を生成します。
 AST/FQNや意味推論によるリンク作成は行いません。
 要件本文・正本テンプレート・設計書・ADDR・TASK・コード・テスト・JUnit・外部ケースは編集しません。
 
@@ -45,3 +45,12 @@ status、audit_scope、機械検査の結果、Issueのroute/classification/loca
 元成果物の問題は作成工程へ、派生物不整合はTRACEABILITY_REGENERATEへ返します。
 要件不備はRequirements、コード/実装選択の不備はImplementationへ親が差し戻します。
 3回修正後の未解決事項は親の継続判定へ渡します。検査FAILをPASSへ変更しません。他Agentの起動と工程遷移は親の責務です。
+
+# FR全件トレーサビリティの共通契約
+
+Requirementsが正本FR全件をexpected-fr.txtへ対象/理由付き対象外として固定し、後続へ引き継ぎます。
+DR/IFR主ID、SCR/UIRの親FRを正本の既存説明欄へ明示し、既存IDを無断で改番しません。
+実装は要件IDへ直接注釈し、実装以降はC12で対象FR全件のコード到達と逆引きを検査します。
+テスト注釈は実際にassertする要件だけを記録し、ACのみで要件参照を代替しません。
+設計/ADDR/Taskや設計Gateを作成せず、同じC0プロファイル・run_id・共通3回ループを維持します。
+Steeringは事前の提供・承認済み前提/制約だけを記録し、実装時の選択結果を追加しません。

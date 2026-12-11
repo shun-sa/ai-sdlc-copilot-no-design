@@ -7,8 +7,6 @@ Security BehaviorがSDLC工程を進む過程で
 
 ## Applies To
 
-- ARCHITECTURE
-- ADDR
 - IMPLEMENTATION
 - UNIT_TEST
 - INTEGRATION_TEST
@@ -19,7 +17,6 @@ Security BehaviorがSDLC工程を進む過程で
 以下を比較する。
 
 Requirements
-→ Accepted ADR
 → Implementation
 → Unit Test
 → Integration Test
@@ -68,7 +65,7 @@ Root Causeとなる最上流工程とする。
 ## Evidence
 
 - Requirement
-- ADR
+- 要件の明示的な制約
 - Implementation
 - Test
 - Security Behavior差分

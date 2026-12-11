@@ -33,7 +33,7 @@ Expected Resultは、
 
 Requirements
 および
-Accepted ADR
+要件の明示的なSecurity制約
 
 から導出する。
 

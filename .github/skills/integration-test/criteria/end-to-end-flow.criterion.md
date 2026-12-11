@@ -85,15 +85,16 @@ IMPLEMENTATION_ERRORとして扱う。
 Requirement間の矛盾によってFlowを確定できない場合は
 REQUIREMENT_ERRORとして扱う。
 
-重要な設計判断不足の場合は
-ADR_REQUIREDとして扱う。
+期待動作や外部契約が要件から確定できない場合はREQUIREMENT_ERRORとしてRequirementsへ返す。
+要求が確定しており内部の実現方式や実装に不備がある場合はIMPLEMENTATION_ERRORとしてImplementationへ返す。
+C0では設計・ADDR工程への差し戻しや判断成果物の追加を要求しない。
 
 ## Evidence
 
 最低限以下を記録する。
 
 - Related Requirement IDs
-- Related ADRs
+- related_adr: null（C0では判断成果物を要求しない）
 - Case ID
 - Origin
 - Flow

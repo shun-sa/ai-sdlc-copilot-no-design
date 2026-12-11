@@ -101,6 +101,26 @@ def report_errors(root: Path, report: dict, kind: str) -> list[str]:
     return errors
 
 
+def integration_errors(root: Path, plan: dict, evidence: dict | None = None) -> list[str]:
+    if not direct(root):
+        return []
+    check_workspace(root)
+    errors = []
+    for label, document in (("plan", plan), ("evidence", evidence)):
+        if document is None:
+            continue
+        if document.get("workflow_profile") not in (None, DIRECT):
+            errors.append(f"C0 integration {label} cannot identify a different workflow profile")
+        for key in ("cases", "case_results", "traceability"):
+            values = document.get(key, [])
+            if not isinstance(values, list):
+                continue
+            for item in values:
+                if isinstance(item, dict) and item.get("related_adr") is not None:
+                    errors.append(f"C0 integration {label}/{key}: related_adr must be null")
+    return errors
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description="Check the fixed no-design/ADDR comparison profile.")
     parser.add_argument("--repo-root", default=".")

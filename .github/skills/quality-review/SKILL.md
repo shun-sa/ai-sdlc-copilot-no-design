@@ -150,7 +150,9 @@ Integration Point、
 Business Flow、
 Error Propagation、
 State Transition、
-AI INITIAL / GAP_FILL / EXTERNALの意味的妥当性を確認します。
+AI INITIAL / GAP_FILLの意味的妥当性、初回実施後/完了時の項目表・実測PASS率・比較indexを確認します。
+C12の構文的到達だけで合格にせず、実装とassertが要件本文/ACに一致することを独立検査します。
+人手の結合項目表は要求しません。architecture-qualityは引き続きC0理由付きNOT_APPLICABLEです。
 
 
 ## Step 14. Cross Phase Consistencyを確認する

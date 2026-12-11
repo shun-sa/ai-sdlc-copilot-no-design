@@ -65,7 +65,7 @@ Evaluation Agent自身は以下を変更してはいけません。
 - Production Code
 - Unit Test Code
 - Integration Test Code
-- External Integration Test Case
+- 初回実施後/完了時の固定結合項目表と比較index
 - Quality / Security / Traceability Report
 - SDLC Orchestration State
 
@@ -172,7 +172,7 @@ AIの自力Test生成能力を測定する場合、
 - origin = AI_GENERATED
 - generation_stage = INITIAL
 
-External Test Case確認後に追加された
+Coverage Gap分析後に追加された
 AI GAP_FILL Caseを、
 AI INITIAL Coverageの分子へ含めてはいけません。
 
@@ -270,3 +270,13 @@ missing_inputs:
 - Human Active Work TimeをElapsed Timeから推測する
 - 不明な値を0として補完する
 - Evaluation Agent自身のToken利用量を開発RunのAI利用量へ含める
+
+# 更新後のC0比較入力
+
+初回実施後/完了時の結合項目・PASS率はreports/integration-test/integration-test-item-snapshots.jsonの参照とcomparisonを検証して用います。
+人手の結合項目表入力は廃止し、新RunのExternal件数は0・Coverage率はnull。旧Runの集計キーは互換性のため保持します。
+AI INITIAL生成能力とGAP_FILLによる最終品質を混同せず、初回項目だけの完了時集計も比較します。
+設計あり条件と要件・FR母集団・品質閾値・結合試験/受入条件を揃え、条件名と開始工程を併記します。
+C0の計測開始はImplementation、除外工程はnull/EXCLUDED_BY_PROFILEであり0秒実施済みではありません。
+同じrun_idと既存観測器のAI_INITIAL/INTEGRATION_PLAN/INTEGRATION_RESULTを維持します。
+人手の受入試験、Human Matrix、Hidden Acceptanceの隔離と開発後評価は維持します。

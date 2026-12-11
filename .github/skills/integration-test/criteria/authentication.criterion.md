@@ -3,7 +3,7 @@
 ## Purpose
 
 認証・認可機構とApplication機能の連携が
-RequirementおよびAccepted ADRに従って
+Requirementおよび要件の明示的な制約に従って
 正しく機能することを確認する。
 
 ## Applies To
@@ -87,15 +87,16 @@ NOT_APPLICABLEとできる。
 認証・認可実装に問題がある場合は
 IMPLEMENTATION_ERRORとして扱う。
 
-認証・認可方式の設計判断不足は
-ADR_REQUIREDとして扱う。
+期待動作や外部契約が要件から確定できない場合はREQUIREMENT_ERRORとしてRequirementsへ返す。
+要求が確定しており内部の実現方式や実装に不備がある場合はIMPLEMENTATION_ERRORとしてImplementationへ返す。
+C0では設計・ADDR工程への差し戻しや判断成果物の追加を要求しない。
 
 ## Evidence
 
 最低限以下を記録する。
 
 - Requirement ID
-- Related ADR
+- related_adr: null（C0では判断成果物を要求しない）
 - Case ID
 - Origin
 - User / Role / Permission

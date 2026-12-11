@@ -60,7 +60,7 @@ Human Traceability Matrixは、
 SDLC COMPLETE前に開発Agentへ公開してはいけません。
 
 `external-tests/integration-test/`
-は開発中にIntegration Test Agentが参照するため、
+は旧版の開発用配置先のため、
 Hidden Acceptance Test置場として使用してはいけません。
 
 推奨:
@@ -371,3 +371,13 @@ Task Categoryごとの
 - Missing Measurementを0扱いしない
 - AIの自己申告値をDeterministic Metricの代替にしない
 - Runtime ReportはSource of Truthではない
+
+# 更新後のC0比較入力
+
+初回実施後/完了時の結合項目・PASS率はreports/integration-test/integration-test-item-snapshots.jsonの参照とcomparisonを検証して用います。
+人手の結合項目表入力は廃止し、新RunのExternal件数は0・Coverage率はnull。旧Runの集計キーは互換性のため保持します。
+AI INITIAL生成能力とGAP_FILLによる最終品質を混同せず、初回項目だけの完了時集計も比較します。
+設計あり条件と要件・FR母集団・品質閾値・結合試験/受入条件を揃え、条件名と開始工程を併記します。
+C0の計測開始はImplementation、除外工程はnull/EXCLUDED_BY_PROFILEであり0秒実施済みではありません。
+同じrun_idと既存観測器のAI_INITIAL/INTEGRATION_PLAN/INTEGRATION_RESULTを維持します。
+人手の受入試験、Human Matrix、Hidden Acceptanceの隔離と開発後評価は維持します。

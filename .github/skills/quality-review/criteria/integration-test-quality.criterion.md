@@ -21,10 +21,16 @@ Requirementに基づいて検証していることを確認する。
 - 必要なTransactionを確認している
 - 必要なState Transitionを確認している
 - Business FlowがRequirementと一致する
-- Expected ResultがRequirement / ADR由来
-- AI INITIALがExternal Caseから独立している
+- Expected ResultがRequirement / 明示制約由来
+- AI INITIALが要件・要件の明示的な制約から生成され、固定されている
 - GAP_FILLがINITIALと区別されている
-- External Caseの意味を変更していない
+- 開始時・完了時JSON項目表のID・要件・実施条件とrelated_adr: nullが一致する
+- 開始版が初回テスト実施後のexecution_round=1の実測結果を保持している
+- 両時点のPASS率が全計画項目を分母として再計算されている
+- comparisonの差分と、追加項目/初回項目だけの完了時集計が両snapshotと一致する
+- 未実施・BLOCKED・SKIPPEDがPASSへ変換されていない
+- 人手の結合試験項目表を要求・参照していない
+- 完了版の参照が最終Plan・EvidenceのSHA-256と一致する
 - Required CoverageにMaterialな抜けがない
 
 ## Pass Conditions

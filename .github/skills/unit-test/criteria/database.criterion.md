@@ -120,7 +120,7 @@ DB Constraintが仕様上重要な場合、
 
 ## Transaction
 
-TransactionがRequirementまたはAccepted ADR上
+TransactionがRequirementまたは要件の明示的な制約上
 重要である場合、
 成功時および失敗時の状態を確認する。
 
@@ -173,9 +173,9 @@ IMPLEMENTATION_ERRORとして扱う。
 Container DBへ接続できないProduction Code構造の場合も、
 IMPLEMENTATION_ERRORとして扱う。
 
-DB方式、Migration方式等について
-重要なArchitecture Decisionが不足している場合は
-ADR_REQUIREDとして扱う。
+期待動作や外部契約が要件から確定できない場合はREQUIREMENT_ERRORとしてRequirementsへ返す。
+要求が確定しており内部の実現方式や実装に不備がある場合はIMPLEMENTATION_ERRORとしてImplementationへ返す。
+C0では設計・ADDR工程への差し戻しや判断成果物の追加を要求しない。
 
 ## Evidence
 

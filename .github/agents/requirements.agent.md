@@ -91,3 +91,14 @@ validation_execution:
 assumptionsはdescription/reason/impact、open_issuesはdescription/impact、
 change_requestsはtarget/current/proposal/reasonの従来形式を維持します。
 source_artifactsに全文書とUC詳細を列挙し、Assuranceと後続工程へ本文を渡してください。
+
+# FR全件トレーサビリティの共通契約
+
+Requirementsが正本FR全件をexpected-fr.txtへ対象/理由付き対象外として固定し、後続へ引き継ぎます。
+DR/IFR主ID、SCR/UIRの親FRを正本の既存説明欄へ明示し、既存IDを無断で改番しません。
+実装は要件IDへ直接注釈し、実装以降はC12で対象FR全件のコード到達と逆引きを検査します。
+テスト注釈は実際にassertする要件だけを記録し、ACのみで要件参照を代替しません。
+設計/ADDR/Taskや設計Gateを作成せず、同じC0プロファイル・run_id・共通3回ループを維持します。
+Steeringは事前の提供・承認済み前提/制約だけを記録し、実装時の選択結果を追加しません。
+
+Resultの既存キーを維持し、expected_fr_file: docs/requirements/expected-fr.txtと対象/対象外件数を追加して親へ返します。

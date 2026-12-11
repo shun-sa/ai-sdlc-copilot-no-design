@@ -193,6 +193,7 @@ class ComparisonTests(unittest.TestCase):
 
     def prepare_trace(self):
         self.write("docs/requirements/functional_requirements.md", "# 要件\n\n- FR-001: 正常な値を返す\n")
+        self.write("docs/requirements/expected-fr.txt", "FR-001\n")
         self.write("app/service.py", "# trace: FR-001\ndef value():\n    return 1\n")
         self.write("tests/unit/test_service.py", "# trace: FR-001\ndef test_value():\n    assert True\n")
         path = ".github/skills/traceability-audit/policy/traceability-policy.yaml"

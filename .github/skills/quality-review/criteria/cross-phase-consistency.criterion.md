@@ -8,8 +8,6 @@ Requirementの意味や期待Behaviorが
 
 ## Applies To
 
-- ARCHITECTURE
-- ADDR
 - IMPLEMENTATION
 - UNIT_TEST
 - INTEGRATION_TEST
@@ -20,15 +18,13 @@ Requirementの意味や期待Behaviorが
 以下を意味的に比較する。
 
 Requirements
-→ Accepted ADR
 → Implementation
 → Unit Test
 → Integration Test
 
 以下を確認する。
 
-- RequirementとADRが矛盾しない
-- ADRとImplementationが矛盾しない
+- 要件の明示的な制約とImplementationが矛盾しない
 - RequirementとImplementationが矛盾しない
 - RequirementとUnit Test Expected Resultが矛盾しない
 - RequirementとIntegration Test Expected Resultが矛盾しない
@@ -71,7 +67,7 @@ Recommended Routeは、
 ## Evidence
 
 - Requirement
-- ADR
+- 要件の明示的な制約
 - Implementation
 - Test
 - 各Artifactの期待Behavior

@@ -150,7 +150,7 @@ python .github/skills/evaluation/scripts/experiment_recorder.py snapshot --run-i
 python .github/skills/evaluation/scripts/experiment_recorder.py snapshot --run-id RUN-001 --event-id it-result-1 --kind INTEGRATION_RESULT --source reports/integration-test/integration-test-evidence.json
 ```
 
-INITIALは外部ケースを読む前。計画は確定時と実装済みテスト実行直前、結果は実行直後に取得する。
+INITIALは要件から生成後に固定する。計画は確定時と実装済みテスト実行直前、結果は実行直後に取得する。
 実装・テストが変わった場合は新しい計画/結果snapshotを取る。原本を書き換えても固定証跡は失われない。
 
 ## 開発終了と人の受入試験
@@ -236,3 +236,13 @@ aggregate_experimentsの既存集計対象は自動で新定義へ置換され�
 そのrouteコマンドで今回の自動手戻りを再記録しない。手動ログは別Directoryに保持し、
 総合評価用のrework-events.jsonが必要なら観測exportをコピーして参照する。
 トークンはVSCode実測を使い、計測Agentの処理を含む/除く範囲を全Runで統一する。
+
+## C0の二時点項目表と比較
+
+初回テスト実施後・修正/再試験前にexecution_round=1の項目表/実測PASS率を固定する。
+工程完了時は最終実行結果を保存し、更新時は完了版を追加する。保存先はintegration-test-snapshots.mdに従う。
+indexのcomparisonで両時点の件数/率/差分、追加項目と初回項目だけの完了時集計を確認する。
+人手の結合項目表入力は廃止。受入の人手入力と開発後の隔離は維持する。
+既存観測器のAI_INITIAL/INTEGRATION_PLAN/INTEGRATION_RESULTと併用し、主工程の時間や手戻りへ二重加算しない。
+本記録器のImplementation起点、同一run_id、条件固定、除外工程null/EXCLUDED_BY_PROFILEの定義は変更しない。
+共通のFR母集団・品質閾値・試験入力を揃え、異なる開始工程は条件名とともに明示する。

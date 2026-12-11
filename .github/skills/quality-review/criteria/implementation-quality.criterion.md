@@ -2,7 +2,7 @@
 
 ## Purpose
 
-Production CodeがRequirementsおよびAccepted ADRを
+Production CodeがRequirementsおよび要件の明示的な制約を
 必要十分な形で実装していることを確認する。
 
 ## Applies To
@@ -17,7 +17,7 @@ Production CodeがRequirementsおよびAccepted ADRを
 以下を確認する。
 
 - Requirement Behaviorを実装している
-- Accepted ADRを遵守している
+- 要件の明示的な制約を遵守している
 - Out of Scopeを実装していない
 - 不要なAbstractionがない
 - 不要なGeneralizationがない
@@ -30,7 +30,7 @@ Production CodeがRequirementsおよびAccepted ADRを
 
 ## Pass Conditions
 
-RequirementとADRを満たし、
+Requirementと要件の明示的な制約を満たし、
 不要なScope ExpansionやComplexityがない。
 
 ## Not Applicable
@@ -54,7 +54,7 @@ Scope追加:
 ## Evidence
 
 - Requirement Reference
-- ADR
+- 要件の明示的な制約
 - File
 - Symbol
 - 問題内容

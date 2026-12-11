@@ -16,7 +16,7 @@ Integration Test Policyに基づき、
 - COMMON / AI_ONLY / EXTERNAL_ONLY / MISSING
 - Final Coverage
 - Test Criteria
-- External Case Integrity
+- 開始時・完了時のJSON項目表とPASS率
 - Test Result
 - Defect
 - Regression / Re-execution
@@ -47,6 +47,11 @@ from pathlib import Path
 from typing import Any
 
 import yaml
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
+from workflow_profile import DIRECT, direct, integration_errors
+
+from integration_test_snapshots import CAPTURE_TIMINGS, SCHEMA_VERSION, definitions, validate_snapshots
 
 
 AI_ORIGIN = "AI_GENERATED"
@@ -293,29 +298,7 @@ def validate_policy(
             "ai_generated_cases",
             "initial_generation_required",
         ],
-        [
-            "external_cases",
-            "optional",
-        ],
-        [
-            "external_cases",
-            "missing_input",
-            "require_user_decision",
-        ],
-        [
-            "external_cases",
-            "missing_input",
-            "allow_continue_without_external_cases_after_confirmation",
-        ],
-        [
-            "external_cases",
-            "missing_input",
-            "allow_implicit_no_external_cases",
-        ],
-        [
-            "external_cases",
-            "immutable",
-        ],
+        ["test_item_snapshots", "required"],
         [
             "coverage",
             "enabled",
@@ -431,15 +414,17 @@ def validate_policy(
         )
     )
 
-    if {
-        AI_ORIGIN,
-        EXTERNAL_ORIGIN,
-    } - allowed_origins:
-
-        errors.append(
-            "case_origin.allowed must include "
-            "AI_GENERATED and EXTERNAL."
-        )
+    if allowed_origins != {AI_ORIGIN}:
+        errors.append("case_origin.allowed must contain only AI_GENERATED.")
+    if nested_get(policy, ["test_item_snapshots", "required"]) is not True:
+        errors.append("test_item_snapshots.required must be true.")
+    if nested_get(policy, ["test_item_snapshots", "schema_version"]) != SCHEMA_VERSION:
+        errors.append("test_item_snapshots.schema_version must use first-execution snapshots.")
+    if nested_get(policy, ["test_item_snapshots", "capture_timing"]) != CAPTURE_TIMINGS:
+        errors.append("test_item_snapshots.capture_timing must be after first execution and at phase completion.")
+    for setting in ("require_first_execution_evidence", "compare_pass_rates"):
+        if nested_get(policy, ["test_item_snapshots", setting]) is not True:
+            errors.append(f"test_item_snapshots.{setting} must be true.")
 
     allowed_stages = set(
         as_string_list(
@@ -967,6 +952,11 @@ def validate_plan(
 
     ai_initial_count = 0
 
+    try:
+        definitions(plan)
+    except (ValueError, TypeError, KeyError) as error:
+        errors.append(str(error))
+
     required_fields = [
         "case_id",
         "title",
@@ -1079,41 +1069,6 @@ def validate_plan(
                 == INITIAL_STAGE
             ):
                 ai_initial_count += 1
-
-        elif (
-            origin
-            == EXTERNAL_ORIGIN
-        ):
-
-            if stage:
-
-                errors.append(
-                    f"{case_id}: "
-                    "EXTERNAL case must not "
-                    "have generation_stage."
-                )
-
-            if not non_empty(
-                case.get(
-                    "source_case_id"
-                )
-            ):
-                errors.append(
-                    f"{case_id}: "
-                    "EXTERNAL case requires "
-                    "source_case_id."
-                )
-
-            if not non_empty(
-                case.get(
-                    "source_file"
-                )
-            ):
-                errors.append(
-                    f"{case_id}: "
-                    "EXTERNAL case requires "
-                    "source_file."
-                )
 
         execution_type = str(
             case.get(
@@ -2022,331 +1977,10 @@ def validate_case_comparison(
     return errors
 
 # ============================================================
-# External Input
-# ============================================================
-
-
-def validate_external_input(
-    evidence: dict[str, Any],
-    case_map: dict[str, dict[str, Any]],
-    policy: dict[str, Any],
-) -> list[str]:
-
-    errors: list[str] = []
-
-    external_input = evidence.get(
-        "external_input"
-    )
-
-    if not isinstance(
-        external_input,
-        dict,
-    ):
-        return [
-            "integration-test-evidence.json "
-            "must contain external_input."
-        ]
-
-    if "provided" not in external_input:
-        errors.append(
-            "external_input.provided is required."
-        )
-
-    if (
-        "user_confirmed_without_external_cases"
-        not in external_input
-    ):
-        errors.append(
-            "external_input."
-            "user_confirmed_without_external_cases "
-            "is required."
-        )
-
-    if errors:
-        return errors
-
-    provided = bool(
-        external_input[
-            "provided"
-        ]
-    )
-
-    confirmed_without_external = bool(
-        external_input[
-            "user_confirmed_without_external_cases"
-        ]
-    )
-
-    has_external_cases = any(
-        str(
-            case.get(
-                "origin",
-                "",
-            )
-        ).upper()
-        == EXTERNAL_ORIGIN
-        for case in case_map.values()
-    )
-
-    require_user_decision = bool(
-        nested_get(
-            policy,
-            [
-                "external_cases",
-                "missing_input",
-                "require_user_decision",
-            ],
-            True,
-        )
-    )
-
-    allow_after_confirmation = bool(
-        nested_get(
-            policy,
-            [
-                "external_cases",
-                "missing_input",
-                "allow_continue_without_external_cases_after_confirmation",
-            ],
-            True,
-        )
-    )
-
-    allow_implicit = bool(
-        nested_get(
-            policy,
-            [
-                "external_cases",
-                "missing_input",
-                "allow_implicit_no_external_cases",
-            ],
-            False,
-        )
-    )
-
-    if provided != has_external_cases:
-        errors.append(
-            "external_input.provided does not match "
-            "the actual EXTERNAL cases in "
-            "integration-test-plan.json."
-        )
-
-    if (
-        provided
-        and confirmed_without_external
-    ):
-        errors.append(
-            "external_input is inconsistent: "
-            "provided=true and "
-            "user_confirmed_without_external_cases=true."
-        )
-
-    if (
-        not provided
-        and require_user_decision
-        and not confirmed_without_external
-        and not allow_implicit
-    ):
-        errors.append(
-            "External test cases were not provided "
-            "and the user did not explicitly confirm "
-            "continuation without external cases."
-        )
-
-    if (
-        not provided
-        and confirmed_without_external
-        and not allow_after_confirmation
-    ):
-        errors.append(
-            "Policy does not allow continuation "
-            "without external cases."
-        )
-
-    return errors
-
-# ============================================================
-# External Case Integrity
-# ============================================================
-
-
-def validate_external_integrity(
-    evidence: dict[str, Any],
-    case_map: dict[
-        str,
-        dict[str, Any],
-    ],
-    policy: dict[str, Any],
-) -> list[str]:
-
-    errors: list[str] = []
-
-    external_cases = {
-        case_id: case
-        for (
-            case_id,
-            case,
-        ) in case_map.items()
-        if (
-            str(
-                case.get(
-                    "origin",
-                    "",
-                )
-            ).upper()
-            == EXTERNAL_ORIGIN
-        )
-    }
-
-    if not external_cases:
-        return errors
-
-    integrity_items = {
-        str(
-            item.get(
-                "case_id",
-                "",
-            )
-        ).strip(): item
-        for item
-        in evidence.get(
-            "external_case_integrity",
-            [],
-        )
-        if (
-            isinstance(item, dict)
-            and str(
-                item.get(
-                    "case_id",
-                    "",
-                )
-            ).strip()
-        )
-    }
-
-    for (
-        case_id,
-        case,
-    ) in external_cases.items():
-
-        item = integrity_items.get(
-            case_id
-        )
-
-        if item is None:
-
-            errors.append(
-                f"{case_id}: "
-                "external_case_integrity "
-                "evidence is missing."
-            )
-
-            continue
-
-        if (
-            str(
-                item.get(
-                    "integrity_status",
-                    "",
-                )
-            ).upper()
-            != "PASS"
-        ):
-
-            errors.append(
-                f"{case_id}: "
-                "external case integrity "
-                "is not PASS."
-            )
-
-        source_hash = str(
-            item.get(
-                "source_semantic_hash",
-                "",
-            )
-        ).strip()
-
-        normalized_hash = str(
-            item.get(
-                "normalized_semantic_hash",
-                "",
-            )
-        ).strip()
-
-        if (
-            not source_hash
-            or not normalized_hash
-        ):
-
-            errors.append(
-                f"{case_id}: "
-                "semantic hashes are "
-                "required for external "
-                "integrity."
-            )
-
-        elif (
-            source_hash
-            != normalized_hash
-        ):
-
-            errors.append(
-                f"{case_id}: "
-                "external case semantic "
-                "hash changed during "
-                "normalization."
-            )
-
-        if (
-            str(
-                item.get(
-                    "source_case_id",
-                    "",
-                )
-            ).strip()
-            != str(
-                case.get(
-                    "source_case_id",
-                    "",
-                )
-            ).strip()
-        ):
-
-            errors.append(
-                f"{case_id}: "
-                "source_case_id mismatch "
-                "between plan and "
-                "integrity evidence."
-            )
-
-        if (
-            str(
-                item.get(
-                    "source_file",
-                    "",
-                )
-            ).strip()
-            != str(
-                case.get(
-                    "source_file",
-                    "",
-                )
-            ).strip()
-        ):
-
-            errors.append(
-                f"{case_id}: "
-                "source_file mismatch "
-                "between plan and "
-                "integrity evidence."
-            )
-
-    return errors
-
-
-# ============================================================
 # Case Results
 # ============================================================
+
+
 
 
 def validate_case_results(
@@ -3708,6 +3342,15 @@ def validate_traceability(
                 "does not match plan."
             )
 
+    result_map = {item.get("case_id"): item for item in evidence.get("case_results", []) if isinstance(item, dict)}
+    for case_id, case in case_map.items():
+        trace = trace_map.get(case_id, {})
+        for field in ("requirement_id", "related_adr", "integration_point"):
+            if trace.get(field) != case.get(field):
+                errors.append(f"{case_id}: traceability.{field} does not match plan.")
+        if trace.get("result") != result_map.get(case_id, {}).get("result"):
+            errors.append(f"{case_id}: traceability.result does not match evidence.")
+
     return errors
 
 
@@ -3726,6 +3369,7 @@ def validate(
     evidence_path: Path,
     error_report_path: Path,
     junit_patterns: list[str],
+    repo_root: Path | None = None,
 ) -> tuple[
     list[str],
     dict[str, Any],
@@ -3900,13 +3544,9 @@ def validate(
         evidence_path
     )
 
-    errors.extend(
-    validate_external_input(
-        evidence,
-        case_map,
-        policy,
-    )
-)
+    if repo_root is not None:
+        errors.extend(integration_errors(repo_root, plan, evidence))
+    errors.extend(validate_snapshots(reports_dir, plan, evidence, plan_path, evidence_path, repo_root))
 
     errors.extend(
         validate_criteria_coverage(
@@ -3916,13 +3556,6 @@ def validate(
         )
     )
 
-    errors.extend(
-        validate_external_integrity(
-            evidence,
-            case_map,
-            policy,
-        )
-    )
 
     errors.extend(
         validate_case_results(
@@ -4109,6 +3742,8 @@ def validate(
             errors,
     }
 
+    if repo_root is not None and direct(repo_root):
+        result["workflow_profile"] = DIRECT
     return (
         errors,
         result,
@@ -4130,6 +3765,7 @@ def parse_args() -> argparse.Namespace:
         )
     )
 
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     parser.add_argument(
         "--policy",
         default=(
@@ -4275,6 +3911,7 @@ def main() -> int:
             junit_patterns=(
                 args.junit
             ),
+            repo_root=args.repo_root,
         )
 
     except (

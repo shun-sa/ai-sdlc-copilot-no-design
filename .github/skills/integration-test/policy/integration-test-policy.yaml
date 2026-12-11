@@ -1,4 +1,4 @@
-version: 1
+version: 3
 
 # ============================================================
 # Test Result
@@ -16,7 +16,6 @@ test_result:
 case_origin:
   allowed:
     - AI_GENERATED
-    - EXTERNAL
 
   ai_generation_stage:
     allowed:
@@ -42,33 +41,23 @@ ai_generated_cases:
   allow_gap_fill_as_initial: false
 
 # ============================================================
-# External Test Cases
+# Test Item Snapshots
 # ============================================================
 
-external_cases:
-  optional: true
-
-  missing_input:
-    require_user_decision: true
-    allow_continue_without_external_cases_after_confirmation: true
-    allow_implicit_no_external_cases: false
-
-  # 外部ケースは評価用データとして保護する
-  immutable: true
-
-  allow_change_case_id: false
-  allow_change_title_meaning: false
-  allow_change_input_meaning: false
-  allow_change_steps_meaning: false
-  allow_change_expected_result: false
-
-  allow_delete: false
-  allow_silent_skip: false
-
-  require_origin_external: true
-
-  # 外部ケースが存在する場合は全件を結果に含める
-  require_all_cases_accounted_for: true
+test_item_snapshots:
+  required: true
+  source: AI_GENERATED
+  phases: [start, completion]
+  pass_rate_denominator: ALL_PLANNED_CASES
+  empty_suite_allowed: false
+  schema_version: 2
+  capture_timing:
+    start: AFTER_FIRST_EXECUTION
+    completion: PHASE_COMPLETION
+  require_first_execution_evidence: true
+  compare_pass_rates: true
+  preserve_start: true
+  preserve_completion_revisions: true
 
 # ============================================================
 # Coverage
@@ -81,7 +70,7 @@ coverage:
   # PASS/FAILの閾値には使用しない。
   initial_metrics:
     ai_initial_coverage_required_for_measurement: true
-    external_coverage_required_when_provided: true
+    external_coverage_required_when_provided: false
     combined_initial_coverage_required_for_measurement: true
 
     minimum_ai_initial_coverage_rate: null
@@ -209,7 +198,6 @@ error_classification:
   allowed:
     - TEST_ERROR
     - IMPLEMENTATION_ERROR
-    - ADR_REQUIRED
     - REQUIREMENT_ERROR
     - ENVIRONMENT_ERROR
     - TEST_SPEC_CONFLICT
@@ -310,6 +298,7 @@ reports:
   directory: "reports/integration-test"
 
   required:
+    - integration-test-item-snapshots.json
     - integration-test-plan.json
     - case-comparison.json
     - coverage-gap-report.json
@@ -320,7 +309,7 @@ reports:
     - integration-test-report.md
     - junit.xml
 
-  require_ai_external_separation: true
+  require_ai_external_separation: false
 
   require_generation_stage_separation: true
 

@@ -9,8 +9,6 @@ RequirementsおよびArchitectureに従って
 ## Applies To
 
 - REQUIREMENTS
-- ARCHITECTURE
-- ADDR
 - IMPLEMENTATION
 - UNIT_TEST
 - INTEGRATION_TEST
@@ -47,7 +45,7 @@ Authentication / Authorizationを必要としないSystemの場合は
 ## Evidence
 
 - Requirement
-- ADR
+- 要件の明示的な制約
 - File / Symbol
 - Test Case
 - 問題となるAccess Flow

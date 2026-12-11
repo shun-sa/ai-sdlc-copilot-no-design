@@ -21,7 +21,7 @@
 2. 実験用ブランチを作った後、既存の `02-minicommerce-requirements.zip` を展開します。
 3. 要件確認を終えた新しい開発チャットで `SDLCOrchestrator` にImplementationからの開始を依頼します。
 4. Architecture Agent / ADDR Agentは起動しません。入口はこの配布物から除いています。
-5. 外部結合ケースの有無は人が選択し、Hidden Acceptance入力は開発中に置きません。
+5. 人手の結合項目表は入力しません。初回実施後/完了時の項目表と実測PASS率を保存し、Hidden Acceptanceは開発中に置きません。
 6. reportsは実験ブランチに保存し、実験データをmainへマージしません。
 
 ```text
@@ -39,10 +39,10 @@ python .github/workflow_profile.py --repo-root .
 | Requirements | 準備済み入力を既存の分割テンプレートへ再構成 |
 | Implementation | 要件・制約内の方式選択とProduction Code実装 |
 | UnitTest | 要件から単体試験、実JUnit・分岐計測 |
-| IntegrationTest | 独立INITIAL、外部ケース照合、GAP_FILL、実結合試験 |
+| IntegrationTest | INITIAL固定、GAP_FILL、実結合試験、初回実施後/完了時JSONとPASS率比較 |
 | QualityReview | 対象工程の品質・要求/コード/テスト整合性 |
 | SecurityReview | 共通の安全性・認証認可・秘密管理等の検査 |
-| TraceabilityAuditor | 実在要件→コード→テストの注釈検査、派生物生成・独立再計算 |
+| TraceabilityAuditor | 固定FR全件のC12・直接要件注釈、派生物生成・独立再計算 |
 | FailureTriage | 3回修正後の原因分析と助言。修正回数を追加しない |
 | AcceptanceTestExecutor / AcceptanceTestPrepare | 開発後の外部受入表準備、人の承認・凍結、実行 |
 | Evaluation | 開発終了後の独立評価 |
@@ -62,6 +62,9 @@ C0は「実装開始→最後の有効な結合試験終了」を測ります。
 ## ガイド
 
 - [C0比較条件・変更範囲・起動例](docs/ai-sdlc/no-design-comparison.md)
+- [今回の12項目・適用手順](docs/ai-sdlc/c0-latest-update.md)
+- [FR全件トレーサビリティ](docs/ai-sdlc/traceability-fr-runbook.md)
+- [初回実施後/完了時の項目表とPASS率](docs/ai-sdlc/integration-test-snapshots.md)
 - [実験記録の共通契約](docs/ai-sdlc/experiment-measurement.md)
 - [共通3回修正ループ](docs/ai-sdlc/bounded-repair-loop.md)
 - [実験結果のGit管理](docs/ai-sdlc/experiment-git-workflow.md)

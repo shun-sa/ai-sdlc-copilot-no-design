@@ -8,8 +8,6 @@ Security情報が不必要に公開されないことを確認する。
 ## Applies To
 
 - REQUIREMENTS
-- ARCHITECTURE
-- ADDR
 - IMPLEMENTATION
 - UNIT_TEST
 - INTEGRATION_TEST

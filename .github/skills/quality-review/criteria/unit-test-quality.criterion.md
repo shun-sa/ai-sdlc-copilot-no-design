@@ -15,7 +15,7 @@ Requirement Behaviorを有効に検証していることを確認する。
 
 以下を確認する。
 
-- Expected ResultがRequirement / ADR由来
+- Expected ResultがRequirement / 要件の明示的な制約由来
 - Production CodeからExpected Resultを逆算していない
 - AssertionがBehaviorを実際に検証する
 - 無意味なAssertionがない

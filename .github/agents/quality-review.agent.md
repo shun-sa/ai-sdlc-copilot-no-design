@@ -252,9 +252,11 @@ Integration Testレビューでは以下を確認してください。
 - Errorの伝播を確認している
 - Transaction / State Transitionが必要に応じて確認されている
 - Business FlowがRequirementsに一致する
-- AI INITIALがExternal Caseの影響を受けていない
+- AI INITIALが要件から生成・固定され、GAP_FILLと区別されている
 - GAP_FILLがINITIALとして偽装されていない
-- External Caseの意味を変更していない
+- 初回実施後/完了時の項目表と実測PASS率がPlan/Evidence/indexと一致する
+- 未実施も分母に含み、初回結果の上書き・分母操作がない
+- C12の固定FR対象と実装/assert対象が一致する
 - Required Coverageに対して意味的なTest抜けがない
 - Expected ResultがRequirement由来
 

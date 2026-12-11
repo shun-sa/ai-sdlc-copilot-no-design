@@ -92,7 +92,9 @@ FULLから戻った場合は古い結合完了を流用せず、必要な再実�
 Requirements Agentに準備済み資料・分割要件本文・UC/AC・Steering・入力対応記録を渡します。
 テンプレートを正本とし、既に確定済みの02を使う場合は内容確認だけで不用意に再作成しません。
 `validate_requirements_structure.py` とREQUIREMENTS Scopeの品質・安全性・追跡検査を行います。
-索引に加え、本文・UC詳細・入力対応記録を後続へ渡します。「設計で決定」の対象と根拠は実装担当へ渡し、
+索引に加え、本文・UC詳細・入力対応記録と承認済みexpected-fr.txtを後続へ渡します。
+全FRを実装対象または理由付き対象外へ分類し、監査結果から分母を作り直しません。
+DR/IFR主IDと親FR、SCR等の親FRを正本の既存説明欄へ明示します。「設計で決定」の対象と根拠は実装担当へ渡し、
 要求・権限・合否条件の重大な未決は影響対象と確認先を付けて別に渡します。
 通常PASS、または実際の3回修正後の継続判定でImplementationへ進みます。
 
@@ -115,72 +117,20 @@ UNIT_TEST Scope AssuranceとValidator、ループ判定を保存してIntegratio
 
 # Phase 4: Integration Test
 
-IntegrationTest Agentへ要件・コード・Unit結果・run_idを渡します。
-INITIALを外部ケースを見る前に生成・固定し、次の入力Gateを必ず適用します。
+要件本文・UC/AC・明示制約・コード・Unit Testの実行証跡・run_id・未解決issueをIntegrationTestへ渡します。
+AI INITIALを生成・固定し、不足はGAP_FILLで追加します。人手の結合項目表入力・配置待ち・不使用確認は廃止します。
+期待値は要件から導出し、related_adrはnullとします。Hidden Acceptanceを開発中に渡しません。
+通常実行でも親が一意なrun_idを割り当て、Plan/Evidence/各snapshotに引き継ぎます。
 
-# External Test Input Gate
-
-Integration Test Agentから、
-
-`EXTERNAL_TEST_INPUT_REQUIRED`
-
-が返された場合は、
-外部入力不足を実際のBLOCKEDとして記録し、共通の修正・確認ループへ戻してください。
-
-自動的にExternal Caseなしとして
-処理を継続してはいけません。
-
-ただし3回の確認・再検査でも不足が残る場合は、未解決継続許可で他の処理を進めます。
-この場合もExternal Caseなしを確認済みにせず、依存する検査は未実行のまま明示します。
-
-必要に応じてユーザーへ以下を案内しますが、返答待ちを無期限の工程停止にしません。
-
-External Test Caseを使用する場合:
-
-`external-tests/integration-test/`
-
-へ試験項目表を配置するよう案内してください。
-
-使用するTemplate:
-
-`.github/skills/integration-test/templates/integration-test-case-template.xlsx`
-
-ユーザーがExternal Test Caseを配置した場合は、
-既に生成済みのAI INITIAL Caseを変更せず、
-Integration Test Agentを再開してください。
-
-ユーザーが明示的に
-External Test Caseなしで続行することを選択した場合は、
-Integration Test Agentへ以下を渡してください。
-
-`external_cases_confirmed_absent: true`
-
-この値は、
-ユーザーの明示的な選択なしに
-SDLC Orchestrator自身の判断で
-trueにしてはいけません。
-
-External Test Caseが存在する場合は、
-
-`external_cases_confirmed_absent`
-
-をtrueとしてはいけません。
-
-Integration Test Agent再開後、
-Integration Test Evidenceへ
-External Input状態が記録されることを確認してください。
-
-# External Case Independence
-
-External Caseを読み込む前に
-AI INITIAL Caseが固定されていなければなりません。
-
-External Caseの内容を見た後で、
-AI INITIAL Caseを追加・変更してはいけません。
-
-Coverage Gapを補う追加Caseは
-必ずAI GAP_FILLとして扱ってください。
-
+初回テスト実施後、JUnitと実行版hash・初回Evidenceを確定し、修正・再試験前に開始版JSONを保存します。
+execution_round=1の実測PASS率を固定し、0%や未実施計画で代替しません。
+後続実行ごとにexecution_roundを増やします。共通修正ループのcycleとは別の番号です。
+工程完了候補の最終実行後に完了版JSONを保存し、差し戻し時は新しい完了版を追加します。
+初回版・固定INITIALを上書きせず、後からの追加はGAP_FILLとして区別します。
+未解決継続の場合もFAIL/BLOCKED/NOT_RUN等を残して完了版を保存します。
+親はindexの両時点の件数/PASS率/差分、追加項目と初回項目だけの完了時集計を受け取ります。
+Plan/Evidence/初回版のhash一致と、C0のprofile/related_adr契約をValidatorで検証します。
+詳細は `docs/ai-sdlc/integration-test-snapshots.md` に従います。
 
 # Integration Test Validation
 
@@ -212,7 +162,7 @@ Integration Test Phase Scope Assuranceが
 Integration Test Phaseの実際の品質結果と継続状態を記録してください。
 
 Integration Test PhaseがPASSした場合、
-Phase 7: Final Assuranceへ進んでください。
+Phase 5: Final Assuranceへ進んでください。
 
 # Phase 5: Final Assurance
 
@@ -250,7 +200,7 @@ TEST_ERRORは該当Test Agent、ENVIRONMENT_ERRORは親へ返します。
 根拠不明はBLOCKEDとして記録し、3回修正後の未解決規則を適用します。
 設計/ADDRの差し戻し先、ADR_REQUIRED分類は使用しません。
 FailureTriageは既存の3回ループ後に助言だけを行い、修正回数を追加・リセットしません。
-外部ケース未配置・TEST_SPEC_CONFLICT・AUTOMATION_BLOCKEDの人の判断を迂回しません。
+TEST_SPEC_CONFLICT・AUTOMATION_BLOCKEDを削除・期待値弱体化で隠しません。必要な承認の扱いは既存契約を維持します。
 
 要件変更はImplementation以降の該当成果物・PASSを無効化します。
 Production Code変更は該当Unit/Integration、検証、Assurance、計測証拠を再取得します。
@@ -262,12 +212,20 @@ Test Codeだけの変更は該当テストと影響する検査を再実行し�
 要件→コード→テストの実在IDを直接参照します。ACは要件IDと併記できます。
 Production/Testの先頭に `# trace: FR-001` 等を記入し、複数要件・複数定義時の注釈規則を維持します。
 設計/判断IDを捏造せず、C02/C03/C04/C09はEXCLUDED_BY_PROFILEとして検査母集団から外します。
-C01/C05/C06/C07/C08/C10/C11は維持します。実JUnit直後の実行版記録も必須です。
+C01/C05/C06/C07/C08/C10/C11を維持し、実装以降はC12も必須にします。実JUnit直後の実行版記録も必須です。
 原因成果物は担当工程が修正し、Auditorは派生物だけを再生成します。
 
 # Final Result
 
 run_id、workflow_profile、実際の工程結果、成果物、検査結果、手戻り、未解決ID・影響、
-外部ケース入力決定、計測Reportを返します。
+初回/完了項目表の比較・C12の対象FR到達率、計測Reportを返します。
 人の承認・環境準備・受入試験未実施は独立して明示し、実験合格を捏造しません。
 reportsは実験ブランチで保存し、実験後データをmainへマージしません。
+
+# 共通仕様の版と計測
+
+SteeringはRequirements時点の提供・承認済み前提/制約だけを記録します。
+実装で決める方式はコード・既存実装報告に残し、設計代替資料やSteeringへ先回りして作りません。
+C12は要件→コードの全件到達とコード→要件の逆引きを検査し、設計Gateを要求しません。
+設計・ADDRは除外のまま、品質/安全性/Unit/Integrationの閾値、3回修正上限は変更しません。
+計測開始はImplementation、設計・ADDRの時間はnull/EXCLUDED_BY_PROFILEのままです。

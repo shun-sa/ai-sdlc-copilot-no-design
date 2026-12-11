@@ -1,7 +1,7 @@
 ---
 name: traceability-audit
 description: >
-  成果物内のID参照とtrace注釈を正本としてC01〜C11を機械検査し、
+  成果物内のID参照とtrace注釈を正本としてC01〜C12を機械検査し、
   Trace Mapと3種の表を再生成する。元成果物は修正せず原因工程へ返す。
 user-invocable: false
 disable-model-invocation: false
@@ -51,6 +51,7 @@ python .github/skills/traceability-audit/scripts/trace_check.py --scope IMPLEMEN
 | C08 | コミットの実在要件/CR接頭辞（警告） |
 | C10 | FR/NFR/SECのテスト漏れ。元のScope別強度を維持 |
 | C11 | 保存済み派生物と再計算の一致 |
+| C12 | 固定した実装対象FR全件のコード到達・コードから要件への逆引き。実装以降はFAIL検査 |
 
 ## テスト結果と実行版
 
@@ -67,14 +68,14 @@ python .github/skills/traceability-audit/scripts/trace_check.py --record-test-ru
 確認表は記録された実行版のみを使用し、現在HEADをテスト実行版として代入しません。
 実行記録なし・入力/JUnitハッシュ不一致・未実行・skipは充足にしません。
 JUnitは役割と正確なモジュール名・テスト名で照合し、同名別ファイルのPASSを流用しません。
-Integration Planのrequirement_id/related_adrは既存契約名を維持し、実在要件IDを使い、related_adrは空配列または既存Schemaのnullとします。
-外部ケースを改変したり計画だけを実行成功と見なしたりしません。
+Integration Planのrequirement_id/related_adrは既存契約名を維持し、実在要件IDを使い、related_adrはnullとします。
+人手の結合項目表は入力しません。初回実施後/完了時JSONと比較indexを保存し、計画だけを実行成功と見なしません。
 
 ## 派生成果物
 
 reports/traceability/以下に生成します。
 
-- trace-map.json: version=3、elements/sources/integration_test_casesと入力ハッシュ
+- trace-map.json: version=3、elements/sources/integration_test_casesと入力ハッシュ。implementation_scope、sources[].resolved_requirements/resolved_frも記録する
 - traceability-report.json/.md: 機械検査の結果・Issue・Coverage・注釈量
 - requirements-traceability-matrix.md/.csv: 要件→判断/設計/実装/テスト/AC
 - requirements-traceability-check.md/.csv: UNIT_TEST以降、実行版・JUnit結果・確認判定
@@ -99,3 +100,15 @@ TRACEABILITY_REGENERATEはAuditorが現在の正本から派生物のみを再�
 検査PASSは生成・独立検証とも成功した場合のみです。工程継続と区別します。
 台帳のUNRESOLVEDを機械Reportと確認表へ投影し、該当要件の判定は「未解決あり」にします。
 OBSERVEによる履歴更新だけでC11を再び古くしないよう、派生Mapには安定した未解決状態を記録します。
+
+## 実装対象FRとC12
+
+Requirementsが承認済みの機能要件正本からexpected-fr.txtを固定し、全FRを対象またはEXCLUDE FR-nnn: 承認理由へ分類します。
+監査結果やコード注釈から分母を作りません。未分類・未定義・重複・空の対象はFAILです。
+DR/IFR/SCR/UIRから親FRを明示参照で辿り、単なる語句一致やFR同士の言及を到達根拠にしません。
+C0ではProduction Codeも要件へ直接注釈します。C12を設計/ADDR除外に含めません。
+coverage.expected_fr_to_implementationで対象件数・到達率・未到達FRを出力します。
+最終的に対象FRのコード到達100%を要求しますが、意味的な実装/assertの妥当性は独立レビューで確認します。
+対象ソース・テストの言語/配置をPolicyで照合し、対象外ファイルを網羅済み扱いしません。
+JS/TS/Java等の新しい対象も注釈方式で扱い、Python以外の定義別解析を実装済みと見なしません。
+運用はdocs/ai-sdlc/traceability-fr-runbook.mdを参照します。

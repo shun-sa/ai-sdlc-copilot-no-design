@@ -7,7 +7,7 @@
 
 正常系テストは、
 Production Codeの現在の動作ではなく、
-RequirementおよびAccepted ADRに定義された
+Requirementおよび要件の明示的な制約に定義された
 期待動作を基準として作成する。
 
 ## Applies To
@@ -95,7 +95,6 @@ NOT_APPLICABLEとする場合は、
 
 - TEST_ERROR
 - IMPLEMENTATION_ERROR
-- ADR_REQUIRED
 - REQUIREMENT_ERROR
 - ENVIRONMENT_ERROR
 
@@ -107,7 +106,7 @@ IMPLEMENTATION_ERRORとして扱う。
 Test結果には最低限以下を記録する。
 
 - Requirement ID
-- Related ADR
+- 関連する要件ID・明示制約
 - Test File
 - Test Case
 - Expected Result

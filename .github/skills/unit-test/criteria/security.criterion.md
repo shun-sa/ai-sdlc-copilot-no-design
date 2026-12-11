@@ -4,7 +4,7 @@
 
 Unit Testで検証可能な認証・認可・入力制御・
 機密情報取扱い等のSecurity Logicが、
-RequirementおよびAccepted ADRに従っていることを確認する。
+Requirementおよび要件の明示的な制約に従っていることを確認する。
 
 このCriterionは、
 Security TestやPenetration Test全体を
@@ -25,7 +25,7 @@ Unit Testで検証可能な以下の処理に適用する。
 
 ## Required Test Design
 
-RequirementおよびAccepted ADRから
+Requirementおよび要件の明示的な制約から
 適用可能なSecurity Caseを特定する。
 
 ## Authorized Case
@@ -62,7 +62,7 @@ Requirementに従って以下を確認する。
 
 ## Security Guardrails
 
-Accepted ADRのAI Guardrailsに
+要件の明示的なSecurity制約に
 Security関連制約が存在する場合、
 Unit Test可能な範囲でTestへ反映する。
 
@@ -83,7 +83,7 @@ Production Token、
 2. 許可された操作を確認している
 3. 禁止された操作を確認している
 4. 権限境界が正しく機能している
-5. Accepted ADRのSecurity Guardrailに反していない
+5. 要件の明示的なSecurity制約に反していない
 
 ## Not Applicable
 
@@ -101,15 +101,16 @@ NOT_APPLICABLEとできる。
 Requirementと異なる場合は
 IMPLEMENTATION_ERRORとして扱う。
 
-Security方式そのものの判断が不足している場合は
-ADR_REQUIREDとして扱う。
+期待動作や外部契約が要件から確定できない場合はREQUIREMENT_ERRORとしてRequirementsへ返す。
+要求が確定しており内部の実現方式や実装に不備がある場合はIMPLEMENTATION_ERRORとしてImplementationへ返す。
+C0では設計・ADDR工程への差し戻しや判断成果物の追加を要求しない。
 
 ## Evidence
 
 最低限以下を記録する。
 
 - Requirement ID
-- Related ADR
+- 関連する要件ID・明示制約
 - Security Case
 - Expected Result
 - Actual Result

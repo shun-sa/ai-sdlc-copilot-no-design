@@ -46,7 +46,6 @@ def base_policy() -> dict[str, Any]:
         "case_origin": {
             "allowed": [
                 "AI_GENERATED",
-                "EXTERNAL",
             ],
             "ai_generation_stage": {
                 "allowed": [
@@ -58,15 +57,10 @@ def base_policy() -> dict[str, Any]:
         "ai_generated_cases": {
             "initial_generation_required": True,
         },
-        "external_cases": {
-            "optional": True,
-            "missing_input": {
-                "require_user_decision": True,
-                "allow_continue_without_external_cases_after_confirmation": True,
-                "allow_implicit_no_external_cases": False,
-            },
-            "immutable": True,
-        },
+        "test_item_snapshots": {"required": True, "schema_version": 2,
+            "capture_timing": {"start": "AFTER_FIRST_EXECUTION", "completion": "PHASE_COMPLETION"},
+            "require_first_execution_evidence": True, "compare_pass_rates": True},
+
         "coverage": {
             "enabled": True,
             "gap_analysis": {
@@ -174,6 +168,8 @@ def ai_case(
         "origin": "AI_GENERATED",
         "generation_stage": stage,
         "title": case_id,
+        "execution_conditions": ["テストDBが起動済み"],
+        "integration_point": "API -> DB",
         "requirement_id": "FR-001",
         "test_category": "API",
         "criterion": "api",
@@ -194,6 +190,8 @@ def external_case(
         "source_case_id": case_id,
         "source_file": "external.xlsx",
         "title": case_id,
+        "execution_conditions": ["テストDBが起動済み"],
+        "integration_point": "API -> DB",
         "requirement_id": "FR-001",
         "test_category": "API",
         "criterion": "api",
@@ -279,7 +277,7 @@ class PlanTest(unittest.TestCase):
 
         self.assertTrue(
             any(
-                "EXTERNAL case must not have generation_stage" in error
+                "invalid origin" in error
                 for error in errors
             )
         )
@@ -551,131 +549,6 @@ class DefectTest(unittest.TestCase):
             )
         )
 
-class ExternalInputTest(unittest.TestCase):
-
-    def test_external_cases_provided_passes(self) -> None:
-        cases = {
-            "EXT-1": external_case(
-                "EXT-1",
-                "COV-1",
-            )
-        }
-
-        evidence = {
-            "external_input": {
-                "provided": True,
-                "user_confirmed_without_external_cases": False,
-            }
-        }
-
-        errors = validator.validate_external_input(
-            evidence,
-            cases,
-            base_policy(),
-        )
-
-        self.assertEqual(
-            [],
-            errors,
-        )
-
-    def test_confirmed_without_external_cases_passes(self) -> None:
-        evidence = {
-            "external_input": {
-                "provided": False,
-                "user_confirmed_without_external_cases": True,
-            }
-        }
-
-        errors = validator.validate_external_input(
-            evidence,
-            {},
-            base_policy(),
-        )
-
-        self.assertEqual(
-            [],
-            errors,
-        )
-
-    def test_missing_external_without_confirmation_fails(self) -> None:
-        evidence = {
-            "external_input": {
-                "provided": False,
-                "user_confirmed_without_external_cases": False,
-            }
-        }
-
-        errors = validator.validate_external_input(
-            evidence,
-            {},
-            base_policy(),
-        )
-
-        self.assertTrue(
-            any(
-                "did not explicitly confirm" in error
-                for error in errors
-            )
-        )
-
-    def test_external_input_must_match_plan(self) -> None:
-        evidence = {
-            "external_input": {
-                "provided": True,
-                "user_confirmed_without_external_cases": False,
-            }
-        }
-
-        errors = validator.validate_external_input(
-            evidence,
-            {},
-            base_policy(),
-        )
-
-        self.assertTrue(
-            any(
-                "does not match" in error
-                for error in errors
-            )
-        )
-
-class ExternalIntegrityTest(unittest.TestCase):
-
-    def test_external_semantic_hash_mismatch_fails(self) -> None:
-        cases = {
-            "EXT-1": external_case(
-                "EXT-1",
-                "COV-1",
-            )
-        }
-
-        evidence = {
-            "external_case_integrity": [
-                {
-                    "case_id": "EXT-1",
-                    "source_case_id": "EXT-1",
-                    "source_file": "external.xlsx",
-                    "source_semantic_hash": "sha256:a",
-                    "normalized_semantic_hash": "sha256:b",
-                    "integrity_status": "FAIL",
-                }
-            ]
-        }
-
-        errors = validator.validate_external_integrity(
-            evidence,
-            cases,
-            base_policy(),
-        )
-
-        self.assertTrue(
-            any(
-                "integrity" in error.lower()
-                or "semantic hash" in error.lower()
-                for error in errors
-            )
-        )
 
 
 class RequiredReportTest(unittest.TestCase):

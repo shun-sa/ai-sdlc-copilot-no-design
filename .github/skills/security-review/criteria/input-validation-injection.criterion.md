@@ -8,8 +8,6 @@ External InputがSecurity Boundaryを越える際に
 ## Applies To
 
 - REQUIREMENTS
-- ARCHITECTURE
-- ADDR
 - IMPLEMENTATION
 - UNIT_TEST
 - INTEGRATION_TEST

@@ -7,8 +7,6 @@ SecretおよびCredentialが
 
 ## Applies To
 
-- ARCHITECTURE
-- ADDR
 - IMPLEMENTATION
 - UNIT_TEST
 - INTEGRATION_TEST
@@ -23,7 +21,7 @@ SecretおよびCredentialが
 - Production CredentialをTestで使用していない
 - SecretをLogへ出力していない
 - SecretをError Responseへ返していない
-- Secret取得方法がADR / Constraintと矛盾しない
+- Secret取得方法が要件の明示的なConstraintと矛盾しない
 
 ## Pass Conditions
 

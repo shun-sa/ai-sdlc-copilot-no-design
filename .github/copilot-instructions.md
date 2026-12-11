@@ -190,43 +190,15 @@ Production Code変更:
 影響するUnit TestおよびIntegration Testを再実行する。
 
 
-# External Integration Test Cases
+# Integration Test Item Snapshots
 
-External Integration Test Caseは
-実験用評価データとして扱う。
-
-External Caseの意味、
-Input、
-Steps、
-Expected Resultを
-AIの都合で変更してはいけない。
-
-External Caseは
-origin=EXTERNALとして管理する。
-
-AI生成Caseは
-origin=AI_GENERATEDとして管理する。
-
-AI INITIAL Caseは
-External Caseを確認する前に生成・固定する。
-
-External Case確認後に
-AI INITIAL Caseを書き換えてはいけない。
-
-Coverage Gap補完Caseは
-AI GAP_FILLとして区別する。
-
-External Test Caseが配置されていない場合、
-AI自身の判断でExternal Caseなしとして
-処理を継続してはいけない。
-
-External Caseなしで処理を継続する場合は、
-ユーザーによる明示的な確認が必要である。
-
-External Case未配置と、
-ユーザーがExternal Caseなしを明示的に選択した状態を
-同一として扱ってはいけない。
-
+人手の結合試験項目表入力・取込・配置待ち・不使用確認は廃止します。
+AI INITIALを固定し、追加はGAP_FILL。初回テスト実施後・修正/再試験前と工程完了時にJSON項目表・実測PASS率を保存します。
+項目はテスト項目番号、テスト項目概要、実施条件1、実施条件2…とし、要件ID・Case ID・連携点・結果も保持します。
+全計画項目をPASS率の分母とし、未実施・BLOCKED・SKIPPEDを除外しません。
+run_id/実行番号/hashで対応付け、初回結果は上書きしません。C0のrelated_adrはnullです。
+詳細はdocs/ai-sdlc/integration-test-snapshots.mdを参照します。
+独立した人手の受入試験入力・Hidden Acceptanceの隔離は引き続き適用します。
 
 # Deterministic Validation
 
@@ -246,7 +218,7 @@ Deterministic Validatorの代わりにしてはいけない。
 要件→コード→テストの実在IDを直接参照します。ACは要件IDと併記できます。
 Production/Testの先頭に `# trace: FR-001` 等を記入し、複数要件・複数定義時の注釈規則を維持します。
 設計/判断IDを捏造せず、C02/C03/C04/C09はEXCLUDED_BY_PROFILEとして検査母集団から外します。
-C01/C05/C06/C07/C08/C10/C11は維持します。実JUnit直後の実行版記録も必須です。
+C01/C05/C06/C07/C08/C10/C11を維持し、実装以降のC12も必須とします。実JUnit直後の実行版記録も必須です。
 原因成果物は担当工程が修正し、Auditorは派生物だけを再生成します。
 
 実際のJUnit直後にtrace_check.py --record-test-run <role>で実行版を記録します。
@@ -311,3 +283,10 @@ Validator:
 解消できない重要事項は
 ASSUMPTION、BLOCKED等の
 明示的な状態として扱う。
+
+# 要件の母集団とSteering
+
+承認済みFR全件をdocs/requirements/expected-fr.txtへ対象/理由付き対象外として固定します。
+Mapや既存コードから対象を逆生成しません。新規主IDはDR-nnn/IFR-nnn、画面はSCR-nnnを基本とし既存UIRを保持します。
+DR/IFR/SCRの親FRは正本の既存説明欄へ明示し、C12で実装到達・逆引きを検査します。
+SteeringはRequirements時点の提供・承認済み前提/制約に限定し、実装の構成・API・DB等を推測で先取りしません。

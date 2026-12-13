@@ -1,10 +1,10 @@
 ---
 document_type: "ユースケース／ユーザーストーリー一覧"
 system_name: "MiniCommerce"
-version: "1.2"
+version: "1.3"
 status: "作成中"
 created: "2026-10-09"
-last_updated: "2026-11-09"
+last_updated: "2026-12-14"
 author: "MiniCommerce 要件定義チーム"
 ---
 
@@ -22,6 +22,7 @@ author: "MiniCommerce 要件定義チーム"
 |---|---|---|---|
 | 1.1 | 2026-10-21 | テンプレート改訂に合わせて構成を更新 | MiniCommerce 要件定義チーム |
 | 1.2 | 2026-11-09 | 設計情報（API物理仕様・物理名・実装方式・画面配置等）を削除し要件表現に整理 | MiniCommerce 要件定義チーム |
+| 1.3 | 2026-12-14 | 対象外IDと稼働確認専用の適用範囲を整合 | AI支援による整合修正 |
 
 
 ## 1. 本書の目的と適用範囲
@@ -41,6 +42,7 @@ author: "MiniCommerce 要件定義チーム"
 | 対象利用者・外部システム | ACT-001〜ACT-005（2章参照） |
 | 本書で定義する | Actor、User Story一覧、Use Case一覧、Requirementとの関連、優先度、参照先 |
 | 本書で定義しない | Use Caseの詳細フロー、Acceptance Criteria、画面・データ・外部IFの詳細仕様、実装方式 |
+| 本比較実験の適用条件 | 全13UCに業務要件BCN-02の稼働確認専用条件を適用する。模擬決済の承認を実入金や実出荷の根拠にしない。全画面にUI-44を適用する |
 
 
 ## 2. アクター／利用者区分

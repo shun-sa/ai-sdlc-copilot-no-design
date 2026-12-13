@@ -1,5 +1,7 @@
 # Requirements Index
 
+本比較実験の利用範囲は [業務要件](business_requirements.md) BCN-02を正本とする。模擬決済は実出荷を伴わない稼働確認専用。対象外機能IDはOOS系列とし、実装対象FR26件とは区別する。
+
 ## 成果物
 - [business_requirements.md](business_requirements.md)
 - [data_requirements.md](data_requirements.md)
@@ -25,7 +27,7 @@
 - [use-cases/UC-013.md](use-cases/UC-013.md)
 - [project-ai-steering.md](../../.github/project-context/project-ai-steering.md)
 - [実装対象FR一覧](expected-fr.txt)
-- [入力対応・ID対応・実装引継ぎ](../../reports/requirements/input-mapping.md)
+- [受領済みプロジェクト指定・補足条件](../../inputs/minicommerce/provided-project-constraints.md)
 
 ## 機能要件
 - FR-001: [会員登録](functional_requirements.md)

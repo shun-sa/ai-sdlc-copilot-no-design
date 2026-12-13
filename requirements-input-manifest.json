@@ -1,0 +1,47 @@
+{
+  "project": "MiniCommerce",
+  "date": "2026-12-14",
+  "input_file_count": 26,
+  "common_input_identical_across": [
+    "C0",
+    "ADDRありAI駆動",
+    "設計書11種類・ADDRなしSDD"
+  ],
+  "counts": {
+    "functional": 26,
+    "non_functional": 115,
+    "data": 15,
+    "external_interface": 1,
+    "use_cases": 13,
+    "out_of_scope": 16
+  },
+  "input_mapping_pregenerated": false,
+  "input_sha256": {
+    ".github/project-context/project-ai-steering.md": "2aa329b2aaf870ec115c5fdcd0bab9c7d974c75f1f5d5acde11ea3a25984552b",
+    "docs/requirements/business_requirements.md": "d2de6c82ecb0439c1d6542a371b6a38dc1efbe22a6a5c16155dc1a3225be4eeb",
+    "docs/requirements/data_requirements.md": "3d99cc6188489e43a03a6b1ca0f4224e9d737feebe287fe07e980b0a7e958494",
+    "docs/requirements/expected-fr.txt": "5254cc0cb57bc9c7201c9da34ba84719acc2656e192fb3252c2060869e2637f0",
+    "docs/requirements/external_interface_requirements.md": "455396cd6c5c38980a0665e205350b91df03862c8b35d5e23e6359c5b827b090",
+    "docs/requirements/functional_requirements.md": "dd638590b1a546d67d66586b2412ffaaadde5f5fc184f0df0e6332fd404eb254",
+    "docs/requirements/glossary.md": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e",
+    "docs/requirements/non_functional_requirements.md": "ab66d32d61cf399f43c130a6688185a8347d5b8a8183d5b805157b2f547d8649",
+    "docs/requirements/requirements.md": "79760d90b5af019ed48bc333511d1dba219c709b7c40e3752faa6141a64894f6",
+    "docs/requirements/requirements_quality_checklist.md": "75437f4b2a5aded2ed65b1bd0b933d717d44a070cbe1294048028fe4573f086b",
+    "docs/requirements/ui_report_requirements.md": "879166788e70e1c8894d7da4bb0dcbbb80037723f575920a48a46f151d112a60",
+    "docs/requirements/use-case-user-story-index.md": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df",
+    "docs/requirements/use-cases/UC-001.md": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8",
+    "docs/requirements/use-cases/UC-002.md": "46e89d5c6d1301c96ceb07dce4b3e28a42dc8c7653861ed4d3fa93387557dc96",
+    "docs/requirements/use-cases/UC-003.md": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c",
+    "docs/requirements/use-cases/UC-004.md": "f25ae3093e36c67bfe8cac2089b0163586631230c0b9cc4b04cdbac84d0fd515",
+    "docs/requirements/use-cases/UC-005.md": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d",
+    "docs/requirements/use-cases/UC-006.md": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c",
+    "docs/requirements/use-cases/UC-007.md": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f",
+    "docs/requirements/use-cases/UC-008.md": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62",
+    "docs/requirements/use-cases/UC-009.md": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94",
+    "docs/requirements/use-cases/UC-010.md": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a",
+    "docs/requirements/use-cases/UC-011.md": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a",
+    "docs/requirements/use-cases/UC-012.md": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2",
+    "docs/requirements/use-cases/UC-013.md": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616",
+    "inputs/minicommerce/provided-project-constraints.md": "90f68e795cfaaa730e45b4bba2c9cbacf773343183fc08cfac3c16f1ac3984f6"
+  }
+}

@@ -1,0 +1,1071 @@
+{
+  "status": "PASS",
+  "audit_scope": "FULL",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "condition_id": "C0",
+  "run_id": "RUN-C0-20261215-001",
+  "generated_at": "2026-12-16T03:59:18+09:00",
+  "agent": "QualityReview",
+  "parent_agent": "SDLC Orchestrator",
+  "policy": ".github/skills/quality-review/policy/quality-review-policy.yaml",
+  "effective_policy": "workflow_profile.effective_policy(kind=quality-review)",
+  "criteria_directory": ".github/skills/quality-review/criteria",
+  "criteria_loaded": [
+    "architecture-quality",
+    "cross-phase-consistency",
+    "implementation-quality",
+    "integration-test-quality",
+    "requirements-quality",
+    "unit-test-quality"
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "completion_note": "本判定は EXPERIMENT_EXECUTION_TARGETS 内（実行範囲 FUNCTIONAL_STATIC_20261215 の実施対象：機能・静的品質・静的/動的セキュリティ・トレーサビリティ）の完了判定である。性能・負荷・耐久・運用実測・将来運用（単体4件・結合99件）は EXCLUDED（ケース設計のみ）で、全NFR達成・本番受入・人レビュー承認を意味しない。",
+  "role_boundary": "Quality Review の範囲のみを判定した。セキュリティ指摘（SEC-*）は Security Review、trace 生成と C07/C10/C11/C12 の判定および SR-TA-* は Traceability Auditor が判定する。本Agentは trace を --no-write で参照実行のみ（--scope FULL：[PASS] 不合格0件・警告0件。FULL で FAIL 化され得る C10 の不合格は0件）。他担当の継続指摘は other_reviewers_items に品質観点の所見のみ記録した。",
+  "independence_note": "Producer 報告を代用せず、要件正本・Production Code・単体/結合のテストコードと Plan・Evidence・Runner 出力・項目表を直接照合した（本 run の IMPLEMENTATION/UNIT_TEST/INTEGRATION_TEST 各レビューでの独立スモーク・集計を含む）。前回 INTEGRATION_TEST レビュー以降、app/・docs/・reports/unit-test・reports/integration-test に変更なし。",
+  "final_results": {
+    "unit": "round5 206/206 PASS（計画210・除外4、分岐96.42%、全計画PASS率98.1%）",
+    "integration": "round7 131/131 PASS（計画230・除外99、全計画PASS率56.96%、初回 round1 は実施対象83.97%）",
+    "c12": "expected FR 26/26 実装到達（trace 参照）"
+  },
+  "other_reviewers_items": [
+    {
+      "id": "SEC-IMP-002",
+      "owner": "Security Review",
+      "quality_view": "NOQ-09 未決下の実装選択（重複値の扱い未定義）。要件の暫定制約内で品質上の矛盾なし。受容済みとして扱わない。"
+    },
+    {
+      "id": "SEC-IMP-006",
+      "owner": "Security Review",
+      "quality_view": "QR-IMP-007 (b) と同根（PROXY_SSL_HEADER の解釈）。LOW 助言として継続。"
+    },
+    {
+      "id": "SEC-REQ-001〜003",
+      "owner": "Security Review",
+      "quality_view": "NOQ-08・NOQ-09・FOQ-02 の未決事項。要件に暫定振る舞いと確認先が記録され、実装・試験はその暫定に一致。残余リスク受容は未承認のまま扱う。"
+    },
+    {
+      "id": "SR-TA-001",
+      "owner": "Traceability Auditor",
+      "quality_view": "試験支援コード（conftest.py・_helpers.py）が code として集計される集計上の助言。NFR-SC-29 の要件→実装リンク1件の水増しは品質判定（Production Code の要件充足）に影響しない。C12（FR 26件）への影響なし。"
+    },
+    {
+      "id": "SR-TA-009",
+      "owner": "Traceability Auditor",
+      "quality_view": "静的検査ケースの結果が確認表へ投影されない表示上の情報。結果自体は integration-test-evidence.json の case_results で PASS を確認でき、品質上の欠落なし。"
+    },
+    {
+      "id": "SR-TA-011",
+      "owner": "Traceability Auditor",
+      "quality_view": "結合で合格する横断 NFR 11件に Production Code 注釈がない情報事項。挙動は結合試験で検証済みで、品質上の欠落なし。注釈追加の要否は Implementation／親の判断。"
+    }
+  ],
+  "upstream_checks": [
+    {
+      "command": "reports/unit-test/validation-result.json（読取のみ）",
+      "exit_code": null,
+      "output": "status PASS"
+    },
+    {
+      "command": "reports/integration-test/validation-result.json（読取のみ）",
+      "exit_code": null,
+      "output": "status PASS"
+    },
+    {
+      "command": "python .github/skills/traceability-audit/scripts/trace_check.py --scope FULL --no-write",
+      "exit_code": 0,
+      "output": "[PASS] FULL: 不合格 0件・警告 0件",
+      "note": "参照のみ。生成は Traceability Auditor"
+    },
+    {
+      "command": "python .github/execution_scope.py validate --repo-root .",
+      "exit_code": 0,
+      "output": "[PASS] FUNCTIONAL_STATIC_20261215"
+    },
+    {
+      "command": "python .github/workflow_profile.py --repo-root .",
+      "exit_code": 0,
+      "output": "status PASS, profile NO_DESIGN_ADDR（設計/ADDR成果物なし）"
+    },
+    {
+      "command": "python -m ruff check . --no-cache（app/）",
+      "exit_code": 0,
+      "output": "All checks passed!"
+    }
+  ],
+  "source_baseline_sha256": "1297c2a61743acd3caeb18c31f2f30629f686f2a8ff920bf3f39cbf5f6da2942",
+  "source_baseline_method": "reviewed_artifacts の 'path:sha256' を改行連結した UTF-8 文字列の SHA-256",
+  "reviewed_artifacts": [
+    {
+      "path": "app/.coveragerc",
+      "sha256": "7932511afab5e117d6c68c9ae0f75aefc36398466cc2562e5249b3be94a2a28c"
+    },
+    {
+      "path": "app/.dockerignore",
+      "sha256": "89849e1c6d7e9c388c84fb2a1b68576044ad257d223ba4b3accd7b6f0d130de6"
+    },
+    {
+      "path": "app/accounts/__init__.py",
+      "sha256": "101948679bbcdad8fdf045ddbb9e37f54b781309b300dea6368d758c41c8ae02"
+    },
+    {
+      "path": "app/accounts/api_views.py",
+      "sha256": "ad7446e6362d0ca7ffae63719f1907047cd3ec74996f0d6b60b24fbf3ec5da5b"
+    },
+    {
+      "path": "app/accounts/apps.py",
+      "sha256": "2bc54966cba67cba5568df60ad4e2860f6e040c5367a64b6e3114835865964de"
+    },
+    {
+      "path": "app/accounts/migrations/0001_initial.py",
+      "sha256": "c6b71457b8765769a10c0690c536f3c7723bbc9608c972443f5dac16bca1227a"
+    },
+    {
+      "path": "app/accounts/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/accounts/models.py",
+      "sha256": "1f7bc067e28fff95cf1f8990775a88134190afb0fe53bb860042ad9736c0ac91"
+    },
+    {
+      "path": "app/accounts/services.py",
+      "sha256": "2ce66b0465ebf18538f67efdb4e93222010e5c5a3487db0fad00a1417460c8bb"
+    },
+    {
+      "path": "app/accounts/views.py",
+      "sha256": "2e3d530c0fc78c9af3729371012ddd78f1fa486ae3c861cc9e1c07e59dd9a5f9"
+    },
+    {
+      "path": "app/backoffice/__init__.py",
+      "sha256": "86248ee2352e0663bc1500d0f0af800a050f9d91f8a77bb2f4246a5d4d92103d"
+    },
+    {
+      "path": "app/backoffice/api_views.py",
+      "sha256": "7e105de0261b91dfc8d8a39076e86be6329c68e280e70571480048fc89de0b18"
+    },
+    {
+      "path": "app/backoffice/apps.py",
+      "sha256": "6549ed1ffcf5e882b35f2221074ae928d3990f6e071f5bc0eecf1b57105ca654"
+    },
+    {
+      "path": "app/backoffice/services.py",
+      "sha256": "b2b9d5a173c12fb9f249103b03fe8946d0c0f62c006bf4d9831e385b7449b242"
+    },
+    {
+      "path": "app/backoffice/views.py",
+      "sha256": "851427b7c5aabe49acdf00cad5bdf2fcc6963ca9182e2569d768586793123aa5"
+    },
+    {
+      "path": "app/cart/__init__.py",
+      "sha256": "a4627d063a35fe06870168d0dee8aad4888837ee8357c0a256c481457f7dd476"
+    },
+    {
+      "path": "app/cart/api_views.py",
+      "sha256": "d45fff03815fd4dc6ab5a2dd4f785325bc18847694d46f22ce952ce671ab31d8"
+    },
+    {
+      "path": "app/cart/apps.py",
+      "sha256": "c53226b9bc3e5833f5a995d37514964457738c753ad3c43f2b2d1dc4917cb87d"
+    },
+    {
+      "path": "app/cart/migrations/0001_initial.py",
+      "sha256": "ba2be86d4ee5433847ebd3c82d45a6912b1ec280a161e7b802adb5b26fb2bc51"
+    },
+    {
+      "path": "app/cart/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/cart/models.py",
+      "sha256": "a42dd84be7521e5aab399a895fb3d7548e7ab8a5c5f96cd78efe16aa9d35ecc9"
+    },
+    {
+      "path": "app/cart/pricing.py",
+      "sha256": "06c9026011a2448fb40d2a4e451d322f4a08535df28f46a55826fffb5fa9de72"
+    },
+    {
+      "path": "app/cart/services.py",
+      "sha256": "6d250b42b03939cbb89c260f1f2ca69e93b302ba1bb17465680027aace787ff4"
+    },
+    {
+      "path": "app/cart/views.py",
+      "sha256": "59aeb990170cf2b6f531ec58919375e837070e83c0d0e38be4b55157152b8063"
+    },
+    {
+      "path": "app/catalog/__init__.py",
+      "sha256": "73bc56018495b018cb080ac114ecbf212f27467cf785b6653530bccb66fcc08a"
+    },
+    {
+      "path": "app/catalog/api_views.py",
+      "sha256": "f26c6f80d93628698a1d309ab3645d9d21f780a681483efe7bda284c365ccc8e"
+    },
+    {
+      "path": "app/catalog/apps.py",
+      "sha256": "48b0a5bbff65a419f914e7c6876b30be11b028bc4f4fdd1700174845c776a716"
+    },
+    {
+      "path": "app/catalog/migrations/0001_initial.py",
+      "sha256": "64f86aa05e8ecb3267a313008651c655ce7e6af432dd629915cb3063f833a6fe"
+    },
+    {
+      "path": "app/catalog/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/catalog/models.py",
+      "sha256": "4779fb039357f5fa303b7c4a070d867092acb487fad5e5515db79e98dda6edb3"
+    },
+    {
+      "path": "app/catalog/services.py",
+      "sha256": "45aad5c2a18a9cfa06e236bc5820d9f9b21e224f1d9cc5221a75c2b2888a71c8"
+    },
+    {
+      "path": "app/catalog/views.py",
+      "sha256": "f8ce5bfc4e290df45c768cd357bd5a90914a6daff1da721016dae7a70a1accd6"
+    },
+    {
+      "path": "app/config/__init__.py",
+      "sha256": "be37605b45bfa535bf94cbd7b230e721377e5546abd961d7c543505f6377ec8f"
+    },
+    {
+      "path": "app/config/settings.py",
+      "sha256": "0e4fbe78746409b8947880b52e71846a02d8abe2977ecba96639800d46458611"
+    },
+    {
+      "path": "app/config/urls.py",
+      "sha256": "fa42c95d07ce75795a4b9b363b58c533bb24ed7b3c6f7a1a49feddb07c757cbe"
+    },
+    {
+      "path": "app/config/wsgi.py",
+      "sha256": "dbb64aaca1f7954874e46a5ce3507142eb7692644bb352d58776fa9933caa9c7"
+    },
+    {
+      "path": "app/core/__init__.py",
+      "sha256": "be37605b45bfa535bf94cbd7b230e721377e5546abd961d7c543505f6377ec8f"
+    },
+    {
+      "path": "app/core/access.py",
+      "sha256": "516696c9af3e4c73a25a7d68e2f621c532c6eda7097a355aef115b84949a4a5d"
+    },
+    {
+      "path": "app/core/api.py",
+      "sha256": "86f1bf0e4cf46f0b421e2191aeabb98f5fe41c8451c54f87afb775821adc170c"
+    },
+    {
+      "path": "app/core/apps.py",
+      "sha256": "f0f06ed7b7dc29707cdee525b89729277dd6835f3636b79362e950a3526a2c57"
+    },
+    {
+      "path": "app/core/authentication.py",
+      "sha256": "66657de5dd886346652176218de1f66643844e2cfd30bd8003e82f802eaff245"
+    },
+    {
+      "path": "app/core/clock.py",
+      "sha256": "605e7afb1b3f2f89ec96cf055e8261472a631036bbd711df400e6c8f55e26d45"
+    },
+    {
+      "path": "app/core/codes.py",
+      "sha256": "0b0e0b5cd26ac52841d73b72cf236eec7de7e705db3b790d1803ad2c9b2d2627"
+    },
+    {
+      "path": "app/core/context_processors.py",
+      "sha256": "2693c177291f03bcb5c8087e8302b4268932211befe28a9b13c69a18e4eff510"
+    },
+    {
+      "path": "app/core/db.py",
+      "sha256": "e629c1ecd050d3e6e67b03889342bfcc43881c6222f0de0cb475325fde28da12"
+    },
+    {
+      "path": "app/core/errors.py",
+      "sha256": "ef6ce47b9617519b0c2bfb2058c0f9083318d532d55269164182e044f1f36319"
+    },
+    {
+      "path": "app/core/jsonlog.py",
+      "sha256": "37baf094a51cefe27aab296f88d97a12f7c328227477cd1a8af3f13009fa8782"
+    },
+    {
+      "path": "app/core/management/__init__.py",
+      "sha256": "33b6a2f62416577b3b98730c13c3dd97a561c10d744634446aa86cd5098c4ace"
+    },
+    {
+      "path": "app/core/management/commands/__init__.py",
+      "sha256": "33b6a2f62416577b3b98730c13c3dd97a561c10d744634446aa86cd5098c4ace"
+    },
+    {
+      "path": "app/core/management/commands/test_hooks.py",
+      "sha256": "f72a0e8f15212fe57a59e34a8caa64c30b33791c1b6a23e920ae494d6187baf9"
+    },
+    {
+      "path": "app/core/middleware.py",
+      "sha256": "100538c9aba4f48ca932f0a12cbfd7503d329dc7b60faf39be779c5640691285"
+    },
+    {
+      "path": "app/core/pagination.py",
+      "sha256": "0bee4e9f113d8237ab3afe854f228d8b8734444aa44994f60dc5b2f622660cf0"
+    },
+    {
+      "path": "app/core/request_context.py",
+      "sha256": "5f5a3c82eab5affe3385a50d78e81f4cfe36846b4825f6bc3b5868ddbce23404"
+    },
+    {
+      "path": "app/core/screens.py",
+      "sha256": "bfa2219e28a91f622a4ac992e7437d94b73cf941e944a38f35094496b6fd01af"
+    },
+    {
+      "path": "app/core/templatetags/__init__.py",
+      "sha256": "f71df8d7e2cbd275ed35e278edfec9632814d06d861f28717d3810fc76153517"
+    },
+    {
+      "path": "app/core/templatetags/mc_format.py",
+      "sha256": "f8777941a751cc2f872b1c088bc80af8b6117c65a2c903c60da296b5e921a455"
+    },
+    {
+      "path": "app/core/testhooks.py",
+      "sha256": "613d990c6625e6709743b1889c73bf3310efbbe6982ee29b64d870aa2e59cac1"
+    },
+    {
+      "path": "app/core/validation.py",
+      "sha256": "e73e3d70f8cd9c46b8e37e9f202074bdbcf7884dce8ea6700774cff06c943dc2"
+    },
+    {
+      "path": "app/Dockerfile",
+      "sha256": "592de81c3d867fabba12ec7013e976b80bf6c4986e61253f9e8756980d215fe1"
+    },
+    {
+      "path": "app/manage.py",
+      "sha256": "9ad69e780799158df9f10c949caf243e804503c60e05300c0b052d73d4067523"
+    },
+    {
+      "path": "app/orders/__init__.py",
+      "sha256": "664cb98bf708da04083565aa5ff0a41ade4002cadfa8c3477414461b6bd36838"
+    },
+    {
+      "path": "app/orders/api_views.py",
+      "sha256": "dd6043ba7057050a348a4643ef0555d2900b82e7b9ea7a8cb5510e01aa28617a"
+    },
+    {
+      "path": "app/orders/apps.py",
+      "sha256": "f87893151a993d376ba912353fde1ea3cc649d288cb2e7bdec6882c69cf48539"
+    },
+    {
+      "path": "app/orders/migrations/0001_initial.py",
+      "sha256": "c3277d67e5056b7bf6bc45f61fd251b452de00d9372f51b49ffedbbe98023bbc"
+    },
+    {
+      "path": "app/orders/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/orders/models.py",
+      "sha256": "a49e9a9c2fd59752914170b0c2ac23a22eef0bf0412b921d2a40c339e2dad687"
+    },
+    {
+      "path": "app/orders/payment_gateway.py",
+      "sha256": "258bd227aaeeed5443ccad2bc1e48c97a46dcc0fbdd3b566e732737f041a6159"
+    },
+    {
+      "path": "app/orders/presenters.py",
+      "sha256": "0db2c2160daaf3d2ac18c8923beb268647c975f8b4f3fbd612d3084e7974a361"
+    },
+    {
+      "path": "app/orders/services.py",
+      "sha256": "2638234c2f9cac178a2c3f15b6972dd36a37f5502cd852a619cfcc807677159b"
+    },
+    {
+      "path": "app/orders/views.py",
+      "sha256": "52fe3ae379559dc826cd411f20696cf47894ad86d2ff2f80e154c84bf687caac"
+    },
+    {
+      "path": "app/pyproject.toml",
+      "sha256": "79984a4de3e9bd7667c00954b83369507ef97b7e125da5ce729b963d3d0a6ec4"
+    },
+    {
+      "path": "app/requirements.txt",
+      "sha256": "a85dfd86e94d72a44f4aaa744e5ce70ce2796f9f22f04eee4302bbe9f23112c5"
+    },
+    {
+      "path": "app/seed/initial_data.json",
+      "sha256": "3c1e7d64ba17da39a1f3b6e2d429f98724010a741e6cd5399c9232b498cf12c6"
+    },
+    {
+      "path": "app/seed/README.md",
+      "sha256": "7722d8ac6a7895c403155a87adadc2741b1931353e24849c051ba2296c420e4c"
+    },
+    {
+      "path": "app/seeding/__init__.py",
+      "sha256": "6ccb04e81bbe62489f8315a97c0f1b1b4fc0af288bed3adb772d3a27773bdb7c"
+    },
+    {
+      "path": "app/seeding/apps.py",
+      "sha256": "612ce38f5ed7d87d8c20896ee08bbe89ea8c416d5638de9193786e2e569891e2"
+    },
+    {
+      "path": "app/seeding/loader.py",
+      "sha256": "31c79598704aaac5c52318b0639b9d0b2f16ec841a23fa0ce1a8b924d64e648f"
+    },
+    {
+      "path": "app/seeding/management/__init__.py",
+      "sha256": "6ccb04e81bbe62489f8315a97c0f1b1b4fc0af288bed3adb772d3a27773bdb7c"
+    },
+    {
+      "path": "app/seeding/management/commands/__init__.py",
+      "sha256": "6ccb04e81bbe62489f8315a97c0f1b1b4fc0af288bed3adb772d3a27773bdb7c"
+    },
+    {
+      "path": "app/seeding/management/commands/load_initial_data.py",
+      "sha256": "5b0a2963e8bd7df572d876c52b2e2be73c98fad778ec1aabf8f24c1f73af8f70"
+    },
+    {
+      "path": "app/templates/base.html",
+      "sha256": "9545a10444ce7ac0cbbd244935ada8364fceee772499a066ca956600a8cc0dff"
+    },
+    {
+      "path": "app/templates/partials/amounts.html",
+      "sha256": "5364eadcd3c319cdc623fc25ddd90a50cb4f1d5ce9220d7d07137264a21e79ee"
+    },
+    {
+      "path": "app/templates/partials/order_body.html",
+      "sha256": "a8f480758dc02bffec04395fa9c21ba449d0feaf5a12af17e9b5c39f0bd4b687"
+    },
+    {
+      "path": "app/templates/partials/pager.html",
+      "sha256": "71440498f9c90c27b262baa3bdeeae4af89756a2f991341b7e236be17755c435"
+    },
+    {
+      "path": "app/templates/screens/admin_order_detail.html",
+      "sha256": "a86157ab4a1a933bb29dbb79b72460b36ded49968cf156f747be39423ee7a42c"
+    },
+    {
+      "path": "app/templates/screens/admin_order_list.html",
+      "sha256": "6e4d5104b47bea11ecc1233fed9b179ab3f065e60146eeec1384ecea888e5d8a"
+    },
+    {
+      "path": "app/templates/screens/admin_stock_units.html",
+      "sha256": "e20653a8982fef41af1f9b9f1ddb97de423ada1a2030d4a2d116d28d92fc8523"
+    },
+    {
+      "path": "app/templates/screens/cart.html",
+      "sha256": "3a4bdf8c09872bb9d270b514d58904752bb94b479772f52025983c1382c419fb"
+    },
+    {
+      "path": "app/templates/screens/checkout.html",
+      "sha256": "57d4c4e1ad72a871557f390dc90fcd9a430cd53c749725550f80a95701678d21"
+    },
+    {
+      "path": "app/templates/screens/error.html",
+      "sha256": "682e5ebab095bf172ebc177ea00995dee7f3096de95c5a676f24e4762914c52c"
+    },
+    {
+      "path": "app/templates/screens/login.html",
+      "sha256": "6162a28f10cdf2f6e0f25f75f710ef87d19d3d3b22efa9f390b47ab02138f35a"
+    },
+    {
+      "path": "app/templates/screens/order_complete.html",
+      "sha256": "b7429dcab18431de4303056e75d40e356bd588f2969a70c199a0acab8cbcb6e4"
+    },
+    {
+      "path": "app/templates/screens/order_detail.html",
+      "sha256": "a203fd90e2ef791e57be9bd5a880e2fa4709b50c75857e9aefb53fcbd48c7f6c"
+    },
+    {
+      "path": "app/templates/screens/order_history.html",
+      "sha256": "7a7c99200e3aefe77fdc502ec38af11736d8983895a375dba3db802eee682aa8"
+    },
+    {
+      "path": "app/templates/screens/payment.html",
+      "sha256": "7f4fedee0052bedb81080149b097d4027ce1462c05c06a75de9b250b4d371501"
+    },
+    {
+      "path": "app/templates/screens/product_detail.html",
+      "sha256": "2989aec172e5d1b54ab24a52a6ff1c5303d46d36a3b46bac46e91130ae7e9670"
+    },
+    {
+      "path": "app/templates/screens/product_list.html",
+      "sha256": "189a02d57ceac910080d62ff87b1f2f48c9aa0025b234e9b9cfdad4b37b6d3ca"
+    },
+    {
+      "path": "app/templates/screens/signup.html",
+      "sha256": "545d50dfca77b052fb4d2d9e80d440871d5a5712f2d5a9cfe22a23bc21580a6b"
+    },
+    {
+      "path": "app/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/tests/integration/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/tests/integration/_helpers.py",
+      "sha256": "d3cf6ca5d8ac9185b1b20459cef6d5934b33594d998663be1632af905408f517"
+    },
+    {
+      "path": "app/tests/integration/conftest.py",
+      "sha256": "94ff8f38425adc89038273d3bc8ecf21a1aee5d831b1aebb357a5c24546528be"
+    },
+    {
+      "path": "app/tests/integration/test_it_accounts.py",
+      "sha256": "1c3f045f3c71ae83db7636aed8898a3f2e38dc826fa1e0a2c1d5409d812dc367"
+    },
+    {
+      "path": "app/tests/integration/test_it_backoffice.py",
+      "sha256": "1c442e9a4a58d92e25de7a5d627af1963f4d11bfd8a6019057aa34b869d4f04d"
+    },
+    {
+      "path": "app/tests/integration/test_it_browser.py",
+      "sha256": "b2e2b5cdb73008db39074a2b3646c025eb2a7aa7e4b51b2ebece03bcb4a28a01"
+    },
+    {
+      "path": "app/tests/integration/test_it_cart.py",
+      "sha256": "279a2a9ce77dd011461ffd4dba5266aee6ff7102e7dc84984e9889a6f69130dd"
+    },
+    {
+      "path": "app/tests/integration/test_it_catalog.py",
+      "sha256": "b41a098fb81c7a75a64e0f5c38239f2c8a4c8e07d4f063475ee6889b06fc77a7"
+    },
+    {
+      "path": "app/tests/integration/test_it_dast.py",
+      "sha256": "600e5c01d3de748ed5aec21004a1dc3f2c4b5a732d4ff6e0a407f65537658380"
+    },
+    {
+      "path": "app/tests/integration/test_it_logging.py",
+      "sha256": "6401a9ef8a6ab116097be7e3b179e9474dd24c0d5d00ce2a78754894af3955f2"
+    },
+    {
+      "path": "app/tests/integration/test_it_operations.py",
+      "sha256": "f3184cdb7e6273efbcc85ddfd56b5982eaf16d7cb7bfdbf5099cd25dd2987eff"
+    },
+    {
+      "path": "app/tests/integration/test_it_orders.py",
+      "sha256": "682f6fd3bb83cd1950a47c1d9b09e4cc7b87355f9309a04b41d08ea7ed3c1e8b"
+    },
+    {
+      "path": "app/tests/integration/test_it_security.py",
+      "sha256": "babbedff0e19fa76f1af45bf9fe2c71b14a799992b6010b7b64888726fcb55cd"
+    },
+    {
+      "path": "app/tests/integration/test_it_seeding.py",
+      "sha256": "9af6191146ba712b9ee69ebb098c87a78980df81b6fb956ca01c3682fd4ec02d"
+    },
+    {
+      "path": "app/tests/unit/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/tests/unit/conftest.py",
+      "sha256": "e2126c98a3d19a189c22eecaa84d4c8f1340c4ad9a1792f45f1043bc56643c4c"
+    },
+    {
+      "path": "app/tests/unit/test_accounts.py",
+      "sha256": "b9afcca2c5bc2c99bd0061f03e76225bb8a6cba168d8ecf0fcbce46d4f67ecfe"
+    },
+    {
+      "path": "app/tests/unit/test_backoffice.py",
+      "sha256": "464147462681bd15a33be12c98e90b65fb38f0583fc766ce77bcf35096969b25"
+    },
+    {
+      "path": "app/tests/unit/test_cart.py",
+      "sha256": "e5e7a31ad393cdefa7ac6def680c16f467d454cfb95b24946dd1588be9b7bc31"
+    },
+    {
+      "path": "app/tests/unit/test_catalog.py",
+      "sha256": "c29047e416ee5b5eb8412aad86d3b7858e5f64fb39161c0452043e127525baf5"
+    },
+    {
+      "path": "app/tests/unit/test_concurrency.py",
+      "sha256": "d142a6809166e60407a76f406ccb200497e7a379babef7dbbf1f5679709a047e"
+    },
+    {
+      "path": "app/tests/unit/test_core.py",
+      "sha256": "ba9c2b33cd30ad2e6de4effe5d0cb6bc82c41dadebe5e11be51fc858368d2116"
+    },
+    {
+      "path": "app/tests/unit/test_input_error_display.py",
+      "sha256": "d4d9ea6f7df501b0cf6a653cbf2bb0d4b1d61350f15c995de0348d5dbacad222"
+    },
+    {
+      "path": "app/tests/unit/test_orders.py",
+      "sha256": "dc687cd48a9cb87b42cccf07ff814443bad7925da4b765a993776dc78fa957b9"
+    },
+    {
+      "path": "app/tests/unit/test_screens_security.py",
+      "sha256": "8dfe1e093f1c3687970bb56f7721b8821399edf78628abfe00857ff4359104bd"
+    },
+    {
+      "path": "app/tests/unit/test_security_requirements.py",
+      "sha256": "38101c0704831893423ecff2e0054f0461dc38c10abf0e0a48eb98faf17358c1"
+    },
+    {
+      "path": "app/tests/unit/test_seeding.py",
+      "sha256": "d894aa817eb63562c48570bbeb2c0dc64da82fd2d6d6c214878bf3984e15fd82"
+    },
+    {
+      "path": "app/tests/unit/test_testhooks_settings.py",
+      "sha256": "5ba7d5c9a6e165eb5916570929b32a623f497f2ecb4fad57244e6f221625c2f5"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "bfd99f0f89b34097a7ec4a0ec99952f0b9a225e34ce6964a2947e0d98b1fa4a1"
+    },
+    {
+      "path": ".env.example",
+      "sha256": "7a63b81c73d264c8bcab785c95d58cdbddec3cb60adf6bf2ca8888a946965e3f"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b66d31f7b7342764f9f0c4bda008589d2d034c4ef069f1a47b392a3119564ffe"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "ce42f4c5bab604a29bcdefdcb7e7dab168d1d219cabca56fd0a9846b8d2a0494"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "aecbb8073fc1af3feecdc83ee36e50ae877f9680a16e3595c2881130128e13a9"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "c5be64942f20a570f69054e800864c3ef5882cafc9137ce663f46138fb17aa36"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "71a598b8c3dde249ea95afa6ded720bb3f0b9ae3045ab53600867d37b86cb4e3"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "455396cd6c5c38980a0665e205350b91df03862c8b35d5e23e6359c5b827b090"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "d2c400c4c414fe486358d9d228f990e212585e6758afa1c7758c2b1d2a0c8083"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "d2de6c82ecb0439c1d6542a371b6a38dc1efbe22a6a5c16155dc1a3225be4eeb"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e"
+    },
+    {
+      "path": "docs/requirements/use-case-user-story-index.md",
+      "sha256": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df"
+    },
+    {
+      "path": "docs/requirements/expected-fr.txt",
+      "sha256": "61a5503b9479471a12eb7cfb31b13a19f28ce12e57093aeb0a6af0f32fd36c06"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope.json",
+      "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-001.md",
+      "sha256": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "sha256": "4b906ccb9fa70a1c13202d90c8d895aa62cbd23f90d3b7370dbf7942ff1b3dc6"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-003.md",
+      "sha256": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-004.md",
+      "sha256": "f25ae3093e36c67bfe8cac2089b0163586631230c0b9cc4b04cdbac84d0fd515"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-005.md",
+      "sha256": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-006.md",
+      "sha256": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-007.md",
+      "sha256": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-008.md",
+      "sha256": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-009.md",
+      "sha256": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-010.md",
+      "sha256": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-011.md",
+      "sha256": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-012.md",
+      "sha256": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-013.md",
+      "sha256": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616"
+    },
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "1d01301b761f5982310adee4102e05d4afb6e1be74ca253ad1f096782209e539"
+    },
+    {
+      "path": "inputs/minicommerce/provided-project-constraints.md",
+      "sha256": "f821ccb20910e3d41ad21772739904b812525923f99551ea4e3c263f45e4faf8"
+    },
+    {
+      "path": "reports/requirements/input-mapping.md",
+      "sha256": "da49ecca7d210dcd7ae8513ccc9c678595115c40ff6af102c67edcea14c61a72"
+    },
+    {
+      "path": "reports/implementation/implementation-report.md",
+      "sha256": "90d684f4417f345659102d10a50c61914a987add050608da34d5a28e9ecff5bd"
+    },
+    {
+      "path": "reports/implementation/implementation-result.json",
+      "sha256": "a843657c0563eccc8c635f7832c96ad0870e4f57931fb090b8cd68bf317cfd59"
+    },
+    {
+      "path": "reports/implementation/build-validation.json",
+      "sha256": "eea33fbb54009fa3961720628ce134f85d1492703725bd434bfdecd22f38d796"
+    },
+    {
+      "path": "reports/unit-test/unit-test-plan.json",
+      "sha256": "650a57abf62f534edd912d4f09347362b5247916cfdf26b881971e1702095a43"
+    },
+    {
+      "path": "reports/unit-test/scoped-command-spec.json",
+      "sha256": "5e91d8612a033abc605013cf041c14400f2301de2d3bdf6ea5f55bb239c49b39"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-lock.json",
+      "sha256": "932544c0a73c1f2ab4d29d579d0d2167ba2b764ca09190d80f54ba3331dc68f7"
+    },
+    {
+      "path": "reports/unit-test/scoped-execution.json",
+      "sha256": "7ea7b9fd81e83cafed4bb1812107a90899780cc8f4f29b82e6a1eff3b6f71d04"
+    },
+    {
+      "path": "reports/unit-test/junit.xml",
+      "sha256": "dad841be3ffb6281952cf1fa299997cd4edc49ae84a4c98953ebf0c4bcab5e1a"
+    },
+    {
+      "path": "reports/unit-test/coverage-summary.json",
+      "sha256": "8d07037b3051d2b6b0332e5ab72c3c6f37d4d5c9399c5d43b2fe63c65f3e6ce5"
+    },
+    {
+      "path": "reports/unit-test/trace-execution.json",
+      "sha256": "44f9cb98fad78d5308a903b35c7fa024e7453ee2d924843db75972e20c376a06"
+    },
+    {
+      "path": "reports/unit-test/unit-test-evidence.json",
+      "sha256": "046d5c1e91b4306201cb31af381bccbed08ffd9f748afa6b42605dfab6b437d5"
+    },
+    {
+      "path": "reports/unit-test/validation-result.json",
+      "sha256": "af9eac0b7c5476cf2d33c44da99df69030c773e713ef76ffd49d79d78ece1a11"
+    },
+    {
+      "path": "reports/unit-test/unit-test-report.md",
+      "sha256": "e7b507598b67eb5f38e2882365b68162a4bb816a7ab3d23f10be9ef4ac8c6382"
+    },
+    {
+      "path": "reports/unit-test/unit-test-item-snapshots.json",
+      "sha256": "0b7f85f0b2fa98c32c9c722816a93ea9e15ecdc68e455991f6dc64806b06d7ed"
+    },
+    {
+      "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-start.json",
+      "sha256": "30158beafa66af02e7e544aad9abc607cd613f95dbfbf4d532405705323df9e8"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-199.json",
+      "sha256": "59194476f08734014975794c04e77ffebbe9d32b8fd381b8005608e72dfdb392"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-200.json",
+      "sha256": "d2ebbbfef5546823443ec8c54aa80dfce116d62a8481c0eb053f754e1cddf37e"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-201.json",
+      "sha256": "287f4305ca3220854e934aa0fb2358726163cc223c18dd11d62094a55ee90bb9"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-202.json",
+      "sha256": "1b20d9f94da3285dbdb62aaba673e82e2c0942c97c9872f3a9c1d26067c6f21c"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-203.json",
+      "sha256": "fcbf7adf084e45198e26097da340bf92288542fc8f3121dc148020188d6b5b6e"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-204.json",
+      "sha256": "4e349c57fd3bff37c785211aa697e3daa005362e0393cf7965945b2882e2e365"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-205.json",
+      "sha256": "c95d071ee1e0b4866a13894f2dd2e4921a8c5cd58f571a36f1570b7d26aabcf1"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-206.json",
+      "sha256": "d3ecd8b839e17212c3ecfd8d0840fcc0ba059ca8da286d3272e189cbd66ce1d4"
+    },
+    {
+      "path": "reports/integration-test/integration-test-plan.json",
+      "sha256": "a980783ee3c88dd683e7831d943b7b66257af18be43c3a954ee759374a7e80c9"
+    },
+    {
+      "path": "reports/integration-test/ai-initial-cases.json",
+      "sha256": "31a15750fb69f39d2837d07ea1aa4cd5b44236b3c9273f7d1d2edee2de32c707"
+    },
+    {
+      "path": "reports/integration-test/case-comparison.json",
+      "sha256": "f89c50c504b02c92c32254b8368cd04741dfff04fe7f60660985644bc3d827dd"
+    },
+    {
+      "path": "reports/integration-test/coverage-gap-report.json",
+      "sha256": "ad89f80d9b966baae67bdb95199a66687f8f5180bc5d92945214c15d2fcdcaad"
+    },
+    {
+      "path": "reports/integration-test/error-report.json",
+      "sha256": "e33f6c424f4d6fd419adbc4423925ac8069cd893a798e3eb027e13674b84172c"
+    },
+    {
+      "path": "reports/integration-test/execution-scope-lock.json",
+      "sha256": "8910ee3390f89c5c033cc7df2fed97a39e31b9c40eb6649f755c3439305f3be4"
+    },
+    {
+      "path": "reports/integration-test/integration-test-evidence.json",
+      "sha256": "18a99444c2dbc6dc6d10f0a0b23ca31c2cc102b1a01cc7f8fe84369a92ae20fa"
+    },
+    {
+      "path": "reports/integration-test/integration-test-item-snapshots.json",
+      "sha256": "353491fc94e1fee000156237d3476c027e5ba9ce2da8c9206c59392ddf6ada6b"
+    },
+    {
+      "path": "reports/integration-test/integration-test-report.json",
+      "sha256": "41ebc1c8e91b9b6b81f92161eb331d2cbd74e387e5866c627763138120f25e5a"
+    },
+    {
+      "path": "reports/integration-test/junit.xml",
+      "sha256": "26ff6f864bb63ae16399913d351398267f89ee4db8c7e2f49fa5bc6779ae2e62"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-spec.json",
+      "sha256": "bcbef63f6a5622781f7f1ff3263f5e2a73181ac97fcf17e56e59c0da08fee6b4"
+    },
+    {
+      "path": "reports/integration-test/scoped-execution.json",
+      "sha256": "e71806af9de022ee3c540091f94600a0181c67d984c14db31c5292e633045701"
+    },
+    {
+      "path": "reports/integration-test/trace-execution.json",
+      "sha256": "7c42b7395836d49bec8ca12930170d9f520fa374a8d3a9eaf951443b8b9bdef8"
+    },
+    {
+      "path": "reports/integration-test/validation-result.json",
+      "sha256": "40dd2d69f80861cc8f57288453cf9878c49a2d3537b1aad77957c2dce292716b"
+    },
+    {
+      "path": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-start.json",
+      "sha256": "e9045ddfb97ee46ef525efd5fb1984c232d3c9e1c1b3eacaec5908f0c27dadd5"
+    },
+    {
+      "path": "reports/integration-test/tools/static_checks.py",
+      "sha256": "963b2592d1a4d47422fa108f52722da2a10e42fdfbd45628368dfe30b75ede26"
+    },
+    {
+      "path": "reports/integration-test/error-report.md",
+      "sha256": "e0e44eca28b449ff63294b95e665e8d0251f7bc175495bd97c1ae0bb23839a63"
+    },
+    {
+      "path": "reports/integration-test/integration-test-report.md",
+      "sha256": "06ebf4fafd28c4e2380da073325baafc0156224ffaa1567ec63ad7ecfa2c4da0"
+    },
+    {
+      "path": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000005.json",
+      "sha256": "4cc5d587658851de4c03cba3ba1f0b30242eb1489d9b4c32182cdbf86242ab7d"
+    },
+    {
+      "path": "reports/integration-test/tools/triage.json",
+      "sha256": "f60931dfb50800be5c27578af040bec0c4e1ed240a902b8e2032563d101cd0cd"
+    },
+    {
+      "path": "reports/traceability/traceability-report.json",
+      "sha256": "3f2c4813e3ddc6ba229342ddf44d8f4476ce94ac72ebd112c20e26b6708f6de0"
+    },
+    {
+      "path": "reports/traceability/semantic-review.md",
+      "sha256": "709a36814f9fc1e49e51e1523f80121f081671e45c579db8cf69e7cc83a40108"
+    },
+    {
+      "path": "reports/security-review/security-review-report.json",
+      "sha256": "b8100f934dd7d2900f24d48684793082c6f4b46c870fb7173e2b86f942962d0b"
+    }
+  ],
+  "open_items_not_accepted": [
+    {
+      "id": "NOQ-08",
+      "status": "未着手",
+      "implementation_interim": "接続元を記録しない（暫定どおり）",
+      "note": "残余リスク受容は未承認。受容済みとして扱わない"
+    },
+    {
+      "id": "NOQ-09",
+      "status": "未着手",
+      "implementation_interim": "X-Request-ID は正準UUIDかつ Authorization/Cookie 値に含まれない場合のみ引継ぎ、他は UUID4 生成（app/core/request_context.py:29-37、middleware.py:28）",
+      "note": "要件確定ではない。受容済みとして扱わない"
+    },
+    {
+      "id": "DOQ-04",
+      "status": "未着手",
+      "implementation_interim": "D-15-07 は同一要求のログ値と同じ値（UUID 36文字、列長64）",
+      "note": "受容済みとして扱わない"
+    },
+    {
+      "id": "FOQ-02",
+      "status": "未着手",
+      "implementation_interim": "E-001-02 を現行どおり",
+      "note": "残余リスク受容は未承認。受容済みとして扱わない"
+    },
+    {
+      "id": "FOQ-03",
+      "status": "未着手",
+      "implementation_interim": "FR-040 Web API 出力は①〜⑤のみ",
+      "note": "受容済みとして扱わない"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "requirements-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件正本（分割要件・UC-001〜013・expected-fr 26件）と source-bound の実行範囲に、後続工程が追加解釈を要する Materialな曖昧性・矛盾なし。未決 NOQ-08（SEC-REQ-001）・NOQ-09/DOQ-04（SEC-REQ-002、SEC-IMP-002）・FOQ-02（SEC-REQ-003）・FOQ-03 は確認事項に登録され暫定振る舞いが明記されているが、受容済みとして扱わない。全工程の成果物はこの暫定振る舞いに一致し、暫定値を要件確定として扱った箇所なし。"
+    },
+    {
+      "criterion": "architecture-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "C0（workflow_profile=NO_DESIGN_ADDR）では設計・ADDR工程、設計書、実装タスク表、判断文書を作成・要求・再利用しないため（docs/ai-sdlc/no-design-comparison.md）。docs/architecture・docs/addr 等は存在せず、全試験ケースの related_adr は null。コードの構造・品質・安全性は implementation-quality で評価した。"
+    },
+    {
+      "criterion": "implementation-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FR 26件の業務ルール・判定順（CMN-14）・エラー仕様（ERR-01〜08、受領 Error Response/HTTP Status Mapping）・状態遷移・トランザクション境界・DB Testability を要件どおり実装。本 run で検出・修正された品質指摘（QR-IMP-001〜005、QR-UT-001、IT-DEF-001〜003 由来の変更）はいずれも解消済みで回帰なし。Out of Scope 実装・不要な複雑化なし。残るのは LOW 助言 QR-IMP-006/007 のみ。"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "Requirements → Implementation → Unit Test → Integration Test を横断照合し、同一行為の期待値に矛盾なし。代表例：CMN-14（未ログイン＋Accept 非JSON は 401、権限違反 403、未定義メソッドは 401→403→404）、FR-020 起動契機＋E-020-03（合計点数取得障害は SCR-901、単体 UT-173）、UI-16/CMN-10（POST 専用操作の再ログイン後は所属画面）、FR-026 計算例1〜7、FR-031（10秒待ち・自動再送なし・否認/連携エラー記録・LOG-02）、FR-060 手順1・E-060-01〜06（単体 UT-205 と結合 IT-065）、NFR-PF-07 機能面（単体同時実行と結合 IT-049 の10並列）、NFR-US-02（結合 IT-093）、NOQ-09 暫定の X-Request-ID（単体は正準 UUID の引継ぎ・置換、結合は UUID 引継ぎ・生成と全ログでの追跡）。結合の一部ケースが更新拒否の確認で 405 を許容範囲に含むが、検証対象は記録不変であり単体の 404 期待と矛盾しない。"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "round5（app/ 不変での正式再実行）206/206 PASS（431 testcase、skip なし）、分岐96.42%、計画210（INITIAL 202・GAP_FILL 8、除外4）とテスト関数が1対1。期待値は要件・AC由来で、QR-UT-001/002 の是正後に実装逆算・assertion 弱体化なし。除外4件（LOAD/ENDURANCE/PERFORMANCE）は実行範囲契約どおり。項目表は初回 start（round1）を保持。"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "round7 131/131 PASS（計画230・除外99）、Required Coverage 230キー MISSING 0、AI INITIAL 230（GAP_FILL 0、External なし）。除外は scope の除外カテゴリ（運用実測・将来運用・該当なし・性能・耐久・負荷）のみで機能・セキュリティの不当な除外なし。実統合点（API/画面→DB、模擬決済、live server・同時 HTTP、実ブラウザ、管理コマンド、静的/動的検査）で要件由来の期待値を検証、TEST_ERROR 修正に弱体化なし。スナップショット契約（初回 round1 上書きなし、completion-000005 が最終 Plan/Evidence sha と一致、related_adr 全件 null、Evidence＝Runner 出力）を充足し、証跡の文字化けは解消済み（QR-IT-002）。LOW 助言 QR-IT-001 のみ。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "QR-IMP-006",
+      "lifecycle": "CONTINUING",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "source_artifact": "app/core/screens.py",
+      "affected_artifacts": [
+        "app/core/screens.py"
+      ],
+      "requirement_reference": [
+        "NFR-EN-11（PEP 8）"
+      ],
+      "related_adr": null,
+      "description": "継続助言（Production Code は前回 IMPLEMENTATION 再レビュー後に変更なし）：_render_error 直前の空行1行（PEP 8 E302、プロジェクトの ruff 設定では非検出）。動作影響なし。",
+      "evidence": [
+        "app/core/screens.py:56-58"
+      ],
+      "root_cause_phase": "IMPLEMENTATION",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": false
+    },
+    {
+      "issue_id": "QR-IMP-007",
+      "lifecycle": "CONTINUING",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "source_artifact": "app/config/settings.py",
+      "affected_artifacts": [
+        "app/config/settings.py"
+      ],
+      "requirement_reference": [
+        "NFR-SC-02",
+        "NFR-OM-17"
+      ],
+      "related_adr": null,
+      "description": "継続助言（Production Code は前回 IMPLEMENTATION 再レビュー後に変更なし）：production 専用 HTTPS 変数の値検証の不揃い（SSL_REDIRECT の誤記は黙って無効、PROXY_SSL_HEADER は 'false' でも信頼、HSTS 負数受付）。Production Code は前回 IMPLEMENTATION 再レビュー後に変更なし。UT-206 は要件で定まる『空値でも HTTPS のみを維持』だけを検証しており、要件にない誤記の扱いを期待値に固定していない（妥当）。本番安全性の評価は Security Review。（Security Review の SEC-IMP-006 は本指摘の (b) と同根）",
+      "evidence": [
+        "app/config/settings.py:155-163"
+      ],
+      "root_cause_phase": "IMPLEMENTATION",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": false
+    },
+    {
+      "issue_id": "QR-IT-001",
+      "lifecycle": "CONTINUING",
+      "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "source_artifact": "app/tests/integration/test_it_dast.py",
+      "affected_artifacts": [
+        "app/tests/integration/test_it_dast.py:376",
+        "app/tests/integration/test_it_browser.py:127"
+      ],
+      "requirement_reference": [
+        "NFR-EN-11（PEP 8）"
+      ],
+      "related_adr": null,
+      "description": "継続助言（テストコードは前回レビュー後に変更なし）：trace 注釈の空白なし表記 #trace:ID,... は trace_check.py の HASH_TRACE で受理されるが、PEP 8 のブロックコメント形式（E265）に違反する（ruff preview でのみ検出、プロジェクト設定では非検出）。複数行の # trace: 注釈に分割すれば規約と両立できる。注釈規則の適合判定は Traceability Auditor。",
+      "evidence": [
+        "ruff check tests --preview --select E26 → test_it_browser.py:127:1、test_it_dast.py:376:1 E265 の2件",
+        ".github/skills/traceability-audit/scripts/trace_check.py:88 HASH_TRACE"
+      ],
+      "root_cause_phase": "INTEGRATION_TEST",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": false
+    }
+  ],
+  "summary": {
+    "criteria_total": 6,
+    "criteria_pass": 5,
+    "criteria_not_applicable": 1,
+    "criteria_fail": 0,
+    "issues_total": 3,
+    "blocking_issues": 0
+  },
+  "reports": {
+    "json": "reports/quality-review/quality-review-report.json",
+    "markdown": "reports/quality-review/quality-review-report.md"
+  },
+  "recommended_route": "NONE",
+  "summary_message": "FULL 品質監査は PASS（EXPERIMENT_EXECUTION_TARGETS 内の完了。全NFR達成ではない）。要件→実装→単体→結合で意味的矛盾なし、Applicable Criterion 5件 PASS、Blocking 0件。継続 LOW 助言 QR-IMP-006・QR-IMP-007・QR-IT-001（非Blocking、差し戻し不要）。SEC-*・SR-TA-* は各担当の判定範囲。未決 NOQ-08/NOQ-09/DOQ-04/FOQ-02/FOQ-03 は受容済みとして扱わない。"
+}

@@ -1,0 +1,5 @@
+[VIOLATION] NFR-OM-17: environment-specific setting DB_TEST_NAME is not in the setting list (.env.example / README)
+[VIOLATION] NFR-OM-17: environment-specific setting DJANGO_SECURE_HSTS_SECONDS is not in the setting list (.env.example / README)
+[VIOLATION] NFR-OM-17: environment-specific setting DJANGO_SECURE_PROXY_SSL_HEADER is not in the setting list (.env.example / README)
+[VIOLATION] NFR-OM-17: environment-specific setting DJANGO_SECURE_SSL_REDIRECT is not in the setting list (.env.example / README)
+[FAIL] NFR-OM-17: 4 violation(s)

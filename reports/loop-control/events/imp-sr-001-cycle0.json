@@ -1,0 +1,17 @@
+{
+    "signature":  {
+                      "origin_phase":  "IMPLEMENTATION",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/requirements.txt",
+                      "requirement_reference":  "NFR-SC-21",
+                      "test_case":  "",
+                      "stable_error_type":  "dependency_versions_not_pinned"
+                  },
+    "action":  "FAILURE",
+    "cycle":  0,
+    "run_id":  "RUN-C0-20261215-001-IMP-SR-0",
+    "validation_result":  "reports/security-review/validation-result.json",
+    "repair":  "",
+    "impact":  "SEC-IMP-001: 依存ライブラリ・コンテナイメージの版が固定されず VUL-10 / NFR-SC-21 / NFR-SC-11 の再現性を満たさない",
+    "recommended_route":  "IMPLEMENTATION"
+}

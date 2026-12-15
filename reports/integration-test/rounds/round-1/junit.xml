@@ -1,0 +1,574 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="18" skipped="0" tests="102" time="1273.306" timestamp="2026-12-16T01:14:33.411569+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="app.tests.integration.test_it_accounts" name="test_api_login_state_expiry_and_logout_boundaries" time="3.193" /><testcase classname="app.tests.integration.test_it_accounts" name="test_authentication_by_email_and_password_without_revealing_the_wrong_item" time="3.761" /><testcase classname="app.tests.integration.test_it_accounts" name="test_login_failures_are_indistinguishable_and_audited" time="2.030" /><testcase classname="app.tests.integration.test_it_accounts" name="test_login_starts_a_24_hour_login_state_and_audits_it" time="2.353" /><testcase classname="app.tests.integration.test_it_accounts" name="test_logout_ends_only_the_used_login_state" time="2.636" /><testcase classname="app.tests.integration.test_it_accounts" name="test_logout_without_a_valid_login_state_is_an_authentication_error" time="1.814" /><testcase classname="app.tests.integration.test_it_accounts" name="test_me_rejects_missing_and_expired_login_states" time="1.696" /><testcase classname="app.tests.integration.test_it_accounts" name="test_me_returns_the_logged_in_user_and_screens_show_the_name" time="2.175" /><testcase classname="app.tests.integration.test_it_accounts" name="test_multiple_login_states_of_one_user_coexist" time="2.884" /><testcase classname="app.tests.integration.test_it_accounts" name="test_password_policy_rejects_weak_passwords" time="2.061" /><testcase classname="app.tests.integration.test_it_accounts" name="test_passwords_are_stored_irreversibly_for_api_and_initial_load" time="2.328" /><testcase classname="app.tests.integration.test_it_accounts" name="test_register_rejections_leave_users_unchanged" time="1.253" /><testcase classname="app.tests.integration.test_it_accounts" name="test_register_then_login_with_the_registered_member" time="2.808" /><testcase classname="app.tests.integration.test_it_accounts" name="test_registration_cannot_create_administrators" time="2.151" /><testcase classname="app.tests.integration.test_it_accounts" name="test_screen_login_survives_29_minutes_and_ends_after_31" time="1.996" /><testcase classname="app.tests.integration.test_it_accounts" name="test_session_identifier_is_renewed_at_login_and_not_readable_by_scripts" time="1.644" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_admin_cancellation_rejected_after_shipment" time="3.333" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_admin_cancellation_returns_stock_even_for_unpublished_products" time="2.974" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_admin_order_detail_includes_buyer_payments_and_actors" time="2.400" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_admin_order_detail_rejections" time="2.784" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_deliver_registers_delivery_of_a_shipped_order" time="2.508"><failure message="KeyError: 'status'">world = &lt;tests.integration._helpers.World object at 0x000001B88A692930&gt;
+clock = &lt;function set_clock at 0x000001B88989E700&gt;
+
+    def test_deliver_registers_delivery_of_a_shipped_order(world, clock):
+        """FR-044: a shipped order becomes delivered with delivered_at; history shipped-&gt;delivered by the
+        administrator; earlier timestamps, tracking number, stock and payments unchanged; screen operation too."""
+        order = _paid_order(world)
+        other = _paid_order(world, BUYER_B, (("MUG-IT-BL", 1),))
+        admin = api_login(ADMIN_EMAIL)
+        shipped = admin.post(f"/api/admin/orders/{order['order_id']}/ship", {"tracking_number": "TRK-9"},
+                             format="json").json()
+        admin.post(f"/api/admin/orders/{other['order_id']}/ship", {}, format="json")
+        clock("2027-04-03T15:00:00+09:00")
+        body = admin.post(f"/api/admin/orders/{order['order_id']}/deliver").json()
+&gt;       assert (body["status"], body["delivered_at"]) == ("delivered", "2027-04-03T15:00:00+09:00")
+                ^^^^^^^^^^^^^^
+E       KeyError: 'status'
+
+app\tests\integration\test_it_backoffice.py:229: KeyError</failure></testcase><testcase classname="app.tests.integration.test_it_backoffice" name="test_deliver_rejections_change_nothing" time="2.626" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_order_search_by_number_status_dates_and_email" time="2.005"><failure message="AssertionError: b'{&quot;error&quot;:{&quot;code&quot;:&quot;AUTHENTICATION_REQUIRED&quot;,&quot;message&quot;:&quot;\xe3\x83\xad\xe3\x82\xb0\xe3\x82\xa4\xe3\x83\xb3\xe3\x81\x8c\xe5\xbf\x85\xe8\xa6\x81\xe3\x81\xa7\xe3\x81\x99\xe3\x80\x82&quot;,&quot;details&quot;:[],&quot;context&quot;:{}}}'">world = &lt;tests.integration._helpers.World object at 0x000001B88A70DFA0&gt;
+clock = &lt;function set_clock at 0x000001B88989E700&gt;
+
+    def test_order_search_by_number_status_dates_and_email(world, clock):
+        """FR-041: all buyers' orders; order number exact match; several statuses (OR); date range in JST including
+        both end dates (23:59:59 included, next day 00:00:00 excluded); buyer e-mail part (case-insensitive);
+        ordered_at desc; SCR-102 shows status names."""
+        a, b = api_login(BUYER_A), api_login(BUYER_B)
+        clock("2027-04-30T23:59:59+09:00")
+&gt;       late_april = place_order(a, world, [("SPOON-IT-01", 1)])
+                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+app\tests\integration\test_it_backoffice.py:103: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tests\integration\_helpers.py:209: in place_order
+    add_items(client, world, lines)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;rest_framework.test.APIClient object at 0x000001B88A713410&gt;
+world = &lt;tests.integration._helpers.World object at 0x000001B88A70DFA0&gt;
+lines = [('SPOON-IT-01', 1)]
+
+    def add_items(client: APIClient, world: World, lines):
+        response = None
+        for sku, quantity in lines:
+            response = client.post(
+                "/api/cart/items", {"stock_unit_id": world.units[sku].pk, "quantity": quantity}, format="json"
+            )
+&gt;           assert response.status_code == 200, response.content
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: b'{"error":{"code":"AUTHENTICATION_REQUIRED","message":"\xe3\x83\xad\xe3\x82\xb0\xe3\x82\xa4\xe3\x83\xb3\xe3\x81\x8c\xe5\xbf\x85\xe8\xa6\x81\xe3\x81\xa7\xe3\x81\x99\xe3\x80\x82","details":[],"context":{}}}'
+
+app\tests\integration\_helpers.py:203: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_backoffice" name="test_order_search_rejections" time="2.461" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_ship_registers_shipment_with_optional_tracking_number" time="2.924" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_ship_rejections_change_nothing" time="3.178" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_stock_unit_list_covers_all_units_with_filters" time="2.569" /><testcase classname="app.tests.integration.test_it_backoffice" name="test_stock_unit_list_rejections" time="2.044" /><testcase classname="app.tests.integration.test_it_cart" name="test_add_to_cart_merges_the_same_stock_unit_up_to_ten" time="1.726" /><testcase classname="app.tests.integration.test_it_cart" name="test_add_to_cart_rejections_keep_the_cart_unchanged" time="1.529" /><testcase classname="app.tests.integration.test_it_cart" name="test_amount_calculation_examples_through_the_cart" time="3.054" /><testcase classname="app.tests.integration.test_it_cart" name="test_applied_coupon_becomes_inapplicable_without_being_removed" time="1.547"><failure message="KeyError: 'coupon'">world = &lt;tests.integration._helpers.World object at 0x000001B889D84A70&gt;
+clock = &lt;function set_clock at 0x000001B88989E700&gt;
+
+    def test_applied_coupon_becomes_inapplicable_without_being_removed(world, clock):
+        """FR-026 step 3: a coupon that no longer meets the period or minimum purchase stays applied with
+        applicable=false, the reason (EXPIRED / BELOW_MIN_PURCHASE) and discount 0."""
+        client = api_login(BUYER_A)
+        body = add_items(client, world, [("PAN-IT-24", 2)])
+        client.post("/api/cart/coupon", {"coupon_code": "ENDING-500"}, format="json")
+        clock("2027-04-30T23:59:59.900+09:00")
+&gt;       assert client.get("/api/cart").json()["coupon"]["applicable"] is True
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E       KeyError: 'coupon'
+
+app\tests\integration\test_it_cart.py:301: KeyError</failure></testcase><testcase classname="app.tests.integration.test_it_cart" name="test_apply_coupon_normalises_the_code_and_discounts" time="2.217" /><testcase classname="app.tests.integration.test_it_cart" name="test_apply_coupon_rejections_and_validity_boundaries" time="1.583"><failure message="AssertionError: assert 'AUTHENTICATION_REQUIRED' == 'COUPON_EXPIRED'&#10;  &#10;  - COUPON_EXPIRED&#10;  + AUTHENTICATION_REQUIRED">world = &lt;tests.integration._helpers.World object at 0x000001B88A6E2240&gt;
+clock = &lt;function set_clock at 0x000001B88989E700&gt;
+
+    def test_apply_coupon_rejections_and_validity_boundaries(world, clock):
+        """FR-024 E-024-03..09: invalid code (21 characters) -&gt; 400; empty cart -&gt; CART_EMPTY; unknown code -&gt;
+        COUPON_NOT_FOUND; before start (1 second before) -&gt; COUPON_NOT_YET_VALID with the period, exactly at the start
+        -&gt; applied; after end -&gt; COUPON_EXPIRED; subtotal 2,999 &lt; 3,000 -&gt; COUPON_MIN_PURCHASE_NOT_MET; a second coupon -&gt;
+        COUPON_ALREADY_APPLIED and the first stays."""
+        client = api_login(BUYER_A)
+        assert client.post("/api/cart/coupon", {"coupon_code": "A" * 21}, format="json").status_code == 400
+        empty = client.post("/api/cart/coupon", {"coupon_code": "PCT10"}, format="json")
+        assert empty.status_code == 409 and empty.json()["error"]["code"] == "CART_EMPTY"
+        add_items(client, world, [("SPOON-IT-01", 2), ("TRAY-IT-01", 1)])  # 1,600 + 1,999 = 3,599
+        unknown = client.post("/api/cart/coupon", {"coupon_code": "NOPE"}, format="json")
+        assert unknown.json()["error"]["code"] == "COUPON_NOT_FOUND"
+        clock("2027-04-01T10:00:00.999+09:00")
+        early = client.post("/api/cart/coupon", {"coupon_code": "FUTURE-500"}, format="json")
+        assert early.status_code == 409 and early.json()["error"]["code"] == "COUPON_NOT_YET_VALID"
+        assert early.json()["error"]["context"] == {"valid_from": "2027-04-01T10:00:01+09:00",
+                                                     "valid_to": "2027-12-31T23:59:59+09:00"}
+        clock("2027-05-01T00:00:00+09:00")
+&gt;       assert client.post("/api/cart/coupon", {"coupon_code": "ENDING-500"},
+                           format="json").json()["error"]["code"] == "COUPON_EXPIRED"
+E       AssertionError: assert 'AUTHENTICATION_REQUIRED' == 'COUPON_EXPIRED'
+E         
+E         - COUPON_EXPIRED
+E         + AUTHENTICATION_REQUIRED
+
+app\tests\integration\test_it_cart.py:223: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_cart" name="test_business_rules_are_identical_through_screen_and_api" time="1.825"><failure message="assert (200 == 200 and '上限' in '\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;ja&quot;&gt;\n&lt;head&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;商品詳細｜MiniCommerce&lt;/title&gt;\n&lt;style&gt;\nbod...],input[type=submit]&quot;).forEach(function (b) { b.disabled = true; });\n    }\n  });\n});\n&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n')&#10; +  where 200 = &lt;HttpResponse status_code=200, &quot;text/html; charset=utf-8&quot;&gt;.status_code&#10; +  and   '\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;ja&quot;&gt;\n&lt;head&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;商品詳細｜MiniCommerce&lt;/title&gt;\n&lt;style&gt;\nbod...],input[type=submit]&quot;).forEach(function (b) { b.disabled = true; });\n    }\n  });\n});\n&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n' = &lt;built-in method decode of bytes object at 0x000001B888F79150&gt;()&#10; +    where &lt;built-in method decode of bytes object at 0x000001B888F79150&gt; = b'\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;ja&quot;&gt;\n&lt;head&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;\xe5\x95\x86\xe5\x93\x81\xe8\xa9\xb3\x...],input[type=submit]&quot;).forEach(function (b) { b.disabled = true; });\n    }\n  });\n});\n&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n'.decode&#10; +      where b'\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;ja&quot;&gt;\n&lt;head&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;\xe5\x95\x86\xe5\x93\x81\xe8\xa9\xb3\x...],input[type=submit]&quot;).forEach(function (b) { b.disabled = true; });\n    }\n  });\n});\n&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n' = &lt;HttpResponse status_code=200, &quot;text/html; charset=utf-8&quot;&gt;.content">world = &lt;tests.integration._helpers.World object at 0x000001B88A7357F0&gt;
+
+    def test_business_rules_are_identical_through_screen_and_api(world):
+        """NFR-LG-06 / VUL-07: the quantity limit, the coupon minimum purchase and the cancellation state rule are
+        judged identically for screen and API operations; the screen cannot bypass them."""
+        api = api_login(BUYER_A)
+        browser = screen_login(BUYER_B)
+        product = world.products["P-MUG"].pk
+        unit = world.units["MUG-IT-BL"].pk
+        api_result = api.post("/api/cart/items", {"stock_unit_id": unit, "quantity": 11}, format="json")
+        screen_result = browser.post(f"/products/{product}/add-to-cart/", {"stock_unit_id": unit, "quantity": "11"})
+        assert api_result.json()["error"]["code"] == "QUANTITY_LIMIT_EXCEEDED"
+&gt;       assert screen_result.status_code == 200 and "上限" in screen_result.content.decode()
+E       assert (200 == 200 and '上限' in '\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang="ja"&gt;\n&lt;head&gt;\n&lt;meta charset="utf-8"&gt;\n&lt;title&gt;商品詳細｜MiniCommerce&lt;/title&gt;\n&lt;style&gt;\nbod...],input[type=submit]").forEach(function (b) { b.disabled = true; });\n    }\n  });\n});\n&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n')
+E        +  where 200 = &lt;HttpResponse status_code=200, "text/html; charset=utf-8"&gt;.status_code
+E        +  and   '\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang="ja"&gt;\n&lt;head&gt;\n&lt;meta charset="utf-8"&gt;\n&lt;title&gt;商品詳細｜MiniCommerce&lt;/title&gt;\n&lt;style&gt;\nbod...],input[type=submit]").forEach(function (b) { b.disabled = true; });\n    }\n  });\n});\n&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n' = &lt;built-in method decode of bytes object at 0x000001B888F79150&gt;()
+E        +    where &lt;built-in method decode of bytes object at 0x000001B888F79150&gt; = b'\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang="ja"&gt;\n&lt;head&gt;\n&lt;meta charset="utf-8"&gt;\n&lt;title&gt;\xe5\x95\x86\xe5\x93\x81\xe8\xa9\xb3\x...],input[type=submit]").forEach(function (b) { b.disabled = true; });\n    }\n  });\n});\n&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n'.decode
+E        +      where b'\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang="ja"&gt;\n&lt;head&gt;\n&lt;meta charset="utf-8"&gt;\n&lt;title&gt;\xe5\x95\x86\xe5\x93\x81\xe8\xa9\xb3\x...],input[type=submit]").forEach(function (b) { b.disabled = true; });\n    }\n  });\n});\n&lt;/script&gt;\n&lt;/body&gt;\n&lt;/html&gt;\n' = &lt;HttpResponse status_code=200, "text/html; charset=utf-8"&gt;.content
+
+app\tests\integration\test_it_cart.py:327: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_cart" name="test_cart_view_creates_one_active_cart_and_reports_contents" time="1.927" /><testcase classname="app.tests.integration.test_it_cart" name="test_cart_view_is_refused_to_visitors_and_administrators" time="1.793" /><testcase classname="app.tests.integration.test_it_cart" name="test_change_quantity_rejections" time="2.200" /><testcase classname="app.tests.integration.test_it_cart" name="test_change_quantity_updates_the_line" time="1.767" /><testcase classname="app.tests.integration.test_it_cart" name="test_remove_coupon_requires_a_buyer" time="2.010" /><testcase classname="app.tests.integration.test_it_cart" name="test_remove_coupon_returns_to_undiscounted_amounts" time="1.997" /><testcase classname="app.tests.integration.test_it_cart" name="test_remove_item_keeps_the_coupon_and_recalculates" time="1.660" /><testcase classname="app.tests.integration.test_it_cart" name="test_remove_item_rejections" time="2.105" /><testcase classname="app.tests.integration.test_it_catalog" name="test_categories_are_returned_as_a_depth_first_tree" time="0.981" /><testcase classname="app.tests.integration.test_it_catalog" name="test_category_listing_empty_and_failure" time="0.018" /><testcase classname="app.tests.integration.test_it_catalog" name="test_prices_are_shown_tax_included_with_tax_excluded_alongside" time="2.083" /><testcase classname="app.tests.integration.test_it_catalog" name="test_product_detail_lists_stock_units_with_tax_included_prices" time="1.657" /><testcase classname="app.tests.integration.test_it_catalog" name="test_product_detail_not_found_variants_are_indistinguishable" time="1.001" /><testcase classname="app.tests.integration.test_it_catalog" name="test_product_search_filters_sorts_and_pages" time="1.086" /><testcase classname="app.tests.integration.test_it_catalog" name="test_product_search_input_errors_are_reported_together" time="0.994" /><testcase classname="app.tests.integration.test_it_logging" name="test_all_log_types_are_output_with_their_defined_content" time="4.446"><failure message="AssertionError: assert 54 &gt;= 60&#10; +  where 54 = len([{'timestamp': '2026-12-16T01:16:20.555+09:00', 'level': 'INFO', 'request_id': 'fb8ce65f-300a-44d3-a2d7-44534fbcf6f8',...01:16:21.234+09:00', 'level': 'INFO', 'request_id': '58a734f1-6332-455c-91c3-41ad2f40cdb4', 'user_id': None, ...}, ...])">world = &lt;tests.integration._helpers.World object at 0x000001B88A614170&gt;
+tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-164/test_all_log_types_are_output_0')
+
+    def test_all_log_types_are_output_with_their_defined_content(world, tmp_path):
+        """NFR-OM-11: LOG-01 processing start/end and error outcomes with the error kind; LOG-02 system error and payment
+        link error with exception type / location but no exception message; LOG-03 per request; LOG-04 audit records
+        (login success / failure / logout / initial load); LOG-05 job log with counts and violations without values;
+        LOG-06 payment request / response with order number, amount, currency, result, reference and elapsed time;
+        LOG-07 one order state history row per transition."""
+        with LogCapture() as logs:
+            result = exercise_all_functions(world, tmp_path)
+        lines = logs.lines()
+        app = [line for line in lines if line.get("log_type") == "application"]
+        assert {line["result"] for line in app} &gt;= {"start", "success", "validation", "business", "not_found"}
+        assert any(line.get("error_code") == "INSUFFICIENT_STOCK" for line in app)
+        errors = [line for line in lines if line.get("log_type") == "error"]
+        assert {line["error_type"] for line in errors} &gt;= {"system_error", "payment_service_error"}
+        system = next(line for line in errors if line["error_type"] == "system_error")
+        assert system.get("exception") and system.get("location") and "message" not in system
+&gt;       assert len([line for line in lines if line.get("log_type") == "access"]) &gt;= 60
+E       AssertionError: assert 54 &gt;= 60
+E        +  where 54 = len([{'timestamp': '2026-12-16T01:16:20.555+09:00', 'level': 'INFO', 'request_id': 'fb8ce65f-300a-44d3-a2d7-44534fbcf6f8',...01:16:21.234+09:00', 'level': 'INFO', 'request_id': '58a734f1-6332-455c-91c3-41ad2f40cdb4', 'user_id': None, ...}, ...])
+
+app\tests\integration\test_it_logging.py:173: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_logging" name="test_audit_log_and_state_history_cannot_be_changed" time="1.432" /><testcase classname="app.tests.integration.test_it_logging" name="test_audit_log_and_state_history_record_every_target_operation_once" time="2.135" /><testcase classname="app.tests.integration.test_it_logging" name="test_every_log_line_is_machine_readable_with_required_items" time="4.518"><failure message="AssertionError: assert 54 &gt;= 60&#10; +  where 54 = len([{'timestamp': '2026-12-16T01:16:28.509+09:00', 'level': 'INFO', 'request_id': '513aa188-01b3-4f1d-a2fd-5a460816b7ab',...01:16:29.141+09:00', 'level': 'INFO', 'request_id': '9afe71d3-de68-4420-8bf1-d61b917279c4', 'user_id': None, ...}, ...])">world = &lt;tests.integration._helpers.World object at 0x000001B88A6B4380&gt;
+tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-164/test_every_log_line_is_machine0')
+
+    def test_every_log_line_is_machine_readable_with_required_items(world, tmp_path):
+        """NFR-OM-01: after running all functions, every log line parses as JSON; every request log line (LOG-03) has
+        timestamp (JST), level, request id, method, path without query, status, duration and the user id for logged-in
+        requests; LOG-01/02/06 lines carry timestamp, level and the request id."""
+        with LogCapture() as logs:
+            exercise_all_functions(world, tmp_path)
+        raw = logs.raw_lines()
+        assert len(raw) &gt; 100
+        lines = [json.loads(line) for line in raw]
+        access = [line for line in lines if line.get("log_type") == "access"]
+&gt;       assert len(access) &gt;= 60
+E       AssertionError: assert 54 &gt;= 60
+E        +  where 54 = len([{'timestamp': '2026-12-16T01:16:28.509+09:00', 'level': 'INFO', 'request_id': '513aa188-01b3-4f1d-a2fd-5a460816b7ab',...01:16:29.141+09:00', 'level': 'INFO', 'request_id': '9afe71d3-de68-4420-8bf1-d61b917279c4', 'user_id': None, ...}, ...])
+
+app\tests\integration\test_it_logging.py:138: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_logging" name="test_no_credentials_or_personal_data_in_any_log_or_operator_output" time="4.582" /><testcase classname="app.tests.integration.test_it_logging" name="test_one_payment_request_is_traceable_by_its_request_identifier" time="1.911" /><testcase classname="app.tests.integration.test_it_operations" name="test_environment_specific_settings_change_without_program_changes" time="5.860" /><testcase classname="app.tests.integration.test_it_operations" name="test_one_start_operation_brings_up_all_components_and_the_product_list" time="17.277" /><testcase classname="app.tests.integration.test_it_operations" name="test_test_states_can_be_set_and_reproduced_only_outside_production" time="16.890" /><testcase classname="app.tests.integration.test_it_orders" name="test_buyer_cancellation_rejected_for_shipped_delivered_and_cancelled" time="2.785" /><testcase classname="app.tests.integration.test_it_orders" name="test_buyer_cancellation_returns_stock_once" time="2.285" /><testcase classname="app.tests.integration.test_it_orders" name="test_confirm_order_allocates_stock_and_closes_the_cart" time="2.348" /><testcase classname="app.tests.integration.test_it_orders" name="test_confirm_order_rejections_change_nothing" time="1.748"><failure message="assert (401 == 409)&#10; +  where 401 = &lt;Response status_code=401, &quot;application/json&quot;&gt;.status_code">world = &lt;tests.integration._helpers.World object at 0x000001B88A323D40&gt;
+clock = &lt;function set_clock at 0x000001B88989E700&gt;
+
+    def test_confirm_order_rejections_change_nothing(world, clock):
+        """FR-030 E-030-03/04/05/08/10/11: all invalid shipping items in one 400; empty cart -&gt; CART_EMPTY without
+        creating a cart; unpublished item -&gt; PRODUCT_NOT_AVAILABLE; expired coupon -&gt; COUPON_EXPIRED (coupon kept);
+        every short stock unit listed -&gt; INSUFFICIENT_STOCK; a fault in the middle (NFR-OM-06 (3)) -&gt; 500; in every case
+        stock, orders, items, histories and the cart stay as they were."""
+        client = api_login(BUYER_A)
+        empty = client.post("/api/orders", SHIPPING, format="json")
+        assert empty.status_code == 409 and empty.json()["error"]["code"] == "CART_EMPTY"
+        assert not Cart.objects.filter(buyer=world.users[BUYER_A]).exists()
+        add_items(client, world, [("PAN-IT-24", 2), ("PLATE-IT-24", 3), ("MUG-IT-BL", 1)])
+        bad = {"recipient_name": " ", "postal_code": "12-345", "prefecture_code": "48", "address1": "",
+               "address2": "あ" * 101, "phone_number": "03-12a4"}
+        invalid = client.post("/api/orders", bad, format="json")
+        assert invalid.status_code == 400
+        assert {d["field"] for d in invalid.json()["error"]["details"]} == set(bad)
+        stocks = {sku: world.stock(sku) for sku in ("PAN-IT-24", "PLATE-IT-24", "MUG-IT-BL")}
+    
+        StockUnit.objects.filter(pk=world.units["PAN-IT-24"].pk).update(stock_quantity=1)
+        StockUnit.objects.filter(pk=world.units["PLATE-IT-24"].pk).update(stock_quantity=0)
+        short = client.post("/api/orders", SHIPPING, format="json")
+        assert short.status_code == 409 and short.json()["error"]["code"] == "INSUFFICIENT_STOCK"
+        shortage = short.json()["error"]["context"]["items"]
+        assert [(i["sku"], i["requested_quantity"], i["stock_quantity"]) for i in shortage] == [
+            ("PAN-IT-24", 2, 1), ("PLATE-IT-24", 3, 0)]
+        assert (world.stock("PAN-IT-24"), world.stock("PLATE-IT-24"), world.stock("MUG-IT-BL")) == (1, 0, 20)
+        StockUnit.objects.filter(pk=world.units["PAN-IT-24"].pk).update(stock_quantity=stocks["PAN-IT-24"])
+        StockUnit.objects.filter(pk=world.units["PLATE-IT-24"].pk).update(stock_quantity=stocks["PLATE-IT-24"])
+    
+        Product.objects.filter(pk=world.products["P-PLATE"].pk).update(is_published=False)
+        hidden = client.post("/api/orders", SHIPPING, format="json")
+        assert hidden.status_code == 409 and hidden.json()["error"]["code"] == "PRODUCT_NOT_AVAILABLE"
+        assert hidden.json()["error"]["context"] == {"stock_unit_ids": [world.units["PLATE-IT-24"].pk]}
+        Product.objects.filter(pk=world.products["P-PLATE"].pk).update(is_published=True)
+    
+        client.post("/api/cart/coupon", {"coupon_code": "ENDING-500"}, format="json")
+        clock("2027-05-01T00:00:00+09:00")
+        expired = client.post("/api/orders", SHIPPING, format="json")
+&gt;       assert expired.status_code == 409 and expired.json()["error"]["code"] == "COUPON_EXPIRED"
+E       assert (401 == 409)
+E        +  where 401 = &lt;Response status_code=401, "application/json"&gt;.status_code
+
+app\tests\integration\test_it_orders.py:126: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_orders" name="test_order_detail_for_the_buyer" time="2.088" /><testcase classname="app.tests.integration.test_it_orders" name="test_order_detail_hides_existence_of_other_orders" time="2.853" /><testcase classname="app.tests.integration.test_it_orders" name="test_order_history_lists_own_orders_newest_first_in_pages" time="1.797"><failure message="AssertionError: b'{&quot;error&quot;:{&quot;code&quot;:&quot;AUTHENTICATION_REQUIRED&quot;,&quot;message&quot;:&quot;\xe3\x83\xad\xe3\x82\xb0\xe3\x82\xa4\xe3\x83\xb3\xe3\x81\x8c\xe5\xbf\x85\xe8\xa6\x81\xe3\x81\xa7\xe3\x81\x99\xe3\x80\x82&quot;,&quot;details&quot;:[],&quot;context&quot;:{}}}'">world = &lt;tests.integration._helpers.World object at 0x000001B88A64A840&gt;
+clock = &lt;function set_clock at 0x000001B88989E700&gt;
+
+    def test_order_history_lists_own_orders_newest_first_in_pages(world, clock):
+        """FR-032: only the buyer's orders (all states), ordered by ordered_at desc then order number desc, with total
+        quantity, 20 per page with page / page_size / total_count / total_pages; SCR-009 shows status names."""
+        client = api_login(BUYER_A)
+        for index in range(21):
+            clock("2027-04-01T10:00:00+09:00" if index % 2 else f"2027-04-0{1 + index % 3}T09:00:00+09:00")
+&gt;           place_order(client, world, [("SPOON-IT-01", 1 + index % 2)])
+
+app\tests\integration\test_it_orders.py:221: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tests\integration\_helpers.py:209: in place_order
+    add_items(client, world, lines)
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+client = &lt;rest_framework.test.APIClient object at 0x000001B88A8EEAB0&gt;
+world = &lt;tests.integration._helpers.World object at 0x000001B88A64A840&gt;
+lines = [('SPOON-IT-01', 1)]
+
+    def add_items(client: APIClient, world: World, lines):
+        response = None
+        for sku, quantity in lines:
+            response = client.post(
+                "/api/cart/items", {"stock_unit_id": world.units[sku].pk, "quantity": quantity}, format="json"
+            )
+&gt;           assert response.status_code == 200, response.content
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+E           AssertionError: b'{"error":{"code":"AUTHENTICATION_REQUIRED","message":"\xe3\x83\xad\xe3\x82\xb0\xe3\x82\xa4\xe3\x83\xb3\xe3\x81\x8c\xe5\xbf\x85\xe8\xa6\x81\xe3\x81\xa7\xe3\x81\x99\xe3\x80\x82","details":[],"context":{}}}'
+
+app\tests\integration\_helpers.py:203: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_orders" name="test_order_history_rejections" time="2.411" /><testcase classname="app.tests.integration.test_it_orders" name="test_payment_approval_marks_the_order_paid" time="2.252" /><testcase classname="app.tests.integration.test_it_orders" name="test_payment_failures_keep_the_order_payable" time="12.616" /><testcase classname="app.tests.integration.test_it_orders" name="test_personal_and_confidential_data_are_not_disclosed" time="2.461" /><testcase classname="app.tests.integration.test_it_orders" name="test_prefecture_is_one_of_the_47_jis_x_0401_codes" time="2.101" /><testcase classname="app.tests.integration.test_it_security" name="test_errors_never_reveal_internal_information" time="1.575" /><testcase classname="app.tests.integration.test_it_security" name="test_every_api_and_screen_enforces_role_and_ownership" time="4.502" /><testcase classname="app.tests.integration.test_it_security" name="test_injection_strings_in_every_input_item_are_plain_values" time="4.413"><failure message="AssertionError: 1 UNION SELECT password FROM mc_user&#10;assert False&#10; +  where False = all(&lt;generator object test_injection_strings_in_every_input_item_are_plain_values.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001B88AADD000&gt;)">world = &lt;tests.integration._helpers.World object at 0x000001B889F4B7A0&gt;
+monkeypatch = &lt;_pytest.monkeypatch.MonkeyPatch object at 0x000001B88A6F6B70&gt;
+
+    def test_injection_strings_in_every_input_item_are_plain_values(world, monkeypatch):
+        """NFR-SC-04 / VUL-04: SQL / OS command attack strings sent to every input item of the APIs and screen forms
+        give an input error or normal processing (never a system error), no OS command runs, and nothing changes
+        except the intended registrations (values stored literally)."""
+    
+        def os_command(*args, **kwargs):
+            raise AssertionError("an OS command was executed for an external input")
+    
+        for target in ("subprocess.Popen", "os.system", "os.popen"):
+            monkeypatch.setattr(target, os_command)
+        buyer, admin, anon = api_login(BUYER_A), api_login(ADMIN_EMAIL), APIClient()
+        order = place_order(buyer, world, [("PAN-IT-24", 1)])
+        item = add_items(buyer, world, [("MUG-IT-BL", 1)])["items"][0]["cart_item_id"]
+        statuses = []
+        for attack in ATTACKS:
+            before = _state()
+            calls = [
+                anon.get("/api/products", {"category_id": attack, "keyword": attack, "sort": attack, "page": attack}),
+                anon.get("/api/products/" + attack.replace("/", "%2F")),
+                anon.post("/api/auth/login", {"email": attack, "password": attack}, format="json"),
+                anon.post("/api/auth/register", {"email": attack, "password": attack, "password_confirmation": attack,
+                                                 "name": attack}, format="json"),
+                buyer.post("/api/cart/items", {"stock_unit_id": attack, "quantity": attack}, format="json"),
+                buyer.patch(f"/api/cart/items/{item}", {"quantity": attack}, format="json"),
+                buyer.post("/api/cart/coupon", {"coupon_code": attack}, format="json"),
+                buyer.post("/api/orders", {key: attack for key in SHIPPING}, format="json"),
+                buyer.post(f"/api/orders/{order['order_id']}/payment", {"mock_instruction": attack}, format="json"),
+                buyer.get("/api/orders", {"page": attack}),
+                admin.get("/api/admin/stock-units", {"sku": attack, "product_name": attack, "supplier_id": attack,
+                                                     "low_stock_only": attack}),
+                admin.get("/api/admin/orders", {"order_number": attack, "status": attack, "ordered_from": attack,
+                                                "buyer_email": attack}),
+                admin.post(f"/api/admin/orders/{order['order_id']}/ship", {"tracking_number": attack}, format="json"),
+                Client().get("/", {"keyword": attack, "category": attack, "sort": attack}),
+                Client().post("/login/", {"email": attack, "password": attack}),
+            ]
+            statuses += [c.status_code for c in calls]
+            assert all(c.status_code &lt; 500 for c in calls), attack
+&gt;           assert all(internal_markers(c.content.decode()) == [] for c in calls), attack
+E           AssertionError: 1 UNION SELECT password FROM mc_user
+E           assert False
+E            +  where False = all(&lt;generator object test_injection_strings_in_every_input_item_are_plain_values.&lt;locals&gt;.&lt;genexpr&gt; at 0x000001B88AADD000&gt;)
+
+app\tests\integration\test_it_security.py:165: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_security" name="test_owasp_top_10_categories_have_effective_countermeasures" time="2.954" /><testcase classname="app.tests.integration.test_it_security" name="test_personal_information_is_limited_to_the_owner_and_administrators" time="2.950" /><testcase classname="app.tests.integration.test_it_security" name="test_scripts_in_names_and_addresses_are_never_executable_and_csrf_is_required" time="4.023" /><testcase classname="app.tests.integration.test_it_security" name="test_vul_01_to_13_countermeasures_hold_end_to_end" time="3.567" /><testcase classname="app.tests.integration.test_it_browser" name="test_all_screens_and_operations_work_in_edge_and_chrome" time="67.483" /><testcase classname="app.tests.integration.test_it_browser" name="test_all_screens_pass_the_level_a_checklist" time="24.558"><failure message="AssertionError: assert [('SCR-008', ...ached 16/17')] == []&#10;  &#10;  Left contains 2 more items, first extra item: ('SCR-008', '2.1.1 keyboard reached 9/10')&#10;  Use -v to get more diff">live_world = &lt;tests.integration._helpers.World object at 0x000001B88A664230&gt;
+live_server = &lt;LiveServer listening at http://localhost:54730&gt;
+
+    def test_all_screens_pass_the_level_a_checklist(live_world, live_server):
+        """NFR-US-05: every screen meets the JIS X 8341-3:2016 level A criteria checked on the page (language, page
+        title with screen name, headings, labels for every input, alternative text, link / button names, unique ids,
+        required items identified by text, keyboard reachability without trap) - Chrome."""
+        base = live_server.url
+        urls = _screen_urls(base, live_world)
+        problems = []
+        with browser("chrome") as instance:
+            pages = _pages_by_role(instance, base)
+            for screen, (role, path) in urls.items():
+                page = pages[role]
+                page.goto(base + path)
+                problems += [(screen, p) for p in _level_a_checklist(page)]
+                if not title_ok(screen, page.title()):
+                    problems.append((screen, "2.4.2 title " + page.title()))
+                if screen in ("SCR-002", "SCR-003", "SCR-004", "SCR-005", "SCR-006", "SCR-008"):
+                    if "必須" not in page.content():
+                        problems.append((screen, "3.3.2 required items not identified by text"))
+                controls, reached = _keyboard_reachable(page)
+                if reached &lt; controls:
+                    problems.append((screen, f"2.1.1 keyboard reached {reached}/{controls}"))
+&gt;       assert problems == []
+E       AssertionError: assert [('SCR-008', ...ached 16/17')] == []
+E         
+E         Left contains 2 more items, first extra item: ('SCR-008', '2.1.1 keyboard reached 9/10')
+E         Use -v to get more diff
+
+app\tests\integration\test_it_browser.py:394: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_browser" name="test_irreversible_operations_ask_for_confirmation" time="30.721" /><testcase classname="app.tests.integration.test_it_browser" name="test_jis_level_3_and_4_kanji_are_registered_and_displayed_unchanged" time="5.745" /><testcase classname="app.tests.integration.test_it_browser" name="test_keyboard_only_from_registration_to_payment_and_to_shipment" time="4.170"><failure message="playwright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation">live_world = &lt;tests.integration._helpers.World object at 0x000001B889F4B7A0&gt;
+live_server = &lt;LiveServer listening at http://localhost:54730&gt;
+
+    def test_keyboard_only_from_registration_to_payment_and_to_shipment(live_world, live_server):
+        """NFR-US-07: with the keyboard only (Tab, Enter, Space, arrow keys) a visitor registers, logs in, searches,
+        puts a product into the cart, confirms the order and pays; an administrator logs in and registers the
+        shipment."""
+        base = live_server.url
+        with browser("msedge") as instance:
+            page = new_page(instance)
+            page.goto(base + "/signup/")
+            _type_into(page, "#email", "keyboard@example.com")
+            _type_into(page, "#password", "Keyboard2027pw")
+            _type_into(page, "#password_confirmation", "Keyboard2027pw")
+            _type_into(page, "#name", "鍵盤 太郎")
+            page.keyboard.press("Enter")
+            page.wait_for_url(re.compile(r".*/login/"))
+            _type_into(page, "#email", "keyboard@example.com")
+            _type_into(page, "#password", "Keyboard2027pw")
+            page.keyboard.press("Enter")
+            page.wait_for_load_state()
+&gt;           _type_into(page, "#header-keyword", "鉄フライパン")
+
+app\tests\integration\test_it_browser.py:449: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+app\tests\integration\test_it_browser.py:426: in _type_into
+    _tab_to(page, selector)
+app\tests\integration\test_it_browser.py:419: in _tab_to
+    if page.evaluate("(s) =&gt; document.activeElement &amp;&amp; document.activeElement.matches(s)", selector):
+       ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\sync_api\_generated.py:17106: in evaluate
+    self._sync(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\page.py:895: in evaluate
+    return await self._main_frame.evaluate(expression=expression, arg=arg)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\frame.py:380: in evaluate
+    result = await self._channel.evaluateExpression(
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:410: in _mapped
+    return mapper(await awaitable)
+                  ^^^^^^^^^^^^^^^
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:394: in finish
+    raise e from None
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+self = &lt;playwright._impl.utils.zones.Zone object at 0x000001B88B28F380&gt;
+func = &lt;function ChannelOwner._wrap_api_call.&lt;locals&gt;.finish.&lt;locals&gt;.&lt;lambda&gt; at 0x000001B88AFEDF80&gt;
+
+    async def run_async(self, func: Callable[[], Awaitable[R]]) -&gt; R:
+        # Python: run() of an async function. The coroutine runs when it is awaited,
+        # so the zone must be current while it is awaited, not while it is created.
+        token = _async_local_storage.set(self)
+        try:
+&gt;           return await func()
+                   ^^^^^^^^^^^^
+E           playwright._impl._errors.Error: Page.evaluate: Execution context was destroyed, most likely because of a navigation
+
+..\..\..\AppData\Local\Programs\Python\Python312\Lib\site-packages\playwright\_impl\utils\zones.py:58: Error</failure></testcase><testcase classname="app.tests.integration.test_it_browser" name="test_level_a_checklist_and_keyboard_operation_in_edge" time="24.466"><failure message="AssertionError: assert [('SCR-008', ...eached 9/10')] == []&#10;  &#10;  Left contains one more item: ('SCR-008', '2.1.1 keyboard reached 9/10')&#10;  Use -v to get more diff">live_world = &lt;tests.integration._helpers.World object at 0x000001B88A8EF080&gt;
+live_server = &lt;LiveServer listening at http://localhost:54730&gt;
+
+    def test_level_a_checklist_and_keyboard_operation_in_edge(live_world, live_server):
+        """NFR-LG-08: the JIS X 8341-3:2016 level A checklist (page criteria and keyboard reachability) is satisfied on
+        every screen in Microsoft Edge."""
+        base = live_server.url
+        urls = _screen_urls(base, live_world)
+        problems = []
+        with browser("msedge") as instance:
+            pages = _pages_by_role(instance, base)
+            for screen, (role, path) in urls.items():
+                page = pages[role]
+                page.goto(base + path)
+                problems += [(screen, p) for p in _level_a_checklist(page)]
+                controls, reached = _keyboard_reachable(page)
+                if reached &lt; controls:
+                    problems.append((screen, f"2.1.1 keyboard reached {reached}/{controls}"))
+&gt;       assert problems == []
+E       AssertionError: assert [('SCR-008', ...eached 9/10')] == []
+E         
+E         Left contains one more item: ('SCR-008', '2.1.1 keyboard reached 9/10')
+E         Use -v to get more diff
+
+app\tests\integration\test_it_browser.py:648: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_browser" name="test_multiple_input_errors_are_identified_per_item_in_one_display" time="4.472" /><testcase classname="app.tests.integration.test_it_browser" name="test_no_horizontal_scrollbar_at_1280_by_720" time="27.219"><failure message="AssertionError: assert [('msedge', '..., 1280]), ...] == []&#10;  &#10;  Left contains 12 more items, first extra item: ('msedge', 'SCR-002', [1280, 1265, 1280])&#10;  Use -v to get more diff">live_world = &lt;tests.integration._helpers.World object at 0x000001B88B17C1D0&gt;
+live_server = &lt;LiveServer listening at http://localhost:54730&gt;
+
+    def test_no_horizontal_scrollbar_at_1280_by_720(live_world, live_server):
+        """NFR-US-02 / UI-03: with a 1280 x 720 display area (100 %, classic scrollbars) in both browsers no screen shows a
+        horizontal scrollbar and nothing is cut off at the right edge."""
+        base = live_server.url
+        urls = _screen_urls(base, live_world)
+        overflow = []
+        for channel in CHANNELS:
+            with browser(channel) as instance:
+                pages = _pages_by_role(instance, base)
+                for screen, (role, path) in urls.items():
+                    page = pages[role]
+                    page.goto(base + path)
+                    widths = page.evaluate("[document.documentElement.scrollWidth, document.documentElement.clientWidth,"
+                                           " window.innerWidth]")
+                    if widths[0] &gt; widths[1]:
+                        overflow.append((channel, screen, widths))
+&gt;       assert overflow == []
+E       AssertionError: assert [('msedge', '..., 1280]), ...] == []
+E         
+E         Left contains 12 more items, first extra item: ('msedge', 'SCR-002', [1280, 1265, 1280])
+E         Use -v to get more diff
+
+app\tests\integration\test_it_browser.py:260: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_browser" name="test_purchase_from_product_list_to_payment_in_seven_screens" time="5.026"><failure message="AssertionError: assert ['SCR-001'] == ['SCR-001', '...SCR-008', ...]&#10;  &#10;  Right contains 6 more items, first extra item: 'SCR-002'&#10;  Use -v to get more diff">live_world = &lt;tests.integration._helpers.World object at 0x000001B88A7A7050&gt;
+live_server = &lt;LiveServer listening at http://localhost:54730&gt;
+
+    def test_purchase_from_product_list_to_payment_in_seven_screens(live_world, live_server):
+        """NFR-US-08: a logged-in buyer goes from SCR-001 to the paid order with one stock unit through at most 7 screens
+        (SCR-001 -&gt; 002 -&gt; 005 -&gt; 006 -&gt; 007 -&gt; 008 -&gt; 010)."""
+        base = live_server.url
+        screens_by_path = [(re.compile(r"/$"), "SCR-001"), (re.compile(r"/products/\d+/$"), "SCR-002"),
+                           (re.compile(r"/cart/$"), "SCR-005"), (re.compile(r"/checkout/$"), "SCR-006"),
+                           (re.compile(r"/orders/\d+/complete/$"), "SCR-007"), (re.compile(r"/orders/\d+/payment/$"),
+                                                                                 "SCR-008"),
+                           (re.compile(r"/orders/\d+/$"), "SCR-010")]
+        visited = []
+        with browser("chrome") as instance:
+            page = new_page(instance)
+            login(page, base, BUYER_A)
+    
+            def record(frame):
+                if frame == page.main_frame:
+                    path = "/" + frame.url.split("/", 3)[-1].split("?")[0]
+                    visited.append(next((screen for pattern, screen in screens_by_path if pattern.search(path)), path))
+    
+            page.on("framenavigated", record)
+            page.goto(base + "/")
+            page.click(f"a[href='/products/{live_world.products['P-PAN'].pk}/']")
+            page.fill("#quantity", "1")
+            page.click("main fieldset button[type=submit]")
+            page.wait_for_load_state()
+            page.click("header &gt;&gt; text=カート")
+            page.click("text=注文手続きへ進む")
+            for field in ("recipient_name", "postal_code", "address1", "phone_number"):
+                page.fill(f"#{field}", SHIPPING[field])
+            page.select_option("#prefecture_code", "13")
+            page.click("main form &gt;&gt; button[type=submit]")
+            page.wait_for_url(re.compile(r".*/complete/"))
+            page.click("text=支払へ進む")
+            page.check("input[value=approve]")
+            page.click("main form &gt;&gt; button[type=submit]")
+            page.wait_for_url(re.compile(r".*/orders/\d+/$"))
+            page.wait_for_load_state()
+        screens = []
+        for screen in visited:
+            if not screens or screens[-1] != screen:
+                screens.append(screen)
+&gt;       assert screens == ["SCR-001", "SCR-002", "SCR-005", "SCR-006", "SCR-007", "SCR-008", "SCR-010"]
+E       AssertionError: assert ['SCR-001'] == ['SCR-001', '...SCR-008', ...]
+E         
+E         Right contains 6 more items, first extra item: 'SCR-002'
+E         Use -v to get more diff
+
+app\tests\integration\test_it_browser.py:542: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_browser" name="test_repeated_clicks_create_one_order_and_one_payment" time="6.243" /><testcase classname="app.tests.integration.test_it_browser" name="test_windows_11_pc_with_both_browsers" time="27.391" /><testcase classname="app.tests.integration.test_it_dast" name="test_dast_error_responses_disclose_nothing" time="44.422" /><testcase classname="app.tests.integration.test_it_dast" name="test_dast_full_scan_of_all_screens_and_apis_has_no_high_findings" time="165.587" /><testcase classname="app.tests.integration.test_it_dast" name="test_dast_injection_probes_on_all_inputs" time="340.377"><failure message="AssertionError: [HIGH A03-time-based POST /api/auth/login: 2.5s, HIGH A05-disclosure GET /: SELECT , HIGH A03-sql-error GET /: databas...ure POST /login/: SELECT , HIGH A05-disclosure GET /: SELECT , HIGH A03-sql-error GET /: database error signature, ...]&#10;assert [HIGH A03-tim...ignature, ...] == []&#10;  &#10;  Left contains 7 more items, first extra item: HIGH A03-time-based POST /api/auth/login: 2.5s&#10;  Use -v to get more diff">live_world = &lt;tests.integration._helpers.World object at 0x000001B88ABE6A80&gt;
+live_server = &lt;LiveServer listening at http://localhost:54730&gt;
+
+    def test_dast_injection_probes_on_all_inputs(live_world, live_server):
+        """NFR-SC-04 (dynamic): SQL and OS command payloads (error-based and time-based) in every query parameter, JSON
+        field and screen form field never produce a server error, a database error signature, a time delay or a data
+        change."""
+        scanner = Scanner(live_server.url)
+        order, item = _prepare(live_server, live_world)
+        sessions = _sessions(live_server)
+        buyer_api, admin_api = sessions["buyer"][1], sessions["admin"][1]
+        before = _state()
+        for payload in SQLI + OSCMD:
+            probes = [
+                (sessions["anon"][1], "GET", "/api/products?" + _q(category_id=payload, keyword=payload, sort=payload,
+                                                                   page=payload), None),
+                (sessions["anon"][1], "POST", "/api/auth/login", {"email": payload, "password": payload}),
+                (sessions["anon"][1], "POST", "/api/auth/register", {"email": payload, "password": payload,
+                                                                     "password_confirmation": payload, "name": payload}),
+                (buyer_api, "POST", "/api/cart/items", {"stock_unit_id": payload, "quantity": payload}),
+                (buyer_api, "PATCH", f"/api/cart/items/{item}", {"quantity": payload}),
+                (buyer_api, "POST", "/api/cart/coupon", {"coupon_code": payload}),
+                (buyer_api, "POST", "/api/orders", {key: payload for key in SHIPPING}),
+                (buyer_api, "POST", f"/api/orders/{order['order_id']}/payment", {"mock_instruction": payload}),
+                (buyer_api, "GET", "/api/orders?" + _q(page=payload), None),
+                (admin_api, "GET", "/api/admin/stock-units?" + _q(sku=payload, product_name=payload, supplier_id=payload,
+                                                                  low_stock_only=payload), None),
+                (admin_api, "GET", "/api/admin/orders?" + _q(order_number=payload, status=payload, ordered_from=payload,
+                                                             ordered_to=payload, buyer_email=payload), None),
+                (admin_api, "POST", f"/api/admin/orders/{order['order_id']}/ship", {"tracking_number": payload}),
+            ]
+            for client, method, path, body in probes:
+                started = time.monotonic()
+                result = client.request(method, path, json_body=body) if body is not None else client.request(method, path)
+                elapsed = time.monotonic() - started
+                _judge_injection(scanner, f"{method} {path}", result, elapsed, payload)
+            started = time.monotonic()
+            screen = sessions["anon"][0].get("/?" + _q(keyword=payload, category=payload, sort=payload))
+            _judge_injection(scanner, "GET /", screen, time.monotonic() - started, payload)
+            form = sessions["anon"][0].login_screen(payload, payload)
+            _judge_injection(scanner, "POST /login/", form, 0, payload)
+        assert _state() == before
+&gt;       assert scanner.high() == [], scanner.findings
+E       AssertionError: [HIGH A03-time-based POST /api/auth/login: 2.5s, HIGH A05-disclosure GET /: SELECT , HIGH A03-sql-error GET /: databas...ure POST /login/: SELECT , HIGH A05-disclosure GET /: SELECT , HIGH A03-sql-error GET /: database error signature, ...]
+E       assert [HIGH A03-tim...ignature, ...] == []
+E         
+E         Left contains 7 more items, first extra item: HIGH A03-time-based POST /api/auth/login: 2.5s
+E         Use -v to get more diff
+
+app\tests\integration\test_it_dast.py:177: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_dast" name="test_dast_owasp_top_10_dynamic_checks" time="28.487" /><testcase classname="app.tests.integration.test_it_dast" name="test_dast_script_injection_and_cross_site_requests" time="57.137" /><testcase classname="app.tests.integration.test_it_dast" name="test_dast_session_cookie_fixation_and_replay" time="23.031" /><testcase classname="app.tests.integration.test_it_dast" name="test_dast_vul_battery_over_http" time="75.933" /><testcase classname="app.tests.integration.test_it_orders" name="test_ten_simultaneous_confirmations_never_oversell" time="53.137" /><testcase classname="app.tests.integration.test_it_seeding" name="test_failed_load_can_be_rerun_after_fixing_without_duplicates" time="5.720" /><testcase classname="app.tests.integration.test_it_seeding" name="test_initial_load_failures_register_nothing_and_report_every_violation" time="8.344"><failure message="AssertionError: &#10;assert 0 != 0">tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-164/test_initial_load_failures_reg0')
+
+    def test_initial_load_failures_register_nothing_and_report_every_violation(tmp_path):
+        """FR-060 E-060-01..05: no definition file / an option other than --reset -&gt; E-060-01; a missing file -&gt;
+        E-060-02; malformed JSON and a non-UTF-8 file -&gt; E-060-03; value, uniqueness and reference violations are all
+        reported (data name, row, item, reason) without the values; every failure exits non-zero, registers nothing
+        (also with --reset) and writes one failure audit record."""
+        load_definition(tmp_path, {"suppliers": [{"code": "SUP-KEEP", "name": "既存"}]}, name="keep.json")
+        before = _counts()
+        failures = []
+        failures.append(_manage("load_initial_data"))
+        failures.append(_manage("load_initial_data", _write(tmp_path, "a.json", {}), "--force"))
+        failures.append(_manage("load_initial_data", str(tmp_path / "missing.json")))
+        broken = tmp_path / "broken.json"
+        broken.write_text("{users: [", encoding="utf-8")
+        failures.append(_manage("load_initial_data", str(broken)))
+        sjis = tmp_path / "sjis.json"
+        sjis.write_bytes(json.dumps({"suppliers": [{"code": "SUP-SJ", "name": "仕入先"}]},
+                                    ensure_ascii=False).encode("shift_jis"))
+        failures.append(_manage("load_initial_data", str(sjis)))
+        violating = {
+            "users": [{"email": "bad-address", "password": "short", "name": "違反 太郎", "role": "owner"}],
+            "suppliers": [{"code": "SUP-DUP", "name": "重複1"}, {"code": "SUP-DUP", "name": "重複2"}],
+            "stock_units": [{"sku": "NEW-01", "product_code": "NO-SUCH", "supplier_code": "SUP-DUP",
+                             "spec_name": "標準", "price": -1, "stock_quantity": 1}],
+        }
+        failures.append(_manage("load_initial_data", _write(tmp_path, "violating.json", violating), "--reset"))
+        for code, _out, err in failures:
+&gt;           assert code != 0, err
+E           AssertionError: 
+E           assert 0 != 0
+
+app\tests\integration\test_it_seeding.py:113: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_seeding" name="test_initial_load_registers_all_data_for_the_other_functions" time="3.439" /><testcase classname="app.tests.integration.test_it_seeding" name="test_reset_load_returns_env01_to_the_initial_state_in_one_run" time="4.786" /><testcase classname="app.tests.integration.test_it_seeding" name="test_utf8_japanese_values_and_jst_timestamps_round_trip" time="8.311"><failure message="AssertionError: assert 'charset=utf-8' in 'application/json'&#10; +  where 'application/json' = &lt;built-in method lower of str object at 0x000001B889C89370&gt;()&#10; +    where &lt;built-in method lower of str object at 0x000001B889C89370&gt; = 'application/json'.lower">tmp_path = WindowsPath('C:/Users/shuns/AppData/Local/Temp/pytest-of-shuns/pytest-164/test_utf8_japanese_values_and_0')
+
+    def test_utf8_japanese_values_and_jst_timestamps_round_trip(tmp_path):
+        """NFR-EN-04: a UTF-8 definition file with Japanese text (including JIS level 3/4 kanji) is registered with
+        exactly the same characters, returned unchanged by the API, and all API timestamps are JST (+09:00)."""
+        names = {"user": "𠮷野 髙橋", "product": "𩸽の干物・﨑陽軒風", "supplier": "鷗外商店", "category": "𠀋分類"}
+        document = {
+            "users": [{"email": "kanji@example.com", "password": PASSWORD, "name": names["user"], "role": "buyer"}],
+            "suppliers": [{"code": "SUP-KJ", "name": names["supplier"]}],
+            "categories": [{"code": "kj", "name": names["category"]}],
+            "products": [{"code": "P-KJ", "name": names["product"], "description": "説明：㈱①ⅱ", "category_codes": ["kj"],
+                          "registered_at": "2027-03-01T01:02:03Z"}],
+            "stock_units": [{"sku": "KJ-01", "product_code": "P-KJ", "supplier_code": "SUP-KJ", "spec_name": "標準",
+                             "price": 500, "stock_quantity": 1}],
+        }
+        code, out, err = _manage("load_initial_data", _write(tmp_path, "kanji.json", document))
+        assert code == 0, err
+        product = Product.objects.get(code="P-KJ")
+        assert product.name == names["product"] and product.description == "説明：㈱①ⅱ"
+        assert User.objects.get(email="kanji@example.com").name == names["user"]
+        detail = APIClient().get(f"/api/products/{product.pk}").json()
+        assert detail["name"] == names["product"] and detail["categories"][0]["name"] == names["category"]
+        me = api_login("kanji@example.com")
+        assert me.get("/api/auth/me").json()["name"] == names["user"]
+        login = APIClient().post("/api/auth/login", {"email": "kanji@example.com", "password": PASSWORD}, format="json")
+        assert login.json()["expires_at"].endswith("+09:00")
+&gt;       assert "charset=utf-8" in login["Content-Type"].lower()
+E       AssertionError: assert 'charset=utf-8' in 'application/json'
+E        +  where 'application/json' = &lt;built-in method lower of str object at 0x000001B889C89370&gt;()
+E        +    where &lt;built-in method lower of str object at 0x000001B889C89370&gt; = 'application/json'.lower
+
+app\tests\integration\test_it_seeding.py:203: AssertionError</failure></testcase></testsuite><testsuite name="scope_checks"><testcase classname="scope_checks" name="IT-103" time="0.15599999998812564"><failure message="Static command returned nonzero" /></testcase><testcase classname="scope_checks" name="IT-104" time="0.40700000000651926" /><testcase classname="scope_checks" name="IT-105" time="1.562000000005355" /><testcase classname="scope_checks" name="IT-106" time="0.40599999998812564" /><testcase classname="scope_checks" name="IT-107" time="1.437999999994645" /><testcase classname="scope_checks" name="IT-108" time="0.21900000001187436" /><testcase classname="scope_checks" name="IT-109" time="0.21799999999348074" /><testcase classname="scope_checks" name="IT-110" time="0.10999999998603016" /><testcase classname="scope_checks" name="IT-111" time="0.6090000000258442" /><testcase classname="scope_checks" name="IT-112" time="0.5469999999913853" /><testcase classname="scope_checks" name="IT-113" time="0.7189999999827705" /><testcase classname="scope_checks" name="IT-114" time="1.422000000020489" /><testcase classname="scope_checks" name="IT-115" time="0.10899999999674037" /><testcase classname="scope_checks" name="IT-116" time="0.15599999998812564" /><testcase classname="scope_checks" name="IT-117" time="0.11000000001513399" /><testcase classname="scope_checks" name="IT-118" time="0.8429999999934807" /><testcase classname="scope_checks" name="IT-119" time="0.125"><failure message="Static command returned nonzero" /></testcase><testcase classname="scope_checks" name="IT-120" time="0.10999999998603016" /><testcase classname="scope_checks" name="IT-121" time="1.2650000000139698" /><testcase classname="scope_checks" name="IT-122" time="1.2190000000118744" /><testcase classname="scope_checks" name="IT-123" time="1.187999999994645" /><testcase classname="scope_checks" name="IT-124" time="0.1870000000053551" /><testcase classname="scope_checks" name="IT-125" time="2.812999999994645" /><testcase classname="scope_checks" name="IT-126" time="0.125" /><testcase classname="scope_checks" name="IT-127" time="0.29699999999138527" /><testcase classname="scope_checks" name="IT-128" time="1.5150000000139698"><failure message="Static command returned nonzero" /></testcase><testcase classname="scope_checks" name="IT-129" time="0.17199999999138527" /><testcase classname="scope_checks" name="IT-130" time="0.125" /><testcase classname="scope_checks" name="IT-131" time="2.5469999999913853" /></testsuite></testsuites>

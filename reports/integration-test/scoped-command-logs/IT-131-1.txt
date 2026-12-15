@@ -1,0 +1,2 @@
+NOTE: ENV-01 compose publishes the database port 5432 on the host (development environment; the production network is not provided - FUTURE_OPERATIONS)
+[PASS] NFR-SC-26: 0 violation(s)

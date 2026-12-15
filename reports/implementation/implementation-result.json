@@ -1,0 +1,517 @@
+{
+  "status": "SUCCESS",
+  "phase": "IMPLEMENTATION",
+  "run_id": "RUN-C0-20261215-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "agent": "Implementation",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "artifacts": [
+    "app/",
+    "compose.yaml",
+    ".env.example",
+    ".gitignore",
+    "README.md",
+    "reports/implementation/implementation-report.md",
+    "reports/implementation/build-validation.json",
+    "app/seed/README.md",
+    "reports/implementation/implementation-result.json"
+  ],
+  "requirement_coverage": [
+    {
+      "requirement": "FR-001",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/accounts/services.py",
+        "app/accounts/api_views.py",
+        "app/accounts/views.py",
+        "app/templates/screens/signup.html"
+      ]
+    },
+    {
+      "requirement": "FR-002",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/accounts/services.py",
+        "app/core/authentication.py",
+        "app/accounts/api_views.py",
+        "app/accounts/views.py",
+        "app/templates/screens/login.html"
+      ]
+    },
+    {
+      "requirement": "FR-003",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/accounts/services.py",
+        "app/accounts/api_views.py",
+        "app/accounts/views.py",
+        "app/templates/base.html"
+      ]
+    },
+    {
+      "requirement": "FR-004",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/accounts/services.py",
+        "app/accounts/api_views.py",
+        "app/core/context_processors.py"
+      ]
+    },
+    {
+      "requirement": "FR-010",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/catalog/services.py",
+        "app/catalog/api_views.py",
+        "app/catalog/views.py",
+        "app/templates/screens/product_list.html"
+      ]
+    },
+    {
+      "requirement": "FR-011",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/catalog/services.py",
+        "app/catalog/api_views.py",
+        "app/catalog/views.py",
+        "app/templates/screens/product_list.html"
+      ]
+    },
+    {
+      "requirement": "FR-012",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/catalog/services.py",
+        "app/catalog/api_views.py",
+        "app/catalog/views.py",
+        "app/templates/screens/product_detail.html"
+      ]
+    },
+    {
+      "requirement": "FR-020",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/cart/services.py",
+        "app/cart/api_views.py",
+        "app/cart/views.py",
+        "app/templates/screens/cart.html"
+      ]
+    },
+    {
+      "requirement": "FR-021",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/cart/services.py",
+        "app/cart/api_views.py",
+        "app/catalog/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-022",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/cart/services.py",
+        "app/cart/api_views.py",
+        "app/cart/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-023",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/cart/services.py",
+        "app/cart/api_views.py",
+        "app/cart/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-024",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/cart/services.py",
+        "app/cart/api_views.py",
+        "app/cart/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-025",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/cart/services.py",
+        "app/cart/api_views.py",
+        "app/cart/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-026",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/cart/pricing.py",
+        "app/cart/services.py",
+        "app/orders/services.py"
+      ]
+    },
+    {
+      "requirement": "FR-030",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/services.py",
+        "app/orders/api_views.py",
+        "app/cart/views.py",
+        "app/templates/screens/checkout.html",
+        "app/templates/screens/order_complete.html"
+      ]
+    },
+    {
+      "requirement": "FR-031",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/services.py",
+        "app/orders/payment_gateway.py",
+        "app/orders/api_views.py",
+        "app/orders/views.py",
+        "app/templates/screens/payment.html"
+      ]
+    },
+    {
+      "requirement": "FR-032",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/services.py",
+        "app/orders/api_views.py",
+        "app/orders/views.py",
+        "app/templates/screens/order_history.html"
+      ]
+    },
+    {
+      "requirement": "FR-033",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/services.py",
+        "app/orders/presenters.py",
+        "app/orders/api_views.py",
+        "app/orders/views.py",
+        "app/templates/screens/order_detail.html"
+      ]
+    },
+    {
+      "requirement": "FR-034",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/services.py",
+        "app/orders/api_views.py",
+        "app/orders/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-040",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/backoffice/services.py",
+        "app/backoffice/api_views.py",
+        "app/backoffice/views.py",
+        "app/templates/screens/admin_stock_units.html"
+      ]
+    },
+    {
+      "requirement": "FR-041",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/backoffice/services.py",
+        "app/backoffice/api_views.py",
+        "app/backoffice/views.py",
+        "app/templates/screens/admin_order_list.html"
+      ]
+    },
+    {
+      "requirement": "FR-042",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/backoffice/services.py",
+        "app/orders/presenters.py",
+        "app/backoffice/api_views.py",
+        "app/backoffice/views.py",
+        "app/templates/screens/admin_order_detail.html"
+      ]
+    },
+    {
+      "requirement": "FR-043",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/services.py",
+        "app/backoffice/api_views.py",
+        "app/backoffice/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-044",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/services.py",
+        "app/backoffice/api_views.py",
+        "app/backoffice/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-045",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/services.py",
+        "app/backoffice/api_views.py",
+        "app/backoffice/views.py"
+      ]
+    },
+    {
+      "requirement": "FR-060",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/seeding/loader.py",
+        "app/seeding/management/commands/load_initial_data.py",
+        "app/seed/initial_data.json"
+      ]
+    },
+    {
+      "requirement": "DR-001..DR-015",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/accounts/models.py",
+        "app/catalog/models.py",
+        "app/cart/models.py",
+        "app/orders/models.py",
+        "app/*/migrations/0001_initial.py"
+      ]
+    },
+    {
+      "requirement": "IFR-001",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/orders/payment_gateway.py"
+      ]
+    },
+    {
+      "requirement": "SCR-001..SCR-010, SCR-101..SCR-103, SCR-901",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/templates/",
+        "app/*/views.py",
+        "app/core/screens.py"
+      ]
+    },
+    {
+      "requirement": "NFR (implementable static settings / security / logging / testability)",
+      "status": "IMPLEMENTED",
+      "implementation": [
+        "app/config/settings.py",
+        "app/core/",
+        "compose.yaml",
+        "app/Dockerfile"
+      ]
+    },
+    {
+      "requirement": "NFR (performance / load / endurance / operations measurement / future production operations)",
+      "status": "DELEGATION_REQUIRED",
+      "implementation": []
+    }
+  ],
+  "db_testability": {
+    "connection_externalized": "PASS",
+    "test_database_connectable": "PASS",
+    "production_database_dependency": "PASS",
+    "schema_reproducible": "PASS"
+  },
+  "validation": {
+    "requirement_coverage": "PASS",
+    "build": "PASS",
+    "existing_tests": "NOT_EXECUTED",
+    "out_of_scope": "PASS"
+  },
+  "assumptions": [
+    "ASM-IMP-01 X-Request-ID taken over only as canonical UUID text not contained in Authorization/Cookie; otherwise discarded and a UUID4 is generated (implementation choice pending NOQ-09/DOQ-04; a user deliberately sending own password/name in UUID form cannot be detected)",
+    "ASM-IMP-02 source address is not recorded (NOQ-08 open; residual risk not accepted)",
+    "ASM-IMP-03 E-001-02 notification kept as is (FOQ-02 open)",
+    "ASM-IMP-04 FR-040 Web API returns outputs 1-5 only, no supplier options (FOQ-03 open)",
+    "ASM-IMP-05 mock_instruction omitted/null/blank = approve; others than approve/decline = VALIDATION_ERROR",
+    "ASM-IMP-06 empty page parameter = omitted (1)",
+    "ASM-IMP-07 DQ-04 sibling category name uniqueness enforced by FR-060 validation (no DB constraint)",
+    "ASM-IMP-08 order numbers restart from PO-00000001 after --reset",
+    "ASM-IMP-09 Django common command options are accepted by load_initial_data",
+    "ASM-IMP-10 screen repeated operations during processing are blocked client-side; server-side state checks handle later resubmissions",
+    "ASM-IMP-11 screen session cookie upper bound 24h; 30-minute inactivity judged by the system clock",
+    "ASM-IMP-12 MINICOMMERCE_ENV unset/empty = production protections; ENV-01 and automated tests set development/test explicitly (SEC-IMP-004)"
+  ],
+  "open_issues": [],
+  "delegation_required": [
+    "Unit / integration test creation and execution (UnitTest / IntegrationTest Agents)",
+    "Regeneration of reports/traceability derived tables (C11) by Traceability Auditor",
+    "Performance / load / endurance / operations measurements (EXCLUDED by execution scope)",
+    "Production platform items: TLS termination, monitoring, backup, log retention, production runbook (FUTURE_OPERATIONS)",
+    "Independent quality / security review (parent)"
+  ],
+  "human_review": "BLOCKED (ISSUE-REVIEW-001, not a phase gate)",
+  "repair_cycle": 1,
+  "summary": "cycle=1: fixed QR-IMP-001 (post-login return to the owning GET screen for POST-only operations), QR-IMP-002 (LOG-02 on SCR-008 payment link error), SEC-IMP-001 (17 dependencies pinned with hashes, images pinned by tag+digest) and LOW items QR-IMP-003/004, SEC-IMP-002..005. Build, compile, ruff check, Django check, start, migrate and seed PASS; smoke 46/46 PASS; trace self-check fails only C11 (derived tables, TRACEABILITY_REGENERATE). All 26 FRs remain implemented; completion is within EXPERIMENT_EXECUTION_TARGETS, not all NFRs.",
+  "repairs": [
+    {
+      "issue": "QR-IMP-001",
+      "unresolved_id": "UNRESOLVED-42cf616f380898c9",
+      "severity": "MEDIUM",
+      "blocking": true,
+      "cycle": 1,
+      "action": "FIXED",
+      "cause": "POST-only screen operations stored the operation URL as the post-login return target (GET -> 405)",
+      "fix": "login_redirect keeps request.path only for screens that accept GET; POST-only operations pass their screen via @screen(next_path=screen_path(...)): SCR-005 /cart/, SCR-010 /orders/{id}/, SCR-103 /backoffice/orders/{id}/; AuthenticationRequired inside views uses the same target",
+      "files": [
+        "app/core/screens.py",
+        "app/cart/views.py",
+        "app/orders/views.py",
+        "app/backoffice/views.py"
+      ],
+      "requirements": [
+        "UI-16",
+        "UI-17",
+        "CMN-10",
+        "E-022-01",
+        "E-023-01",
+        "E-024-01",
+        "E-025-01",
+        "E-031-01",
+        "E-034-01",
+        "E-043-01",
+        "E-044-01",
+        "E-045-01"
+      ],
+      "result": "RESOLVED"
+    },
+    {
+      "issue": "QR-IMP-002",
+      "unresolved_id": "UNRESOLVED-c3037d3bce23f3d6",
+      "severity": "MEDIUM",
+      "blocking": true,
+      "cycle": 1,
+      "action": "FIXED",
+      "cause": "SCR-008 payment link error wrote only LOG-01",
+      "fix": "jsonlog.error_log('payment_service_error') added (LOG-02) as in the Web API",
+      "files": [
+        "app/orders/views.py"
+      ],
+      "requirements": [
+        "LOG-02",
+        "ERR-07",
+        "E-031-07",
+        "CMN-34"
+      ],
+      "result": "RESOLVED"
+    },
+    {
+      "issue": "SEC-IMP-001",
+      "unresolved_id": "UNRESOLVED-92ce469341ac0ef4",
+      "severity": "MEDIUM",
+      "blocking": true,
+      "cycle": 1,
+      "action": "FIXED",
+      "cause": "dependency ranges and floating image tags (python:3.12-slim, postgres:16)",
+      "fix": "17 direct+indirect packages pinned with == and PyPI SHA-256 hashes; pip install --require-hashes --no-deps + pip check; images pinned by tag+digest",
+      "files": [
+        "app/requirements.txt",
+        "app/Dockerfile",
+        "compose.yaml",
+        "README.md"
+      ],
+      "requirements": [
+        "VUL-10",
+        "NFR-SC-21",
+        "NFR-SC-11",
+        "NFR-EN-09"
+      ],
+      "result": "RESOLVED"
+    },
+    {
+      "issue": "QR-IMP-003",
+      "severity": "LOW",
+      "blocking": false,
+      "cycle": 1,
+      "action": "FIXED",
+      "fix": "undefined methods / OPTIONS: access_rule (401/403) first, then 404 NOT_FOUND; DRF metadata disabled; handler400 -> VALIDATION_ERROR",
+      "files": [
+        "app/core/api.py",
+        "app/core/screens.py",
+        "app/config/settings.py",
+        "app/accounts/api_views.py",
+        "app/cart/api_views.py",
+        "app/orders/api_views.py",
+        "app/backoffice/api_views.py"
+      ],
+      "result": "RESOLVED"
+    },
+    {
+      "issue": "QR-IMP-004",
+      "severity": "LOW",
+      "blocking": false,
+      "cycle": 1,
+      "action": "FIXED",
+      "fix": "SCR-008 POST: input (E-031-03) before existence/ownership (E-031-04) and state",
+      "files": [
+        "app/orders/views.py",
+        "app/templates/screens/payment.html"
+      ],
+      "result": "RESOLVED"
+    },
+    {
+      "issue": "SEC-IMP-002",
+      "severity": "LOW",
+      "blocking": false,
+      "cycle": 1,
+      "action": "FIXED",
+      "fix": "X-Request-ID taken over only as canonical UUID not contained in Authorization/Cookie; otherwise discarded and UUID4 generated (NOQ-09 still open; rationale in report IH-12)",
+      "files": [
+        "app/core/request_context.py",
+        "app/core/middleware.py"
+      ],
+      "result": "RESOLVED"
+    },
+    {
+      "issue": "SEC-IMP-003",
+      "severity": "LOW",
+      "blocking": false,
+      "cycle": 1,
+      "action": "FIXED",
+      "fix": "NotAcceptable -> 400 VALIDATION_ERROR (LOG-01 only); other DRF 4xx -> ERR-01",
+      "files": [
+        "app/core/api.py"
+      ],
+      "result": "RESOLVED"
+    },
+    {
+      "issue": "SEC-IMP-004",
+      "severity": "LOW",
+      "blocking": false,
+      "cycle": 1,
+      "action": "FIXED",
+      "fix": "MINICOMMERCE_ENV unset -> production protections; unknown values rejected; ENV-01 sets development/test explicitly",
+      "files": [
+        "app/config/settings.py",
+        ".env.example",
+        "README.md"
+      ],
+      "result": "RESOLVED"
+    },
+    {
+      "issue": "SEC-IMP-005",
+      "severity": "LOW",
+      "blocking": false,
+      "cycle": 1,
+      "action": "FIXED",
+      "fix": "README and app/seed/README.md state ENV-01 only, not for production / rehearsal (JSON file cannot carry notes: E-060-03)",
+      "files": [
+        "README.md",
+        "app/seed/README.md"
+      ],
+      "result": "RESOLVED"
+    }
+  ]
+}

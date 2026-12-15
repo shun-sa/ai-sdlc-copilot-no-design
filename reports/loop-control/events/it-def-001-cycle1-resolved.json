@@ -1,0 +1,17 @@
+{
+    "signature":  {
+                      "origin_phase":  "INTEGRATION_TEST",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/templates/base.html",
+                      "requirement_reference":  "NFR-US-02",
+                      "test_case":  "IT-093",
+                      "stable_error_type":  "horizontal_scrollbar_at_1280x720_due_to_body_min_width"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-20261215-001-IT-R5-1",
+    "validation_result":  "reports/integration-test/validation-result.json",
+    "repair":  "Implementation cycle1修正(implementation-report 14章)、IMPLEMENTATION再監査PASS、結合試験round5で対象・関連・全件(131/131) PASS、Integration Test Validator PASS",
+    "impact":  "IT-DEF-001 (MEDIUM): body{min-width:1280px} により縦スクロールバー表示時に表示領域 1280×720 で横スクロールバーが出る（Edge/Chrome 計 12 画面組、scrollWidth 1280 \u003e clientWidth 1265。NFR-US-02/UI-03）。Integration Test Validator FAIL",
+    "recommended_route":  "IMPLEMENTATION"
+}

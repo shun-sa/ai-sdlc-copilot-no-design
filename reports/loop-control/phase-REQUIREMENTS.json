@@ -1,0 +1,201 @@
+{
+  "status": "PASS",
+  "quality_pass": true,
+  "phase": "REQUIREMENTS",
+  "checks": {
+    "producer": {
+      "source": "reports/loop-control/checks/requirements-producer.json",
+      "path": "reports/loop-control/evidence/8035fd257aec66a8418be788e6e55175fc6819ee5a4d74372ad542c190adae51.json",
+      "sha256": "8035fd257aec66a8418be788e6e55175fc6819ee5a4d74372ad542c190adae51"
+    },
+    "requirements": {
+      "source": "reports/loop-control/checks/requirements-structure.json",
+      "path": "reports/loop-control/evidence/7e3513051b0362d7640dbb666b84554f15cf9eff68bf8c90b78f5a05003070ab.json",
+      "sha256": "7e3513051b0362d7640dbb666b84554f15cf9eff68bf8c90b78f5a05003070ab"
+    },
+    "quality": {
+      "source": "reports/quality-review/validation-result.json",
+      "path": "reports/loop-control/evidence/dfb300782991baeaa427c4e4f4f7f49fef9536b6cc75e662662814c61881e6bf.json",
+      "sha256": "dfb300782991baeaa427c4e4f4f7f49fef9536b6cc75e662662814c61881e6bf"
+    },
+    "security": {
+      "source": "reports/security-review/validation-result.json",
+      "path": "reports/loop-control/evidence/00c1b24facaaa5392296d4f6c2512f575c61e462739967a825796f358ab53bbe.json",
+      "sha256": "00c1b24facaaa5392296d4f6c2512f575c61e462739967a825796f358ab53bbe"
+    },
+    "traceability": {
+      "source": "reports/traceability/validation-result.json",
+      "path": "reports/loop-control/evidence/2de69110bd1ba22c2e6e4fb1eccc39dfe66065575bb08d91554c06f5bb14f08e.json",
+      "sha256": "2de69110bd1ba22c2e6e4fb1eccc39dfe66065575bb08d91554c06f5bb14f08e"
+    }
+  },
+  "unresolved_ids": [],
+  "sources": [
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "1d01301b761f5982310adee4102e05d4afb6e1be74ca253ad1f096782209e539"
+    },
+    {
+      "path": ".github/project-context/templates/project-ai-steering.md",
+      "sha256": "f5446fc0582330ddcbc76512606a36160583ef9c29d5d73314f31e6be0d59538"
+    },
+    {
+      "path": ".github/skills/failure-triage/policy/loop-policy.json",
+      "sha256": "8fc9ce7b9d695b25aea4dc0a8035f0de996e37ec190d8b031ef8c5a944d7194d"
+    },
+    {
+      "path": ".github/skills/requirements/templates/business_requirements.md",
+      "sha256": "b608a590c048ae49e83c02cba10bfd49e6767343ddbf70da8732da29a2e5a556"
+    },
+    {
+      "path": ".github/skills/requirements/templates/data_requirements.md",
+      "sha256": "94bd242ff3446f19d83e170a02aee275e4397ecf7900468012ef2c57a0d5678c"
+    },
+    {
+      "path": ".github/skills/requirements/templates/external_interface_requirements.md",
+      "sha256": "5fd5e1a48383ffbd78d42cd2dbbc67cca914d97a244b998d1047dd68fb32e4cc"
+    },
+    {
+      "path": ".github/skills/requirements/templates/functional_requirements.md",
+      "sha256": "0c1308e840b3c230de777c2cedff61e7033d5253cffa96a10e78845e5f21cb95"
+    },
+    {
+      "path": ".github/skills/requirements/templates/glossary.md",
+      "sha256": "1a0ee6d23c64aa26c39d28ae620f73530dd3bb5391a930570d79e4a1bd0beb49"
+    },
+    {
+      "path": ".github/skills/requirements/templates/non_functional_requirements.md",
+      "sha256": "46ccb663381bdf0eac64d542921357b69fb9d6243a1d02292ca9bdfa4ff6a476"
+    },
+    {
+      "path": ".github/skills/requirements/templates/requirements_quality_checklist.md",
+      "sha256": "d8481871fa3006c5f9f843a9fc95840a996cfaf9bc0274c7d11b2e9ef5e2a851"
+    },
+    {
+      "path": ".github/skills/requirements/templates/test-execution-scope-policy.json",
+      "sha256": "a35f90dbe7d3c70f801e63683529c6efaddfef45b2bf2d753ebee010b9e2127c"
+    },
+    {
+      "path": ".github/skills/requirements/templates/ui_report_requirements.md",
+      "sha256": "9a29c0fd0ac17e54a0e8e5c0114f77b39157a40789c9ee08666b02f23f34f680"
+    },
+    {
+      "path": ".github/skills/requirements/templates/use_case_detail.md",
+      "sha256": "5a28937c48b2b69bf8cf118216d92db811040b867bb3b86c21e1affae49c10a4"
+    },
+    {
+      "path": ".github/skills/requirements/templates/use_case_user_story_list.md",
+      "sha256": "fe4f7c5f732483049dd8e37aa1ee36d7a43f3420a218e51306894e6e38eeaf0b"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "d2de6c82ecb0439c1d6542a371b6a38dc1efbe22a6a5c16155dc1a3225be4eeb"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "71a598b8c3dde249ea95afa6ded720bb3f0b9ae3045ab53600867d37b86cb4e3"
+    },
+    {
+      "path": "docs/requirements/expected-fr.txt",
+      "sha256": "61a5503b9479471a12eb7cfb31b13a19f28ce12e57093aeb0a6af0f32fd36c06"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "455396cd6c5c38980a0665e205350b91df03862c8b35d5e23e6359c5b827b090"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "aecbb8073fc1af3feecdc83ee36e50ae877f9680a16e3595c2881130128e13a9"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "c5be64942f20a570f69054e800864c3ef5882cafc9137ce663f46138fb17aa36"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "ce42f4c5bab604a29bcdefdcb7e7dab168d1d219cabca56fd0a9846b8d2a0494"
+    },
+    {
+      "path": "docs/requirements/requirements_quality_checklist.md",
+      "sha256": "361f706d98821f45b7584869cf54f51a364ec526e9262516f3a2f27e0442022b"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope-policy.json",
+      "sha256": "330f7cb6e863d89dc2266611d18e3597a342cb023f5205c9a3ebb8c7cec67c68"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope.json",
+      "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "d2c400c4c414fe486358d9d228f990e212585e6758afa1c7758c2b1d2a0c8083"
+    },
+    {
+      "path": "docs/requirements/use-case-user-story-index.md",
+      "sha256": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-001.md",
+      "sha256": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "sha256": "4b906ccb9fa70a1c13202d90c8d895aa62cbd23f90d3b7370dbf7942ff1b3dc6"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-003.md",
+      "sha256": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-004.md",
+      "sha256": "f25ae3093e36c67bfe8cac2089b0163586631230c0b9cc4b04cdbac84d0fd515"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-005.md",
+      "sha256": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-006.md",
+      "sha256": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-007.md",
+      "sha256": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-008.md",
+      "sha256": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-009.md",
+      "sha256": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-010.md",
+      "sha256": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-011.md",
+      "sha256": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-012.md",
+      "sha256": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-013.md",
+      "sha256": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616"
+    }
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

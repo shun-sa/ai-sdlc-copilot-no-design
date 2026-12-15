@@ -1,0 +1,789 @@
+{
+  "status": "PASS",
+  "audit_scope": "UNIT_TEST",
+  "method": "inline-annotation",
+  "source_baseline_sha256": null,
+  "errors": [],
+  "warnings": [
+    "[C10] docs/requirements/non_functional_requirements.md:108: NFR-AV-01 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:110: NFR-AV-02 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:109: NFR-AV-03 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:116: NFR-AV-04 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:111: NFR-AV-05 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:112: NFR-AV-07 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:113: NFR-AV-08 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:114: NFR-AV-09 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:115: NFR-AV-10 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:117: NFR-AV-11 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:118: NFR-AV-12 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:296: NFR-EN-01 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:298: NFR-EN-02 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:291: NFR-EN-03 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:302: NFR-EN-05 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:293: NFR-EN-06 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:294: NFR-EN-07 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:295: NFR-EN-08 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:297: NFR-EN-09 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:299: NFR-EN-10 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:301: NFR-EN-11 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:300: NFR-EN-12 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:303: NFR-EN-13 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:309: NFR-LG-01 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:312: NFR-LG-03 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:310: NFR-LG-04 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:313: NFR-LG-05 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:314: NFR-LG-06 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:316: NFR-LG-07 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:317: NFR-LG-08 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:315: NFR-LG-10 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:205: NFR-MG-01 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:210: NFR-MG-02 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:206: NFR-MG-03 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:207: NFR-MG-04 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:208: NFR-MG-05 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:209: NFR-MG-06 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:211: NFR-MG-07 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:212: NFR-MG-08 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:155: NFR-OM-02 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:156: NFR-OM-03 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:161: NFR-OM-05 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:150: NFR-OM-08 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:151: NFR-OM-09 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:152: NFR-OM-10 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:153: NFR-OM-11 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:159: NFR-OM-14 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:160: NFR-OM-15 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:162: NFR-OM-16 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:166: NFR-OM-19 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:126: NFR-PF-01 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:127: NFR-PF-02 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:128: NFR-PF-03 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:131: NFR-PF-04 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:132: NFR-PF-05 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:139: NFR-PF-06 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:140: NFR-PF-08 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:129: NFR-PF-09 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:130: NFR-PF-10 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:134: NFR-PF-11 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:135: NFR-PF-12 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:136: NFR-PF-13 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:137: NFR-PF-14 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:138: NFR-PF-15 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:141: NFR-PF-16 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:142: NFR-PF-17 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:236: NFR-SC-07 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:250: NFR-SC-11 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:223: NFR-SC-13 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:224: NFR-SC-14 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:229: NFR-SC-17 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:235: NFR-SC-20 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:240: NFR-SC-21 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:245: NFR-SC-25 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:246: NFR-SC-26 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:247: NFR-SC-27 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:248: NFR-SC-28 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:249: NFR-SC-29 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:276: NFR-US-01 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:278: NFR-US-02 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:279: NFR-US-05 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:277: NFR-US-06 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:280: NFR-US-07 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:281: NFR-US-08 を確かめるテストがありません。（差し戻し先: UNIT_TEST）",
+    "[C10] docs/requirements/non_functional_requirements.md:282: NFR-US-09 を確かめるテストがありません。（差し戻し先: UNIT_TEST）"
+  ],
+  "issues": [
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:108",
+      "message": "NFR-AV-01 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:110",
+      "message": "NFR-AV-02 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:109",
+      "message": "NFR-AV-03 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:116",
+      "message": "NFR-AV-04 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:111",
+      "message": "NFR-AV-05 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:112",
+      "message": "NFR-AV-07 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:113",
+      "message": "NFR-AV-08 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:114",
+      "message": "NFR-AV-09 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:115",
+      "message": "NFR-AV-10 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:117",
+      "message": "NFR-AV-11 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:118",
+      "message": "NFR-AV-12 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:296",
+      "message": "NFR-EN-01 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:298",
+      "message": "NFR-EN-02 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:291",
+      "message": "NFR-EN-03 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:302",
+      "message": "NFR-EN-05 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:293",
+      "message": "NFR-EN-06 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:294",
+      "message": "NFR-EN-07 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:295",
+      "message": "NFR-EN-08 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:297",
+      "message": "NFR-EN-09 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:299",
+      "message": "NFR-EN-10 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:301",
+      "message": "NFR-EN-11 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:300",
+      "message": "NFR-EN-12 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:303",
+      "message": "NFR-EN-13 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:309",
+      "message": "NFR-LG-01 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:312",
+      "message": "NFR-LG-03 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:310",
+      "message": "NFR-LG-04 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:313",
+      "message": "NFR-LG-05 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:314",
+      "message": "NFR-LG-06 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:316",
+      "message": "NFR-LG-07 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:317",
+      "message": "NFR-LG-08 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:315",
+      "message": "NFR-LG-10 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:205",
+      "message": "NFR-MG-01 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:210",
+      "message": "NFR-MG-02 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:206",
+      "message": "NFR-MG-03 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:207",
+      "message": "NFR-MG-04 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:208",
+      "message": "NFR-MG-05 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:209",
+      "message": "NFR-MG-06 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:211",
+      "message": "NFR-MG-07 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:212",
+      "message": "NFR-MG-08 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:155",
+      "message": "NFR-OM-02 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:156",
+      "message": "NFR-OM-03 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:161",
+      "message": "NFR-OM-05 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:150",
+      "message": "NFR-OM-08 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:151",
+      "message": "NFR-OM-09 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:152",
+      "message": "NFR-OM-10 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:153",
+      "message": "NFR-OM-11 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:159",
+      "message": "NFR-OM-14 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:160",
+      "message": "NFR-OM-15 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:162",
+      "message": "NFR-OM-16 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:166",
+      "message": "NFR-OM-19 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:126",
+      "message": "NFR-PF-01 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:127",
+      "message": "NFR-PF-02 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:128",
+      "message": "NFR-PF-03 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:131",
+      "message": "NFR-PF-04 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:132",
+      "message": "NFR-PF-05 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:139",
+      "message": "NFR-PF-06 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:140",
+      "message": "NFR-PF-08 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:129",
+      "message": "NFR-PF-09 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:130",
+      "message": "NFR-PF-10 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:134",
+      "message": "NFR-PF-11 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:135",
+      "message": "NFR-PF-12 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:136",
+      "message": "NFR-PF-13 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:137",
+      "message": "NFR-PF-14 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:138",
+      "message": "NFR-PF-15 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:141",
+      "message": "NFR-PF-16 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:142",
+      "message": "NFR-PF-17 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:236",
+      "message": "NFR-SC-07 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:250",
+      "message": "NFR-SC-11 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:223",
+      "message": "NFR-SC-13 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:224",
+      "message": "NFR-SC-14 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:229",
+      "message": "NFR-SC-17 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:235",
+      "message": "NFR-SC-20 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:240",
+      "message": "NFR-SC-21 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:245",
+      "message": "NFR-SC-25 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:246",
+      "message": "NFR-SC-26 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:247",
+      "message": "NFR-SC-27 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:248",
+      "message": "NFR-SC-28 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:249",
+      "message": "NFR-SC-29 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:276",
+      "message": "NFR-US-01 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:278",
+      "message": "NFR-US-02 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:279",
+      "message": "NFR-US-05 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:277",
+      "message": "NFR-US-06 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:280",
+      "message": "NFR-US-07 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:281",
+      "message": "NFR-US-08 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    },
+    {
+      "check": "C10",
+      "level": "WARN",
+      "classification": "TEST_TRACEABILITY_MISSING",
+      "location": "docs/requirements/non_functional_requirements.md:282",
+      "message": "NFR-US-09 を確かめるテストがありません。",
+      "route": "UNIT_TEST"
+    }
+  ],
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C03": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C04": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C09": "EXCLUDED_BY_PROFILE: no design/ADDR stage"
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

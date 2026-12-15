@@ -1,0 +1,17 @@
+{
+    "signature":  {
+                      "origin_phase":  "UNIT_TEST",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/core/context_processors.py",
+                      "requirement_reference":  "FR-020",
+                      "test_case":  "UT-173",
+                      "stable_error_type":  "header_cart_count_failure_suppressed_instead_of_system_error"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-20261215-001-UT-QR-1",
+    "validation_result":  "reports/quality-review/validation-result.json",
+    "repair":  "Implementation cycle1: カート点数取得失敗をSCR-901(E-020-03)+LOG-02へ。IMPLEMENTATION Scope Quality再レビューPASS。UnitTest: UT-173期待値を要件から再導出、round3(unit-exec-3) 204/204 PASS",
+    "impact":  "QR-UT-001: ヘッダーのカート点数取得失敗時にE-020-03(SCR-901)でなく0点表示。UT-173が実装逆算の期待値で固定。UNIT_TEST Quality Gate FAIL",
+    "recommended_route":  "IMPLEMENTATION"
+}

@@ -1,0 +1,10 @@
+{
+  "check_id": "build",
+  "command": [
+    "docker",
+    "compose",
+    "build"
+  ],
+  "result_path": "reports/loop-control/checks/build.json",
+  "timeout_seconds": 900
+}

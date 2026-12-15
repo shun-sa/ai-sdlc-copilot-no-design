@@ -1,0 +1,15 @@
+{
+  "run_id": "RUN-C0-20261215-001",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "case_id": "UT-206",
+  "decision": {
+    "category": "FUNCTIONAL",
+    "basis_requirement_id": "NFR-OM-17",
+    "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+  }
+}

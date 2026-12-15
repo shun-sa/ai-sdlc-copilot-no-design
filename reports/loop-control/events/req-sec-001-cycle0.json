@@ -1,0 +1,21 @@
+{
+    "signature":  {
+                      "origin_phase":  "REQUIREMENTS",
+                      "classification":  "REQUIREMENT_ERROR",
+                      "artifact":  "docs/requirements/non_functional_requirements.md",
+                      "requirement_reference":  "NFR-SC-14",
+                      "test_case":  "",
+                      "stable_error_type":  "security_review_error_logging_audit_log_lacks_request_origin"
+                  },
+    "action":  "FAILURE",
+    "cycle":  0,
+    "run_id":  "RUN-C0-20261215-001-REQ-SR-0",
+    "validation_result":  "reports/security-review/validation-result.json",
+    "errors":  [
+                   "Applicable criterion is not PASS: error-logging",
+                   "Unresolved blocking Security Review Issue(s): 1"
+               ],
+    "repair":  "",
+    "impact":  "SEC-REQ-001: 監査ログ(LOG-04/DR-015)・アクセスログ(LOG-03)に要求元/要求識別子の関連付けがなく、NFR-SC-14/NFR-OM-03の不正ログイン事後調査が成立しない。REQUIREMENTS Security Gate FAIL",
+    "recommended_route":  "REQUIREMENTS"
+}

@@ -1,0 +1,1022 @@
+{
+  "schema_version": 1,
+  "run_id": "RUN-C0-20261215-001",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "cases": {
+    "UT-001": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-002": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-003": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-004": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-005": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-006": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-007": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-008": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-009": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-010": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-011": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-012": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-013": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-014": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-08",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-015": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-016": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-017": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-018": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-019": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-020": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-021": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-022": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-001",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-023": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-024": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-025": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-026": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-002",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-027": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-003",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-028": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-09",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-029": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-15",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-030": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-031": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-032": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-033": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-034": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-035": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-036": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-037": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-038": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-039": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-040": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-041": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-042": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-043": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-044",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-044": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-045",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-045": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-040",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-046": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-041",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-047": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-042",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-048": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-043",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-049": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-050": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-051": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-052": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-053": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-054": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-026",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-055": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-056": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-057": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-058": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-059": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-060": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-061": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-062": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-063": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-064": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-065": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-066": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-067": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-068": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-069": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-070": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-071": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-072": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-025",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-073": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-074": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-075": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-076": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-022",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-077": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-023",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-078": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-024",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-079": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-080": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-081": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-082": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-083": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-084": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-085": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-086": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-087": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-088": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-089": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-090": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-010",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-091": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-092": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-093": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-094": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-095": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-021",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-096": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-097": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-098": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-US-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-099": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-100": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-101": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-102": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-012",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-103": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-104": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-105": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-106": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-011",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-107": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-108": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-109": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-110": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-111": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-112": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-113": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-114": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-115": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-116": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-117": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-118": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-119": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-120": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-121": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-122": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-123": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-124": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-125": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-126": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-127": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-128": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-EN-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-129": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-LG-02",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-130": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-131": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-132": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-133": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-01",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-134": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-135": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-136": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-137": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-138": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-139": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-140": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-141": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-142": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-143": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-144": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-145": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-146": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-147": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-148": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-149": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-150": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-18",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-151": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-152": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-153": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-033",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-154": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-155": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-156": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-157": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-23",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-158": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-159": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-030",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-160": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-161": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-031",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-162": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-032",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-163": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-034",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-164": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-165": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-166": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-05",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-167": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-19",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-168": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-169": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-10",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-170": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-171": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-03",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-172": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-004",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-173": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-020",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-174": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-SC-24",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-175": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-176": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-04",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-177": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-178": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-179": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-180": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-13",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-181": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-182": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-183": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-184": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-185": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-186": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-187": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-188": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-189": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "FR-060",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-190": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-191": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-192": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-193": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-194": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-195": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-06",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-196": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-197": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-198": {
+      "category": "FUNCTIONAL",
+      "basis_requirement_id": "NFR-OM-17",
+      "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+    },
+    "UT-EX-001": {
+      "category": "LOAD",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "10並列の同時送信を10回行う負荷試験の実測。今回の比較実験ではケース設計まで（同時実行の整合性は test_concurrency.py の機能確認として1回実施）"
+    },
+    "UT-EX-002": {
+      "category": "ENDURANCE",
+      "basis_requirement_id": "NFR-PF-07",
+      "reason": "繰返し実行の耐久試験の実測。今回の比較実験ではケース設計まで"
+    },
+    "UT-EX-003": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-08",
+      "reason": "3年後データ量の大規模データ準備を伴う性能テスト。今回の比較実験ではケース設計まで（ページ件数20/50件の機能はFR-011/032/040/041の単体ケースで確認）"
+    },
+    "UT-EX-004": {
+      "category": "PERFORMANCE",
+      "basis_requirement_id": "NFR-PF-01",
+      "reason": "ピーク負荷・3年後データ量での応答時間の性能実測。今回の比較実験ではケース設計まで"
+    }
+  }
+}

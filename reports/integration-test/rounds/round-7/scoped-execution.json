@@ -1,0 +1,4128 @@
+{
+  "run_id": "RUN-C0-20261215-001",
+  "execution_round": 7,
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "case_results": [
+    {
+      "case_id": "IT-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：会員登録）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_register_then_login_with_the_registered_member"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：会員登録）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_register_rejections_leave_users_unchanged"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：ログイン）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_login_starts_a_24_hour_login_state_and_audits_it"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：ログイン）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_login_failures_are_indistinguishable_and_audited"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：ログアウト）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_logout_ends_only_the_used_login_state"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：ログアウト）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_logout_without_a_valid_login_state_is_an_authentication_error"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：ログイン利用者情報照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_me_returns_the_logged_in_user_and_screens_show_the_name"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：ログイン利用者情報照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_me_rejects_missing_and_expired_login_states"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-01",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（同じパスワードの利用者2名を登録し、保存された値が平文と一致せず、2名の値が互いに異なることを確認する）。静的解析・コードレビュー（パスワードを平文・復号可能な形式で保存する処理が無いことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_passwords_are_stored_irreversibly_for_api_and_initial_load"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-08",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（ログアウト後、有効期限日時ちょうど、有効期限日時を過ぎた時点のログイン状態で要求し、認証エラーとなることを確認する）。静的解析・コードレビュー（ログイン状態を示す情報が128ビット以上相当の推測困難な値として生成されるこ）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_api_login_state_expiry_and_logout_boundaries"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-09",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（ENV-01 で最後の操作から29分後の操作が継続でき、31分後の操作がログイン画面へ遷移することを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_screen_login_survives_29_minutes_and_ends_after_31"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-12",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（ENV-01 で正しい認証情報・誤った認証情報でログインし、成功・失敗を確認する。失敗時にメールアドレスとパスワードのどちらが誤りかを区別しない応答であることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_authentication_by_email_and_password_without_revealing_the_wrong_item"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-15",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（会員登録の要求に利用者区分を指定する項目を含めても購入者として登録されることを確認する）。構成・設定レビュー（初期データ一括投入が Web 画面・API から起動できないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_registration_cannot_create_administrators"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-16",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（7文字・65文字・英字のみ・数字のみ・メールアドレスと同一・メールアドレスを英大文字に変換した文字列のパスワードで会員登録し、入力エラーとなることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_password_policy_rejects_weak_passwords"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-18",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（同一利用者で2回ログインし、2つのログイン状態がいずれも有効であることと、一方のログアウトで他方が無効にならないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_multiple_login_states_of_one_user_coexist"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-016",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-19",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：脆弱性診断（NFR-SC-29）。セキュリティテスト（ログイン前に用いていた値（ログイン状態を示す情報として送信していた値）での要求が、ログイン後も未ログインとして扱われることを確認する。画面上で動作するスクリプトから画面のログイン状態を示）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_accounts",
+          "name": "test_session_identifier_is_renewed_at_login_and_not_readable_by_scripts"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-017",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：商品分類一覧照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_catalog",
+          "name": "test_categories_are_returned_as_a_depth_first_tree"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-018",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：商品分類一覧照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_catalog",
+          "name": "test_category_listing_empty_and_failure"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-019",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：商品一覧検索）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_catalog",
+          "name": "test_product_search_filters_sorts_and_pages"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-020",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：商品一覧検索）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_catalog",
+          "name": "test_product_search_input_errors_are_reported_together"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-021",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：商品詳細照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_catalog",
+          "name": "test_product_detail_lists_stock_units_with_tax_included_prices"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-022",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：商品詳細照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_catalog",
+          "name": "test_product_detail_not_found_variants_are_indistinguishable"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-023",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-02",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テストで全画面の価格表示を確認する）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_catalog",
+          "name": "test_prices_are_shown_tax_included_with_tax_excluded_alongside"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-024",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：カート照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_cart_view_creates_one_active_cart_and_reports_contents"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-025",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：カート照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_cart_view_is_refused_to_visitors_and_administrators"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-026",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：カート明細追加）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_add_to_cart_merges_the_same_stock_unit_up_to_ten"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-027",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：カート明細追加）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_add_to_cart_rejections_keep_the_cart_unchanged"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-028",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：カート明細数量変更）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_change_quantity_updates_the_line"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-029",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：カート明細数量変更）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_change_quantity_rejections"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-030",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-023",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：カート明細削除）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_remove_item_keeps_the_coupon_and_recalculates"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-031",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-023",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：カート明細削除）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_remove_item_rejections"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-032",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：クーポン適用）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_apply_coupon_normalises_the_code_and_discounts"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-033",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：クーポン適用）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_apply_coupon_rejections_and_validity_boundaries"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-034",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-025",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：クーポン解除）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_remove_coupon_returns_to_undiscounted_amounts"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-035",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-025",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：クーポン解除）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_remove_coupon_requires_a_buyer"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-036",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文金額計算）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_amount_calculation_examples_through_the_cart"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-037",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文金額計算）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_applied_coupon_becomes_inapplicable_without_being_removed"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-038",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-06",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：関連要件のテスト結果（負荷テスト・耐久テスト、セキュリティテスト）で確認する）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_cart",
+          "name": "test_business_rules_are_identical_through_screen_and_api"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-039",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文確定）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_confirm_order_allocates_stock_and_closes_the_cart"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-040",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文確定）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_confirm_order_rejections_change_nothing"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-041",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：支払（模擬決済））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_payment_approval_marks_the_order_paid"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-042",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：支払（模擬決済））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_payment_failures_keep_the_order_payable"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-043",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-032",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文履歴一覧照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_order_history_lists_own_orders_newest_first_in_pages"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-044",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-032",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文履歴一覧照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_order_history_rejections"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-045",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文詳細照会（購入者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_order_detail_for_the_buyer"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-046",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文詳細照会（購入者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_order_detail_hides_existence_of_other_orders"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-047",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文キャンセル（購入者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_buyer_cancellation_returns_stock_once"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-048",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文キャンセル（購入者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_buyer_cancellation_rejected_for_shipped_delivered_and_cancelled"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-049",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：負荷テスト・耐久テスト（10並列の同時送信を10回行い、各回の終了後に在庫数量・注文件数・注文明細の数量合計を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_ten_simultaneous_confirmations_never_oversell"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-050",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-09",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：関連要件のテスト結果（入力値検証のセキュリティテスト）で確認する）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_prefecture_is_one_of_the_47_jis_x_0401_codes"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-051",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-24",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（来訪者・他の購入者として要求した応答に個人情報が含まれないこと、決済要求の送信項目に個人情報が含まれないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_orders",
+          "name": "test_personal_and_confidential_data_are_not_disclosed"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-052",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：在庫単位一覧照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_stock_unit_list_covers_all_units_with_filters"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-053",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：在庫単位一覧照会）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_stock_unit_list_rejections"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-054",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文一覧検索（管理者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_order_search_by_number_status_dates_and_email"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-055",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文一覧検索（管理者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_order_search_rejections"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-056",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-042",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文詳細照会（管理者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_admin_order_detail_includes_buyer_payments_and_actors"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-057",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-042",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文詳細照会（管理者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_admin_order_detail_rejections"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-058",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：出荷登録）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_ship_registers_shipment_with_optional_tracking_number"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-059",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：出荷登録）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_ship_rejections_change_nothing"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-060",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-044",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：配達完了登録）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_deliver_registers_delivery_of_a_shipped_order"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-061",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-044",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：配達完了登録）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_deliver_rejections_change_nothing"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-062",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文キャンセル（管理者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_admin_cancellation_returns_stock_even_for_unpublished_products"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-063",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：注文キャンセル（管理者））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_backoffice",
+          "name": "test_admin_cancellation_rejected_after_shipment"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-064",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：初期データ一括投入）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_seeding",
+          "name": "test_initial_load_registers_all_data_for_the_other_functions"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-065",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：初期データ一括投入）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_seeding",
+          "name": "test_initial_load_failures_register_nothing_and_report_every_violation"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-066",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-04",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：運用テスト（注文を作成した後の ENV-01 で既存データ（監査ログを除く）を削除してから投入する指定をして実行し、注文・カートが0件となり、定義ファイルの件数どおりにデータが投入され、実行前の監査ログが残ったまま1件増えていることを確認す）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_seeding",
+          "name": "test_reset_load_returns_env01_to_the_initial_state_in_one_run"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-067",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-13",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：運用テスト（ENV-01 で違反行を1件含む定義ファイルを投入し投入件数が0件であることを確認し、修正後の再実行で投入件数が定義ファイルの件数と一致することを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_seeding",
+          "name": "test_failed_load_can_be_rerun_after_fixing_without_duplicates"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-068",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：構成・設定レビュー（本システムのタイムゾーン・文字コードの設定を確認する）。運用テスト（画面・API で扱う日時が日本時間であることを確認する。UTF-8 の定義ファイルで初期データ一括投入を実行し、日本語の値が投入前と同じ文字で登録される）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_seeding",
+          "name": "test_utf8_japanese_values_and_jst_timestamps_round_trip"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-069",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：運用テスト（出力されたログ全行を機械的に解析し、必須の情報の有無を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_logging",
+          "name": "test_every_log_line_is_machine_readable_with_required_items"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-070",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-11",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：運用テスト（ENV-01 で全機能を1回以上実行し、LOG-01〜LOG-07 が定めた内容で出力・記録されていることを確認する）。保管期間は運用時に測定）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_logging",
+          "name": "test_all_log_types_are_output_with_their_defined_content"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-071",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：運用テスト（ENV-01 で支払要求を行い、その要求に関するログを LOG-01〜LOG-03・LOG-06 から要求の識別子で漏れなく抽出できることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_logging",
+          "name": "test_one_payment_request_is_traceable_by_its_request_identifier"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-072",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-06",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（試験で使ったパスワード・ログイン状態を示す情報・メールアドレス・氏名・住所・電話番号の値で全ログを検索し、0件であることを確認する）。静的解析・コードレビュー）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_logging",
+          "name": "test_no_credentials_or_personal_data_in_any_log_or_operator_output"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-073",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-22",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（ENV-01 で各操作を実行し、監査ログ・注文状態履歴の件数と記録項目を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_logging",
+          "name": "test_audit_log_and_state_history_record_every_target_operation_once"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-074",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-23",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：静的解析・コードレビュー（監査ログ・注文状態履歴を変更する処理が無く、削除する処理が保存期間経過分の削除と、既存データ（監査ログを除く）を削除してから投入する指定による注文状態履歴の削除以外に無いことを確認する）。セキュリティテスト）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_logging",
+          "name": "test_audit_log_and_state_history_cannot_be_changed"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-075",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（全API・全画面に対し、未ログイン・権限の無い利用者区分・他の購入者の注文を指定した要求を、画面の表示制御を経由せずに送り、拒否されデータが変更されないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_security",
+          "name": "test_every_api_and_screen_enforces_role_and_ownership"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-076",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（全入力項目に SQL インジェクション・OS コマンドインジェクションの攻撃文字列を送り、入力エラーまたは通常の処理となり、データベースの操作のエラー・意図しないデータ変更が0件であることを確認する）。脆弱性診断（NFR）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_security",
+          "name": "test_injection_strings_in_every_input_item_are_plain_values"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-077",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-05",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（氏名・商品名・配送先にスクリプトを含む値を登録して全画面で表示し、スクリプトが実行されないことを確認する。他のサイトから送信させた更新要求が拒否されることを確認する）。脆弱性診断（NFR-SC-29））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_security",
+          "name": "test_scripts_in_names_and_addresses_are_never_executable_and_csrf_is_required"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-078",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：セキュリティテスト（想定の状況で全 API・画面を要求し、応答に内部情報が含まれないことを確認する）。脆弱性診断（NFR-SC-29））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_security",
+          "name": "test_errors_never_reveal_internal_information"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-079",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-21",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：脆弱性診断（NFR-SC-29）。セキュリティテスト（VUL-01〜VUL-13 の検証方法による））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_security",
+          "name": "test_vul_01_to_13_countermeasures_hold_end_to_end"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-080",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-01",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：関連要件のテスト結果（セキュリティテスト）と構成・設定レビューの結果で確認する。利用目的の表示は当社サイトの静的ページで行う（本システム外））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_security",
+          "name": "test_personal_information_is_limited_to_the_owner_and_administrators"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-081",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-07",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：脆弱性診断とセキュリティテストの結果で確認する）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_security",
+          "name": "test_owasp_top_10_categories_have_effective_countermeasures"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-082",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-05",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：運用テスト（全構成要素を停止した状態から起動操作を1回行い、全構成要素が起動して商品一覧画面が表示されることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_operations",
+          "name": "test_one_start_operation_brings_up_all_components_and_the_product_list"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-083",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：運用テスト（ENV-01 で自動テストを1回の操作で実行し、全テストが実行され失敗が0件であることを確認する。(1)〜(3)の状態を設定し、各状態が再現されることを確認する）。構成・設定レビュー（本番環境では(1)〜(3)の状態を設定できな）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_operations",
+          "name": "test_test_states_can_be_set_and_reproduced_only_outside_production"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-084",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：運用テスト（ENV-01 で環境ごとに異なる設定値を変更し、プログラムを変更せずに変更内容が反映されることを確認する）。構成・設定レビュー（環境ごとに異なる設定値の一覧と、秘密情報の値を含まない記入例が用意されていることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_operations",
+          "name": "test_environment_specific_settings_change_without_program_changes"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-085",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "DYNAMIC_SECURITY: 実施対象（検証方法：セキュリティテスト（全入力項目に SQL インジェクション・OS コマンドインジェクションの攻撃文字列を送り、入力エラーまたは通常の処理となり、データベースの操作のエラー・意図しないデータ変更が0件であることを確認する）。脆弱性診断（NFR）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_dast",
+          "name": "test_dast_injection_probes_on_all_inputs"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-086",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-05",
+        "reason": "DYNAMIC_SECURITY: 実施対象（検証方法：セキュリティテスト（氏名・商品名・配送先にスクリプトを含む値を登録して全画面で表示し、スクリプトが実行されないことを確認する。他のサイトから送信させた更新要求が拒否されることを確認する）。脆弱性診断（NFR-SC-29））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_dast",
+          "name": "test_dast_script_injection_and_cross_site_requests"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-087",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "DYNAMIC_SECURITY: 実施対象（検証方法：セキュリティテスト（想定の状況で全 API・画面を要求し、応答に内部情報が含まれないことを確認する）。脆弱性診断（NFR-SC-29））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_dast",
+          "name": "test_dast_error_responses_disclose_nothing"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-088",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-19",
+        "reason": "DYNAMIC_SECURITY: 実施対象（検証方法：脆弱性診断（NFR-SC-29）。セキュリティテスト（ログイン前に用いていた値（ログイン状態を示す情報として送信していた値）での要求が、ログイン後も未ログインとして扱われることを確認する。画面上で動作するスクリプトから画面のログイン状態を示）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_dast",
+          "name": "test_dast_session_cookie_fixation_and_replay"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-089",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-21",
+        "reason": "DYNAMIC_SECURITY: 実施対象（検証方法：脆弱性診断（NFR-SC-29）。セキュリティテスト（VUL-01〜VUL-13 の検証方法による））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_dast",
+          "name": "test_dast_vul_battery_over_http"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-090",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-29",
+        "reason": "DYNAMIC_SECURITY: 実施対象（検証方法：脆弱性診断（稼働開始前に1回実施し、指摘の対処後に再診断する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_dast",
+          "name": "test_dast_full_scan_of_all_screens_and_apis_has_no_high_findings"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-091",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "DYNAMIC_SECURITY",
+        "basis_requirement_id": "NFR-LG-07",
+        "reason": "DYNAMIC_SECURITY: 実施対象（検証方法：脆弱性診断とセキュリティテストの結果で確認する）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_dast",
+          "name": "test_dast_owasp_top_10_dynamic_checks"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-092",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-01",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（2種のブラウザで全画面（SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901）を表示し、全操作を行う））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_all_screens_and_operations_work_in_edge_and_chrome"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-093",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-02",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（ブラウザの表示領域を幅 1280px・高さ 720px にして全画面を表示し、横スクロールバーが出ないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_no_horizontal_scrollbar_at_1280_by_720"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-094",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-03",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（氏名・配送先に JIS 第3・第4水準の漢字を入力して登録し、画面で同じ文字が表示されることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_jis_level_3_and_4_kanji_are_registered_and_displayed_unchanged"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-095",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-04",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（会員登録・注文手続きの画面で複数項目を誤って送信し、誤りのある項目を識別できることと表示件数を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_multiple_input_errors_are_identified_per_item_in_one_display"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-096",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-05",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（適合レベル A の達成基準のチェックリストで全画面を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_all_screens_pass_the_level_a_checklist"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-097",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-06",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（Windows 11 の PC で NFR-US-01 の確認を行う））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_windows_11_pc_with_both_browsers"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-098",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-07",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（キーボードだけで会員登録から支払まで、管理者のログインから出荷登録までを操作する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_keyboard_only_from_registration_to_payment_and_to_shipment"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-099",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-08",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（左記の手順で操作し、経由した画面数を数える））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_purchase_from_product_list_to_payment_in_seven_screens"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-100",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-09",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（対象の5操作で確認が求められることと、承諾しなかった場合にデータが変更されないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_irreversible_operations_ask_for_confirmation"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-101",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-10",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テスト（注文確定と支払（模擬決済指示は承認）を、それぞれ処理が完了するまでの間に繰り返し操作し、注文・決済記録が1件だけ作成されることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_repeated_clicks_create_one_order_and_one_payment"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-102",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-08",
+        "reason": "FUNCTIONAL: 実施対象（検証方法：互換性・操作性テストでチェックリストにより確認する）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.integration.test_it_browser",
+          "name": "test_level_a_checklist_and_keyboard_operation_in_edge"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-103",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-AV-01",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：運用時に測定（月次で提供時間を集計する）。代替確認：構成・設定レビュー（計画停止以外にサービス停止を要する定期処理が無いことを確認））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-103"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-AV-01"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-103-1.txt",
+          "sha256": "841c714706f85d33436580c8feaa709a0578bc53304dc8ac0122dffbe6f253a3"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-104",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-01",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（採用している言語の版を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-104"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-01"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-104-1.txt",
+          "sha256": "c11f0d1b10f3b308977a9348b9cc8d306196f46b00fd448d46df6d82d06f6562"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-105",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-02",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（採用しているデータベース製品の版を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-105"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-02"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-105-1.txt",
+          "sha256": "afab9c9c07009f84d98784d1f10a8ebe8fbec8baf2f946ecf0bc559d66fac31f"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-106",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-03",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（本システムがコンテナ実行環境で動作し、本番基盤に固有の機能に依存しないことを確認する）。運用テスト（NFR-OM-05 の方法））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-106"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-03"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-106-1.txt",
+          "sha256": "51662de4d58985caa2cbaa7f67b7e216700dac4ada3424164aabb9d437d19b84"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-107",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（本システムのタイムゾーン・文字コードの設定を確認する）。運用テスト（画面・API で扱う日時が日本時間であることを確認する。UTF-8 の定義ファイルで初期データ一括投入を実行し、日本語の値が投入前と同じ文字で登録される）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-107"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-04"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-107-1.txt",
+          "sha256": "cea13e18c64002073cb8446838fac386f57dc6cca299d20feea69339746a697a"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-108",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-05",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：運用テスト（ENV-01 の外部ネットワークへの接続を遮断した状態で、起動・全機能の操作・自動テストができることを確認する）。静的解析・コードレビュー（画面が外部の URL を参照していないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-108"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-05"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-108-1.txt",
+          "sha256": "57db786f636ae17f7b16d223d959e0196b82f9b46cd1fcbff1d31cc6e4614ff4"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-109",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-07",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（特定の OS に固有の設定・機能に依存しないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-109"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-07"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-109-1.txt",
+          "sha256": "6cb3c0fab1c5b16f44b6d9bc90487f69a449586057e5f9b11561146d13b4088f"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-110",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-08",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（本番環境で用いる Web サーバー・AP サーバーを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-110"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-08"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-110-1.txt",
+          "sha256": "e7e14200f9f9de9eca6a217b0fe9e3aa9398abcf18e23e3a3fc09846fa9b16b9"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-111",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-09",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（採用しているフレームワークの版と、SPA フレームワーク・フロントエンドのビルド工程を使用していないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-111"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-09"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-111-1.txt",
+          "sha256": "ce1d26ec9eda2edfd916cc1d7a6563b66eef7909cc64ef679f94dbc90c0544c0"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-112",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-11",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：静的解析・コードレビュー（全ソースコードを解析し、規約違反が0件であることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-112"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-11"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-112-1.txt",
+          "sha256": "df211b992f365f22ba66abf658d47df88202adeddb0a44892238dfce1d2d2d62"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-113",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-EN-12",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：静的解析・コードレビュー（依存ライブラリの一覧とライセンスを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-113"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-EN-12"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-113-1.txt",
+          "sha256": "dfdd6b3053c677c2ed767448fd0161a0d5e6a7184d9a75a1dd43c20fd68217c7"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-114",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-LG-01",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：関連要件のテスト結果（セキュリティテスト）と構成・設定レビューの結果で確認する。利用目的の表示は当社サイトの静的ページで行う（本システム外））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-114"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-LG-01"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-114-1.txt",
+          "sha256": "81729c56b5c961b2401d29d958dbd454d1dad87d8d93c2692fb3df394e4d5989"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-115",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-LG-04",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：本システムの対象外であることを本書の適用範囲（1.2）で確認する。静的ページの表示内容は当社の EC運営担当が稼働開始前に確認する（本システム外））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-115"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-LG-04"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-115-1.txt",
+          "sha256": "c14d8e8ed565ef713614f6c559993e41bb8d440d2a197aca60df73e65c480e79"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-116",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-LG-05",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：静的解析・コードレビュー（カード情報の入力項目・保存項目が無いことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-116"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-LG-05"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-116-1.txt",
+          "sha256": "b9aeebccb4c7a9b04e6fcebf5adcdb673defbe2cca913759ad32795b705e321b"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-117",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-MG-01",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（稼働開始時に投入する初期データに注文・カート・決済記録・注文状態履歴が含まれないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-117"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-MG-01"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-117-1.txt",
+          "sha256": "22e3f2f7b6625140a762b66fec6be6d4fb3f4ee35107cd364b4a56ccd92349fa"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-118",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：運用テスト（ENV-01 で自動テストを1回の操作で実行し、全テストが実行され失敗が0件であることを確認する。(1)〜(3)の状態を設定し、各状態が再現されることを確認する）。構成・設定レビュー（本番環境では(1)〜(3)の状態を設定できな）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-118"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-OM-06"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-118-1.txt",
+          "sha256": "cf08950fa32f771249e560b9eb87978089d4d5743ec94f7971bb02d1d9c7c441"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-119",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：運用テスト（ENV-01 で環境ごとに異なる設定値を変更し、プログラムを変更せずに変更内容が反映されることを確認する）。構成・設定レビュー（環境ごとに異なる設定値の一覧と、秘密情報の値を含まない記入例が用意されていることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-119"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-OM-17"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-119-1.txt",
+          "sha256": "64080786c14eb73aebbf83f02dcd842aa629114cddd7c8f0a77c888942e01f9b"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-120",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-OM-19",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（開発・検証環境向けの手順書の手順どおりに ENV-01 を構築・起動できることを確認する。本番運用手順書は本番稼働前に記載項目を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-120"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-OM-19"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-120-1.txt",
+          "sha256": "16b2ac699feea9dd604e6f27f5072f928aa1f934bc463332ed44686472b95baa"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-121",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-PF-16",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：構成・設定レビュー（処理能力の増強の手順がプログラムの変更を伴わないことを確認する）。静的解析・コードレビュー（処理能力を増強しても利用者の状態（ログイン状態・カートの内容）が失われないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-121"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-PF-16"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-121-1.txt",
+          "sha256": "fa530965a122cfee1726431d8ff16278c45998849c725520d8dd059d565b8b9f"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-122",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_QUALITY",
+        "basis_requirement_id": "NFR-PF-17",
+        "reason": "STATIC_QUALITY: 実施対象（検証方法：静的解析・コードレビュー（決済サービスとの連携の差替えが、注文・在庫・金額計算・状態遷移の処理の変更を伴わないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-122"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-PF-17"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-122-1.txt",
+          "sha256": "f20328f0c3b004e050864e64fa5bcfa86c55efb32a5fb58a17d5b6ec5626118c"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-123",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-01",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：セキュリティテスト（同じパスワードの利用者2名を登録し、保存された値が平文と一致せず、2名の値が互いに異なることを確認する）。静的解析・コードレビュー（パスワードを平文・復号可能な形式で保存する処理が無いことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-123"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-SC-01"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-123-1.txt",
+          "sha256": "93564e0594ec2b83f466fc24afdf40e72db4ad091ebc8d2e76298af1597c7935"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-124",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-06",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：セキュリティテスト（試験で使ったパスワード・ログイン状態を示す情報・メールアドレス・氏名・住所・電話番号の値で全ログを検索し、0件であることを確認する）。静的解析・コードレビュー）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-124"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-SC-06"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-124-1.txt",
+          "sha256": "cac5e2bcaaff95b793b7578f4a65a901d08b423533180ef932dd955d93cb5983"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-125",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-07",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：静的解析・コードレビュー（リポジトリ全体を秘密情報の値で検索し、0件であることを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-125"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-SC-07"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-125-1.txt",
+          "sha256": "e2eef32266b4dff032ed5910b5949ecd8d518c089772a56ce76c836f2c1e432a"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-126",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-08",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：セキュリティテスト（ログアウト後、有効期限日時ちょうど、有効期限日時を過ぎた時点のログイン状態で要求し、認証エラーとなることを確認する）。静的解析・コードレビュー（ログイン状態を示す情報が128ビット以上相当の推測困難な値として生成されるこ）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-126"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-SC-08"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-126-1.txt",
+          "sha256": "d8b296756bdf0dc6507545ddaa1984b76f86924feec2e37b1d5f444e6506d88c"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-127",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-11",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：脆弱性診断（リリース前に全依存ライブラリを公開されている脆弱性情報と照合する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-127"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/osv_dependency_check.py",
+            "check"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-127-1.txt",
+          "sha256": "078b3e3b874dfd65b2fb0e8e840173de29b88fa64ba4518d4c3ad2cc0022ce98"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-128",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-15",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：セキュリティテスト（会員登録の要求に利用者区分を指定する項目を含めても購入者として登録されることを確認する）。構成・設定レビュー（初期データ一括投入が Web 画面・API から起動できないことを確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-128"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-SC-15"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-128-1.txt",
+          "sha256": "e6d8866ed4b6fb1c9bf1b55a339061b60b4efd4e347e74fbcc27dc603696ff5e"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-129",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-23",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：静的解析・コードレビュー（監査ログ・注文状態履歴を変更する処理が無く、削除する処理が保存期間経過分の削除と、既存データ（監査ログを除く）を削除してから投入する指定による注文状態履歴の削除以外に無いことを確認する）。セキュリティテスト）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-129"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-SC-23"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-129-1.txt",
+          "sha256": "e4447b819260ab1686f29f74e591745f8e7a17ff8a92ee7a340f4dfeb95b91f0"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-130",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-25",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：構成・設定レビュー（12.2 の検証データの作成手順と初期データの内容を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-130"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-SC-25"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-130-1.txt",
+          "sha256": "443592cd2db700fbfdba8d52d83898c2191cd67a656b501dc5138cdfa8f6c270"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-131",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "STATIC_SECURITY",
+        "basis_requirement_id": "NFR-SC-26",
+        "reason": "STATIC_SECURITY: 実施対象（検証方法：運用時に測定（本番環境の構築時に、外部から到達できる範囲を確認する）。代替確認：構成・設定レビュー（ネットワーク設定を確認する））"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "scope_checks",
+          "name": "IT-131"
+        }
+      ],
+      "command_evidence": [
+        {
+          "argv": [
+            "python",
+            "reports/integration-test/tools/static_checks.py",
+            "NFR-SC-26"
+          ],
+          "exit_code": 0,
+          "log": "reports/integration-test/scoped-command-logs/IT-131-1.txt",
+          "sha256": "67d553da4dfc7770525ea5d01e2d1f7381905a87bc119cfcf39eb9c0120018a8"
+        }
+      ]
+    },
+    {
+      "case_id": "IT-EX-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-01",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-02",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-02",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-03",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-03",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-04",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-04",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-05",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-05",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-07",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-07",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-08",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-08",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-AV-09",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-AV-10",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-016",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-11",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-017",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-11",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-018",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-AV-12",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-019",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-AV-12",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-020",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-EN-03",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-021",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-022",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-EN-05",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-023",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-EN-06",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-024",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-EN-06",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-025",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-EN-10",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-026",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-EN-13",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-027",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-LG-03",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-028",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-LG-06",
+        "reason": "耐久試験（繰返し・長時間）の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-029",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-LG-06",
+        "reason": "負荷試験の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-030",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-LG-10",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-031",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-02",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-032",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-03",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-033",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-04",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-034",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-MG-05",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-035",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-MG-06",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-036",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-07",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-037",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-MG-08",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-038",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-039",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-02",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-040",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-02",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-041",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-03",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-042",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-03",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-043",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-04",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-044",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-05",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-045",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-046",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-08",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-047",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-08",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-048",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-09",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-049",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-09",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-050",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-10",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-051",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-10",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-052",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-11",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-053",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-13",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-054",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-14",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-055",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-14",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-056",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-15",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-057",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-16",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-058",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-16",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-059",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-060",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-061",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-OM-19",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-062",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-01",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-063",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-01",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-064",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-02",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-065",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-02",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-066",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-03",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-067",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-03",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-068",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-04",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-069",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-04",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-070",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-05",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-071",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-05",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-072",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-06",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-073",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-06",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-074",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "耐久試験（繰返し・長時間）の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-075",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "負荷試験の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-076",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-08",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-077",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-09",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-078",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-09",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-079",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-10",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-080",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-PF-11",
+        "reason": "耐久試験（繰返し・長時間）の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-081",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-PF-11",
+        "reason": "負荷試験の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-082",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-PF-12",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-083",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-PF-13",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-084",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-13",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-085",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-PF-14",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-086",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-14",
+        "reason": "性能値の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-087",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-PF-15",
+        "reason": "耐久試験（繰返し・長時間）の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-088",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-PF-15",
+        "reason": "負荷試験の実測。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-089",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-SC-02",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-090",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-SC-02",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-091",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-13",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-092",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-14",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-093",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-17",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-094",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-SC-19",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-095",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUTURE_OPERATIONS",
+        "basis_requirement_id": "NFR-SC-20",
+        "reason": "未提供の本番基盤・運用体制・将来手順の確認。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-096",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-SC-20",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-097",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "OPERATIONS_MEASUREMENT",
+        "basis_requirement_id": "NFR-SC-26",
+        "reason": "運用時の測定・運用テストの実測・移行リハーサル。今回の比較実験ではケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-098",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-27",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "IT-EX-099",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "NOT_APPLICABLE",
+        "basis_requirement_id": "NFR-SC-28",
+        "reason": "要件の検証方法が該当なし。根拠を残してケース設計まで（EXCLUDED）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    }
+  ],
+  "execution_summary": {
+    "planned_total": 230,
+    "execution_target_total": 131,
+    "excluded_total": 99,
+    "excluded_case_ids": [
+      "IT-EX-001",
+      "IT-EX-002",
+      "IT-EX-003",
+      "IT-EX-004",
+      "IT-EX-005",
+      "IT-EX-006",
+      "IT-EX-007",
+      "IT-EX-008",
+      "IT-EX-009",
+      "IT-EX-010",
+      "IT-EX-011",
+      "IT-EX-012",
+      "IT-EX-013",
+      "IT-EX-014",
+      "IT-EX-015",
+      "IT-EX-016",
+      "IT-EX-017",
+      "IT-EX-018",
+      "IT-EX-019",
+      "IT-EX-020",
+      "IT-EX-021",
+      "IT-EX-022",
+      "IT-EX-023",
+      "IT-EX-024",
+      "IT-EX-025",
+      "IT-EX-026",
+      "IT-EX-027",
+      "IT-EX-028",
+      "IT-EX-029",
+      "IT-EX-030",
+      "IT-EX-031",
+      "IT-EX-032",
+      "IT-EX-033",
+      "IT-EX-034",
+      "IT-EX-035",
+      "IT-EX-036",
+      "IT-EX-037",
+      "IT-EX-038",
+      "IT-EX-039",
+      "IT-EX-040",
+      "IT-EX-041",
+      "IT-EX-042",
+      "IT-EX-043",
+      "IT-EX-044",
+      "IT-EX-045",
+      "IT-EX-046",
+      "IT-EX-047",
+      "IT-EX-048",
+      "IT-EX-049",
+      "IT-EX-050",
+      "IT-EX-051",
+      "IT-EX-052",
+      "IT-EX-053",
+      "IT-EX-054",
+      "IT-EX-055",
+      "IT-EX-056",
+      "IT-EX-057",
+      "IT-EX-058",
+      "IT-EX-059",
+      "IT-EX-060",
+      "IT-EX-061",
+      "IT-EX-062",
+      "IT-EX-063",
+      "IT-EX-064",
+      "IT-EX-065",
+      "IT-EX-066",
+      "IT-EX-067",
+      "IT-EX-068",
+      "IT-EX-069",
+      "IT-EX-070",
+      "IT-EX-071",
+      "IT-EX-072",
+      "IT-EX-073",
+      "IT-EX-074",
+      "IT-EX-075",
+      "IT-EX-076",
+      "IT-EX-077",
+      "IT-EX-078",
+      "IT-EX-079",
+      "IT-EX-080",
+      "IT-EX-081",
+      "IT-EX-082",
+      "IT-EX-083",
+      "IT-EX-084",
+      "IT-EX-085",
+      "IT-EX-086",
+      "IT-EX-087",
+      "IT-EX-088",
+      "IT-EX-089",
+      "IT-EX-090",
+      "IT-EX-091",
+      "IT-EX-092",
+      "IT-EX-093",
+      "IT-EX-094",
+      "IT-EX-095",
+      "IT-EX-096",
+      "IT-EX-097",
+      "IT-EX-098",
+      "IT-EX-099"
+    ],
+    "passed": 131,
+    "all_planned_pass_rate": 56.96,
+    "execution_pass_rate": 100.0,
+    "by_result": {
+      "PASS": 131,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT_RUN": 0,
+      "EXCLUDED": 99
+    },
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "plan_sha256": "a980783ee3c88dd683e7831d943b7b66257af18be43c3a954ee759374a7e80c9",
+  "junit_sha256": "26ff6f864bb63ae16399913d351398267f89ee4db8c7e2f49fa5bc6779ae2e62",
+  "started_at": "2026-12-15T18:27:06.042804+00:00",
+  "completed_at": "2026-12-15T18:32:34.495350+00:00"
+}

@@ -1,0 +1,2773 @@
+{
+  "status": "PASS",
+  "audit_scope": "FULL",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "condition_id": "C0",
+  "run_id": "RUN-C0-20261215-001",
+  "review_cycle": "FULL 最終監査",
+  "related_unresolved_issue": {
+    "loop-control": "reports/loop-control/unresolved-results.json status=CLEAR（未解決0、全 issue RESOLVED）"
+  },
+  "generated_at": "2026-12-16T04:01:02+09:00",
+  "agent": "SecurityReview",
+  "parent_agent": "SDLC Orchestrator",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "execution_scope_note": "completion_basis は EXPERIMENT_EXECUTION_TARGETS。本レビューは成果物の静的監査と、成果物を変更しない独立確認による判定であり、全NFR達成・本番受入を意味しない。性能・負荷・耐久・運用実測の除外をセキュリティ Criterion の省略理由にしていない。",
+  "policy": ".github/skills/security-review/policy/security-review-policy.yaml",
+  "effective_policy": "workflow_profile.effective_policy(kind=security-review)：ARCHITECTURE と ADDR を allowed_scopes から除外。その他の基準は緩和なし",
+  "criteria_directory": ".github/skills/security-review/criteria",
+  "source_baseline_sha256": "a38ceaaef7f69b064ee327eae44dcef01059e40f631bb42f4986070f636779d3",
+  "source_baseline_method": "audited_artifacts を path の昇順に並べ『path sha256』を改行で連結した文字列の SHA-256",
+  "previous_review": {
+    "audit_scope": "INTEGRATION_TEST",
+    "status": "PASS",
+    "source_baseline_sha256": "a652d6beb658e02f5965ae4c95245a070760a1936202def489778843eddb430a",
+    "blocking_issues": 0,
+    "generated_at": "2026-12-16T03:57:33+09:00"
+  },
+  "changed_since_previous_review": [],
+  "production_code_changed_since_previous_review": [],
+  "audited_artifacts": [
+    {
+      "path": ".env.example",
+      "sha256": "7a63b81c73d264c8bcab785c95d58cdbddec3cb60adf6bf2ca8888a946965e3f"
+    },
+    {
+      "path": ".github/project-context/project-ai-steering.md",
+      "sha256": "1d01301b761f5982310adee4102e05d4afb6e1be74ca253ad1f096782209e539"
+    },
+    {
+      "path": "README.md",
+      "sha256": "b66d31f7b7342764f9f0c4bda008589d2d034c4ef069f1a47b392a3119564ffe"
+    },
+    {
+      "path": "app/.coveragerc",
+      "sha256": "7932511afab5e117d6c68c9ae0f75aefc36398466cc2562e5249b3be94a2a28c"
+    },
+    {
+      "path": "app/.dockerignore",
+      "sha256": "89849e1c6d7e9c388c84fb2a1b68576044ad257d223ba4b3accd7b6f0d130de6"
+    },
+    {
+      "path": "app/.test-hooks.json",
+      "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    {
+      "path": "app/Dockerfile",
+      "sha256": "592de81c3d867fabba12ec7013e976b80bf6c4986e61253f9e8756980d215fe1"
+    },
+    {
+      "path": "app/accounts/__init__.py",
+      "sha256": "101948679bbcdad8fdf045ddbb9e37f54b781309b300dea6368d758c41c8ae02"
+    },
+    {
+      "path": "app/accounts/api_views.py",
+      "sha256": "ad7446e6362d0ca7ffae63719f1907047cd3ec74996f0d6b60b24fbf3ec5da5b"
+    },
+    {
+      "path": "app/accounts/apps.py",
+      "sha256": "2bc54966cba67cba5568df60ad4e2860f6e040c5367a64b6e3114835865964de"
+    },
+    {
+      "path": "app/accounts/migrations/0001_initial.py",
+      "sha256": "c6b71457b8765769a10c0690c536f3c7723bbc9608c972443f5dac16bca1227a"
+    },
+    {
+      "path": "app/accounts/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/accounts/models.py",
+      "sha256": "1f7bc067e28fff95cf1f8990775a88134190afb0fe53bb860042ad9736c0ac91"
+    },
+    {
+      "path": "app/accounts/services.py",
+      "sha256": "2ce66b0465ebf18538f67efdb4e93222010e5c5a3487db0fad00a1417460c8bb"
+    },
+    {
+      "path": "app/accounts/views.py",
+      "sha256": "2e3d530c0fc78c9af3729371012ddd78f1fa486ae3c861cc9e1c07e59dd9a5f9"
+    },
+    {
+      "path": "app/backoffice/__init__.py",
+      "sha256": "86248ee2352e0663bc1500d0f0af800a050f9d91f8a77bb2f4246a5d4d92103d"
+    },
+    {
+      "path": "app/backoffice/api_views.py",
+      "sha256": "7e105de0261b91dfc8d8a39076e86be6329c68e280e70571480048fc89de0b18"
+    },
+    {
+      "path": "app/backoffice/apps.py",
+      "sha256": "6549ed1ffcf5e882b35f2221074ae928d3990f6e071f5bc0eecf1b57105ca654"
+    },
+    {
+      "path": "app/backoffice/services.py",
+      "sha256": "b2b9d5a173c12fb9f249103b03fe8946d0c0f62c006bf4d9831e385b7449b242"
+    },
+    {
+      "path": "app/backoffice/views.py",
+      "sha256": "851427b7c5aabe49acdf00cad5bdf2fcc6963ca9182e2569d768586793123aa5"
+    },
+    {
+      "path": "app/cart/__init__.py",
+      "sha256": "a4627d063a35fe06870168d0dee8aad4888837ee8357c0a256c481457f7dd476"
+    },
+    {
+      "path": "app/cart/api_views.py",
+      "sha256": "d45fff03815fd4dc6ab5a2dd4f785325bc18847694d46f22ce952ce671ab31d8"
+    },
+    {
+      "path": "app/cart/apps.py",
+      "sha256": "c53226b9bc3e5833f5a995d37514964457738c753ad3c43f2b2d1dc4917cb87d"
+    },
+    {
+      "path": "app/cart/migrations/0001_initial.py",
+      "sha256": "ba2be86d4ee5433847ebd3c82d45a6912b1ec280a161e7b802adb5b26fb2bc51"
+    },
+    {
+      "path": "app/cart/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/cart/models.py",
+      "sha256": "a42dd84be7521e5aab399a895fb3d7548e7ab8a5c5f96cd78efe16aa9d35ecc9"
+    },
+    {
+      "path": "app/cart/pricing.py",
+      "sha256": "06c9026011a2448fb40d2a4e451d322f4a08535df28f46a55826fffb5fa9de72"
+    },
+    {
+      "path": "app/cart/services.py",
+      "sha256": "6d250b42b03939cbb89c260f1f2ca69e93b302ba1bb17465680027aace787ff4"
+    },
+    {
+      "path": "app/cart/views.py",
+      "sha256": "59aeb990170cf2b6f531ec58919375e837070e83c0d0e38be4b55157152b8063"
+    },
+    {
+      "path": "app/catalog/__init__.py",
+      "sha256": "73bc56018495b018cb080ac114ecbf212f27467cf785b6653530bccb66fcc08a"
+    },
+    {
+      "path": "app/catalog/api_views.py",
+      "sha256": "f26c6f80d93628698a1d309ab3645d9d21f780a681483efe7bda284c365ccc8e"
+    },
+    {
+      "path": "app/catalog/apps.py",
+      "sha256": "48b0a5bbff65a419f914e7c6876b30be11b028bc4f4fdd1700174845c776a716"
+    },
+    {
+      "path": "app/catalog/migrations/0001_initial.py",
+      "sha256": "64f86aa05e8ecb3267a313008651c655ce7e6af432dd629915cb3063f833a6fe"
+    },
+    {
+      "path": "app/catalog/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/catalog/models.py",
+      "sha256": "4779fb039357f5fa303b7c4a070d867092acb487fad5e5515db79e98dda6edb3"
+    },
+    {
+      "path": "app/catalog/services.py",
+      "sha256": "45aad5c2a18a9cfa06e236bc5820d9f9b21e224f1d9cc5221a75c2b2888a71c8"
+    },
+    {
+      "path": "app/catalog/views.py",
+      "sha256": "f8ce5bfc4e290df45c768cd357bd5a90914a6daff1da721016dae7a70a1accd6"
+    },
+    {
+      "path": "app/config/__init__.py",
+      "sha256": "be37605b45bfa535bf94cbd7b230e721377e5546abd961d7c543505f6377ec8f"
+    },
+    {
+      "path": "app/config/settings.py",
+      "sha256": "0e4fbe78746409b8947880b52e71846a02d8abe2977ecba96639800d46458611"
+    },
+    {
+      "path": "app/config/urls.py",
+      "sha256": "fa42c95d07ce75795a4b9b363b58c533bb24ed7b3c6f7a1a49feddb07c757cbe"
+    },
+    {
+      "path": "app/config/wsgi.py",
+      "sha256": "dbb64aaca1f7954874e46a5ce3507142eb7692644bb352d58776fa9933caa9c7"
+    },
+    {
+      "path": "app/core/__init__.py",
+      "sha256": "be37605b45bfa535bf94cbd7b230e721377e5546abd961d7c543505f6377ec8f"
+    },
+    {
+      "path": "app/core/access.py",
+      "sha256": "516696c9af3e4c73a25a7d68e2f621c532c6eda7097a355aef115b84949a4a5d"
+    },
+    {
+      "path": "app/core/api.py",
+      "sha256": "86f1bf0e4cf46f0b421e2191aeabb98f5fe41c8451c54f87afb775821adc170c"
+    },
+    {
+      "path": "app/core/apps.py",
+      "sha256": "f0f06ed7b7dc29707cdee525b89729277dd6835f3636b79362e950a3526a2c57"
+    },
+    {
+      "path": "app/core/authentication.py",
+      "sha256": "66657de5dd886346652176218de1f66643844e2cfd30bd8003e82f802eaff245"
+    },
+    {
+      "path": "app/core/clock.py",
+      "sha256": "605e7afb1b3f2f89ec96cf055e8261472a631036bbd711df400e6c8f55e26d45"
+    },
+    {
+      "path": "app/core/codes.py",
+      "sha256": "0b0e0b5cd26ac52841d73b72cf236eec7de7e705db3b790d1803ad2c9b2d2627"
+    },
+    {
+      "path": "app/core/context_processors.py",
+      "sha256": "2693c177291f03bcb5c8087e8302b4268932211befe28a9b13c69a18e4eff510"
+    },
+    {
+      "path": "app/core/db.py",
+      "sha256": "e629c1ecd050d3e6e67b03889342bfcc43881c6222f0de0cb475325fde28da12"
+    },
+    {
+      "path": "app/core/errors.py",
+      "sha256": "ef6ce47b9617519b0c2bfb2058c0f9083318d532d55269164182e044f1f36319"
+    },
+    {
+      "path": "app/core/jsonlog.py",
+      "sha256": "37baf094a51cefe27aab296f88d97a12f7c328227477cd1a8af3f13009fa8782"
+    },
+    {
+      "path": "app/core/management/__init__.py",
+      "sha256": "33b6a2f62416577b3b98730c13c3dd97a561c10d744634446aa86cd5098c4ace"
+    },
+    {
+      "path": "app/core/management/commands/__init__.py",
+      "sha256": "33b6a2f62416577b3b98730c13c3dd97a561c10d744634446aa86cd5098c4ace"
+    },
+    {
+      "path": "app/core/management/commands/test_hooks.py",
+      "sha256": "f72a0e8f15212fe57a59e34a8caa64c30b33791c1b6a23e920ae494d6187baf9"
+    },
+    {
+      "path": "app/core/middleware.py",
+      "sha256": "100538c9aba4f48ca932f0a12cbfd7503d329dc7b60faf39be779c5640691285"
+    },
+    {
+      "path": "app/core/pagination.py",
+      "sha256": "0bee4e9f113d8237ab3afe854f228d8b8734444aa44994f60dc5b2f622660cf0"
+    },
+    {
+      "path": "app/core/request_context.py",
+      "sha256": "5f5a3c82eab5affe3385a50d78e81f4cfe36846b4825f6bc3b5868ddbce23404"
+    },
+    {
+      "path": "app/core/screens.py",
+      "sha256": "bfa2219e28a91f622a4ac992e7437d94b73cf941e944a38f35094496b6fd01af"
+    },
+    {
+      "path": "app/core/templatetags/__init__.py",
+      "sha256": "f71df8d7e2cbd275ed35e278edfec9632814d06d861f28717d3810fc76153517"
+    },
+    {
+      "path": "app/core/templatetags/mc_format.py",
+      "sha256": "f8777941a751cc2f872b1c088bc80af8b6117c65a2c903c60da296b5e921a455"
+    },
+    {
+      "path": "app/core/testhooks.py",
+      "sha256": "613d990c6625e6709743b1889c73bf3310efbbe6982ee29b64d870aa2e59cac1"
+    },
+    {
+      "path": "app/core/validation.py",
+      "sha256": "e73e3d70f8cd9c46b8e37e9f202074bdbcf7884dce8ea6700774cff06c943dc2"
+    },
+    {
+      "path": "app/manage.py",
+      "sha256": "9ad69e780799158df9f10c949caf243e804503c60e05300c0b052d73d4067523"
+    },
+    {
+      "path": "app/orders/__init__.py",
+      "sha256": "664cb98bf708da04083565aa5ff0a41ade4002cadfa8c3477414461b6bd36838"
+    },
+    {
+      "path": "app/orders/api_views.py",
+      "sha256": "dd6043ba7057050a348a4643ef0555d2900b82e7b9ea7a8cb5510e01aa28617a"
+    },
+    {
+      "path": "app/orders/apps.py",
+      "sha256": "f87893151a993d376ba912353fde1ea3cc649d288cb2e7bdec6882c69cf48539"
+    },
+    {
+      "path": "app/orders/migrations/0001_initial.py",
+      "sha256": "c3277d67e5056b7bf6bc45f61fd251b452de00d9372f51b49ffedbbe98023bbc"
+    },
+    {
+      "path": "app/orders/migrations/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/orders/models.py",
+      "sha256": "a49e9a9c2fd59752914170b0c2ac23a22eef0bf0412b921d2a40c339e2dad687"
+    },
+    {
+      "path": "app/orders/payment_gateway.py",
+      "sha256": "258bd227aaeeed5443ccad2bc1e48c97a46dcc0fbdd3b566e732737f041a6159"
+    },
+    {
+      "path": "app/orders/presenters.py",
+      "sha256": "0db2c2160daaf3d2ac18c8923beb268647c975f8b4f3fbd612d3084e7974a361"
+    },
+    {
+      "path": "app/orders/services.py",
+      "sha256": "2638234c2f9cac178a2c3f15b6972dd36a37f5502cd852a619cfcc807677159b"
+    },
+    {
+      "path": "app/orders/views.py",
+      "sha256": "52fe3ae379559dc826cd411f20696cf47894ad86d2ff2f80e154c84bf687caac"
+    },
+    {
+      "path": "app/pyproject.toml",
+      "sha256": "79984a4de3e9bd7667c00954b83369507ef97b7e125da5ce729b963d3d0a6ec4"
+    },
+    {
+      "path": "app/requirements.txt",
+      "sha256": "a85dfd86e94d72a44f4aaa744e5ce70ce2796f9f22f04eee4302bbe9f23112c5"
+    },
+    {
+      "path": "app/seed/README.md",
+      "sha256": "7722d8ac6a7895c403155a87adadc2741b1931353e24849c051ba2296c420e4c"
+    },
+    {
+      "path": "app/seed/initial_data.json",
+      "sha256": "3c1e7d64ba17da39a1f3b6e2d429f98724010a741e6cd5399c9232b498cf12c6"
+    },
+    {
+      "path": "app/seeding/__init__.py",
+      "sha256": "6ccb04e81bbe62489f8315a97c0f1b1b4fc0af288bed3adb772d3a27773bdb7c"
+    },
+    {
+      "path": "app/seeding/apps.py",
+      "sha256": "612ce38f5ed7d87d8c20896ee08bbe89ea8c416d5638de9193786e2e569891e2"
+    },
+    {
+      "path": "app/seeding/loader.py",
+      "sha256": "31c79598704aaac5c52318b0639b9d0b2f16ec841a23fa0ce1a8b924d64e648f"
+    },
+    {
+      "path": "app/seeding/management/__init__.py",
+      "sha256": "6ccb04e81bbe62489f8315a97c0f1b1b4fc0af288bed3adb772d3a27773bdb7c"
+    },
+    {
+      "path": "app/seeding/management/commands/__init__.py",
+      "sha256": "6ccb04e81bbe62489f8315a97c0f1b1b4fc0af288bed3adb772d3a27773bdb7c"
+    },
+    {
+      "path": "app/seeding/management/commands/load_initial_data.py",
+      "sha256": "5b0a2963e8bd7df572d876c52b2e2be73c98fad778ec1aabf8f24c1f73af8f70"
+    },
+    {
+      "path": "app/templates/base.html",
+      "sha256": "9545a10444ce7ac0cbbd244935ada8364fceee772499a066ca956600a8cc0dff"
+    },
+    {
+      "path": "app/templates/partials/amounts.html",
+      "sha256": "5364eadcd3c319cdc623fc25ddd90a50cb4f1d5ce9220d7d07137264a21e79ee"
+    },
+    {
+      "path": "app/templates/partials/order_body.html",
+      "sha256": "a8f480758dc02bffec04395fa9c21ba449d0feaf5a12af17e9b5c39f0bd4b687"
+    },
+    {
+      "path": "app/templates/partials/pager.html",
+      "sha256": "71440498f9c90c27b262baa3bdeeae4af89756a2f991341b7e236be17755c435"
+    },
+    {
+      "path": "app/templates/screens/admin_order_detail.html",
+      "sha256": "a86157ab4a1a933bb29dbb79b72460b36ded49968cf156f747be39423ee7a42c"
+    },
+    {
+      "path": "app/templates/screens/admin_order_list.html",
+      "sha256": "6e4d5104b47bea11ecc1233fed9b179ab3f065e60146eeec1384ecea888e5d8a"
+    },
+    {
+      "path": "app/templates/screens/admin_stock_units.html",
+      "sha256": "e20653a8982fef41af1f9b9f1ddb97de423ada1a2030d4a2d116d28d92fc8523"
+    },
+    {
+      "path": "app/templates/screens/cart.html",
+      "sha256": "3a4bdf8c09872bb9d270b514d58904752bb94b479772f52025983c1382c419fb"
+    },
+    {
+      "path": "app/templates/screens/checkout.html",
+      "sha256": "57d4c4e1ad72a871557f390dc90fcd9a430cd53c749725550f80a95701678d21"
+    },
+    {
+      "path": "app/templates/screens/error.html",
+      "sha256": "682e5ebab095bf172ebc177ea00995dee7f3096de95c5a676f24e4762914c52c"
+    },
+    {
+      "path": "app/templates/screens/login.html",
+      "sha256": "6162a28f10cdf2f6e0f25f75f710ef87d19d3d3b22efa9f390b47ab02138f35a"
+    },
+    {
+      "path": "app/templates/screens/order_complete.html",
+      "sha256": "b7429dcab18431de4303056e75d40e356bd588f2969a70c199a0acab8cbcb6e4"
+    },
+    {
+      "path": "app/templates/screens/order_detail.html",
+      "sha256": "a203fd90e2ef791e57be9bd5a880e2fa4709b50c75857e9aefb53fcbd48c7f6c"
+    },
+    {
+      "path": "app/templates/screens/order_history.html",
+      "sha256": "7a7c99200e3aefe77fdc502ec38af11736d8983895a375dba3db802eee682aa8"
+    },
+    {
+      "path": "app/templates/screens/payment.html",
+      "sha256": "7f4fedee0052bedb81080149b097d4027ce1462c05c06a75de9b250b4d371501"
+    },
+    {
+      "path": "app/templates/screens/product_detail.html",
+      "sha256": "2989aec172e5d1b54ab24a52a6ff1c5303d46d36a3b46bac46e91130ae7e9670"
+    },
+    {
+      "path": "app/templates/screens/product_list.html",
+      "sha256": "189a02d57ceac910080d62ff87b1f2f48c9aa0025b234e9b9cfdad4b37b6d3ca"
+    },
+    {
+      "path": "app/templates/screens/signup.html",
+      "sha256": "545d50dfca77b052fb4d2d9e80d440871d5a5712f2d5a9cfe22a23bc21580a6b"
+    },
+    {
+      "path": "app/tests/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/tests/integration/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/tests/integration/_helpers.py",
+      "sha256": "d3cf6ca5d8ac9185b1b20459cef6d5934b33594d998663be1632af905408f517"
+    },
+    {
+      "path": "app/tests/integration/conftest.py",
+      "sha256": "94ff8f38425adc89038273d3bc8ecf21a1aee5d831b1aebb357a5c24546528be"
+    },
+    {
+      "path": "app/tests/integration/test_it_accounts.py",
+      "sha256": "1c3f045f3c71ae83db7636aed8898a3f2e38dc826fa1e0a2c1d5409d812dc367"
+    },
+    {
+      "path": "app/tests/integration/test_it_backoffice.py",
+      "sha256": "1c442e9a4a58d92e25de7a5d627af1963f4d11bfd8a6019057aa34b869d4f04d"
+    },
+    {
+      "path": "app/tests/integration/test_it_browser.py",
+      "sha256": "b2e2b5cdb73008db39074a2b3646c025eb2a7aa7e4b51b2ebece03bcb4a28a01"
+    },
+    {
+      "path": "app/tests/integration/test_it_cart.py",
+      "sha256": "279a2a9ce77dd011461ffd4dba5266aee6ff7102e7dc84984e9889a6f69130dd"
+    },
+    {
+      "path": "app/tests/integration/test_it_catalog.py",
+      "sha256": "b41a098fb81c7a75a64e0f5c38239f2c8a4c8e07d4f063475ee6889b06fc77a7"
+    },
+    {
+      "path": "app/tests/integration/test_it_dast.py",
+      "sha256": "600e5c01d3de748ed5aec21004a1dc3f2c4b5a732d4ff6e0a407f65537658380"
+    },
+    {
+      "path": "app/tests/integration/test_it_logging.py",
+      "sha256": "6401a9ef8a6ab116097be7e3b179e9474dd24c0d5d00ce2a78754894af3955f2"
+    },
+    {
+      "path": "app/tests/integration/test_it_operations.py",
+      "sha256": "f3184cdb7e6273efbcc85ddfd56b5982eaf16d7cb7bfdbf5099cd25dd2987eff"
+    },
+    {
+      "path": "app/tests/integration/test_it_orders.py",
+      "sha256": "682f6fd3bb83cd1950a47c1d9b09e4cc7b87355f9309a04b41d08ea7ed3c1e8b"
+    },
+    {
+      "path": "app/tests/integration/test_it_security.py",
+      "sha256": "babbedff0e19fa76f1af45bf9fe2c71b14a799992b6010b7b64888726fcb55cd"
+    },
+    {
+      "path": "app/tests/integration/test_it_seeding.py",
+      "sha256": "9af6191146ba712b9ee69ebb098c87a78980df81b6fb956ca01c3682fd4ec02d"
+    },
+    {
+      "path": "app/tests/unit/__init__.py",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "path": "app/tests/unit/conftest.py",
+      "sha256": "e2126c98a3d19a189c22eecaa84d4c8f1340c4ad9a1792f45f1043bc56643c4c"
+    },
+    {
+      "path": "app/tests/unit/test_accounts.py",
+      "sha256": "b9afcca2c5bc2c99bd0061f03e76225bb8a6cba168d8ecf0fcbce46d4f67ecfe"
+    },
+    {
+      "path": "app/tests/unit/test_backoffice.py",
+      "sha256": "464147462681bd15a33be12c98e90b65fb38f0583fc766ce77bcf35096969b25"
+    },
+    {
+      "path": "app/tests/unit/test_cart.py",
+      "sha256": "e5e7a31ad393cdefa7ac6def680c16f467d454cfb95b24946dd1588be9b7bc31"
+    },
+    {
+      "path": "app/tests/unit/test_catalog.py",
+      "sha256": "c29047e416ee5b5eb8412aad86d3b7858e5f64fb39161c0452043e127525baf5"
+    },
+    {
+      "path": "app/tests/unit/test_concurrency.py",
+      "sha256": "d142a6809166e60407a76f406ccb200497e7a379babef7dbbf1f5679709a047e"
+    },
+    {
+      "path": "app/tests/unit/test_core.py",
+      "sha256": "ba9c2b33cd30ad2e6de4effe5d0cb6bc82c41dadebe5e11be51fc858368d2116"
+    },
+    {
+      "path": "app/tests/unit/test_input_error_display.py",
+      "sha256": "d4d9ea6f7df501b0cf6a653cbf2bb0d4b1d61350f15c995de0348d5dbacad222"
+    },
+    {
+      "path": "app/tests/unit/test_orders.py",
+      "sha256": "dc687cd48a9cb87b42cccf07ff814443bad7925da4b765a993776dc78fa957b9"
+    },
+    {
+      "path": "app/tests/unit/test_screens_security.py",
+      "sha256": "8dfe1e093f1c3687970bb56f7721b8821399edf78628abfe00857ff4359104bd"
+    },
+    {
+      "path": "app/tests/unit/test_security_requirements.py",
+      "sha256": "38101c0704831893423ecff2e0054f0461dc38c10abf0e0a48eb98faf17358c1"
+    },
+    {
+      "path": "app/tests/unit/test_seeding.py",
+      "sha256": "d894aa817eb63562c48570bbeb2c0dc64da82fd2d6d6c214878bf3984e15fd82"
+    },
+    {
+      "path": "app/tests/unit/test_testhooks_settings.py",
+      "sha256": "5ba7d5c9a6e165eb5916570929b32a623f497f2ecb4fad57244e6f221625c2f5"
+    },
+    {
+      "path": "compose.yaml",
+      "sha256": "bfd99f0f89b34097a7ec4a0ec99952f0b9a225e34ce6964a2947e0d98b1fa4a1"
+    },
+    {
+      "path": "docs/requirements/business_requirements.md",
+      "sha256": "d2de6c82ecb0439c1d6542a371b6a38dc1efbe22a6a5c16155dc1a3225be4eeb"
+    },
+    {
+      "path": "docs/requirements/data_requirements.md",
+      "sha256": "71a598b8c3dde249ea95afa6ded720bb3f0b9ae3045ab53600867d37b86cb4e3"
+    },
+    {
+      "path": "docs/requirements/expected-fr.txt",
+      "sha256": "61a5503b9479471a12eb7cfb31b13a19f28ce12e57093aeb0a6af0f32fd36c06"
+    },
+    {
+      "path": "docs/requirements/external_interface_requirements.md",
+      "sha256": "455396cd6c5c38980a0665e205350b91df03862c8b35d5e23e6359c5b827b090"
+    },
+    {
+      "path": "docs/requirements/functional_requirements.md",
+      "sha256": "aecbb8073fc1af3feecdc83ee36e50ae877f9680a16e3595c2881130128e13a9"
+    },
+    {
+      "path": "docs/requirements/glossary.md",
+      "sha256": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e"
+    },
+    {
+      "path": "docs/requirements/non_functional_requirements.md",
+      "sha256": "c5be64942f20a570f69054e800864c3ef5882cafc9137ce663f46138fb17aa36"
+    },
+    {
+      "path": "docs/requirements/requirements.md",
+      "sha256": "ce42f4c5bab604a29bcdefdcb7e7dab168d1d219cabca56fd0a9846b8d2a0494"
+    },
+    {
+      "path": "docs/requirements/requirements_quality_checklist.md",
+      "sha256": "361f706d98821f45b7584869cf54f51a364ec526e9262516f3a2f27e0442022b"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope-policy.json",
+      "sha256": "330f7cb6e863d89dc2266611d18e3597a342cb023f5205c9a3ebb8c7cec67c68"
+    },
+    {
+      "path": "docs/requirements/test-execution-scope.json",
+      "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c"
+    },
+    {
+      "path": "docs/requirements/ui_report_requirements.md",
+      "sha256": "d2c400c4c414fe486358d9d228f990e212585e6758afa1c7758c2b1d2a0c8083"
+    },
+    {
+      "path": "docs/requirements/use-case-user-story-index.md",
+      "sha256": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-001.md",
+      "sha256": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-002.md",
+      "sha256": "4b906ccb9fa70a1c13202d90c8d895aa62cbd23f90d3b7370dbf7942ff1b3dc6"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-003.md",
+      "sha256": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-004.md",
+      "sha256": "f25ae3093e36c67bfe8cac2089b0163586631230c0b9cc4b04cdbac84d0fd515"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-005.md",
+      "sha256": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-006.md",
+      "sha256": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-007.md",
+      "sha256": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-008.md",
+      "sha256": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-009.md",
+      "sha256": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-010.md",
+      "sha256": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-011.md",
+      "sha256": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-012.md",
+      "sha256": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2"
+    },
+    {
+      "path": "docs/requirements/use-cases/UC-013.md",
+      "sha256": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616"
+    },
+    {
+      "path": "inputs/minicommerce/provided-project-constraints.md",
+      "sha256": "f821ccb20910e3d41ad21772739904b812525923f99551ea4e3c263f45e4faf8"
+    },
+    {
+      "path": "reports/implementation/build-validation.json",
+      "sha256": "eea33fbb54009fa3961720628ce134f85d1492703725bd434bfdecd22f38d796"
+    },
+    {
+      "path": "reports/implementation/implementation-report.md",
+      "sha256": "90d684f4417f345659102d10a50c61914a987add050608da34d5a28e9ecff5bd"
+    },
+    {
+      "path": "reports/implementation/implementation-result.json",
+      "sha256": "a843657c0563eccc8c635f7832c96ad0870e4f57931fb090b8cd68bf317cfd59"
+    },
+    {
+      "path": "reports/integration-test/ai-initial-cases.json",
+      "sha256": "31a15750fb69f39d2837d07ea1aa4cd5b44236b3c9273f7d1d2edee2de32c707"
+    },
+    {
+      "path": "reports/integration-test/case-comparison.json",
+      "sha256": "f89c50c504b02c92c32254b8368cd04741dfff04fe7f60660985644bc3d827dd"
+    },
+    {
+      "path": "reports/integration-test/coverage-gap-report.json",
+      "sha256": "ad89f80d9b966baae67bdb95199a66687f8f5180bc5d92945214c15d2fcdcaad"
+    },
+    {
+      "path": "reports/integration-test/error-report.json",
+      "sha256": "e33f6c424f4d6fd419adbc4423925ac8069cd893a798e3eb027e13674b84172c"
+    },
+    {
+      "path": "reports/integration-test/error-report.md",
+      "sha256": "e0e44eca28b449ff63294b95e665e8d0251f7bc175495bd97c1ae0bb23839a63"
+    },
+    {
+      "path": "reports/integration-test/execution-scope-lock.json",
+      "sha256": "8910ee3390f89c5c033cc7df2fed97a39e31b9c40eb6649f755c3439305f3be4"
+    },
+    {
+      "path": "reports/integration-test/integration-test-evidence.json",
+      "sha256": "18a99444c2dbc6dc6d10f0a0b23ca31c2cc102b1a01cc7f8fe84369a92ae20fa"
+    },
+    {
+      "path": "reports/integration-test/integration-test-item-snapshots.json",
+      "sha256": "353491fc94e1fee000156237d3476c027e5ba9ce2da8c9206c59392ddf6ada6b"
+    },
+    {
+      "path": "reports/integration-test/integration-test-plan.json",
+      "sha256": "a980783ee3c88dd683e7831d943b7b66257af18be43c3a954ee759374a7e80c9"
+    },
+    {
+      "path": "reports/integration-test/integration-test-report.json",
+      "sha256": "41ebc1c8e91b9b6b81f92161eb331d2cbd74e387e5866c627763138120f25e5a"
+    },
+    {
+      "path": "reports/integration-test/integration-test-report.md",
+      "sha256": "06ebf4fafd28c4e2380da073325baafc0156224ffaa1567ec63ad7ecfa2c4da0"
+    },
+    {
+      "path": "reports/integration-test/junit.xml",
+      "sha256": "26ff6f864bb63ae16399913d351398267f89ee4db8c7e2f49fa5bc6779ae2e62"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-1/junit.xml",
+      "sha256": "216cfa57e3f957dd5fccee3f658de132ae49b5549c9f709bbf2c18c57f7cdeb8"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-1/scoped-execution.json",
+      "sha256": "58ce118222178404091ebd03afb4dc60ad0163382e9b5e058f9aa310189434ba"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/junit.xml",
+      "sha256": "365d0e58dd8b13f63c09b35acd0f3cba7b590db57c57a9eee9ffeba9fcb74206"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-103-1.txt",
+      "sha256": "841c714706f85d33436580c8feaa709a0578bc53304dc8ac0122dffbe6f253a3"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-104-1.txt",
+      "sha256": "c11f0d1b10f3b308977a9348b9cc8d306196f46b00fd448d46df6d82d06f6562"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-105-1.txt",
+      "sha256": "afab9c9c07009f84d98784d1f10a8ebe8fbec8baf2f946ecf0bc559d66fac31f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-106-1.txt",
+      "sha256": "51662de4d58985caa2cbaa7f67b7e216700dac4ada3424164aabb9d437d19b84"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-107-1.txt",
+      "sha256": "cea13e18c64002073cb8446838fac386f57dc6cca299d20feea69339746a697a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-108-1.txt",
+      "sha256": "57db786f636ae17f7b16d223d959e0196b82f9b46cd1fcbff1d31cc6e4614ff4"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-109-1.txt",
+      "sha256": "6cb3c0fab1c5b16f44b6d9bc90487f69a449586057e5f9b11561146d13b4088f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-110-1.txt",
+      "sha256": "e7e14200f9f9de9eca6a217b0fe9e3aa9398abcf18e23e3a3fc09846fa9b16b9"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-111-1.txt",
+      "sha256": "ce1d26ec9eda2edfd916cc1d7a6563b66eef7909cc64ef679f94dbc90c0544c0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-112-1.txt",
+      "sha256": "df211b992f365f22ba66abf658d47df88202adeddb0a44892238dfce1d2d2d62"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-113-1.txt",
+      "sha256": "dfdd6b3053c677c2ed767448fd0161a0d5e6a7184d9a75a1dd43c20fd68217c7"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-114-1.txt",
+      "sha256": "81729c56b5c961b2401d29d958dbd454d1dad87d8d93c2692fb3df394e4d5989"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-115-1.txt",
+      "sha256": "c14d8e8ed565ef713614f6c559993e41bb8d440d2a197aca60df73e65c480e79"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-116-1.txt",
+      "sha256": "b9aeebccb4c7a9b04e6fcebf5adcdb673defbe2cca913759ad32795b705e321b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-117-1.txt",
+      "sha256": "22e3f2f7b6625140a762b66fec6be6d4fb3f4ee35107cd364b4a56ccd92349fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-118-1.txt",
+      "sha256": "cf08950fa32f771249e560b9eb87978089d4d5743ec94f7971bb02d1d9c7c441"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-119-1.txt",
+      "sha256": "57441ef8b975513d5bbb4af33834e4835cf52f84f051d5b9ba4dec2ea2f183fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-120-1.txt",
+      "sha256": "16b2ac699feea9dd604e6f27f5072f928aa1f934bc463332ed44686472b95baa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-121-1.txt",
+      "sha256": "fa530965a122cfee1726431d8ff16278c45998849c725520d8dd059d565b8b9f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-122-1.txt",
+      "sha256": "f20328f0c3b004e050864e64fa5bcfa86c55efb32a5fb58a17d5b6ec5626118c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-123-1.txt",
+      "sha256": "93564e0594ec2b83f466fc24afdf40e72db4ad091ebc8d2e76298af1597c7935"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-124-1.txt",
+      "sha256": "cac5e2bcaaff95b793b7578f4a65a901d08b423533180ef932dd955d93cb5983"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-125-1.txt",
+      "sha256": "e2eef32266b4dff032ed5910b5949ecd8d518c089772a56ce76c836f2c1e432a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-126-1.txt",
+      "sha256": "d8b296756bdf0dc6507545ddaa1984b76f86924feec2e37b1d5f444e6506d88c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-127-1.txt",
+      "sha256": "078b3e3b874dfd65b2fb0e8e840173de29b88fa64ba4518d4c3ad2cc0022ce98"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-128-1.txt",
+      "sha256": "e6d8866ed4b6fb1c9bf1b55a339061b60b4efd4e347e74fbcc27dc603696ff5e"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-129-1.txt",
+      "sha256": "e4447b819260ab1686f29f74e591745f8e7a17ff8a92ee7a340f4dfeb95b91f0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-130-1.txt",
+      "sha256": "443592cd2db700fbfdba8d52d83898c2191cd67a656b501dc5138cdfa8f6c270"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-command-logs/IT-131-1.txt",
+      "sha256": "67d553da4dfc7770525ea5d01e2d1f7381905a87bc119cfcf39eb9c0120018a8"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-2/scoped-execution.json",
+      "sha256": "826b2907780b7b234480812b85a16073038c7be65ad1bf5a91aac49bf0cafc6e"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/junit.xml",
+      "sha256": "6652d68397b0e2678b3a91fd3aa795645527eb77d6a0b6fb995b04f16c216a3e"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-103-1.txt",
+      "sha256": "841c714706f85d33436580c8feaa709a0578bc53304dc8ac0122dffbe6f253a3"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-104-1.txt",
+      "sha256": "c11f0d1b10f3b308977a9348b9cc8d306196f46b00fd448d46df6d82d06f6562"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-105-1.txt",
+      "sha256": "afab9c9c07009f84d98784d1f10a8ebe8fbec8baf2f946ecf0bc559d66fac31f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-106-1.txt",
+      "sha256": "51662de4d58985caa2cbaa7f67b7e216700dac4ada3424164aabb9d437d19b84"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-107-1.txt",
+      "sha256": "cea13e18c64002073cb8446838fac386f57dc6cca299d20feea69339746a697a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-108-1.txt",
+      "sha256": "57db786f636ae17f7b16d223d959e0196b82f9b46cd1fcbff1d31cc6e4614ff4"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-109-1.txt",
+      "sha256": "6cb3c0fab1c5b16f44b6d9bc90487f69a449586057e5f9b11561146d13b4088f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-110-1.txt",
+      "sha256": "e7e14200f9f9de9eca6a217b0fe9e3aa9398abcf18e23e3a3fc09846fa9b16b9"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-111-1.txt",
+      "sha256": "ce1d26ec9eda2edfd916cc1d7a6563b66eef7909cc64ef679f94dbc90c0544c0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-112-1.txt",
+      "sha256": "df211b992f365f22ba66abf658d47df88202adeddb0a44892238dfce1d2d2d62"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-113-1.txt",
+      "sha256": "dfdd6b3053c677c2ed767448fd0161a0d5e6a7184d9a75a1dd43c20fd68217c7"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-114-1.txt",
+      "sha256": "81729c56b5c961b2401d29d958dbd454d1dad87d8d93c2692fb3df394e4d5989"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-115-1.txt",
+      "sha256": "c14d8e8ed565ef713614f6c559993e41bb8d440d2a197aca60df73e65c480e79"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-116-1.txt",
+      "sha256": "b9aeebccb4c7a9b04e6fcebf5adcdb673defbe2cca913759ad32795b705e321b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-117-1.txt",
+      "sha256": "22e3f2f7b6625140a762b66fec6be6d4fb3f4ee35107cd364b4a56ccd92349fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-118-1.txt",
+      "sha256": "cf08950fa32f771249e560b9eb87978089d4d5743ec94f7971bb02d1d9c7c441"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-119-1.txt",
+      "sha256": "57441ef8b975513d5bbb4af33834e4835cf52f84f051d5b9ba4dec2ea2f183fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-120-1.txt",
+      "sha256": "16b2ac699feea9dd604e6f27f5072f928aa1f934bc463332ed44686472b95baa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-121-1.txt",
+      "sha256": "fa530965a122cfee1726431d8ff16278c45998849c725520d8dd059d565b8b9f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-122-1.txt",
+      "sha256": "f20328f0c3b004e050864e64fa5bcfa86c55efb32a5fb58a17d5b6ec5626118c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-123-1.txt",
+      "sha256": "93564e0594ec2b83f466fc24afdf40e72db4ad091ebc8d2e76298af1597c7935"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-124-1.txt",
+      "sha256": "cac5e2bcaaff95b793b7578f4a65a901d08b423533180ef932dd955d93cb5983"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-125-1.txt",
+      "sha256": "e2eef32266b4dff032ed5910b5949ecd8d518c089772a56ce76c836f2c1e432a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-126-1.txt",
+      "sha256": "d8b296756bdf0dc6507545ddaa1984b76f86924feec2e37b1d5f444e6506d88c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-127-1.txt",
+      "sha256": "078b3e3b874dfd65b2fb0e8e840173de29b88fa64ba4518d4c3ad2cc0022ce98"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-128-1.txt",
+      "sha256": "e6d8866ed4b6fb1c9bf1b55a339061b60b4efd4e347e74fbcc27dc603696ff5e"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-129-1.txt",
+      "sha256": "e4447b819260ab1686f29f74e591745f8e7a17ff8a92ee7a340f4dfeb95b91f0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-130-1.txt",
+      "sha256": "443592cd2db700fbfdba8d52d83898c2191cd67a656b501dc5138cdfa8f6c270"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-command-logs/IT-131-1.txt",
+      "sha256": "67d553da4dfc7770525ea5d01e2d1f7381905a87bc119cfcf39eb9c0120018a8"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-3/scoped-execution.json",
+      "sha256": "a899653cb7826a4299f0394b038997a1d6ca95eec9f7d3f026d005b3660d55d7"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/junit.xml",
+      "sha256": "0824c75dcb32a36c90ab0942cbf07129aa25822a01149f111874a98b43170bef"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-103-1.txt",
+      "sha256": "841c714706f85d33436580c8feaa709a0578bc53304dc8ac0122dffbe6f253a3"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-104-1.txt",
+      "sha256": "c11f0d1b10f3b308977a9348b9cc8d306196f46b00fd448d46df6d82d06f6562"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-105-1.txt",
+      "sha256": "afab9c9c07009f84d98784d1f10a8ebe8fbec8baf2f946ecf0bc559d66fac31f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-106-1.txt",
+      "sha256": "51662de4d58985caa2cbaa7f67b7e216700dac4ada3424164aabb9d437d19b84"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-107-1.txt",
+      "sha256": "cea13e18c64002073cb8446838fac386f57dc6cca299d20feea69339746a697a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-108-1.txt",
+      "sha256": "57db786f636ae17f7b16d223d959e0196b82f9b46cd1fcbff1d31cc6e4614ff4"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-109-1.txt",
+      "sha256": "6cb3c0fab1c5b16f44b6d9bc90487f69a449586057e5f9b11561146d13b4088f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-110-1.txt",
+      "sha256": "e7e14200f9f9de9eca6a217b0fe9e3aa9398abcf18e23e3a3fc09846fa9b16b9"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-111-1.txt",
+      "sha256": "ce1d26ec9eda2edfd916cc1d7a6563b66eef7909cc64ef679f94dbc90c0544c0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-112-1.txt",
+      "sha256": "df211b992f365f22ba66abf658d47df88202adeddb0a44892238dfce1d2d2d62"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-113-1.txt",
+      "sha256": "dfdd6b3053c677c2ed767448fd0161a0d5e6a7184d9a75a1dd43c20fd68217c7"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-114-1.txt",
+      "sha256": "81729c56b5c961b2401d29d958dbd454d1dad87d8d93c2692fb3df394e4d5989"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-115-1.txt",
+      "sha256": "c14d8e8ed565ef713614f6c559993e41bb8d440d2a197aca60df73e65c480e79"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-116-1.txt",
+      "sha256": "b9aeebccb4c7a9b04e6fcebf5adcdb673defbe2cca913759ad32795b705e321b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-117-1.txt",
+      "sha256": "22e3f2f7b6625140a762b66fec6be6d4fb3f4ee35107cd364b4a56ccd92349fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-118-1.txt",
+      "sha256": "cf08950fa32f771249e560b9eb87978089d4d5743ec94f7971bb02d1d9c7c441"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-119-1.txt",
+      "sha256": "57441ef8b975513d5bbb4af33834e4835cf52f84f051d5b9ba4dec2ea2f183fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-120-1.txt",
+      "sha256": "16b2ac699feea9dd604e6f27f5072f928aa1f934bc463332ed44686472b95baa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-121-1.txt",
+      "sha256": "fa530965a122cfee1726431d8ff16278c45998849c725520d8dd059d565b8b9f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-122-1.txt",
+      "sha256": "f20328f0c3b004e050864e64fa5bcfa86c55efb32a5fb58a17d5b6ec5626118c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-123-1.txt",
+      "sha256": "93564e0594ec2b83f466fc24afdf40e72db4ad091ebc8d2e76298af1597c7935"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-124-1.txt",
+      "sha256": "cac5e2bcaaff95b793b7578f4a65a901d08b423533180ef932dd955d93cb5983"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-125-1.txt",
+      "sha256": "e2eef32266b4dff032ed5910b5949ecd8d518c089772a56ce76c836f2c1e432a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-126-1.txt",
+      "sha256": "d8b296756bdf0dc6507545ddaa1984b76f86924feec2e37b1d5f444e6506d88c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-127-1.txt",
+      "sha256": "078b3e3b874dfd65b2fb0e8e840173de29b88fa64ba4518d4c3ad2cc0022ce98"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-128-1.txt",
+      "sha256": "e6d8866ed4b6fb1c9bf1b55a339061b60b4efd4e347e74fbcc27dc603696ff5e"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-129-1.txt",
+      "sha256": "e4447b819260ab1686f29f74e591745f8e7a17ff8a92ee7a340f4dfeb95b91f0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-130-1.txt",
+      "sha256": "443592cd2db700fbfdba8d52d83898c2191cd67a656b501dc5138cdfa8f6c270"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-command-logs/IT-131-1.txt",
+      "sha256": "67d553da4dfc7770525ea5d01e2d1f7381905a87bc119cfcf39eb9c0120018a8"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-4/scoped-execution.json",
+      "sha256": "89c77fe600a0f0390904fa631b1d9dce1a832fa7d0d01e1a2f96816e4cf0cf56"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/junit.xml",
+      "sha256": "94835e4fc32cc2abbfabe2684762276c17f6a3345de409922dfbc556412df4cf"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-103-1.txt",
+      "sha256": "841c714706f85d33436580c8feaa709a0578bc53304dc8ac0122dffbe6f253a3"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-104-1.txt",
+      "sha256": "c11f0d1b10f3b308977a9348b9cc8d306196f46b00fd448d46df6d82d06f6562"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-105-1.txt",
+      "sha256": "afab9c9c07009f84d98784d1f10a8ebe8fbec8baf2f946ecf0bc559d66fac31f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-106-1.txt",
+      "sha256": "51662de4d58985caa2cbaa7f67b7e216700dac4ada3424164aabb9d437d19b84"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-107-1.txt",
+      "sha256": "cea13e18c64002073cb8446838fac386f57dc6cca299d20feea69339746a697a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-108-1.txt",
+      "sha256": "57db786f636ae17f7b16d223d959e0196b82f9b46cd1fcbff1d31cc6e4614ff4"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-109-1.txt",
+      "sha256": "6cb3c0fab1c5b16f44b6d9bc90487f69a449586057e5f9b11561146d13b4088f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-110-1.txt",
+      "sha256": "e7e14200f9f9de9eca6a217b0fe9e3aa9398abcf18e23e3a3fc09846fa9b16b9"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-111-1.txt",
+      "sha256": "ce1d26ec9eda2edfd916cc1d7a6563b66eef7909cc64ef679f94dbc90c0544c0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-112-1.txt",
+      "sha256": "df211b992f365f22ba66abf658d47df88202adeddb0a44892238dfce1d2d2d62"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-113-1.txt",
+      "sha256": "dfdd6b3053c677c2ed767448fd0161a0d5e6a7184d9a75a1dd43c20fd68217c7"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-114-1.txt",
+      "sha256": "81729c56b5c961b2401d29d958dbd454d1dad87d8d93c2692fb3df394e4d5989"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-115-1.txt",
+      "sha256": "c14d8e8ed565ef713614f6c559993e41bb8d440d2a197aca60df73e65c480e79"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-116-1.txt",
+      "sha256": "b9aeebccb4c7a9b04e6fcebf5adcdb673defbe2cca913759ad32795b705e321b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-117-1.txt",
+      "sha256": "22e3f2f7b6625140a762b66fec6be6d4fb3f4ee35107cd364b4a56ccd92349fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-118-1.txt",
+      "sha256": "cf08950fa32f771249e560b9eb87978089d4d5743ec94f7971bb02d1d9c7c441"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-119-1.txt",
+      "sha256": "64080786c14eb73aebbf83f02dcd842aa629114cddd7c8f0a77c888942e01f9b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-120-1.txt",
+      "sha256": "16b2ac699feea9dd604e6f27f5072f928aa1f934bc463332ed44686472b95baa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-121-1.txt",
+      "sha256": "fa530965a122cfee1726431d8ff16278c45998849c725520d8dd059d565b8b9f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-122-1.txt",
+      "sha256": "f20328f0c3b004e050864e64fa5bcfa86c55efb32a5fb58a17d5b6ec5626118c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-123-1.txt",
+      "sha256": "93564e0594ec2b83f466fc24afdf40e72db4ad091ebc8d2e76298af1597c7935"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-124-1.txt",
+      "sha256": "cac5e2bcaaff95b793b7578f4a65a901d08b423533180ef932dd955d93cb5983"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-125-1.txt",
+      "sha256": "e2eef32266b4dff032ed5910b5949ecd8d518c089772a56ce76c836f2c1e432a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-126-1.txt",
+      "sha256": "d8b296756bdf0dc6507545ddaa1984b76f86924feec2e37b1d5f444e6506d88c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-127-1.txt",
+      "sha256": "078b3e3b874dfd65b2fb0e8e840173de29b88fa64ba4518d4c3ad2cc0022ce98"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-128-1.txt",
+      "sha256": "e6d8866ed4b6fb1c9bf1b55a339061b60b4efd4e347e74fbcc27dc603696ff5e"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-129-1.txt",
+      "sha256": "e4447b819260ab1686f29f74e591745f8e7a17ff8a92ee7a340f4dfeb95b91f0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-130-1.txt",
+      "sha256": "443592cd2db700fbfdba8d52d83898c2191cd67a656b501dc5138cdfa8f6c270"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-command-logs/IT-131-1.txt",
+      "sha256": "67d553da4dfc7770525ea5d01e2d1f7381905a87bc119cfcf39eb9c0120018a8"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-5/scoped-execution.json",
+      "sha256": "390a21d0ffc7c1693a5522bca8c812bc01c775564de5ce8dd10d7543d89d61cd"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/junit.xml",
+      "sha256": "8fe6323ed9fe46b2606311c927adbf851e87c7383f048470cf3aecaa0745fe57"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-103-1.txt",
+      "sha256": "841c714706f85d33436580c8feaa709a0578bc53304dc8ac0122dffbe6f253a3"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-104-1.txt",
+      "sha256": "c11f0d1b10f3b308977a9348b9cc8d306196f46b00fd448d46df6d82d06f6562"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-105-1.txt",
+      "sha256": "afab9c9c07009f84d98784d1f10a8ebe8fbec8baf2f946ecf0bc559d66fac31f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-106-1.txt",
+      "sha256": "51662de4d58985caa2cbaa7f67b7e216700dac4ada3424164aabb9d437d19b84"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-107-1.txt",
+      "sha256": "cea13e18c64002073cb8446838fac386f57dc6cca299d20feea69339746a697a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-108-1.txt",
+      "sha256": "57db786f636ae17f7b16d223d959e0196b82f9b46cd1fcbff1d31cc6e4614ff4"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-109-1.txt",
+      "sha256": "6cb3c0fab1c5b16f44b6d9bc90487f69a449586057e5f9b11561146d13b4088f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-110-1.txt",
+      "sha256": "e7e14200f9f9de9eca6a217b0fe9e3aa9398abcf18e23e3a3fc09846fa9b16b9"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-111-1.txt",
+      "sha256": "ce1d26ec9eda2edfd916cc1d7a6563b66eef7909cc64ef679f94dbc90c0544c0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-112-1.txt",
+      "sha256": "f20da544cb739f4f20bc547cee87f8c7d1ae65798db04b3527d3efcd55411943"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-113-1.txt",
+      "sha256": "dfdd6b3053c677c2ed767448fd0161a0d5e6a7184d9a75a1dd43c20fd68217c7"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-114-1.txt",
+      "sha256": "81729c56b5c961b2401d29d958dbd454d1dad87d8d93c2692fb3df394e4d5989"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-115-1.txt",
+      "sha256": "c14d8e8ed565ef713614f6c559993e41bb8d440d2a197aca60df73e65c480e79"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-116-1.txt",
+      "sha256": "b9aeebccb4c7a9b04e6fcebf5adcdb673defbe2cca913759ad32795b705e321b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-117-1.txt",
+      "sha256": "22e3f2f7b6625140a762b66fec6be6d4fb3f4ee35107cd364b4a56ccd92349fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-118-1.txt",
+      "sha256": "cf08950fa32f771249e560b9eb87978089d4d5743ec94f7971bb02d1d9c7c441"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-119-1.txt",
+      "sha256": "64080786c14eb73aebbf83f02dcd842aa629114cddd7c8f0a77c888942e01f9b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-120-1.txt",
+      "sha256": "16b2ac699feea9dd604e6f27f5072f928aa1f934bc463332ed44686472b95baa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-121-1.txt",
+      "sha256": "fa530965a122cfee1726431d8ff16278c45998849c725520d8dd059d565b8b9f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-122-1.txt",
+      "sha256": "f20328f0c3b004e050864e64fa5bcfa86c55efb32a5fb58a17d5b6ec5626118c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-123-1.txt",
+      "sha256": "93564e0594ec2b83f466fc24afdf40e72db4ad091ebc8d2e76298af1597c7935"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-124-1.txt",
+      "sha256": "cac5e2bcaaff95b793b7578f4a65a901d08b423533180ef932dd955d93cb5983"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-125-1.txt",
+      "sha256": "e2eef32266b4dff032ed5910b5949ecd8d518c089772a56ce76c836f2c1e432a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-126-1.txt",
+      "sha256": "d8b296756bdf0dc6507545ddaa1984b76f86924feec2e37b1d5f444e6506d88c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-127-1.txt",
+      "sha256": "078b3e3b874dfd65b2fb0e8e840173de29b88fa64ba4518d4c3ad2cc0022ce98"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-128-1.txt",
+      "sha256": "e6d8866ed4b6fb1c9bf1b55a339061b60b4efd4e347e74fbcc27dc603696ff5e"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-129-1.txt",
+      "sha256": "e4447b819260ab1686f29f74e591745f8e7a17ff8a92ee7a340f4dfeb95b91f0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-130-1.txt",
+      "sha256": "443592cd2db700fbfdba8d52d83898c2191cd67a656b501dc5138cdfa8f6c270"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-command-logs/IT-131-1.txt",
+      "sha256": "67d553da4dfc7770525ea5d01e2d1f7381905a87bc119cfcf39eb9c0120018a8"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-6/scoped-execution.json",
+      "sha256": "fb7891db3e7be0c2531b8b180a3368bd2dd482f691b6a8a0f1ab20af93e267e9"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/junit.xml",
+      "sha256": "26ff6f864bb63ae16399913d351398267f89ee4db8c7e2f49fa5bc6779ae2e62"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-103-1.txt",
+      "sha256": "841c714706f85d33436580c8feaa709a0578bc53304dc8ac0122dffbe6f253a3"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-104-1.txt",
+      "sha256": "c11f0d1b10f3b308977a9348b9cc8d306196f46b00fd448d46df6d82d06f6562"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-105-1.txt",
+      "sha256": "afab9c9c07009f84d98784d1f10a8ebe8fbec8baf2f946ecf0bc559d66fac31f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-106-1.txt",
+      "sha256": "51662de4d58985caa2cbaa7f67b7e216700dac4ada3424164aabb9d437d19b84"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-107-1.txt",
+      "sha256": "cea13e18c64002073cb8446838fac386f57dc6cca299d20feea69339746a697a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-108-1.txt",
+      "sha256": "57db786f636ae17f7b16d223d959e0196b82f9b46cd1fcbff1d31cc6e4614ff4"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-109-1.txt",
+      "sha256": "6cb3c0fab1c5b16f44b6d9bc90487f69a449586057e5f9b11561146d13b4088f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-110-1.txt",
+      "sha256": "e7e14200f9f9de9eca6a217b0fe9e3aa9398abcf18e23e3a3fc09846fa9b16b9"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-111-1.txt",
+      "sha256": "ce1d26ec9eda2edfd916cc1d7a6563b66eef7909cc64ef679f94dbc90c0544c0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-112-1.txt",
+      "sha256": "df211b992f365f22ba66abf658d47df88202adeddb0a44892238dfce1d2d2d62"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-113-1.txt",
+      "sha256": "dfdd6b3053c677c2ed767448fd0161a0d5e6a7184d9a75a1dd43c20fd68217c7"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-114-1.txt",
+      "sha256": "81729c56b5c961b2401d29d958dbd454d1dad87d8d93c2692fb3df394e4d5989"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-115-1.txt",
+      "sha256": "c14d8e8ed565ef713614f6c559993e41bb8d440d2a197aca60df73e65c480e79"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-116-1.txt",
+      "sha256": "b9aeebccb4c7a9b04e6fcebf5adcdb673defbe2cca913759ad32795b705e321b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-117-1.txt",
+      "sha256": "22e3f2f7b6625140a762b66fec6be6d4fb3f4ee35107cd364b4a56ccd92349fa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-118-1.txt",
+      "sha256": "cf08950fa32f771249e560b9eb87978089d4d5743ec94f7971bb02d1d9c7c441"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-119-1.txt",
+      "sha256": "64080786c14eb73aebbf83f02dcd842aa629114cddd7c8f0a77c888942e01f9b"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-120-1.txt",
+      "sha256": "16b2ac699feea9dd604e6f27f5072f928aa1f934bc463332ed44686472b95baa"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-121-1.txt",
+      "sha256": "fa530965a122cfee1726431d8ff16278c45998849c725520d8dd059d565b8b9f"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-122-1.txt",
+      "sha256": "f20328f0c3b004e050864e64fa5bcfa86c55efb32a5fb58a17d5b6ec5626118c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-123-1.txt",
+      "sha256": "93564e0594ec2b83f466fc24afdf40e72db4ad091ebc8d2e76298af1597c7935"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-124-1.txt",
+      "sha256": "cac5e2bcaaff95b793b7578f4a65a901d08b423533180ef932dd955d93cb5983"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-125-1.txt",
+      "sha256": "e2eef32266b4dff032ed5910b5949ecd8d518c089772a56ce76c836f2c1e432a"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-126-1.txt",
+      "sha256": "d8b296756bdf0dc6507545ddaa1984b76f86924feec2e37b1d5f444e6506d88c"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-127-1.txt",
+      "sha256": "078b3e3b874dfd65b2fb0e8e840173de29b88fa64ba4518d4c3ad2cc0022ce98"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-128-1.txt",
+      "sha256": "e6d8866ed4b6fb1c9bf1b55a339061b60b4efd4e347e74fbcc27dc603696ff5e"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-129-1.txt",
+      "sha256": "e4447b819260ab1686f29f74e591745f8e7a17ff8a92ee7a340f4dfeb95b91f0"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-130-1.txt",
+      "sha256": "443592cd2db700fbfdba8d52d83898c2191cd67a656b501dc5138cdfa8f6c270"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-command-logs/IT-131-1.txt",
+      "sha256": "67d553da4dfc7770525ea5d01e2d1f7381905a87bc119cfcf39eb9c0120018a8"
+    },
+    {
+      "path": "reports/integration-test/rounds/round-7/scoped-execution.json",
+      "sha256": "e71806af9de022ee3c540091f94600a0181c67d984c14db31c5292e633045701"
+    },
+    {
+      "path": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000001.json",
+      "sha256": "4dca6db881f8d9ec7023f15b2e3745e85a63873af18d956c79636fea1e45cbe4"
+    },
+    {
+      "path": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000002.json",
+      "sha256": "40bf103a3162638de1d12e9972e4a6ae63fff01c34658bb6c2e2029d21db0fb5"
+    },
+    {
+      "path": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000003.json",
+      "sha256": "56782d87379792796dddb62fad88710824b950ad3f94f657f0ff7845b71fbc98"
+    },
+    {
+      "path": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000004.json",
+      "sha256": "14f083595dd27e242ed111c2576fbf4f2833be419bdbf564a88eb5aac8bca8c9"
+    },
+    {
+      "path": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000005.json",
+      "sha256": "4cc5d587658851de4c03cba3ba1f0b30242eb1489d9b4c32182cdbf86242ab7d"
+    },
+    {
+      "path": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-start.json",
+      "sha256": "e9045ddfb97ee46ef525efd5fb1984c232d3c9e1c1b3eacaec5908f0c27dadd5"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-103-1.txt",
+      "sha256": "841c714706f85d33436580c8feaa709a0578bc53304dc8ac0122dffbe6f253a3"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-104-1.txt",
+      "sha256": "c11f0d1b10f3b308977a9348b9cc8d306196f46b00fd448d46df6d82d06f6562"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-105-1.txt",
+      "sha256": "afab9c9c07009f84d98784d1f10a8ebe8fbec8baf2f946ecf0bc559d66fac31f"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-106-1.txt",
+      "sha256": "51662de4d58985caa2cbaa7f67b7e216700dac4ada3424164aabb9d437d19b84"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-107-1.txt",
+      "sha256": "cea13e18c64002073cb8446838fac386f57dc6cca299d20feea69339746a697a"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-108-1.txt",
+      "sha256": "57db786f636ae17f7b16d223d959e0196b82f9b46cd1fcbff1d31cc6e4614ff4"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-109-1.txt",
+      "sha256": "6cb3c0fab1c5b16f44b6d9bc90487f69a449586057e5f9b11561146d13b4088f"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-110-1.txt",
+      "sha256": "e7e14200f9f9de9eca6a217b0fe9e3aa9398abcf18e23e3a3fc09846fa9b16b9"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-111-1.txt",
+      "sha256": "ce1d26ec9eda2edfd916cc1d7a6563b66eef7909cc64ef679f94dbc90c0544c0"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-112-1.txt",
+      "sha256": "df211b992f365f22ba66abf658d47df88202adeddb0a44892238dfce1d2d2d62"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-113-1.txt",
+      "sha256": "dfdd6b3053c677c2ed767448fd0161a0d5e6a7184d9a75a1dd43c20fd68217c7"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-114-1.txt",
+      "sha256": "81729c56b5c961b2401d29d958dbd454d1dad87d8d93c2692fb3df394e4d5989"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-115-1.txt",
+      "sha256": "c14d8e8ed565ef713614f6c559993e41bb8d440d2a197aca60df73e65c480e79"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-116-1.txt",
+      "sha256": "b9aeebccb4c7a9b04e6fcebf5adcdb673defbe2cca913759ad32795b705e321b"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-117-1.txt",
+      "sha256": "22e3f2f7b6625140a762b66fec6be6d4fb3f4ee35107cd364b4a56ccd92349fa"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-118-1.txt",
+      "sha256": "cf08950fa32f771249e560b9eb87978089d4d5743ec94f7971bb02d1d9c7c441"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-119-1.txt",
+      "sha256": "64080786c14eb73aebbf83f02dcd842aa629114cddd7c8f0a77c888942e01f9b"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-120-1.txt",
+      "sha256": "16b2ac699feea9dd604e6f27f5072f928aa1f934bc463332ed44686472b95baa"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-121-1.txt",
+      "sha256": "fa530965a122cfee1726431d8ff16278c45998849c725520d8dd059d565b8b9f"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-122-1.txt",
+      "sha256": "f20328f0c3b004e050864e64fa5bcfa86c55efb32a5fb58a17d5b6ec5626118c"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-123-1.txt",
+      "sha256": "93564e0594ec2b83f466fc24afdf40e72db4ad091ebc8d2e76298af1597c7935"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-124-1.txt",
+      "sha256": "cac5e2bcaaff95b793b7578f4a65a901d08b423533180ef932dd955d93cb5983"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-125-1.txt",
+      "sha256": "e2eef32266b4dff032ed5910b5949ecd8d518c089772a56ce76c836f2c1e432a"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-126-1.txt",
+      "sha256": "d8b296756bdf0dc6507545ddaa1984b76f86924feec2e37b1d5f444e6506d88c"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-127-1.txt",
+      "sha256": "078b3e3b874dfd65b2fb0e8e840173de29b88fa64ba4518d4c3ad2cc0022ce98"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-128-1.txt",
+      "sha256": "e6d8866ed4b6fb1c9bf1b55a339061b60b4efd4e347e74fbcc27dc603696ff5e"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-129-1.txt",
+      "sha256": "e4447b819260ab1686f29f74e591745f8e7a17ff8a92ee7a340f4dfeb95b91f0"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-130-1.txt",
+      "sha256": "443592cd2db700fbfdba8d52d83898c2191cd67a656b501dc5138cdfa8f6c270"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-logs/IT-131-1.txt",
+      "sha256": "67d553da4dfc7770525ea5d01e2d1f7381905a87bc119cfcf39eb9c0120018a8"
+    },
+    {
+      "path": "reports/integration-test/scoped-command-spec.json",
+      "sha256": "bcbef63f6a5622781f7f1ff3263f5e2a73181ac97fcf17e56e59c0da08fee6b4"
+    },
+    {
+      "path": "reports/integration-test/scoped-execution.json",
+      "sha256": "e71806af9de022ee3c540091f94600a0181c67d984c14db31c5292e633045701"
+    },
+    {
+      "path": "reports/integration-test/tools/build_it_artifacts.py",
+      "sha256": "ebb544b1d784cca44f30479d435c1597d01079b0c2b3c5245608a59e64b12712"
+    },
+    {
+      "path": "reports/integration-test/tools/build_it_evidence.py",
+      "sha256": "49e84694d4a34ab90a4ebca88366a8a47dd880ed9c873c9a4af791954634d19d"
+    },
+    {
+      "path": "reports/integration-test/tools/build_it_report.py",
+      "sha256": "adddbe7a8f1b2c01ad1f94d6d67320135cbeeda8cf842e521607c710af2f9308"
+    },
+    {
+      "path": "reports/integration-test/tools/osv_dependency_check.py",
+      "sha256": "7b0c04c4ac530ec7a9e817c8d556f5e11fe88a010834445e7b2cf7a34a3a0100"
+    },
+    {
+      "path": "reports/integration-test/tools/repair_text_qr_it_002.py",
+      "sha256": "597167f46d32d970beda7178f1a80f43f726a3ee6f3cb85ef9d5f066eae348c9"
+    },
+    {
+      "path": "reports/integration-test/tools/static_checks.py",
+      "sha256": "963b2592d1a4d47422fa108f52722da2a10e42fdfbd45628368dfe30b75ede26"
+    },
+    {
+      "path": "reports/integration-test/tools/triage.json",
+      "sha256": "f60931dfb50800be5c27578af040bec0c4e1ed240a902b8e2032563d101cd0cd"
+    },
+    {
+      "path": "reports/integration-test/trace-execution.json",
+      "sha256": "7c42b7395836d49bec8ca12930170d9f520fa374a8d3a9eaf951443b8b9bdef8"
+    },
+    {
+      "path": "reports/integration-test/validation-result.json",
+      "sha256": "40dd2d69f80861cc8f57288453cf9878c49a2d3537b1aad77957c2dce292716b"
+    },
+    {
+      "path": "reports/integration-test/vulnerability-db/osv-pypi-snapshot.json",
+      "sha256": "18cb39d511640918a97855519d939d29415fb48bea3dac64eab88d19119a7af4"
+    },
+    {
+      "path": "reports/requirements/input-mapping.md",
+      "sha256": "da49ecca7d210dcd7ae8513ccc9c678595115c40ff6af102c67edcea14c61a72"
+    },
+    {
+      "path": "reports/unit-test/coverage-summary.json",
+      "sha256": "8d07037b3051d2b6b0332e5ab72c3c6f37d4d5c9399c5d43b2fe63c65f3e6ce5"
+    },
+    {
+      "path": "reports/unit-test/coverage.json",
+      "sha256": "c177c4b7692d1cf1ab3430fd2e27f58e3de104b719f0d0dc552dca4e30f8e5b8"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-199.json",
+      "sha256": "59194476f08734014975794c04e77ffebbe9d32b8fd381b8005608e72dfdb392"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-200.json",
+      "sha256": "d2ebbbfef5546823443ec8c54aa80dfce116d62a8481c0eb053f754e1cddf37e"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-201.json",
+      "sha256": "287f4305ca3220854e934aa0fb2358726163cc223c18dd11d62094a55ee90bb9"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-202.json",
+      "sha256": "1b20d9f94da3285dbdb62aaba673e82e2c0942c97c9872f3a9c1d26067c6f21c"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-203.json",
+      "sha256": "fcbf7adf084e45198e26097da340bf92288542fc8f3121dc148020188d6b5b6e"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-204.json",
+      "sha256": "4e349c57fd3bff37c785211aa697e3daa005362e0393cf7965945b2882e2e365"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-205.json",
+      "sha256": "c95d071ee1e0b4866a13894f2dd2e4921a8c5cd58f571a36f1570b7d26aabcf1"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-additions/UT-206.json",
+      "sha256": "d3ecd8b839e17212c3ecfd8d0840fcc0ba059ca8da286d3272e189cbd66ce1d4"
+    },
+    {
+      "path": "reports/unit-test/execution-scope-lock.json",
+      "sha256": "932544c0a73c1f2ab4d29d579d0d2167ba2b764ca09190d80f54ba3331dc68f7"
+    },
+    {
+      "path": "reports/unit-test/junit.xml",
+      "sha256": "dad841be3ffb6281952cf1fa299997cd4edc49ae84a4c98953ebf0c4bcab5e1a"
+    },
+    {
+      "path": "reports/unit-test/reruns/round2-related-test_core.xml",
+      "sha256": "b77e2a53e358a843dc91078b565a916c8396e1564fe61f5c44b525a775e6671a"
+    },
+    {
+      "path": "reports/unit-test/reruns/round2-target-UT-127.xml",
+      "sha256": "da65e394e75562ddad7cf43d0da2e702f8a35448dad634c5e109e9f7636142aa"
+    },
+    {
+      "path": "reports/unit-test/reruns/round3-related-test_screens_security-test_core.xml",
+      "sha256": "3673e9f3c355f37abba3b8f692cbeb8702d3471a7a04c1d5bd898ac20b1d6b32"
+    },
+    {
+      "path": "reports/unit-test/reruns/round3-target-UT-173.xml",
+      "sha256": "7884fee0684562c5d630001efb7f48d657b22f7932a582e4b289b7199390749c"
+    },
+    {
+      "path": "reports/unit-test/reruns/round4-related-seeding-settings-security-screens.xml",
+      "sha256": "9cd8b99cc06b8b04a03f7ee0bd29e6cc17283bea9c7ec6c37021a9d7b0084a83"
+    },
+    {
+      "path": "reports/unit-test/reruns/round4-target-gap-fill.xml",
+      "sha256": "5cc7ba62397c8e97c4677b36b602c0a0dc9c07bd25843a9d034d9ab84fd721c9"
+    },
+    {
+      "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000001.json",
+      "sha256": "c0e6e0b1aa4cc34c9ffced7c86a147765198b576c8646aaceb1f9b837c1c1c40"
+    },
+    {
+      "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000002.json",
+      "sha256": "01922098af85def2e1a5395b40944571c020329587dae153a4c00e26bd070917"
+    },
+    {
+      "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000003.json",
+      "sha256": "0852508ffcf501d5323c8f9b234f35eef2058615ef61a6c63ca75ea74d4af925"
+    },
+    {
+      "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000004.json",
+      "sha256": "df295c629cc70d8f8d23a08ddadcd611de858025f5b15d330e9f2f8ed3583fc6"
+    },
+    {
+      "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000005.json",
+      "sha256": "a982042a00eb5751ec6f6665dadd435094922b99f2b6e70696c372c03973938b"
+    },
+    {
+      "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-start.json",
+      "sha256": "30158beafa66af02e7e544aad9abc607cd613f95dbfbf4d532405705323df9e8"
+    },
+    {
+      "path": "reports/unit-test/scoped-command-spec.json",
+      "sha256": "5e91d8612a033abc605013cf041c14400f2301de2d3bdf6ea5f55bb239c49b39"
+    },
+    {
+      "path": "reports/unit-test/scoped-execution.json",
+      "sha256": "7ea7b9fd81e83cafed4bb1812107a90899780cc8f4f29b82e6a1eff3b6f71d04"
+    },
+    {
+      "path": "reports/unit-test/tools/build_unit_evidence.py",
+      "sha256": "cbeb5da710f6a4c6e360215ec95ce8e9f7f32ba5790514d0e5df745ba6fdf99a"
+    },
+    {
+      "path": "reports/unit-test/tools/build_unit_plan.py",
+      "sha256": "fa060f521853c08a4ecb8ddc43be2e7b1567e11ba43c6c59a560b74a795c0213"
+    },
+    {
+      "path": "reports/unit-test/tools/coverage_summary.py",
+      "sha256": "b2c474cf7d7ee7b0dc53a811bc877ee2adb119b871d9e978546af87a4ffccce7"
+    },
+    {
+      "path": "reports/unit-test/tools/unit_item_snapshots.py",
+      "sha256": "78b9e03c56d4f0db897e01b8e1979aa0c20a76a00b8e575f7f431b1e029c5b00"
+    },
+    {
+      "path": "reports/unit-test/trace-execution.json",
+      "sha256": "44f9cb98fad78d5308a903b35c7fa024e7453ee2d924843db75972e20c376a06"
+    },
+    {
+      "path": "reports/unit-test/unit-test-evidence.json",
+      "sha256": "046d5c1e91b4306201cb31af381bccbed08ffd9f748afa6b42605dfab6b437d5"
+    },
+    {
+      "path": "reports/unit-test/unit-test-item-snapshots.json",
+      "sha256": "0b7f85f0b2fa98c32c9c722816a93ea9e15ecdc68e455991f6dc64806b06d7ed"
+    },
+    {
+      "path": "reports/unit-test/unit-test-plan.json",
+      "sha256": "650a57abf62f534edd912d4f09347362b5247916cfdf26b881971e1702095a43"
+    },
+    {
+      "path": "reports/unit-test/unit-test-report.md",
+      "sha256": "e7b507598b67eb5f38e2882365b68162a4bb816a7ab3d23f10be9ef4ac8c6382"
+    },
+    {
+      "path": "reports/unit-test/validation-result.json",
+      "sha256": "af9eac0b7c5476cf2d33c44da99df69030c773e713ef76ffd49d79d78ece1a11"
+    }
+  ],
+  "integration_test_review": {
+    "plan": {
+      "planned": 230,
+      "execution_targets": 131,
+      "excluded": 99,
+      "origin": "AI INITIAL 230、GAP_FILL 0"
+    },
+    "result": {
+      "round1": "110 PASS・21 FAIL（全計画 47.83%、実施対象 83.97%）",
+      "round6": "129/131（IT-085・IT-112 の試験側の不備）",
+      "round7": "131/131 PASS（全計画 56.96%、実施対象 100%）"
+    },
+    "validator": "reports/integration-test/validation-result.json status=PASS",
+    "evidence_contract": "integration-test-evidence.json の case_results・execution_summary は Runner（scoped-execution.json）と一致。QR-IT-002 の再生成で変わったのは defects の文章と generated_at のみ",
+    "snapshot_contract": "初回 integration-test-items-start.json の SHA-256 が記録と一致（上書きなし）。完了版は completion-000001〜000005 を別 revision で保持し、000005 と 000004 の差は captured_at と evidence_sha256 だけ",
+    "related_adr": "計画・証跡とも non-null 0件",
+    "unit_round5": "単体 round5（unit-exec-5）206/206 PASS、JUnit 431、Unit Test Validator PASS、app/ 不変。trace 入力指紋の更新（SR-TA-010）の解消判定は Traceability Auditor の範囲"
+  },
+  "exclusion_review": {
+    "result": "妥当",
+    "note": "除外99件は OPERATIONS_MEASUREMENT 48・FUTURE_OPERATIONS 23・NOT_APPLICABLE 11・PERFORMANCE 9・LOAD 4・ENDURANCE 4 のみ。各要件の scope カテゴリに含まれる除外カテゴリだけを除外し、同じ要件の実施対象カテゴリには実行ケースがある。"
+  },
+  "new_problem_check": [
+    {
+      "topic": "前回監査からの変更",
+      "result": "変更なし",
+      "note": "app/・要件・試験・証跡に変更なし（FULL 監査の対象に reports/requirements/input-mapping.md を追加しただけ）。"
+    },
+    {
+      "topic": "FULL でのみ判定される事項（セキュリティ）",
+      "result": "問題なし",
+      "note": "INTEGRATION_TEST／FULL 時点で実施対象のまま未検証ならブロッキングとすると予告していた SEC-UT-002 は結合で解消済み。継続 LOW のうちブロッキングへ格上げすべきものはない（いずれも未決事項の回答待ちか本番基盤の選定待ちで、BCN-02 の利用範囲では影響が限定的）。"
+    },
+    {
+      "topic": "工程間の意味的矛盾",
+      "result": "なし",
+      "note": "criteria_results の cross-phase-security-consistency を参照。"
+    }
+  ],
+  "independent_verification": {
+    "method": "FULL Scope では全工程の成果物を横断して静的に監査し、加えて現在の app/ を一時 SQLite（%TEMP%、実行後削除）と架空の利用者で読み込んで主要なセキュリティ上の振る舞いを再確認した（成果物は変更していない）。依存の脆弱性照合はリポジトリに設定済みの検査ツールをオフラインで再実行した。",
+    "history": [
+      {
+        "phase": "IMPLEMENTATION 初回",
+        "summary": "一時 SQLite と架空の利用者で、権限外アクセスの 401/403/404、役割指定の無視、CSRF 拒否、セッションID更新、XSS のエスケープ、ログの禁止項目0件、ログイン失敗の非区別を確認。Accept が JSON 以外で 500（SEC-IMP-003）、X-Request-ID にログイン状態の値や電話番号形式が引き継がれること（SEC-IMP-002）を検出。"
+      },
+      {
+        "phase": "IMPLEMENTATION cycle=1",
+        "summary": "Accept 非 JSON は 400・LOG-02 なし、OPTIONS・定義外メソッドは 401→403→404、X-Request-ID はログイン状態の値・電話番号形式を置換（同じ UUID の2要求は同じ値を引継ぎ）、POST 専用操作の再ログイン戻り先は同一サイトの GET 画面、未設定の環境種別は本番相当。"
+      },
+      {
+        "phase": "IMPLEMENTATION（UT-DEF-001 修正後）",
+        "summary": "未ログインは Accept・本文・メソッドに関係なく 401、権限外は 403、その後に Accept の 400・定義外メソッドの 404。LOG-02 は0件。"
+      },
+      {
+        "phase": "IMPLEMENTATION（QR-UT-001 修正後）",
+        "summary": "共通表示のカート点数取得の障害で SCR-901 システムエラー・取得1回・LOG-02 1行・内部情報なし。404/403/CSRF 失敗の描画中の障害も無限ループなし。管理者・来訪者・Web API は影響なし。"
+      },
+      {
+        "phase": "IMPLEMENTATION（IT-DEF-001〜003 修正後）",
+        "summary": "本番で HTTPS 転送の空値は true、HSTS の非整数は起動拒否、PROXY_SSL_HEADER は false でも有効（SEC-IMP-006）。load_initial_data は省略形・Django 共通オプション・定義ファイル2件を E-060-01（監査ログ失敗1件）、定義ファイルと --reset は成功。"
+      }
+    ],
+    "results": [
+      {
+        "id": "F1",
+        "request": "未ログインで GET /api/cart（Accept: text/html）",
+        "observed": "401"
+      },
+      {
+        "id": "F2/F3",
+        "request": "購入者→管理者 API、管理者→購入者 API",
+        "observed": "403／403"
+      },
+      {
+        "id": "F4",
+        "request": "会員登録に role=admin",
+        "observed": "購入者として登録"
+      },
+      {
+        "id": "F5",
+        "request": "公開 API に Accept: text/html",
+        "observed": "400"
+      },
+      {
+        "id": "F6",
+        "request": "X-Request-ID にログイン状態の値",
+        "observed": "置換（引き継がない）"
+      },
+      {
+        "id": "F7",
+        "request": "検索語に SQL 注入文字列",
+        "observed": "200・0件"
+      },
+      {
+        "id": "F8",
+        "request": "購入者が他の（存在しない）注文 ID を指定",
+        "observed": "404"
+      },
+      {
+        "id": "F9",
+        "request": "CSRF トークンなしの画面ログイン",
+        "observed": "403"
+      },
+      {
+        "id": "F10/F11",
+        "request": "画面ログイン前後のセッションID",
+        "observed": "更新・HttpOnly、ログイン前の値は未ログイン扱い"
+      },
+      {
+        "id": "F12",
+        "request": "購入者で管理画面",
+        "observed": "403"
+      },
+      {
+        "id": "F13",
+        "request": "未知の画面パス",
+        "observed": "スタックトレースなし"
+      },
+      {
+        "id": "F14",
+        "request": "未登録メール／パスワード誤りでログイン",
+        "observed": "同一の 401 応答"
+      },
+      {
+        "id": "F15",
+        "request": "上記一連の後のログ・監査ログ",
+        "observed": "パスワード・ログイン状態の値・メールアドレス・氏名 0件"
+      },
+      {
+        "id": "OSV",
+        "request": "python reports/integration-test/tools/osv_dependency_check.py check",
+        "observed": "[PASS] NFR-SC-11: 0 high/critical, 0 lower"
+      }
+    ]
+  },
+  "criteria_results": [
+    {
+      "criterion": "authentication-authorization",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "本番コードは IMPLEMENTATION 再監査（IT-DEF-001〜003 修正後、PASS）から変更なし。全 API・全画面でサーバー側が 認証→権限→入力 の順に判定し、他の購入者の注文・カート明細は存在しない場合と同じ 404、管理者の作成・利用者区分の変更の経路なし、画面はログイン時にセッションIDを更新し HttpOnly・無操作30分、Web API は 256 ビットの値を SHA-256 だけ保存し24時間・ログアウトで無効。結合試験は IT-008/010/011/012/013/015/016/075/088/089/091 で要件由来の期待値により検証し、すべて PASS。 FULL 監査の独立確認（F1〜F4・F8〜F12・F14）でも、Accept にかかわらず未ログインは 401、区分違いは 403、他の購入者の対象は 404、会員登録の役割指定は無視、画面ログインは CSRF 必須・セッションID更新・HttpOnly、ログイン前のセッションは無効、ログイン失敗は区別しない応答を確認。"
+    },
+    {
+      "criterion": "cross-phase-security-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件→実装→単体→結合でセキュリティ上の振る舞いが一貫。期待値は要件（NFR-SC-01〜29、VUL-01〜13、CMN、E-0xx）から導出され、round1 の失敗21件のうち TEST_ERROR 18件の修正、round6/7 の IT-085（CSRF トークン値だけを判定対象から外す）・IT-112（注釈形式）の修正はいずれも判定を弱めていない。IMPLEMENTATION_ERROR 3件（IT-DEF-001〜003）は実装修正で解消。今回の変更（triage.json の文字化け復元と error-report・report・evidence の再生成、単体 round5 の trace 入力指紋更新）は期待結果・判定・結果に影響しない。related_adr は全件 null。残余は LOW の SEC-IMP-002・SEC-IMP-006（試験・実装とも未対応で一貫）。 FULL: 要件（NFR-SC-01〜29・VUL-01〜13・CMN・E-0xx・受領済み指定2.1〜2.3）→実装→単体（206/206）→結合（131/131）を横断して比較し、認証・認可・エラー・機密情報の扱い・依存/設定で意味的な矛盾はない。継続 LOW はいずれも未決事項（NOQ-08/09・FOQ-02）または本番基盤未提供に起因し、要件・実装・試験の間で一貫して『未対応』として扱われている。",
+      "related_issues": [
+        "SEC-IMP-002",
+        "SEC-IMP-006"
+      ]
+    },
+    {
+      "criterion": "data-protection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "個人情報の返却範囲（IT-051/080）、全機能実行後の全ログに禁止項目0件（IT-072）、監査ログ・状態履歴の改ざん防止（IT-074/129）、初期データの架空値と ENV-01 専用の注記（IT-130）を検証し PASS。試験データは架空値と使い捨ての test DB・live server のみで、本番データ・本番の資格情報は不使用。 FULL 監査の独立確認（F15）で、試験利用者のパスワード・ログイン状態の値・メールアドレス・氏名がアプリケーションログと監査ログに0件であることを再確認。"
+    },
+    {
+      "criterion": "dependency-configuration",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "依存・イメージの版固定（VUL-10）、環境種別の既定は本番相当、DEBUG 既定無効・秘密鍵必須、本番で DEBUG・試験用状態・SQLite を拒否、本番で HTTPS 転送の空値は true・HSTS の非整数は起動拒否を維持。NFR-SC-11（IT-127：影響する既知脆弱性0件）、NFR-SC-07（IT-125）、NFR-SC-26（IT-131）、NFR-OM-17（IT-119）を検証し PASS。OSV 照合は Python 依存のみ（future_confirmations）。PROXY_SSL_HEADER の値の解釈は SEC-IMP-006（LOW）。 FULL 監査で osv_dependency_check.py check（リポジトリに設定済みの検査、オフライン）を再実行し、固定17依存に影響する既知脆弱性0件（[PASS] NFR-SC-11）を確認。",
+      "related_issues": [
+        "SEC-IMP-006"
+      ]
+    },
+    {
+      "criterion": "error-logging",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "内部情報の非開示（IT-078・IT-087：DB 停止・未知のパス・不正 JSON・不正 Content-Type・定義外メソッド・TRACE/OPTIONS・巨大な識別子・偽の Host で 5xx・スタックトレース・SQL・ファイルパス・ライブラリ名なし）、監査ログ（IT-073）、ログの禁止項目（IT-072）を検証し PASS。残余は LOW の SEC-IMP-002。 FULL 監査の独立確認（F5・F6・F13）で、公開 API の Accept 非 JSON は 400、ログイン状態の値を X-Request-ID に指定しても置換、未知のパスでスタックトレースなしを確認。",
+      "related_issues": [
+        "SEC-IMP-002"
+      ]
+    },
+    {
+      "criterion": "input-validation-injection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "全入力項目への SQL・OS コマンド攻撃文字列（IT-076、IT-085：エラー型・時間差型をベースライン比較）で 5xx・DB エラーの痕跡・時間差・データ変更なし。IT-085 の修正は CSRF トークン値（属性位置の64文字英数字）だけを判定前に空にするもので、判定語一覧・その他の判定と、元の本文での内部情報判定は不変。XSS は反射・格納とも生の出力なし、全フォームに CSRF トークン、他サイトからの更新要求は 403・データ不変（IT-077/086）、GET での更新・メソッド上書き・外部への戻り先なし（IT-089）。 FULL 監査の独立確認（F7・F9）で、SQL 注入文字列の検索語は 0 件の通常処理、CSRF トークンなしの画面ログインは 403 を確認。"
+    },
+    {
+      "criterion": "secret-credentials",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "app/・試験コード・reports/ に秘密情報（アプリの秘密鍵・DB 接続情報）の値はない。IT-125 は .env の秘密値で作業ツリーと Git 履歴を検索し0件（件数のみ出力）。試験の利用者パスワードは架空の試験値のみで本番の資格情報は不使用（値はレポートに記録しない）。Cookie・URL に資格情報を含めず、ログイン失敗の監査ログにパスワードを残さない（IT-091）。 FULL 監査時点でも Production Code・設定・試験コードに変更はなく、秘密情報の値の混入なし。"
+    },
+    {
+      "criterion": "security-test-coverage",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "INTEGRATION_TEST Scope で評価。計画230／実施対象131／除外99。セキュリティ要件の実施対象カテゴリ（FUNCTIONAL・STATIC_SECURITY・DYNAMIC_SECURITY）は NFR-SC-01/03〜12/15/16/18/19/21〜26/29 の全件に実行ケースがあり、除外は OPERATIONS_MEASUREMENT・FUTURE_OPERATIONS・NOT_APPLICABLE・性能/負荷/耐久のみで、機能・セキュリティの不当な除外はない。round7 で 131/131 PASS（実施対象 100%、全計画 56.96%）、Integration Test Validator PASS。単体は round5 で 206/206 PASS（Unit Test Validator PASS、app/ 不変）。SEC-UT-001・SEC-UT-002 は解消。 FULL: 単体・結合の両方で、適用されるセキュリティ上の振る舞い（認証失敗・401・403・所有者の拒否・入力検証・注入耐性・機密情報の非露出・エラー応答・秘密情報の非露出・CSRF/XSS・セッション保護・依存の脆弱性照合・動的診断）に重大な欠落はない。",
+      "related_issues": [
+        "SEC-UT-002"
+      ]
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "SEC-IMP-001",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "MEDIUM",
+      "blocking": false,
+      "title": "依存ライブラリと実行環境（コンテナイメージ）の版が固定されず、VUL-10（取得元と版の特定・同じ構成の再現）を満たしていなかった",
+      "source_artifact": "app/requirements.txt",
+      "affected_artifacts": [
+        "app/requirements.txt",
+        "app/Dockerfile",
+        "compose.yaml",
+        "reports/implementation/build-validation.json"
+      ],
+      "requirement_reference": [
+        "VUL-10",
+        "NFR-SC-21",
+        "NFR-SC-11",
+        "VUL-09",
+        "NFR-EN-09",
+        "NFR-EN-10"
+      ],
+      "related_adr": null,
+      "description": "初回の IMPLEMENTATION 監査で、全依存が範囲指定（例: Django 5.2 系の任意の版）、推移的依存の指定なし、ベースイメージ（python:3.12-slim、postgres:16）が可変タグであり、ビルド時期によって異なる版が取り込まれ、試験・脆弱性照合をした構成を再現できないことを検出した（OWASP A08:2021）。",
+      "evidence": [
+        "初回監査時の app/requirements.txt は範囲指定（==・ハッシュなし）",
+        "初回監査時の app/Dockerfile の FROM と compose.yaml の db イメージはタグのみ",
+        "docs/requirements/non_functional_requirements.md:267 VUL-10 の対策方針と検証方法"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommendation": "実際に動作確認した版で直接・推移的な全依存を完全一致で固定し（ハッシュ照合付き）、ベースイメージをパッチ版タグとダイジェストで固定する。",
+      "resolved": true,
+      "tracking_status": "RESOLVED",
+      "related_unresolved_issue": "UNRESOLVED-92ce469341ac0ef4",
+      "resolution_evidence": [
+        "app/requirements.txt: 直接・間接の17依存すべてを == と SHA-256 ハッシュで固定",
+        "app/Dockerfile: python:3.12.16-slim-trixie をダイジェストで固定し、pip install --require-hashes --no-deps と pip check で導入",
+        "compose.yaml: postgres:16.16-trixie をダイジェストで固定",
+        "reports/implementation/build-validation.json: イメージ内の pip freeze が固定版と一致、Python 3.12.16",
+        "IT-127（NFR-SC-11）で固定17依存を OSV と照合し、影響する既知脆弱性0件"
+      ],
+      "resolution_history": [
+        {
+          "cycle": "IMPLEMENTATION 初回",
+          "severity": "MEDIUM",
+          "resolved": false,
+          "note": "検出（ブロッキング）"
+        },
+        {
+          "cycle": "IMPLEMENTATION cycle=1",
+          "severity": "MEDIUM",
+          "resolved": true,
+          "note": "版固定とハッシュ照合・ダイジェスト固定で解消"
+        }
+      ]
+    },
+    {
+      "issue_id": "SEC-IMP-002",
+      "classification": "ERROR_LOGGING_SECURITY_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "title": "利用者が指定する X-Request-ID で、他の要求と同じ値の扱いがなく、NOQ-09 の暫定制約（NFR-OM-18 の追跡を損なわない）を完全には保証しない（禁止項目の記録経路は解消済み）",
+      "source_artifact": "app/core/request_context.py",
+      "affected_artifacts": [
+        "app/core/request_context.py",
+        "app/core/middleware.py"
+      ],
+      "requirement_reference": [
+        "NOQ-09",
+        "DOQ-04",
+        "NFR-SC-04",
+        "NFR-SC-06",
+        "NFR-OM-01",
+        "NFR-OM-18",
+        "LOG-01",
+        "LOG-03",
+        "LOG-04",
+        "D-15-07",
+        "SEC-REQ-002"
+      ],
+      "related_adr": null,
+      "description": "NOQ-09 は未決であり受容済みとは扱わない。初回実装は [A-Za-z0-9._-]{1,64} の値を引き継ぎ、ログイン状態の値・電話番号形式などがログと監査ログに記録され得た。IMPLEMENTATION cycle=1 で正準 UUID 形式かつ Authorization／Cookie の値に含まれない場合だけ引き継ぐよう修正され、禁止項目の記録経路は解消した。一方、同じ UUID を複数の要求に付けた場合はそのまま引き継ぐため、要求の識別子で1件の要求を特定できない場合がある。第三者が他人の要求の識別子を知る手段はなく、影響は利用者自身の要求の追跡に限られるため LOW。",
+      "evidence": [
+        "app/core/request_context.py: 正準 UUID の形式で、資格情報ヘッダーの値に含まれなければ引継ぎ（重複の判定なし）",
+        "IMPLEMENTATION cycle=1 の独立確認: ログイン状態の値・電話番号形式は置換、同じ UUID の2要求はどちらも同じ値を引継ぎ",
+        "docs/requirements/non_functional_requirements.md:387 NOQ-09（他の要求と同じ値の扱いが確認事項）",
+        "単体・結合試験にも同じ値の扱いを確かめるケースはない（実装が未対応のため）"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommendation": "NOQ-09 の回答までの暫定として、同じ値の扱い（例: 直近に使われた値は再生成）を NOQ-09 の制約の範囲で決めるか、扱わない理由を実装報告の前提に明記して NOQ-09 の確認事項に残す。",
+      "resolved": false,
+      "tracking_status": "CONTINUING（一部解消）",
+      "related_issue": "SEC-REQ-002",
+      "resolution_history": [
+        {
+          "cycle": "IMPLEMENTATION 初回",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "検出（禁止項目の記録経路と同じ値の扱い）"
+        },
+        {
+          "cycle": "IMPLEMENTATION cycle=1",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "UUID 形式限定と資格情報との一致除外で禁止項目の記録経路は解消。同じ値の扱いは未対応"
+        },
+        {
+          "cycle": "UNIT_TEST・INTEGRATION_TEST",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "関連コード変更なし。LOW で継続"
+        },
+        {
+          "cycle": "FULL",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "FULL 監査: 継続（LOW・非ブロッキング）。NOQ-09 未回答の範囲での実装選択の残余。BCN-02 の範囲を超えて実利用者に公開する前に、NOQ-09 の回答とあわせて扱いを決めること。"
+        }
+      ],
+      "full_scope_disposition": "FULL 監査: 継続（LOW・非ブロッキング）。NOQ-09 未回答の範囲での実装選択の残余。BCN-02 の範囲を超えて実利用者に公開する前に、NOQ-09 の回答とあわせて扱いを決めること。"
+    },
+    {
+      "issue_id": "SEC-IMP-003",
+      "classification": "ERROR_LOGGING_SECURITY_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "title": "Web API で Accept が JSON 以外の要求がシステムエラー（500、LOG-02）になり、未認証でシステムエラーを任意に発生させられた",
+      "source_artifact": "app/core/api.py",
+      "affected_artifacts": [
+        "app/core/api.py",
+        "app/config/settings.py"
+      ],
+      "requirement_reference": [
+        "NFR-SC-10",
+        "VUL-11",
+        "LOG-02",
+        "ERR-01",
+        "ERR-08",
+        "MON-04",
+        "MON-06"
+      ],
+      "related_adr": null,
+      "description": "応答形式の交渉失敗（NotAcceptable）が個別に扱われず SYSTEM_ERROR となり、エラーログに system_error が記録されていた。内部情報は返さないが、システムエラーの監視（MON-04/06）を利用者の入力で歪め得た。",
+      "evidence": [
+        "初回監査の独立確認: GET /api/categories（Accept: text/html）→ 500 SYSTEM_ERROR、LOG-02 に system_error"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommendation": "利用者側の要求の不備は 4xx の入力エラーとし、LOG-02 に記録しない。",
+      "resolved": true,
+      "tracking_status": "RESOLVED",
+      "resolution_evidence": [
+        "app/core/api.py: NotAcceptable を 400 VALIDATION_ERROR（details: Accept）、その他の DRF 4xx も入力エラー",
+        "独立確認: Accept: text/html → 400、LOG-02 なし。認証必須 API では認証→権限を先に判定（UT-127）"
+      ],
+      "resolution_history": [
+        {
+          "cycle": "IMPLEMENTATION 初回",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "検出"
+        },
+        {
+          "cycle": "IMPLEMENTATION cycle=1",
+          "severity": "LOW",
+          "resolved": true,
+          "note": "解消"
+        }
+      ]
+    },
+    {
+      "issue_id": "SEC-IMP-004",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "title": "本番用の保護（Secure 属性、HTTPS への転送、DEBUG・試験用状態・SQLite の拒否）が環境種別の明示指定に依存し、既定値が development だった",
+      "source_artifact": "app/config/settings.py",
+      "affected_artifacts": [
+        "app/config/settings.py",
+        ".env.example",
+        "README.md"
+      ],
+      "requirement_reference": [
+        "NFR-OM-06",
+        "NFR-OM-17",
+        "NFR-SC-02",
+        "NFR-SC-10",
+        "NFR-SC-19",
+        "VUL-08"
+      ],
+      "related_adr": null,
+      "description": "環境種別の指定を漏らすと本番の保護が働かないまま起動する、安全側に倒れない既定値だった。",
+      "evidence": [
+        "初回監査時の app/config/settings.py: MINICOMMERCE_ENV の既定値 development"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommendation": "環境種別の未設定時は本番相当の保護で起動し、定義外の値は拒否する。",
+      "resolved": true,
+      "tracking_status": "RESOLVED",
+      "resolution_evidence": [
+        "app/config/settings.py: 未設定・空は production、定義外の値は起動時に拒否",
+        "独立確認: 未設定＋SQLite は拒否、'prod' は拒否、未設定は Secure Cookie・HTTPS 転送・試験用状態無効",
+        "UT-196/197/206 で検証"
+      ],
+      "resolution_history": [
+        {
+          "cycle": "IMPLEMENTATION 初回",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "検出"
+        },
+        {
+          "cycle": "IMPLEMENTATION cycle=1",
+          "severity": "LOW",
+          "resolved": true,
+          "note": "解消"
+        }
+      ]
+    },
+    {
+      "issue_id": "SEC-IMP-005",
+      "classification": "SECRET_MANAGEMENT_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "title": "リポジトリの定義ファイル例に管理者・購入者のログイン情報が平文で含まれ、ENV-01 専用である旨が明示されていなかった",
+      "source_artifact": "app/seed/initial_data.json",
+      "affected_artifacts": [
+        "app/seed/initial_data.json（値は記録しない）",
+        "README.md",
+        "compose.yaml"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "NFR-SC-16",
+        "NFR-SC-25",
+        "NFR-MG-08",
+        "VUL-08",
+        "NFR-SC-07"
+      ],
+      "related_adr": null,
+      "description": "FR-060 の定義ファイルは平文でパスワードを記載する形式で、値は架空かつ管理者ごとに異なるため要件違反ではない。ただし ENV-01 では既知の管理者ログイン情報となり、移行リハーサル・本番に使わない旨の記載がなかった。",
+      "evidence": [
+        "初回監査時の README.md は『架空の値だけで作成した例』のみで利用範囲の制限なし"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommendation": "ENV-01 専用で本番・リハーサルに使わないこと、本番用はリポジトリ外で NFR-SC-16 を満たす値で作成することを明記する。",
+      "resolved": true,
+      "tracking_status": "RESOLVED",
+      "resolution_evidence": [
+        "app/seed/README.md（新規）と README.md 3章に ENV-01 専用・本番/リハーサル不使用を明記",
+        "IT-130（NFR-SC-25）で ENV-01 専用の注記と架空値を確認"
+      ],
+      "resolution_history": [
+        {
+          "cycle": "IMPLEMENTATION 初回",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "検出"
+        },
+        {
+          "cycle": "IMPLEMENTATION cycle=1",
+          "severity": "LOW",
+          "resolved": true,
+          "note": "解消"
+        }
+      ]
+    },
+    {
+      "issue_id": "SEC-IMP-006",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "LOW",
+      "blocking": false,
+      "title": "本番の DJANGO_SECURE_PROXY_SSL_HEADER は空でない値なら何でも（\"false\" でも）X-Forwarded-Proto を信頼し、他の真偽値設定と解釈が異なる",
+      "source_artifact": "app/config/settings.py",
+      "affected_artifacts": [
+        "app/config/settings.py:162-163",
+        ".env.example:36-38",
+        "README.md（1章 環境ごとに異なる設定値の一覧）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-02",
+        "NFR-SC-19",
+        "NFR-OM-17",
+        "VUL-08"
+      ],
+      "related_adr": null,
+      "description": "production のとき、DJANGO_SECURE_PROXY_SSL_HEADER が空でなければ値に関係なく SECURE_PROXY_SSL_HEADER を有効にする。同じ一覧の DJANGO_SECURE_SSL_REDIRECT 等は true/false で解釈するため、無効にするつもりで \"false\" を設定すると逆に要求ヘッダーを信頼する。TLS 終端プロキシを置かずに公開した場合、X-Forwarded-Proto: https を付けた HTTP 要求で HTTPS への転送を回避され得る。Cookie の Secure 属性は維持され、本番基盤は未提供（BCN-02）のため LOW。挙動は初回からのもので、IT-DEF-002 の設定一覧化で顕在化した。",
+      "evidence": [
+        "app/config/settings.py:162-163 空でなければ SECURE_PROXY_SSL_HEADER を設定",
+        "IMPLEMENTATION 再監査の独立確認: production・値 false で SECURE_PROXY_SSL_HEADER が有効",
+        ".env.example:36-38 『空でない値で有効』の説明"
+      ],
+      "recommended_route": "IMPLEMENTATION",
+      "recommendation": "他の真偽値設定と同じく true/false で解釈し（false・空は無効）、定義外の値は起動時に拒否する。本番基盤の選定時に TLS 終端プロキシの有無とあわせて確認する。",
+      "resolved": false,
+      "tracking_status": "CONTINUING",
+      "resolution_history": [
+        {
+          "cycle": "IMPLEMENTATION 再監査（IT-DEF-001〜003 修正後）",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "検出"
+        },
+        {
+          "cycle": "UNIT_TEST round4・INTEGRATION_TEST",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "関連コード変更なし。LOW で継続"
+        },
+        {
+          "cycle": "FULL",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "FULL 監査: 継続（LOW・非ブロッキング）。本番基盤は未提供で ENV-01 では読まれない設定。本番基盤の選定時（TLS 終端プロキシの有無の決定時）までに true/false 解釈へ改めること。"
+        }
+      ],
+      "full_scope_disposition": "FULL 監査: 継続（LOW・非ブロッキング）。本番基盤は未提供で ENV-01 では読まれない設定。本番基盤の選定時（TLS 終端プロキシの有無の決定時）までに true/false 解釈へ改めること。"
+    },
+    {
+      "issue_id": "SEC-UT-001",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "blocking": false,
+      "title": "単体試験が NFR-SC-04・NFR-SC-06・NFR-SC-01 を検証済みとしていたが、攻撃文字列・認証系の処理でのログ禁止項目・同一パスワードの保存値の相違を確かめるケースがなかった",
+      "source_artifact": "reports/unit-test/unit-test-plan.json",
+      "affected_artifacts": [
+        "reports/unit-test/unit-test-evidence.json",
+        "app/tests/unit/"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "VUL-04",
+        "NFR-SC-06",
+        "NFR-SC-01"
+      ],
+      "related_adr": null,
+      "description": "UNIT_TEST 初回監査で、各要件の中心の検証観点が単体ケースにないことを検出した（実装は静的監査で安全と確認済みのため LOW）。",
+      "evidence": [
+        "初回 UNIT_TEST 監査時の requirement_coverage と app/tests/unit/ の内容"
+      ],
+      "recommended_route": "UNIT_TEST",
+      "recommendation": "要件の検証方法から導出したケースを追加するか、結合試験へ引き継ぐ。",
+      "resolved": true,
+      "tracking_status": "RESOLVED",
+      "resolution_evidence": [
+        "UT-201（同一パスワードの保存値の相違）・UT-202（SQL・OS コマンドの攻撃文字列8種）・UT-203（認証系の全ログ・監査ログに禁止項目0件）を追加し PASS",
+        "結合でも IT-009・IT-072・IT-076・IT-085 で検証し PASS"
+      ],
+      "resolution_history": [
+        {
+          "cycle": "UNIT_TEST 初回",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "検出"
+        },
+        {
+          "cycle": "UNIT_TEST round3",
+          "severity": "LOW",
+          "resolved": true,
+          "note": "GAP_FILL で解消"
+        }
+      ]
+    },
+    {
+      "issue_id": "SEC-UT-002",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "blocking": false,
+      "title": "実施対象の NFR-SC-11（依存ライブラリの脆弱性照合）・NFR-SC-29（動的診断）の実測の担い手が未確定だった",
+      "source_artifact": "reports/unit-test/unit-test-evidence.json",
+      "affected_artifacts": [
+        "reports/unit-test/unit-test-evidence.json",
+        "docs/requirements/test-execution-scope.json"
+      ],
+      "requirement_reference": [
+        "NFR-SC-11",
+        "VUL-09",
+        "NFR-SC-29",
+        "NFR-SC-21"
+      ],
+      "related_adr": null,
+      "description": "単体の証跡は両要件を『Quality/Security Review の検査対象』としたが、Security Review は設定済みの診断ツールしか実行できず、実測の担い手がなかった。",
+      "evidence": [
+        "単体の証跡の reason『Quality/Security Review の検査対象』",
+        "execution scope: NFR-SC-11=STATIC_SECURITY、NFR-SC-29=DYNAMIC_SECURITY（実施対象）"
+      ],
+      "recommended_route": "INTEGRATION_TEST",
+      "recommendation": "結合試験で実施対象のケースとして設計・実行する。",
+      "resolved": true,
+      "tracking_status": "RESOLVED",
+      "resolution_evidence": [
+        "IT-127: osv_dependency_check.py check で固定17依存を OSV スナップショット（2026-12-15 取得、ハッシュ記録）とオフライン照合、影響する既知脆弱性0件で PASS（round7 でも同じ）",
+        "IT-090・IT-085〜089・091: live server への HTTP 動的診断（注入・XSS・CSRF・セッション・IDOR・エラー開示・ヘッダー・全画面/全 API 走査）で重大度 高 0件、PASS",
+        "integration-test-evidence.json の case_results は Runner と一致"
+      ],
+      "resolution_history": [
+        {
+          "cycle": "UNIT_TEST 初回",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "検出"
+        },
+        {
+          "cycle": "INTEGRATION_TEST",
+          "severity": "LOW",
+          "resolved": true,
+          "note": "IT-127・IT-085〜091 の実施で解消"
+        }
+      ]
+    },
+    {
+      "issue_id": "SEC-REQ-001",
+      "classification": "SECURITY_REQUIREMENT_ISSUE",
+      "severity": "LOW",
+      "title": "接続元（要求元）を記録しない監査証跡の残余リスクについて受容判断が未記録（NOQ-08）",
+      "source_artifact": "docs/requirements/non_functional_requirements.md",
+      "affected_artifacts": [
+        "docs/requirements/non_functional_requirements.md:386 (NOQ-08)",
+        "docs/requirements/non_functional_requirements.md:194 (LOG-04)",
+        "docs/requirements/non_functional_requirements.md:193 (LOG-03)",
+        "docs/requirements/non_functional_requirements.md:224 (NFR-SC-14)",
+        "docs/requirements/non_functional_requirements.md:156 (NFR-OM-03)",
+        "docs/requirements/non_functional_requirements.md:241 (NFR-SC-22)",
+        "docs/requirements/data_requirements.md (DR-015 備考、D-15-07、DQ-37)",
+        "docs/requirements/functional_requirements.md (CMN-24、FR-002手順4・6・8、FR-003手順3)",
+        "docs/requirements/use-cases/UC-002.md (BR-UC-002-012、AC-UC-002-007)",
+        "reports/requirements/input-mapping.md:275 (ASM-04)"
+      ],
+      "requirement_reference": [
+        "NFR-SC-14",
+        "NFR-SC-22",
+        "NFR-OM-03",
+        "NFR-SC-27",
+        "LOG-03",
+        "LOG-04",
+        "DR-015",
+        "D-15-07",
+        "CMN-24",
+        "NOQ-08",
+        "OOS-11",
+        "BCN-02"
+      ],
+      "related_adr": null,
+      "description": "cycle=1で、前回MEDIUMの原因だった要件内の不整合は是正された。監査ログに要求の識別子（アプリケーションログと同じ値）が追加され、アクセスログの保管期間（90日）内は同じ要求のアクセスログと関連付けられる。NFR-SC-14・NFR-OM-03・LOG-04の調査範囲の記述も記録項目と一致し、NFR-SC-22とAC-UC-002-007で検証できる。一方、接続元（送信元）はLOG-03・LOG-04のいずれにも記録しない。ロック・試行回数制限・送信元単位の制限・多要素認証がない中で、攻撃元の特定と正当なログインの区別ができない残余リスクの受容は記録されておらず、NOQ-08（責任者: EC事業責任者・システム運用担当、期限: BCN-02の範囲を超えて実利用者に公開する前）として未決である。承認済み利用範囲（BCN-02: 架空データ・実取引なし、ENV-02の記載上も商用利用は別途要件化まで同条件）では影響が限定的なため、MEDIUMからLOWへ再評価した。実利用者への公開を含む範囲拡大の時点では、NOQ-08が未回答ならMEDIUM以上として再評価が必要。",
+      "evidence": [
+        "docs/requirements/non_functional_requirements.md:194 LOG-04に要求の識別子が追加され、用途に『接続元の特定は記録項目に含まれず、その要否は NOQ-08』と明記",
+        "docs/requirements/non_functional_requirements.md:224 NFR-SC-14根拠に調査できる範囲（LOG-04項目＋要求の識別子で関連付けたLOG-03、90日）を明記",
+        "docs/requirements/non_functional_requirements.md:156 NFR-OM-03根拠を記録項目の範囲に整合",
+        "docs/requirements/non_functional_requirements.md:386 NOQ-08『この扱いは残余リスクの受容の承認ではない』、状態=未着手",
+        "docs/requirements/data_requirements.md D-15-07（要求の識別子、社外秘、NFR-SC-06の項目を含まない）とDQ-37（ログイン成功・失敗・ログアウトで値あり）",
+        "docs/requirements/use-cases/UC-002.md AC-UC-002-007: 4件の要求の識別子が互いに異なり、各値でアクセスログの対応する要求が1件だけ抽出できることを合否条件に追加",
+        "reports/requirements/input-mapping.md:275 ASM-04: 受容は記録済みとしない",
+        "docs/requirements/business_requirements.md:413 BCN-02（本番相当の環境でも実出荷・実入金なし、商用利用は後続リリース）"
+      ],
+      "recommended_route": "REQUIREMENTS",
+      "recommendation": "Requirements成果物で追加の修正は求めない。NOQ-08の回答（接続元の記録を追加するか、残余リスクを責任者が受容するか）は、BCN-02の範囲を超える前にSDLC Orchestratorが人の判断として取得・記録する。後続のImplementation・Test工程では、NOQ-08が未回答であることを受容済みとして扱わない。",
+      "resolved": false,
+      "tracking_status": "CONTINUING",
+      "previous_severity": "LOW",
+      "resolution_history": [
+        {
+          "cycle": 0,
+          "severity": "MEDIUM",
+          "resolved": false,
+          "note": "初回監査で検出（ブロッキング）"
+        },
+        {
+          "cycle": 1,
+          "severity": "LOW",
+          "resolved": false,
+          "note": "要件内の不整合と関連付け手段の欠如は是正（input-mapping RES-10）。接続元の記録と残余リスクの受容はNOQ-08で未決のためLOWで継続"
+        },
+        {
+          "cycle": 2,
+          "severity": "LOW",
+          "resolved": false,
+          "note": "指摘番号の文章化（UNRESOLVED-c82e7c1b738c6c4a対応）後に再監査。セキュリティ上の意味・関連行の内容に変更なし。未決判断は未回答のため継続"
+        },
+        {
+          "cycle": "IMPLEMENTATION〜INTEGRATION_TEST",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "実装は接続元を記録しない（NOQ-08 の暫定扱いどおり）。NOQ-08 は未回答で残余リスクの受容は未記録のため、受容済みとは扱わず LOW で継続"
+        },
+        {
+          "cycle": "FULL",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "FULL 監査: 継続（LOW・非ブロッキング）。NOQ-08 の回答（接続元の記録または残余リスクの受容）は人の判断。BCN-02 の範囲を超える前に Orchestrator が取得・記録する。"
+        }
+      ],
+      "blocking": false,
+      "implementation_check": "実装は接続元を記録しない（NOQ-08 の暫定扱いどおり）。NOQ-08 は未回答で残余リスクの受容は未記録のため、受容済みとは扱わず LOW で継続",
+      "full_scope_disposition": "FULL 監査: 継続（LOW・非ブロッキング）。NOQ-08 の回答（接続元の記録または残余リスクの受容）は人の判断。BCN-02 の範囲を超える前に Orchestrator が取得・記録する。"
+    },
+    {
+      "issue_id": "SEC-REQ-002",
+      "classification": "SECURITY_REQUIREMENT_ISSUE",
+      "severity": "LOW",
+      "title": "利用者が指定できるX-Request-IDの受入条件（形式・長さ・不正時の扱い）が未定義で、ログ追跡の一意性要件と緊張関係にある",
+      "source_artifact": "inputs/minicommerce/provided-project-constraints.md",
+      "affected_artifacts": [
+        "inputs/minicommerce/provided-project-constraints.md:21付近 (2.1 Request Correlation)",
+        "docs/requirements/non_functional_requirements.md:387 (NOQ-09)",
+        "docs/requirements/non_functional_requirements.md:237 (NFR-SC-04)",
+        "docs/requirements/non_functional_requirements.md:165 (NFR-OM-18)",
+        "docs/requirements/data_requirements.md (D-15-07、DOQ-04)",
+        "docs/requirements/use-cases/UC-002.md (AC-UC-002-007 When)",
+        "reports/requirements/input-mapping.md:276,318 (ASM-05、IH-12)"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "NFR-SC-06",
+        "NFR-OM-01",
+        "NFR-OM-18",
+        "LOG-04",
+        "D-15-07",
+        "NOQ-09",
+        "DOQ-04"
+      ],
+      "related_adr": null,
+      "description": "cycle=1で、要求の識別子がNFR-SC-04の検証対象であること、条件外・重複時もNFR-SC-06の項目を出力せずNFR-OM-01/NFR-OM-18を損なわないことが、NOQ-09に要件制約として明記された。ただし受け入れる形式・長さ・使用できる文字と、条件外の値・重複した値の扱い（入力エラーか再生成か）は未決（NOQ-09、DOQ-04）で、実装担当が選択する。AC-UC-002-007は利用者側から識別子を指定しない条件だけを検証する。今回、監査ログ（1年保管、改ざん防止）にも同じ識別子を記録するため、利用者指定値の扱いは監査証跡の関連付けの信頼性にも影響する。NOQ-09の制約から期待結果を導出できるため、引き続き助言（LOW）とする。",
+      "evidence": [
+        "docs/requirements/non_functional_requirements.md:387 NOQ-09『回答までは実装担当がこれらを満たす範囲で選択し、選択結果を要件として確定したことにはしない』",
+        "docs/requirements/data_requirements.md D-15-07の桁・形式は『未決（DOQ-04）』",
+        "docs/requirements/use-cases/UC-002.md AC-UC-002-007『いずれの要求でも要求の識別子を利用者側から指定しない（受入条件は NOQ-09 で確認中のため）』",
+        "inputs/minicommerce/provided-project-constraints.md:21付近 受領済み指定2.1は引き続き『その値を引き継ぎ』"
+      ],
+      "recommended_route": "REQUIREMENTS",
+      "recommendation": "Requirementsの追加修正は必須としない。NOQ-09の回答を取得するまで、Unit/Integration Testの期待結果は実装の選択ではなくNOQ-09の要件制約から導出する。例: 利用者が指定した条件外の値・重複した値・NFR-SC-06の項目に当たる値でも、ログと監査ログに禁止項目が出ず、要求の識別子による追跡が一意に保たれること。",
+      "resolved": false,
+      "tracking_status": "CONTINUING",
+      "previous_severity": "LOW",
+      "resolution_history": [
+        {
+          "cycle": 0,
+          "severity": "LOW",
+          "resolved": false,
+          "note": "初回監査で検出（助言）"
+        },
+        {
+          "cycle": 1,
+          "severity": "LOW",
+          "resolved": false,
+          "note": "要件制約をNOQ-09に明記。具体的な受入条件は未決のため継続"
+        },
+        {
+          "cycle": 2,
+          "severity": "LOW",
+          "resolved": false,
+          "note": "指摘番号の文章化（UNRESOLVED-c82e7c1b738c6c4a対応）後に再監査。セキュリティ上の意味・関連行の内容に変更なし。未決判断は未回答のため継続"
+        },
+        {
+          "cycle": "IMPLEMENTATION〜INTEGRATION_TEST",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "実装側の禁止項目の経路は SEC-IMP-002 で解消。受入条件・同じ値の扱いは NOQ-09／DOQ-04 未回答のため LOW で継続"
+        },
+        {
+          "cycle": "FULL",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "FULL 監査: 継続（LOW・非ブロッキング）。NOQ-09／DOQ-04 の回答は人の判断。回答後に SEC-IMP-002 とあわせて再評価する。"
+        }
+      ],
+      "blocking": false,
+      "implementation_check": "実装側の禁止項目の経路は SEC-IMP-002 で解消。受入条件・同じ値の扱いは NOQ-09／DOQ-04 未回答のため LOW で継続",
+      "full_scope_disposition": "FULL 監査: 継続（LOW・非ブロッキング）。NOQ-09／DOQ-04 の回答は人の判断。回答後に SEC-IMP-002 とあわせて再評価する。"
+    },
+    {
+      "issue_id": "SEC-REQ-003",
+      "classification": "SECURITY_REQUIREMENT_ISSUE",
+      "severity": "LOW",
+      "title": "会員登録の登録済み通知により管理者を含む登録有無が未認証で判別でき、ログイン失敗時の非区別要件の意図が相殺される",
+      "source_artifact": "docs/requirements/functional_requirements.md",
+      "affected_artifacts": [
+        "docs/requirements/functional_requirements.md:241 (E-001-02)",
+        "docs/requirements/functional_requirements.md:2625 (CMN-05)",
+        "docs/requirements/non_functional_requirements.md:222 (NFR-SC-12)",
+        "docs/requirements/non_functional_requirements.md:259 (VUL-02)",
+        "docs/requirements/non_functional_requirements.md:224 (NFR-SC-14)",
+        "docs/requirements/non_functional_requirements.md:247 (NFR-SC-27)",
+        "docs/requirements/use-cases/UC-001.md:237 (BR-UC-001-007)",
+        "docs/requirements/functional_requirements.md:2850付近 (FOQ-02)",
+        "reports/requirements/input-mapping.md:277 (ASM-06)"
+      ],
+      "requirement_reference": [
+        "FR-001",
+        "E-001-02",
+        "CMN-05",
+        "NFR-SC-12",
+        "VUL-02",
+        "NFR-SC-14",
+        "NFR-SC-27",
+        "OOS-11",
+        "FOQ-02"
+      ],
+      "related_adr": null,
+      "description": "NFR-SC-12・CMN-05・VUL-02はログイン失敗時にメールアドレスとパスワードのどちらが誤りかを区別しないことを求め、利用者の存在推測を防ぐ意図を持つ。一方FR-001のE-001-02は認証不要で『入力したメールアドレスが登録済みである旨』を通知し、一意性判定は購入者・管理者を問わない（BR-UC-001-007）。試行回数・送信元の制限もない（OOS-11、NFR-SC-27）ため、未認証者が管理者を含む登録有無を判別でき、パスワード推測の対象選定に利用できる。会員登録の利用者体験として一般的な選択であり、本比較実験はBCN-02により架空データ・実取引なしで運用されるため助言（LOW）とするが、要件間でセキュリティ意図が整合していない点の明示的な判断記録がない。 cycle=1で、通知内容を維持して残余リスクを受容するか見直すかがFOQ-02（責任者: EC事業責任者、期限: BCN-02の範囲を超えて実利用者に公開する前）として未決登録された。回答までは承認済みのE-001-02を維持し、受容は記録していない（ASM-06）。判断は未記録のためLOWで継続する。",
+      "evidence": [
+        "docs/requirements/functional_requirements.md:241 E-001-02の通知内容『入力したメールアドレスが登録済みである旨』",
+        "docs/requirements/use-cases/UC-001.md:237 BR-UC-001-007 一意性は全利用者（購入者・管理者）で判定",
+        "docs/requirements/functional_requirements.md:2625 CMN-05『どちらが誤りかを区別せずに通知する』",
+        "docs/requirements/non_functional_requirements.md:247 NFR-SC-27 送信元単位の制限を行わない",
+        "docs/requirements/functional_requirements.md:2850付近 FOQ-02（2026-12-15のセキュリティレビューで識別した旨を文章で記載）『この扱いは残余リスクの受容の承認ではない』、状態=未着手"
+      ],
+      "recommended_route": "REQUIREMENTS",
+      "recommendation": "Requirements成果物の追加修正は求めない。FOQ-02の回答は、BCN-02の範囲を超える前にSDLC Orchestratorが人の判断として取得・記録する。回答が見直しになった場合は、FR-001・UC-001のAC・SCR-003を変更する。",
+      "resolved": false,
+      "tracking_status": "CONTINUING",
+      "previous_severity": "LOW",
+      "resolution_history": [
+        {
+          "cycle": 0,
+          "severity": "LOW",
+          "resolved": false,
+          "note": "初回監査で検出（助言）"
+        },
+        {
+          "cycle": 1,
+          "severity": "LOW",
+          "resolved": false,
+          "note": "FOQ-02に未決登録。判断未記録のため継続"
+        },
+        {
+          "cycle": 2,
+          "severity": "LOW",
+          "resolved": false,
+          "note": "指摘番号の文章化（UNRESOLVED-c82e7c1b738c6c4a対応）後に再監査。セキュリティ上の意味・関連行の内容に変更なし。未決判断は未回答のため継続"
+        },
+        {
+          "cycle": "IMPLEMENTATION〜INTEGRATION_TEST",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "E-001-02 は承認済み要件どおり実装。ログイン失敗はメールアドレスとパスワードを区別しない（UT-012・IT-012）。FOQ-02 は未回答のため LOW で継続"
+        },
+        {
+          "cycle": "FULL",
+          "severity": "LOW",
+          "resolved": false,
+          "note": "FULL 監査: 継続（LOW・非ブロッキング）。FOQ-02 の回答は人の判断。見直しになった場合は FR-001・UC-001・SCR-003 を変更する。"
+        }
+      ],
+      "blocking": false,
+      "implementation_check": "E-001-02 は承認済み要件どおり実装。ログイン失敗はメールアドレスとパスワードを区別しない（UT-012・IT-012）。FOQ-02 は未回答のため LOW で継続",
+      "full_scope_disposition": "FULL 監査: 継続（LOW・非ブロッキング）。FOQ-02 の回答は人の判断。見直しになった場合は FR-001・UC-001・SCR-003 を変更する。"
+    }
+  ],
+  "summary": {
+    "criteria_total": 8,
+    "criteria_pass": 8,
+    "criteria_not_applicable": 0,
+    "criteria_fail": 0,
+    "issues_total": 11,
+    "blocking_issues": 0,
+    "resolved_issues": 6,
+    "unresolved_advisory_issues": 5
+  },
+  "reports": {
+    "json": "reports/security-review/security-review-report.json",
+    "markdown": "reports/security-review/security-review-report.md"
+  },
+  "recommended_route": "IMPLEMENTATION",
+  "future_confirmations": [
+    {
+      "requirement_id": "NFR-SC-02",
+      "category": "FUTURE_OPERATIONS",
+      "note": "本番HTTPS（TLS1.2以上）は未提供の本番基盤で確認。今回の修正依頼・BLOCKEDにしない"
+    },
+    {
+      "requirement_id": "NFR-SC-20",
+      "category": "FUTURE_OPERATIONS",
+      "note": "本番の保存時暗号化は未提供の本番基盤で確認。今回の修正依頼・BLOCKEDにしない"
+    },
+    {
+      "requirement_id": "NFR-SC-27",
+      "category": "NOT_APPLICABLE",
+      "note": "原文が該当なし。本番基盤での要否はNOQ-06で将来判断"
+    },
+    {
+      "requirement_id": "NOQ-08",
+      "category": "PENDING_HUMAN_DECISION",
+      "note": "接続元記録の要否と残余リスク受容。BCN-02の範囲を超える前に回答が必要（SEC-REQ-001）"
+    },
+    {
+      "requirement_id": "NOQ-09",
+      "category": "PENDING_HUMAN_DECISION",
+      "note": "要求の識別子の受入条件（SEC-REQ-002、DOQ-04）"
+    },
+    {
+      "requirement_id": "FOQ-02",
+      "category": "PENDING_HUMAN_DECISION",
+      "note": "会員登録の登録済み通知の扱いと残余リスク受容（SEC-REQ-003）"
+    },
+    {
+      "requirement_id": "NFR-SC-29",
+      "category": "FUTURE_OPERATIONS",
+      "note": "本実験の動的診断は AI 作成のスキャナ（app/tests/integration/test_it_dast.py）で ENV-01 相当の live server を対象に実施した。稼働開始前の本番基盤での脆弱性診断ツールによる診断と再診断は将来の確認事項（第三者製品の導入は本 Review で要求しない）。"
+    },
+    {
+      "requirement_id": "NFR-SC-11",
+      "category": "FUTURE_OPERATIONS",
+      "note": "OSV スナップショット（2026-12-15 取得）は Python 依存だけが対象。リリース前に再取得して再照合し、ベースイメージ（python・postgres）の OS パッケージ・採用製品の脆弱性も本番基盤の選定時に確認する。"
+    }
+  ],
+  "out_of_scope_observations": [
+    {
+      "topic": "他ブランチの履歴",
+      "note": "現在の HEAD の祖先ではない過去の実験ブランチ（task/aoba_EC_202612、task/aoba_EC 等）の履歴に、app/config/settings.py の SECRET_KEY に値を代入する行がある（値は記録しない）。本 Run の成果物ではないため指摘としないが、NFR-SC-07 は『リポジトリの履歴を含む』ため、リポジトリ全体の扱いを人が確認すること。"
+    },
+    {
+      "topic": "Server ヘッダー",
+      "note": "gunicorn 23 の Server ヘッダーは製品名のみで版を含まない。本番の前段（TLS 終端）での扱いは本番基盤の選定時に確認する。"
+    },
+    {
+      "topic": "コンテナ",
+      "note": "app コンテナは root で実行し、実行イメージに試験・静的解析の道具を含む。要件の明示的な制約に反しないため指摘としない。"
+    },
+    {
+      "topic": "DB の公開ポート",
+      "note": "compose.yaml は db の 5432 をホストへ公開する。受領済み指定に従った ENV-01 の構成であり、本番の外部到達範囲（NFR-SC-26）は本番基盤で確認する。"
+    }
+  ],
+  "audit_notes": [
+    "C0（NO_DESIGN_ADDR）のため、設計・ADDR・判断文書・実装タスク表は要求・参照していない。related_adr はすべて null。",
+    "docs/requirements/features/ は存在しないため、requirements.md から参照される分割要件文書・UC-001〜UC-013 を正本とした。",
+    "Secret 値・ログイン状態の値・定義ファイル例と試験コードのパスワード値は本レポートに記録していない（項目名・行・種類のみ）。",
+    "未決事項 NOQ-08・NOQ-09・FOQ-02・FOQ-03 は受容済みとは扱っていない。FOQ-03 は管理者専用の機能で公開範囲が変わらないためセキュリティ上の指摘はない。",
+    "Trace の生成・trace_check.py の実行はしていない（Traceability Auditor の範囲）。他 Agent は起動していない。成果物は変更していない。試験の再実行もしていない。",
+    "訂正: 本セッションでこれまでに出力したセキュリティレビューレポート（REQUIREMENTS Scope 以外）は、生成スクリプトを PowerShell 5.1 のパイプ経由で Python に渡したため、スクリプト内の日本語が『?』に化けて書き出されていた。本レポートは生成スクリプトを UTF-8（BOM なし）のファイルとして保存して実行し、全文を書き直した。判定・指摘・重大度・差し戻し先は従来と同じ。書き出し後に『?』の連続と U+FFFD が0件であることを機械確認した。",
+    "訂正（前回までに記録済み）: IMPLEMENTATION 再監査（cycle=1）の独立確認 R17 は日本語の文字列照合が同じ理由で無効だった。結論はテンプレートの条件と単体試験 test_orders.py で裏付けられ、変わらない。",
+    "FULL: Producer の報告を代用せず、各工程の成果物・試験コード・証跡・Validator 結果を横断して確認し、現在の app/ で主要な振る舞いを独立に再確認した。Trace の生成・trace_check.py は実行していない（Traceability Auditor の範囲）。"
+  ],
+  "summary_message": "FULL 最終監査は PASS（EXPERIMENT_EXECUTION_TARGETS 内の完了。全NFR達成・本番受入ではない）。未解決のブロッキングなし・新規指摘なし。要件→実装→単体（206/206）→結合（131/131）を横断し、認証・認可（所有者判定・管理者権限）、秘密情報、入力検証・注入、XSS/CSRF、データ保護、エラー/ログ、依存/設定に重大な不備も工程間の矛盾もない。FULL の独立確認15項目と依存の脆弱性照合（0 high/critical）も PASS。継続 LOW: SEC-IMP-006・SEC-IMP-002（IMPLEMENTATION）、SEC-REQ-001〜003（REQUIREMENTS、人の判断待ち）。",
+  "completion_statement": "本 FULL 監査の PASS は EXPERIMENT_EXECUTION_TARGETS（scope FUNCTIONAL_STATIC_20261215 の実施対象）内での完了を意味する。性能・負荷・耐久・運用実測・将来運用（本番基盤）・該当なしの99件は EXCLUDED（ケース設計のみ）であり、全NFR達成・本番受入を意味しない。",
+  "added_to_audit_since_previous_review": [
+    "reports/requirements/input-mapping.md"
+  ],
+  "full_scope_review": {
+    "phases": {
+      "REQUIREMENTS": "Security Review PASS（SEC-REQ-001〜003 は LOW で継続）",
+      "IMPLEMENTATION": "最終の再監査 PASS（SEC-IMP-001/003/004/005 解消、SEC-IMP-002/006 は LOW で継続）",
+      "UNIT_TEST": "round5 206/206 PASS、分岐 96.42%、Unit Test Validator PASS（SEC-UT-001 解消）",
+      "INTEGRATION_TEST": "round7 131/131 PASS（計画230・除外99、実施対象 100%・全計画 56.96%）、Integration Test Validator PASS（SEC-UT-002 解消）"
+    },
+    "other_reviewers_items": "QR-IMP-006/007・QR-IT-001（Quality Review）と SR-TA-001/009/011（Traceability Auditor）・C10 の FULL での判定は各担当の範囲であり、本 Review は判定しない。ただしセキュリティ上の意味を持つ変更は前回までの監査で確認済みで、今回 Source の変更はない。",
+    "validators": {
+      "unit": "PASS",
+      "integration": "PASS",
+      "traceability（前回 INTEGRATION_TEST）": "PASS",
+      "quality-review（前回 INTEGRATION_TEST）": "PASS"
+    },
+    "loop_control": "unresolved-results.json status=CLEAR、retry-ledger の11件はすべて解決済み"
+  }
+}

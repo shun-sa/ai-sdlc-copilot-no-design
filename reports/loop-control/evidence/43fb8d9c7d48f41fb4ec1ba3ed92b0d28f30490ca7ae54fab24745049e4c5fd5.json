@@ -1,0 +1,36 @@
+{
+  "status": "FAIL",
+  "audit_scope": "REQUIREMENTS",
+  "source_baseline_sha256": "baf5785e4881d303a83f3dcd332ff23df37c44a827f1a854da93eac9ac8e3e58",
+  "criteria": {
+    "discovered": [
+      "authentication-authorization",
+      "cross-phase-security-consistency",
+      "data-protection",
+      "dependency-configuration",
+      "error-logging",
+      "input-validation-injection",
+      "secret-credentials",
+      "security-test-coverage"
+    ],
+    "total": 8,
+    "pass": 3,
+    "not_applicable": 4,
+    "fail": 1
+  },
+  "issues": {
+    "total": 3,
+    "unresolved": 3,
+    "blocking": 1
+  },
+  "errors": [
+    "Applicable criterion is not PASS: error-logging",
+    "Unresolved blocking Security Review Issue(s): 1"
+  ],
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "8a9759d11e138518b5ef5a24d064966565339ee7963f63c236b5912ba63d4277",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  }
+}

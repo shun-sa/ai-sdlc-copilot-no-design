@@ -1,0 +1,94 @@
+{# trace: SCR-001, SCR-002, SCR-003, SCR-004, SCR-005, SCR-006, SCR-007, SCR-008, SCR-009, SCR-010, SCR-101, SCR-102, SCR-103, SCR-901, FR-003, FR-004, FR-020, NFR-EN-05, NFR-SC-05, NFR-US-02, NFR-US-09, NFR-US-10 #}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %}｜MiniCommerce</title>
+<style>
+/* NFR-US-02 / UI-03: no fixed page width. A 1280px window minus a vertical scrollbar must not scroll sideways; the
+   content is limited by main's max-width and long unbroken values wrap inside their cells. */
+body{font-family:"Yu Gothic","Meiryo",sans-serif;margin:0;color:#222;background:#fafafa}
+a{color:#0b57a4}
+.notice{background:#fff3cd;border-bottom:1px solid #e0c060;padding:6px 24px;font-size:14px}
+header{display:flex;align-items:center;gap:20px;background:#1f3b57;color:#fff;padding:10px 24px;flex-wrap:wrap}
+header a,header button.linkbtn{color:#fff}
+header .brand{font-size:22px;font-weight:bold;text-decoration:none}
+header form{display:inline}
+header .spacer{flex:1}
+main{max-width:1200px;margin:0 auto;padding:16px 24px 48px}
+.messages{list-style:none;padding:0;margin:0 0 12px}
+.messages li{padding:8px 12px;margin-bottom:6px;border-radius:4px;background:#e8f1fb;border:1px solid #9ec3ea}
+.messages li.error{background:#fdecea;border-color:#e99}
+.messages li.success{background:#e9f7ec;border-color:#8cc99a}
+.page-error{padding:8px 12px;background:#fdecea;border:1px solid #e99;border-radius:4px;margin-bottom:12px}
+.field-error{color:#b00020;font-size:14px;margin:2px 0}
+.required{color:#b00020;font-size:12px;margin-left:4px}
+table{border-collapse:collapse;width:100%;background:#fff;margin-bottom:16px}
+th,td{border:1px solid #ccc;padding:6px 8px;text-align:left;vertical-align:top;overflow-wrap:anywhere}
+th{background:#eef2f6}
+td.num{text-align:right}
+.layout{display:flex;gap:24px}
+.layout nav{min-width:220px}
+.layout section{flex:1}
+.cat-1{padding-left:0}.cat-2{padding-left:16px}.cat-3{padding-left:32px}
+.pager a,.pager span{margin-right:8px}
+.amounts th{width:200px}
+fieldset{border:1px solid #ccc;margin-bottom:12px;background:#fff}
+label{display:inline-block;min-width:180px}
+.desc{white-space:pre-wrap;overflow-wrap:anywhere}
+.linkbtn{background:none;border:none;padding:0;cursor:pointer;text-decoration:underline;font:inherit}
+button,input[type=submit]{padding:4px 12px}
+</style>
+</head>
+<body>
+<div class="notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header>
+{% if mc_is_admin %}
+  <a class="brand" href="/backoffice/orders/">MiniCommerce</a>
+  <a href="/backoffice/stock-units/">在庫単位一覧</a>
+  <a href="/backoffice/orders/">注文一覧</a>
+  <span class="spacer"></span>
+  <form method="post" action="/logout/" data-once>{% csrf_token %}<button type="submit" class="linkbtn">ログアウト</button></form>
+{% else %}
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" role="search">
+    <label for="header-keyword" style="min-width:auto">キーワード</label>
+    <input id="header-keyword" type="text" name="keyword" value="{{ mc_keyword }}">
+    {% if request.path == "/" %}{% if request.GET.category %}<input type="hidden" name="category" value="{{ request.GET.category }}">{% endif %}{% if request.GET.sort %}<input type="hidden" name="sort" value="{{ request.GET.sort }}">{% endif %}{% endif %}
+    <button type="submit">検索</button>
+  </form>
+  <span class="spacer"></span>
+  <a href="/cart/">カート{% if mc_is_buyer and mc_cart_count is not None %}（{{ mc_cart_count }}点）{% endif %}</a>
+  <a href="/orders/">注文履歴</a>
+  {% if mc_user %}
+    <span>{{ mc_user.name }}さん</span>
+    <form method="post" action="/logout/" data-once>{% csrf_token %}<button type="submit" class="linkbtn">ログアウト</button></form>
+  {% else %}
+    <a href="/login/?from=header">ログイン</a>
+  {% endif %}
+{% endif %}
+</header>
+<main>
+{% if messages %}
+<ul class="messages" role="status">
+{% for message in messages %}<li class="{{ message.tags }}">{{ message }}</li>{% endfor %}
+</ul>
+{% endif %}
+{% block content %}{% endblock %}
+</main>
+<script>
+/* NFR-US-09: confirmation before irreversible operations; NFR-US-10: one submission per operation. */
+document.querySelectorAll("form").forEach(function (form) {
+  form.addEventListener("submit", function (event) {
+    var message = form.getAttribute("data-confirm");
+    if (message && !window.confirm(message)) { event.preventDefault(); return; }
+    if (form.hasAttribute("data-once")) {
+      if (form.dataset.submitted === "1") { event.preventDefault(); return; }
+      form.dataset.submitted = "1";
+      form.querySelectorAll("button[type=submit],input[type=submit]").forEach(function (b) { b.disabled = true; });
+    }
+  });
+});
+</script>
+</body>
+</html>

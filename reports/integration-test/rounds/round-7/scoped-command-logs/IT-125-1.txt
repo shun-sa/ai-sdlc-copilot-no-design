@@ -1,0 +1,2 @@
+searched 2 secret value(s) in the working tree and the git history
+[PASS] NFR-SC-07: 0 violation(s)

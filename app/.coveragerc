@@ -1,0 +1,21 @@
+# trace: NFR-OM-06
+# Unit test coverage measurement (fixed before the experiment run RUN-C0-20261215-001).
+# Measured: all Production Code under app/ (Python). Excluded: test code and generated migrations only.
+# Branch coverage is enabled; commands are run from the repository root.
+[run]
+branch = True
+source =
+    app
+omit =
+    app/tests/*
+    app/*/migrations/*
+data_file = reports/unit-test/.coverage
+relative_files = True
+
+[report]
+skip_empty = False
+precision = 2
+
+[json]
+output = reports/unit-test/coverage.json
+show_contexts = False

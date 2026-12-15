@@ -1,0 +1,46 @@
+# MiniCommerce ENV-01 runtime (NFR-EN-03 Docker Compose, NFR-OM-05 one-operation start).
+# Services: app (Django + gunicorn) and db (PostgreSQL 16, port 5432).
+# Secrets (DJANGO_SECRET_KEY, DB_PASSWORD) are supplied from .env, which is not committed (NFR-SC-07).
+services:
+  db:
+    # VUL-10: Docker Hub official image fixed by version tag and content digest (PostgreSQL 16.16, NFR-EN-02).
+    image: postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    environment:
+      POSTGRES_DB: ${DB_NAME:-minicommerce}
+      POSTGRES_USER: ${DB_USER:-minicommerce}
+      POSTGRES_PASSWORD: ${DB_PASSWORD:?DB_PASSWORD must be set in .env}
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+      TZ: Asia/Tokyo
+      PGTZ: Asia/Tokyo
+    ports:
+      - "5432:5432"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build:
+      context: ./app
+    env_file:
+      - path: .env
+        required: true
+    environment:
+      DB_ENGINE: postgresql
+      DB_HOST: db
+      DB_PORT: "5432"
+      TZ: Asia/Tokyo
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

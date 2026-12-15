@@ -1,0 +1,17 @@
+{
+  "check_id": "implementation_seed",
+  "command": [
+    "docker",
+    "compose",
+    "exec",
+    "-T",
+    "app",
+    "python",
+    "manage.py",
+    "load_initial_data",
+    "seed/initial_data.json",
+    "--reset"
+  ],
+  "result_path": "reports/loop-control/checks/implementation-seed.json",
+  "timeout_seconds": 600
+}

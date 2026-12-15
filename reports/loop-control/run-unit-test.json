@@ -1,0 +1,6 @@
+{
+  "check_id": "unit_test",
+  "command": ["python", ".github/skills/unit-test/scripts/validate_unit_test.py", "--repo-root", "."],
+  "result_path": "reports/loop-control/checks/unit-test.json",
+  "timeout_seconds": 300
+}

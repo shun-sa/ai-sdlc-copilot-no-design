@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": ".env.example",
+    "requirement_reference": "NFR-OM-17",
+    "test_case": "IT-119",
+    "stable_error_type": "environment_setting_missing_from_setting_list"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-20261215-001-IT-R1",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "repair": "",
+  "impact": "IT-DEF-002 (LOW): 環境ごとに異なる設定値 DJANGO_SECURE_SSL_REDIRECT / DJANGO_SECURE_HSTS_SECONDS / DJANGO_SECURE_PROXY_SSL_HEADER / DB_TEST_NAME が .env.example・README の設定一覧に無い（NFR-OM-17）。Integration Test Validator FAIL",
+  "recommended_route": "IMPLEMENTATION"
+}

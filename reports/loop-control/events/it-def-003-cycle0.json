@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/seeding/management/commands/load_initial_data.py",
+    "requirement_reference": "FR-060",
+    "test_case": "IT-065",
+    "stable_error_type": "abbreviated_option_accepted_as_force_color"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-20261215-001-IT-R1",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "repair": "",
+  "impact": "IT-DEF-003 (LOW): 指定できない実行引数 --force が argparse 省略形で --force-color と解釈され E-060-01 にならず初期データ投入が成功（exit 0）する（FR-060 E-060-01）。IT-065 の残りの assert（E-060-02..05）は未到達。Integration Test Validator FAIL",
+  "recommended_route": "IMPLEMENTATION"
+}

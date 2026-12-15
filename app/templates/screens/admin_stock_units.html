@@ -1,0 +1,40 @@
+{# trace: SCR-101, FR-040 #}
+{% extends "base.html" %}
+{% block title %}在庫単位一覧（管理）{% endblock %}
+{% block content %}
+<h1>在庫単位一覧（管理）</h1>
+{% if search_error %}<div class="page-error" role="alert">{{ search_error }}</div>{% endif %}
+{% if error_items %}<ul class="field-error" role="alert">{% for label, reasons in error_items %}<li>{{ label }}：{{ reasons|join:" " }}</li>{% endfor %}</ul>{% endif %}
+<form method="get" action="/backoffice/stock-units/">
+  <fieldset>
+    <legend>検索条件</legend>
+    <p><label for="sku">SKU（前方一致）</label><input id="sku" type="text" name="sku" value="{{ query.sku }}"></p>
+    <p><label for="product_name">商品名（部分一致）</label><input id="product_name" type="text" name="product_name" value="{{ query.product_name }}"></p>
+    <p><label for="supplier_id">仕入先</label>
+    <select id="supplier_id" name="supplier_id">
+      <option value="">指定なし</option>
+      {% for s in suppliers %}<option value="{{ s.supplier_id }}"{% if query.supplier_id == s.supplier_id|stringformat:"s" %} selected{% endif %}>{{ s.name }}</option>{% endfor %}
+    </select></p>
+    <p><label for="low_stock_only">低在庫のみ</label>
+    <select id="low_stock_only" name="low_stock_only">
+      <option value="false"{% if query.low_stock_only != "true" %} selected{% endif %}>指定しない</option>
+      <option value="true"{% if query.low_stock_only == "true" %} selected{% endif %}>指定する</option>
+    </select></p>
+    <button type="submit">検索</button> <a href="/backoffice/stock-units/">条件をクリア</a>
+  </fieldset>
+</form>
+{% if result %}
+  {% if result.results %}
+  <p>{{ range_text }}</p>
+  <table>
+    <tr><th>SKU</th><th>商品コード</th><th>商品名</th><th>規格名</th><th>公開状態</th><th>仕入先名</th><th>税抜価格</th><th>在庫数量</th><th>低在庫</th></tr>
+    {% for u in result.results %}
+    <tr><td>{{ u.sku }}</td><td>{{ u.product_code }}</td><td>{{ u.product_name }}</td><td>{{ u.spec_name }}</td><td>{% if u.is_published %}公開{% else %}非公開{% endif %}</td><td>{{ u.supplier_name }}</td><td class="num">{{ u.price|yen }}</td><td class="num">{{ u.stock_quantity }}個</td><td>{% if u.is_low_stock %}低在庫{% else %}－{% endif %}</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>該当する在庫単位はありません。</p>
+  {% endif %}
+  {% include "partials/pager.html" %}
+{% endif %}
+{% endblock %}

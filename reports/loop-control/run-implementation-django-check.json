@@ -1,0 +1,15 @@
+{
+  "check_id": "implementation_django_check",
+  "command": [
+    "docker",
+    "compose",
+    "exec",
+    "-T",
+    "app",
+    "python",
+    "manage.py",
+    "check"
+  ],
+  "result_path": "reports/loop-control/checks/implementation-django-check.json",
+  "timeout_seconds": 300
+}

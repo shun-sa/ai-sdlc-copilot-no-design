@@ -1,0 +1,39 @@
+{# trace: SCR-102, FR-041 #}
+{% extends "base.html" %}
+{% block title %}注文一覧（管理）{% endblock %}
+{% block content %}
+<h1>注文一覧（管理）</h1>
+{% if search_error %}<div class="page-error" role="alert">{{ search_error }}{% for r in errors.page %}<br>ページ：{{ r }}{% endfor %}</div>{% endif %}
+<form method="get" action="/backoffice/orders/">
+  <fieldset>
+    <legend>検索条件</legend>
+    <p><label for="order_number">注文番号</label><input id="order_number" type="text" name="order_number" value="{{ query.order_number }}"></p>
+    {% for r in errors.order_number %}<p class="field-error">注文番号：{{ r }}</p>{% endfor %}
+    <p><span style="display:inline-block;min-width:180px">状態</span>
+      {% for value, label in statuses %}<label style="min-width:auto"><input type="checkbox" name="status" value="{{ value }}"{% if value in query.status %} checked{% endif %}> {{ label }}</label> {% endfor %}
+    </p>
+    {% for r in errors.status %}<p class="field-error">状態：{{ r }}</p>{% endfor %}
+    <p><label for="ordered_from">注文日（開始）</label><input id="ordered_from" type="date" name="ordered_from" value="{{ query.ordered_from }}">
+       <label for="ordered_to" style="min-width:auto">注文日（終了）</label><input id="ordered_to" type="date" name="ordered_to" value="{{ query.ordered_to }}"></p>
+    {% for r in errors.ordered_from %}<p class="field-error">注文日（開始）：{{ r }}</p>{% endfor %}
+    {% for r in errors.ordered_to %}<p class="field-error">注文日（終了）：{{ r }}</p>{% endfor %}
+    <p><label for="buyer_email">購入者メールアドレス</label><input id="buyer_email" type="text" name="buyer_email" value="{{ query.buyer_email }}"></p>
+    {% for r in errors.buyer_email %}<p class="field-error">購入者メールアドレス：{{ r }}</p>{% endfor %}
+    <button type="submit">検索</button> <a href="/backoffice/orders/">条件をクリア</a>
+  </fieldset>
+</form>
+{% if result %}
+  {% if result.results %}
+  <p>{{ range_text }}</p>
+  <table>
+    <tr><th>注文番号</th><th>注文日時</th><th>購入者メールアドレス</th><th>購入者氏名</th><th>状態</th><th>合計（税込）</th><th>合計点数</th></tr>
+    {% for o in result.results %}
+    <tr><td><a href="/backoffice/orders/{{ o.order_id }}/">{{ o.order_number }}</a></td><td>{{ o.ordered_at|jst }}</td><td>{{ o.buyer_email }}</td><td>{{ o.buyer_name }}</td><td>{{ o.status|status_label }}</td><td class="num">{{ o.total|yen }}</td><td class="num">{{ o.total_quantity }}点</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>該当する注文はありません。</p>
+  {% endif %}
+  {% include "partials/pager.html" %}
+{% endif %}
+{% endblock %}

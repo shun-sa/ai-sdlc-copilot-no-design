@@ -1,0 +1,315 @@
+{
+  "status": "SUCCESS",
+  "phase": "IMPLEMENTATION",
+  "run_id": "RUN-C0-20261215-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "agent": "Implementation",
+  "errors": [],
+  "artifacts": [
+    "app/",
+    "compose.yaml",
+    ".env.example",
+    ".gitignore",
+    "README.md",
+    "reports/implementation/implementation-report.md",
+    "reports/implementation/build-validation.json",
+    "reports/implementation/implementation-result.json",
+    "app/seed/README.md",
+    "app/core/api.py"
+  ],
+  "human_review": "BLOCKED (ISSUE-REVIEW-001, not a phase gate)",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "repair_cycle": 1,
+  "repairs": [
+    {
+      "issue": "QR-IMP-001",
+      "unresolved_id": "UNRESOLVED-42cf616f380898c9",
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/core/screens.py",
+        "app/cart/views.py",
+        "app/orders/views.py",
+        "app/backoffice/views.py"
+      ]
+    },
+    {
+      "issue": "QR-IMP-002",
+      "unresolved_id": "UNRESOLVED-c3037d3bce23f3d6",
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/orders/views.py"
+      ]
+    },
+    {
+      "issue": "SEC-IMP-001",
+      "unresolved_id": "UNRESOLVED-92ce469341ac0ef4",
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/requirements.txt",
+        "app/Dockerfile",
+        "compose.yaml",
+        "README.md"
+      ]
+    },
+    {
+      "issue": "QR-IMP-003",
+      "unresolved_id": null,
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/core/api.py",
+        "app/core/screens.py",
+        "app/config/settings.py",
+        "app/accounts/api_views.py",
+        "app/cart/api_views.py",
+        "app/orders/api_views.py",
+        "app/backoffice/api_views.py"
+      ]
+    },
+    {
+      "issue": "QR-IMP-004",
+      "unresolved_id": null,
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/orders/views.py",
+        "app/templates/screens/payment.html"
+      ]
+    },
+    {
+      "issue": "SEC-IMP-002",
+      "unresolved_id": null,
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/core/request_context.py",
+        "app/core/middleware.py"
+      ]
+    },
+    {
+      "issue": "SEC-IMP-003",
+      "unresolved_id": null,
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/core/api.py"
+      ]
+    },
+    {
+      "issue": "SEC-IMP-004",
+      "unresolved_id": null,
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/config/settings.py",
+        ".env.example",
+        "README.md"
+      ]
+    },
+    {
+      "issue": "SEC-IMP-005",
+      "unresolved_id": null,
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "README.md",
+        "app/seed/README.md"
+      ]
+    },
+    {
+      "issue": "UT-DEF-001",
+      "related_issue": "QR-IMP-005",
+      "unresolved_id": "UNRESOLVED-01aa06fec78c6838",
+      "source_phase": "UNIT_TEST",
+      "failed_case": "UT-127 app/tests/unit/test_core.py::test_unauthenticated_api_request_is_authentication_error_before_input_checks",
+      "requirements": [
+        "CMN-14",
+        "NFR-SC-03",
+        "NFR-SC-10"
+      ],
+      "cause": "IMPLEMENTATION_ERROR: DRF APIView.initial() performed content negotiation (Accept, input) before authentication/permission, so a non-JSON Accept became 400 VALIDATION_ERROR ahead of 401/403",
+      "fix": "ApiView.initial() authenticates and applies access_rule before super().initial(); http_method_not_allowed only raises NotFound. Non-JSON Accept handling (400 VALIDATION_ERROR, no LOG-02) unchanged",
+      "cycle": 1,
+      "result": "RESOLVED_PENDING_UNIT_TEST_RERUN",
+      "files": [
+        "app/core/api.py"
+      ],
+      "smoke": {
+        "ut_127": "1 passed",
+        "test_core_scoped_nodes": "34 nodes, 89 passed",
+        "unit_scoped_nodes_all": "198 nodes, 405 passed",
+        "judgement_order_adhoc": "21/21 PASS"
+      }
+    },
+    {
+      "issue": "QR-UT-001",
+      "unresolved_id": "UNRESOLVED-886f3d20765c761a",
+      "source_phase": "UNIT_TEST",
+      "requirements": [
+        "FR-020",
+        "ERR-08",
+        "MSG-03",
+        "UI-05",
+        "UI-18",
+        "SCR-901",
+        "NFR-SC-10"
+      ],
+      "cause": "IMPLEMENTATION_ERROR: common header swallowed cart total quantity failures and showed '????0??' instead of E-020-03 (SCR-901 system error, LOG-02)",
+      "fix": "context processor logs LOG-02 once, marks the request and raises CartCountUnavailable (SystemFailure/ERR-08) -> @screen shows SCR-901 system error; error_page re-renders SCR-901 system error if the failure first occurs while rendering another error page; the marked request never re-reads the cart (no retry, no loop) and the header omits the count",
+      "cycle": 1,
+      "result": "RESOLVED_PENDING_UNIT_TEST_RERUN",
+      "files": [
+        "app/core/context_processors.py",
+        "app/core/screens.py",
+        "app/templates/base.html"
+      ],
+      "smoke": {
+        "qr_ut_001_adhoc": "16/16 PASS (normal display unchanged; RuntimeError/OperationalError -> SCR-901 500, 1 fetch, 1 LOG-02)",
+        "unit_scoped_nodes_all": "198 nodes: 197 PASS, 1 FAIL (405 testcases: 404 passed, 1 failed)",
+        "failed_nodes": [
+          {
+            "case_id": "UT-173",
+            "node": "app/tests/unit/test_screens_security.py::test_common_header_never_hides_the_screen",
+            "reason": "expected result is the old behaviour (mc_cart_count == 0 on failure) that contradicts E-020-03; UNIT_TEST must re-derive the expected result"
+          }
+        ]
+      }
+    },
+    {
+      "issue": "SR-TA-002",
+      "unresolved_id": null,
+      "source_phase": "UNIT_TEST",
+      "requirements": [
+        "NFR-LG-09"
+      ],
+      "cause": "Production code implementing JIS X 0401 prefecture codes had no NFR-LG-09 trace annotation",
+      "fix": "Added real-ID annotations (no behaviour change)",
+      "cycle": 1,
+      "result": "RESOLVED",
+      "files": [
+        "app/core/codes.py",
+        "app/orders/services.py"
+      ]
+    },
+    {
+      "issue": "IT-DEF-001",
+      "unresolved_id": "UNRESOLVED-1ed89b9f42bc6d82",
+      "source_phase": "INTEGRATION_TEST",
+      "cycle": 1,
+      "result": "RESOLVED_PENDING_INTEGRATION_TEST_RERUN",
+      "cause_class": "IMPLEMENTATION_ERROR",
+      "failed_case": "IT-093 app/tests/integration/test_it_browser.py::test_no_horizontal_scrollbar_at_1280_by_720",
+      "requirements": [
+        "NFR-US-02",
+        "UI-03"
+      ],
+      "cause": "base.html body{min-width:1280px}: at a 1280x720 display area a vertical scrollbar leaves 1265px, so scrollWidth 1280 > clientWidth 1265 (Edge/Chrome, 12 screens)",
+      "fix": "removed the fixed body min-width (content width is bounded by main max-width 1200px + 24px padding = 1248px); th/td and .desc wrap long unbroken values (overflow-wrap:anywhere); NFR-US-02 added to the template trace comment",
+      "files": [
+        "app/templates/base.html"
+      ],
+      "smoke": {
+        "edge_chrome_1280x720_14_screens": "28 views, 12 with vertical scrollbar, 0 horizontal overflow",
+        "edge_chrome_1366x768_1920x1080_1280x1024": "84 views, 0 horizontal overflow",
+        "it_093_node_selfcheck": "1 passed (junit in %TEMP%)"
+      }
+    },
+    {
+      "issue": "IT-DEF-002",
+      "unresolved_id": "UNRESOLVED-d6ace5d0e5e23506",
+      "source_phase": "INTEGRATION_TEST",
+      "cycle": 1,
+      "result": "RESOLVED_PENDING_INTEGRATION_TEST_RERUN",
+      "cause_class": "IMPLEMENTATION_ERROR",
+      "failed_case": "IT-119 reports/integration-test/tools/static_checks.py NFR-OM-17",
+      "requirements": [
+        "NFR-OM-17"
+      ],
+      "cause": "DJANGO_SECURE_SSL_REDIRECT, DJANGO_SECURE_HSTS_SECONDS, DJANGO_SECURE_PROXY_SSL_HEADER, DB_TEST_NAME read by settings were missing from the setting list (.env.example / README)",
+      "fix": "all 17 environment variables read by settings.py (+ GUNICORN_WORKERS/GUNICORN_TIMEOUT of the Dockerfile) are listed in .env.example (no secret values) and in a README section-1 table; empty DJANGO_SECURE_SSL_REDIRECT keeps the safe default true and a non-integer DJANGO_SECURE_HSTS_SECONDS is ImproperlyConfigured (production only; unset behaviour unchanged)",
+      "files": [
+        ".env.example",
+        "README.md",
+        "app/config/settings.py"
+      ],
+      "smoke": {
+        "static_checks_NFR-OM-17": "PASS 0 violations (read-only)",
+        "static_checks_NFR-OM-19": "PASS"
+      }
+    },
+    {
+      "issue": "IT-DEF-003",
+      "unresolved_id": "UNRESOLVED-accf4b5b446f531a",
+      "source_phase": "INTEGRATION_TEST",
+      "cycle": 1,
+      "result": "RESOLVED_PENDING_INTEGRATION_TEST_RERUN",
+      "cause_class": "IMPLEMENTATION_ERROR",
+      "failed_case": "IT-065 app/tests/integration/test_it_seeding.py::test_initial_load_failures_register_nothing_and_report_every_violation",
+      "requirements": [
+        "FR-060"
+      ],
+      "cause": "argparse allow_abbrev=True: '--force' was accepted as Django's '--force-color' and the load succeeded (exit 0) instead of E-060-01",
+      "fix": "load_initial_data.Command.create_parser builds the CommandParser with allow_abbrev=False and without Django's common options (their values fixed to Django defaults); only the definition file and --reset are accepted, anything else -> existing E-060-01 handling (failure audit, allowed options shown, exit 1). ASM-IMP-09 revised, README section 3. test_hooks has no requirement on invalid options -> unchanged",
+      "files": [
+        "app/seeding/management/commands/load_initial_data.py",
+        "README.md"
+      ],
+      "smoke": {
+        "cli_disposable_db": "17/17 PASS (E-060-01 x8 incl. --force/--res/--force-color/--verbosity/--skip-checks/--traceback/2 files/none, E-060-02, E-060-03 x2, E-060-04, E-060-05, success, audit, --help)",
+        "it_065_node_selfcheck": "1 passed (junit in /tmp)"
+      }
+    }
+  ],
+  "checks": {
+    "build": "PASS",
+    "implementation_compile": "PASS",
+    "implementation_lint": "PASS",
+    "implementation_django_check": "PASS",
+    "implementation_migrate": "PASS",
+    "implementation_seed": "PASS"
+  },
+  "checks_rerun_unit_test_return_cycle1": [
+    "build",
+    "implementation_lint",
+    "implementation_compile",
+    "implementation_django_check"
+  ],
+  "smoke": "46/46 PASS (cycle=1); UT-DEF-001 return cycle=1: UT-127 PASS, scoped unit nodes 198/198 PASS; QR-UT-001 return cycle=1: adhoc 16/16 PASS, scoped unit nodes 197/198 PASS (UT-173 FAIL: old expected value, UNIT_TEST re-derivation required); IT-DEF-001..003 return cycle=1: CLI 17/17 PASS, browser 112 views 0 horizontal overflow, NFR-OM-17 static PASS, IT-065/IT-093 nodes self-check passed, scoped unit nodes 204/204 PASS (421 passed)",
+  "trace_self_check": "FAIL_ONLY_C11 (TRACEABILITY_REGENERATE; derived artifacts not generated by Implementation; C05/C06/C12 0 failures)",
+  "generated_at": "2026-12-16T02:35:00+09:00",
+  "checks_rerun_qr_ut_001_cycle1": [
+    "implementation_lint",
+    "implementation_compile",
+    "implementation_django_check",
+    "build"
+  ],
+  "checks_rerun_integration_test_return_cycle1": [
+    "build",
+    "implementation_lint",
+    "implementation_compile",
+    "implementation_django_check",
+    "implementation_migrate",
+    "implementation_seed"
+  ],
+  "unit_regression_integration_test_return_cycle1": {
+    "spec": "reports/unit-test/scoped-command-spec.json",
+    "nodes": 204,
+    "case_checks": 0,
+    "exit_code": 0,
+    "testcases": 421,
+    "passed": 421,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0,
+    "junit": "/tmp/ut-regression-it-cycle1.xml (container)",
+    "reports_unit_test_modified": false
+  }
+}

@@ -1,0 +1,1 @@
+[PASS] NFR-LG-05: 0 violation(s)

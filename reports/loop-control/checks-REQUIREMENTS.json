@@ -1,0 +1,7 @@
+{
+    "producer":  "reports/loop-control/checks/requirements-producer.json",
+    "requirements":  "reports/loop-control/checks/requirements-structure.json",
+    "quality":  "reports/quality-review/validation-result.json",
+    "security":  "reports/security-review/validation-result.json",
+    "traceability":  "reports/traceability/validation-result.json"
+}

@@ -1,0 +1,19 @@
+snapshot reports/integration-test/vulnerability-db/osv-pypi-snapshot.json fetched_at=2026-12-15T16:08:10.194692+00:00 sha256=18cb39d511640918a97855519d939d29415fb48bea3dac64eab88d19119a7af4
+asgiref==3.14.0: 0 advisories known, 0 affect this version
+coverage==7.18.0: 0 advisories known, 0 affect this version
+django==5.2.20: 334 advisories known, 0 affect this version
+djangorestframework==3.18.3: 11 advisories known, 0 affect this version
+gunicorn==23.0.0: 6 advisories known, 0 affect this version
+iniconfig==2.3.1: 0 advisories known, 0 affect this version
+packaging==26.4: 0 advisories known, 0 affect this version
+pluggy==1.7.0: 0 advisories known, 0 affect this version
+psycopg==3.2.13: 0 advisories known, 0 affect this version
+psycopg-binary==3.2.13: 0 advisories known, 0 affect this version
+pygments==2.21.0: 10 advisories known, 0 affect this version
+pytest==9.2.0: 2 advisories known, 0 affect this version
+pytest-cov==7.1.0: 0 advisories known, 0 affect this version
+pytest-django==4.14.0: 0 advisories known, 0 affect this version
+ruff==0.17.7: 0 advisories known, 0 affect this version
+sqlparse==0.6.1: 17 advisories known, 0 affect this version
+typing-extensions==4.16.0: 0 advisories known, 0 affect this version
+[PASS] NFR-SC-11: 0 high/critical, 0 lower

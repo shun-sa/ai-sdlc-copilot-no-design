@@ -1,0 +1,429 @@
+{
+  "status": "PASS",
+  "agent_status": "SUCCESS",
+  "phase": "INTEGRATION_TEST",
+  "run_id": "RUN-C0-20261215-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "agent": "IntegrationTest",
+  "execution_round": 7,
+  "errors": [],
+  "implementation_fix_required": [
+    {
+      "defect_id": "IT-DEF-001",
+      "issue_id": "UNRESOLVED-1ed89b9f42bc6d82",
+      "classification": "IMPLEMENTATION_ERROR",
+      "severity": "MEDIUM",
+      "case_id": "IT-093",
+      "related_requirement": [
+        "NFR-US-02",
+        "UI-03"
+      ],
+      "error_location": "app/templates/base.html (<style> body{...;min-width:1280px})",
+      "evidence": "Edge/Chrome x 12 screens at 1280x720 with vertical scrollbar: scrollWidth 1280 > clientWidth 1265 (horizontal scrollbar)",
+      "recommended_fix": "do not fix body min-width to the viewport width (allow for the vertical scrollbar width)",
+      "recommended_route": "IMPLEMENTATION",
+      "loop_cycle": 0,
+      "resolved": true,
+      "resolved_in_round": 5,
+      "fix_loop_cycle": 1,
+      "retest": "PASS (round 5: target, related and full 131 execution targets)"
+    },
+    {
+      "defect_id": "IT-DEF-002",
+      "issue_id": "UNRESOLVED-d6ace5d0e5e23506",
+      "classification": "IMPLEMENTATION_ERROR",
+      "severity": "LOW",
+      "case_id": "IT-119",
+      "related_requirement": [
+        "NFR-OM-17"
+      ],
+      "error_location": ".env.example / README.md (environment-specific settings list) vs app/config/settings.py",
+      "evidence": "static check nfr_om_17: DJANGO_SECURE_SSL_REDIRECT, DJANGO_SECURE_HSTS_SECONDS, DJANGO_SECURE_PROXY_SSL_HEADER, DB_TEST_NAME read by settings but missing from the list",
+      "recommended_fix": "add the 4 settings to .env.example and README",
+      "recommended_route": "IMPLEMENTATION",
+      "loop_cycle": 0,
+      "resolved": true,
+      "resolved_in_round": 5,
+      "fix_loop_cycle": 1,
+      "retest": "PASS (round 5: target, related and full 131 execution targets)"
+    },
+    {
+      "defect_id": "IT-DEF-003",
+      "issue_id": "UNRESOLVED-accf4b5b446f531a",
+      "classification": "IMPLEMENTATION_ERROR",
+      "severity": "LOW",
+      "case_id": "IT-065",
+      "related_requirement": [
+        "FR-060"
+      ],
+      "error_location": "app/seeding/management/commands/load_initial_data.py (create_parser: argparse allow_abbrev=True)",
+      "evidence": "manage.py load_initial_data <file> --force exits 0 and loads (abbreviation of --force-color) instead of E-060-01",
+      "recommended_fix": "reject abbreviated / unknown options (allow_abbrev=False); remaining IT-065 assertions (E-060-02..05) must be re-run after the fix",
+      "recommended_route": "IMPLEMENTATION",
+      "loop_cycle": 0,
+      "resolved": true,
+      "resolved_in_round": 5,
+      "fix_loop_cycle": 1,
+      "retest": "PASS (round 5: target, related and full 131 execution targets)"
+    }
+  ],
+  "resolved_test_errors": {
+    "unique_causes": [
+      "TE-01",
+      "TE-02",
+      "TE-03",
+      "TE-04",
+      "TE-05",
+      "TE-06",
+      "TE-07",
+      "TE-09",
+      "TE-10",
+      "TE-11",
+      "TE-12",
+      "TE-13",
+      "TE-14"
+    ],
+    "case_failures": 20,
+    "max_repair_cycles": 2,
+    "note": "TE-01..06/09..11 fixed in cycle 1 (PASS in round 2); TE-07 (IT-099) cycle 2 (PASS in round 3); TE-12 trace annotations (C06) cycle 1, re-run in round 4. Expected values were not changed toward the implementation; no case deleted or skipped. / TE-13 (IT-085: random CSRF token value matched the case-insensitive 'SQL' DB error signature; related to TE-04, counted conservatively as cycle 2 of that oracle lineage) and TE-14 (IT-112: E501 by the one-line SR-TA-008 annotations) fixed in cycle 1, PASS in round 7. Expected values / signatures / thresholds unchanged."
+  },
+  "case_summary": {
+    "planned": 230,
+    "execution_targets": 131,
+    "excluded": 99,
+    "ai_initial": 230,
+    "ai_gap_fill": 0,
+    "passed": 131,
+    "failed": 0,
+    "error": 0,
+    "blocked": 0,
+    "not_run": 0,
+    "all_planned_pass_rate": 56.96,
+    "execution_pass_rate": 100.0
+  },
+  "round_comparison": {
+    "round_1": {
+      "recorder_event": "it-result-1",
+      "passed": 110,
+      "failed": 21,
+      "all_planned_pass_rate": 47.83,
+      "execution_pass_rate": 83.97
+    },
+    "round_2": {
+      "recorder_event": "it-result-2",
+      "passed": 127,
+      "failed": 4,
+      "all_planned_pass_rate": 55.22,
+      "execution_pass_rate": 96.95
+    },
+    "round_3": {
+      "recorder_event": "it-result-3",
+      "passed": 128,
+      "failed": 3,
+      "all_planned_pass_rate": 55.65,
+      "execution_pass_rate": 97.71
+    },
+    "round_4": {
+      "recorder_event": "it-result-4",
+      "passed": 128,
+      "failed": 3,
+      "all_planned_pass_rate": 55.65,
+      "execution_pass_rate": 97.71,
+      "reason": "re-run after comment-only trace annotation fix (TE-12)"
+    },
+    "change_points": {
+      "all_planned": 9.13,
+      "execution": 16.03
+    },
+    "added_case_ids": [],
+    "round_5": {
+      "recorder_event": "it-result-5",
+      "passed": 131,
+      "failed": 0,
+      "all_planned_pass_rate": 56.96,
+      "execution_pass_rate": 100.0,
+      "reason": "re-test after Implementation fix cycle=1 for IT-DEF-001..003"
+    },
+    "round_6": {
+      "recorder_event": "it-result-6",
+      "passed": 129,
+      "failed": 2,
+      "all_planned_pass_rate": 56.09,
+      "execution_pass_rate": 98.47,
+      "non_pass": [
+        "IT-085",
+        "IT-112"
+      ],
+      "reason": "re-run on current inputs for SR-TA-007 (Unit Test round4 changed app/tests/unit) after SR-TA-008 one-line annotation fix"
+    },
+    "round_7": {
+      "recorder_event": "it-result-7",
+      "passed": 131,
+      "failed": 0,
+      "all_planned_pass_rate": 56.96,
+      "execution_pass_rate": 100.0,
+      "reason": "re-test after TEST_ERROR fixes TE-13 (IT-085) / TE-14 (IT-112), cycle 1"
+    }
+  },
+  "coverage": {
+    "required": 230,
+    "ai_initial_coverage_rate": 100.0,
+    "final_coverage_rate": 100.0,
+    "missing": 0,
+    "external": "NOT_PROVIDED"
+  },
+  "checks": {
+    "integration_test_validator": "PASS (python .github/skills/integration-test/scripts/validate_integration_test.py --repo-root . exit 0, '[PASS] Integration Test quality gate passed.', reports/integration-test/validation-result.json)",
+    "integration_test": "PASS (python .github/skills/failure-triage/scripts/loop_control.py --run-check reports/loop-control/run-integration-test.json exit 0, output 'PASS', reports/loop-control/checks/integration-test.json)",
+    "trace_record_test_run": "recorded right after each JUnit (round 6: fingerprint 1a877142..., junit 8fe6323e...; round 7: reports/integration-test/trace-execution.json input_fingerprint 3783279143566c568dcddb5c6fc6b44854442a8bbb69c04ac8eac614c5a0a53c, junit sha256 26ff6f86...). Recorded fingerprint == current test_input_fingerprint(integration_test) and JUnit hashes match (checked after all report updates)",
+    "trace_self_check": "trace_check --scope INTEGRATION_TEST --no-write exit 1: C11 x7 only (derived tables stale; regeneration is the Traceability Auditor's). No C05/C06/C07/C10/C12 failure. Parsed definition trace of test_dast_full_scan_of_all_screens_and_apis_has_no_high_findings = NFR-SC-29, SCR-001..010, SCR-101..103, SCR-901; _full_operation_flow = NFR-US-01, FR-001..FR-045 set; bad tokens 0",
+    "lint": "ruff check (app container, ruff 0.17.7, line-length 120): All checks passed",
+    "trace_self_check_qr_it_002": "trace_check --scope INTEGRATION_TEST --no-write exit 1: C11 x3 only (requirements-traceability-check.md/.csv, trace-map.json stale because reports/unit-test/junit.xml and trace-execution.json were updated at 03:44 by the Unit Test re-run, after trace-map 03:37; route TRACEABILITY_REGENERATE). No C05/C06/C10/C12 failure. No JUnit / test input changed by QR-IT-002."
+  },
+  "item_tables": {
+    "index": "reports/integration-test/integration-test-item-snapshots.json",
+    "start": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-start.json",
+    "start_sha256": "e9045ddfb97ee46ef525efd5fb1984c232d3c9e1c1b3eacaec5908f0c27dadd5",
+    "start_overwritten": false,
+    "completion": "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000005.json",
+    "completion_sha256": "4cc5d587658851de4c03cba3ba1f0b30242eb1489d9b4c32182cdbf86242ab7d",
+    "previous_completions": [
+      "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000001.json",
+      "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000002.json",
+      "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000003.json",
+      "reports/integration-test/runs/RUN-C0-20261215-001/integration-test-items-completion-000004.json"
+    ],
+    "completion_note": "000005 added for QR-IT-002 (text-only evidence revision, same execution_round 7, items identical to 000004; 000001-000004 not overwritten)"
+  },
+  "carried_over_findings": {
+    "SEC-UT-002": "NFR-SC-11 -> IT-127 (offline OSV snapshot check, PASS); NFR-SC-29 -> IT-090 + DYNAMIC_SECURITY IT-085..091 (PASS). Limits: Python deps only; AI-written scanner, not a pre-production diagnosis substitute",
+    "SR-TA-005": "all 141 requirements / 204 (requirement, category) pairs have IT cases (131 targets, 99 EXCLUDED with steps/expected/conditions); FULL --no-write shows no C10 failure",
+    "SR-TA-006": "SCR-901 etc. in # trace: annotations",
+    "NOQ-09/SEC-IMP-002/NOQ-08/DOQ-04/FOQ-02/FOQ-03": "still open (not accepted); NOQ-09-related expectations verified via NFR-SC-04/06, NFR-OM-01/18 invariants",
+    "unit_not_testable_verified_here": {
+      "NFR-LG-01": [
+        "IT-080",
+        "IT-114"
+      ],
+      "NFR-LG-06": [
+        "IT-038"
+      ],
+      "NFR-LG-07": [
+        "IT-081",
+        "IT-091"
+      ],
+      "NFR-LG-08": [
+        "IT-102"
+      ],
+      "NFR-OM-05": [
+        "IT-082"
+      ],
+      "NFR-OM-11": [
+        "IT-070"
+      ],
+      "NFR-SC-21": [
+        "IT-079",
+        "IT-081",
+        "IT-089",
+        "IT-091"
+      ],
+      "NFR-US-01": [
+        "IT-092",
+        "IT-097"
+      ],
+      "NFR-US-02": [
+        "IT-093 (PASS in round 5 after IT-DEF-001 fix)"
+      ],
+      "NFR-US-05": [
+        "IT-096",
+        "IT-102"
+      ],
+      "NFR-US-06": [
+        "IT-097"
+      ],
+      "NFR-US-07": [
+        "IT-098",
+        "IT-102"
+      ],
+      "NFR-US-08": [
+        "IT-099"
+      ],
+      "NFR-US-09": [
+        "IT-100"
+      ]
+    },
+    "SR-TA-007": "re-executed all 131 execution targets on current inputs (round 6, round 7) with --record-test-run integration_test right after JUnit; recorded fingerprint matches current",
+    "SR-TA-008": "2-line definition annotations merged into one line: test_it_dast.py test_dast_full_scan_of_all_screens_and_apis_has_no_high_findings (NFR-SC-29, SCR-001..010, SCR-101..103, SCR-901) and test_it_browser.py _full_operation_flow; scan of app/**/*.py found no other split definition annotation. Form '#trace:ID,ID,...' (no whitespace) keeps one line within ruff E501 without changing lint config"
+  },
+  "measurement": {
+    "recorder_commands": [
+      "experiment_recorder.py snapshot --run-id RUN-C0-20261215-001 --event-id <id> --kind <AI_INITIAL|INTEGRATION_PLAN|INTEGRATION_RESULT> --source <file>"
+    ],
+    "recorder_events": [
+      "it-initial-1 (AI_INITIAL)",
+      "it-plan-1",
+      "it-result-1",
+      "it-plan-2",
+      "it-result-2",
+      "it-plan-3",
+      "it-result-3",
+      "it-plan-4",
+      "it-result-4",
+      "it-plan-5",
+      "it-result-5",
+      "it-plan-6",
+      "it-result-6",
+      "it-plan-7",
+      "it-result-7"
+    ],
+    "recorder_exit_codes": "all 0",
+    "artifacts": {
+      "junit_sha256": "26ff6f864bb63ae16399913d351398267f89ee4db8c7e2f49fa5bc6779ae2e62",
+      "scoped_execution_sha256": "e71806af9de022ee3c540091f94600a0181c67d984c14db31c5292e633045701",
+      "evidence_sha256": "18a99444c2dbc6dc6d10f0a0b23ca31c2cc102b1a01cc7f8fe84369a92ae20fa",
+      "plan_sha256": "a980783ee3c88dd683e7831d943b7b66257af18be43c3a954ee759374a7e80c9",
+      "trace_execution_input_fingerprint": "3783279143566c568dcddb5c6fc6b44854442a8bbb69c04ac8eac614c5a0a53c",
+      "evidence_sha256_previous": "89f070b41cedbcd0f09f3af15b9c7f1c16438dcc76072a80dcee270aa93b940c",
+      "recorder_note": "last recorder INTEGRATION_RESULT (it-result-7) archived evidence 89f070b4...; QR-IT-002 changed text fields only (defects[0..2].repair, generated_at); case_results / execution_summary are byte-identical. No new recorder event was written by this agent."
+    }
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "production_code_changed": false,
+  "related_adr": null,
+  "environment_notes": [
+    "Windows localhost resolves IPv6 first (~2 s per connection); the test client uses 127.0.0.1",
+    "compose db publishes 5432 on 0.0.0.0 (NFR-SC-26 check PASS with NOTE; production network is FUTURE_OPERATIONS)",
+    "dev tooling installed on host Python 3.12: playwright 1.66.0 (system Edge/Chrome), py-spy 0.4.1; OSV snapshot fetched once and used offline",
+    "DB credentials for the local ENV-01 compose db are taken from the untracked .env into the process environment (not written to the spec or reports)",
+    "pytest-django teardown warning: test_minicommerce still accessed by 1 session (live server thread) at teardown; recreated automatically on the next run; no effect on results"
+  ],
+  "completion_basis": "EXPERIMENT_EXECUTION_TARGETS (not all-NFR achievement)",
+  "artifacts": [
+    "app/tests/integration/",
+    "reports/integration-test/integration-test-plan.json",
+    "reports/integration-test/ai-initial-cases.json",
+    "reports/integration-test/scoped-command-spec.json",
+    "reports/integration-test/execution-scope-lock.json",
+    "reports/integration-test/scoped-execution.json",
+    "reports/integration-test/scoped-command-logs/",
+    "reports/integration-test/junit.xml",
+    "reports/integration-test/trace-execution.json",
+    "reports/integration-test/integration-test-evidence.json",
+    "reports/integration-test/case-comparison.json",
+    "reports/integration-test/coverage-gap-report.json",
+    "reports/integration-test/error-report.json",
+    "reports/integration-test/error-report.md",
+    "reports/integration-test/integration-test-report.json",
+    "reports/integration-test/integration-test-report.md",
+    "reports/integration-test/validation-result.json",
+    "reports/integration-test/integration-test-item-snapshots.json",
+    "reports/integration-test/runs/RUN-C0-20261215-001/",
+    "reports/integration-test/rounds/",
+    "reports/integration-test/tools/",
+    "reports/integration-test/vulnerability-db/osv-pypi-snapshot.json",
+    "reports/loop-control/run-integration-test.json",
+    "reports/loop-control/checks/integration-test.json",
+    "reports/loop-control/events/it-def-00{1,2,3}-cycle0.json"
+  ],
+  "implementation_fix_required_note": "IT-DEF-001..003 fixed by Implementation cycle=1 (implementation-report.md ch.14) and re-tested PASS in round 5. RESOLVED entries in the loop-control ledger are recorded by the parent.",
+  "retest_round_5": {
+    "order": [
+      "targets first: IT-065, IT-093 explicit nodes + IT-119 static_checks.py NFR-OM-17 (diagnostic, JUnit in %TEMP%): 2 passed, static PASS",
+      "related: IT-009/013/017/019/021/052/064/066/067/068/070/072/073/074/077/081 (FR-060), IT-084 (NFR-OM-17), IT-092,094..102 (browser) explicit nodes (diagnostic): 27 passed",
+      "full: .github/run_scoped_tests.py --kind integration --spec reports/integration-test/scoped-command-spec.json (execution_round=5): 102 nodes passed + 29 case_checks PASS = 131/131"
+    ],
+    "IT-065": "PASS (E-060-01 for no file and --force; E-060-02 missing file; E-060-03 broken JSON and Shift_JIS; value/uniqueness/reference violations reported with --reset and nothing deleted; 6 failure audit records)",
+    "IT-093": "PASS (Edge/Chrome, 1280x720, no horizontal scrollbar)",
+    "IT-119": "PASS (static check NFR-OM-17: 0 violations)",
+    "new_failures": 0,
+    "test_code_changed": false,
+    "expected_values_changed": false,
+    "runner_exit": 0,
+    "started_at": "2026-12-15T17:40:51Z",
+    "completed_at": "2026-12-15T17:48:52Z"
+  },
+  "retest_round_7": {
+    "order": [
+      "round 6 (full, Runner, execution_round=6): 129/131 PASS; IT-085 FAIL (TE-13), IT-112 FAIL (TE-14)",
+      "diagnostic: python -m pytest app/tests/integration/test_it_dast.py (JUnit in %TEMP%): 7 passed; static_checks.py NFR-EN-11: PASS",
+      "full: .github/run_scoped_tests.py --kind integration --spec reports/integration-test/scoped-command-spec.json (execution_round=7): 102 nodes passed + 29 case_checks PASS = 131/131"
+    ],
+    "test_code_changed": [
+      "app/tests/integration/test_it_dast.py (_judge_injection: blank CSRF token value before DB error signature search; finding records matched signatures; annotation line)",
+      "app/tests/integration/test_it_browser.py (annotation line only)"
+    ],
+    "expected_values_changed": false,
+    "production_code_changed": false,
+    "runner_exit": {
+      "round_6": 1,
+      "round_7": 0
+    },
+    "started_at": "2026-12-15T18:27:06.042804+00:00",
+    "completed_at": "2026-12-15T18:32:34.495350+00:00"
+  },
+  "repair_qr_it_002": {
+    "issue_id": "UNRESOLVED-c0c3d3a0bb6ec84d",
+    "finding": "QR-IT-002",
+    "classification": "TEST_ERROR",
+    "loop_cycle": 1,
+    "cause": "tools/triage.json text was passed through a Windows PowerShell 5.1 pipe (ASCII output encoding) and saved with CRLF; every non-ASCII character became \"?\" and the generators copied it into the reports",
+    "fix": "triage.json text restored by reports/integration-test/tools/repair_text_qr_it_002.py (UTF-8 source file, writes UTF-8 without BOM, LF); outputs regenerated with build_it_evidence.py and build_it_report.py; completion snapshot revision 000005 added; validator re-run",
+    "restored_fields": {
+      "tools/triage.json": [
+        "errors[ITE-019..021].note",
+        "errors[ITE-019..021].repair",
+        "errors[ITE-022].cause/error_location/diagnosis/loop_note/repair",
+        "errors[ITE-023].cause/error_location/repair",
+        "defects[IT-DEF-001..003].repair",
+        "carried_over_findings[SR-TA-007].handling",
+        "carried_over_findings[SR-TA-008].handling/limits",
+        "observations[OBS-03,OBS-05].detail"
+      ],
+      "error-report.json/.md": [
+        "ITE-019..021 repair",
+        "ITE-022 cause/error_location/repair",
+        "ITE-023 cause/error_location/repair"
+      ],
+      "integration-test-evidence.json": [
+        "defects[0..2].repair"
+      ],
+      "integration-test-report.json/.md": [
+        "carried_over_findings SR-TA-007/008",
+        "observations OBS-03/OBS-05"
+      ]
+    },
+    "fact_sources": [
+      "reports/integration-test/rounds/round-5..7 (junit.xml, scoped-execution.json, scoped-command-logs/IT-112-1.txt)",
+      "reports/implementation/implementation-report.md ch.14",
+      "reports/traceability/semantic-review.md",
+      "reports/loop-control/checks/integration-test-producer.json (retest_round_7, resolved_test_errors)",
+      "reports/quality-review/quality-review-report.json (IT-085 fix description)",
+      "app/tests/integration/test_it_dast.py, test_it_seeding.py (read only)"
+    ],
+    "garbled_scan": "all *.json/*.md/*.xml/*.txt/*.py under reports/integration-test (excluding vulnerability-db): runs of 2+ \"?\" = 0, U+FFFD = 0, BOM = 0; JSON string values containing \"?\" = 0 in the 5 target files and triage.json",
+    "unchanged": [
+      "app/** (sha256 of all files identical before/after)",
+      "integration-test-plan.json",
+      "execution-scope-lock.json",
+      "scoped-execution.json",
+      "scoped-command-spec.json",
+      "junit.xml",
+      "trace-execution.json",
+      "runs/*/integration-test-items-start.json",
+      "integration-test-items-completion-000001..000004.json",
+      "rounds/**",
+      "scoped-command-logs/**"
+    ],
+    "tests_rerun": false,
+    "production_code_changed": false,
+    "test_code_changed": false,
+    "validator_exit": 0,
+    "run_check_exit": 0,
+    "completed_at": "2026-12-15T18:53:32.595305+00:00"
+  }
+}

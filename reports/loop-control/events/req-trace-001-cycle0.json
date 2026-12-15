@@ -1,0 +1,17 @@
+{
+    "signature":  {
+                      "origin_phase":  "REQUIREMENTS",
+                      "classification":  "REQUIREMENT_ERROR",
+                      "artifact":  "docs/requirements",
+                      "requirement_reference":  "NFR-SC-14",
+                      "test_case":  "",
+                      "stable_error_type":  "trace_c01_undefined_requirement_reference_review_issue_id_in_requirements"
+                  },
+    "action":  "FAILURE",
+    "cycle":  0,
+    "run_id":  "RUN-C0-20261215-001-REQ-TA-0",
+    "validation_result":  "reports/traceability/validation-result.json",
+    "repair":  "",
+    "impact":  "要件正本(改訂履歴・未決事項欄)にレビュー指摘番号SEC-REQ-001〜003を記載したため、SEC接頭辞が要件ID参照として解釈されC01 FAIL 8件。REQUIREMENTS Traceability Gate FAIL",
+    "recommended_route":  "REQUIREMENTS"
+}

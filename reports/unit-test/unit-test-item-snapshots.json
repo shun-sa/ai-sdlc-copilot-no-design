@@ -1,0 +1,121 @@
+{
+  "runs": {
+    "RUN-C0-20261215-001": {
+      "start": {
+        "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-start.json",
+        "sha256": "30158beafa66af02e7e544aad9abc607cd613f95dbfbf4d532405705323df9e8",
+        "summary": {
+          "total": 202,
+          "passed": 197,
+          "pass_rate": 97.52,
+          "by_result": {
+            "PASS": 197,
+            "FAIL": 1,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 4
+          }
+        },
+        "execution_summary": {
+          "planned_total": 202,
+          "execution_target_total": 198,
+          "excluded_total": 4,
+          "excluded_case_ids": [
+            "UT-EX-001",
+            "UT-EX-002",
+            "UT-EX-003",
+            "UT-EX-004"
+          ],
+          "passed": 197,
+          "all_planned_pass_rate": 97.52,
+          "execution_pass_rate": 99.49,
+          "by_result": {
+            "PASS": 197,
+            "FAIL": 1,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 4
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      },
+      "completion": {
+        "path": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000005.json",
+        "sha256": "a982042a00eb5751ec6f6665dadd435094922b99f2b6e70696c372c03973938b",
+        "summary": {
+          "total": 210,
+          "passed": 206,
+          "pass_rate": 98.1,
+          "by_result": {
+            "PASS": 206,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 4
+          }
+        },
+        "execution_summary": {
+          "planned_total": 210,
+          "execution_target_total": 206,
+          "excluded_total": 4,
+          "excluded_case_ids": [
+            "UT-EX-001",
+            "UT-EX-002",
+            "UT-EX-003",
+            "UT-EX-004"
+          ],
+          "passed": 206,
+          "all_planned_pass_rate": 98.1,
+          "execution_pass_rate": 100.0,
+          "by_result": {
+            "PASS": 206,
+            "FAIL": 0,
+            "ERROR": 0,
+            "BLOCKED": 0,
+            "SKIPPED": 0,
+            "NOT_RUN": 0,
+            "EXCLUDED": 4
+          },
+          "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+        }
+      },
+      "comparison": {
+        "first_execution_pass_rate": 97.52,
+        "completion_pass_rate": 98.1,
+        "pass_rate_change_points": 0.58,
+        "first_execution_execution_pass_rate": 99.49,
+        "completion_execution_pass_rate": 100.0,
+        "first_execution_total": 202,
+        "completion_total": 210,
+        "first_execution_execution_target_total": 198,
+        "completion_execution_target_total": 206,
+        "first_execution_excluded_total": 4,
+        "excluded_total": 4,
+        "gap_fill_case_ids": [
+          "UT-199",
+          "UT-200",
+          "UT-201",
+          "UT-202",
+          "UT-203",
+          "UT-204",
+          "UT-205",
+          "UT-206"
+        ],
+        "same_cohort_as_first_execution": {
+          "planned_total": 202,
+          "execution_target_total": 198,
+          "passed_at_completion": 198,
+          "all_planned_pass_rate": 98.02,
+          "execution_pass_rate": 100.0
+        },
+        "note": "ケース追加（GAP_FILL）があるため、単純な率の増減ではなく同一コホートの完了時率と併せて評価する"
+      }
+    }
+  }
+}

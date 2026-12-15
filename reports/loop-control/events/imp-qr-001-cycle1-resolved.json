@@ -1,0 +1,21 @@
+{
+    "signature":  {
+                      "origin_phase":  "IMPLEMENTATION",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/core/screens.py",
+                      "requirement_reference":  "FR-022",
+                      "test_case":  "",
+                      "stable_error_type":  "screen_post_only_action_login_redirect_405"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-20261215-001-IMP-QR-1",
+    "validation_result":  "reports/quality-review/validation-result.json",
+    "errors":  [
+                   "Applicable criterion is not PASS: implementation-quality",
+                   "Unresolved blocking Quality Review Issue(s): 2"
+               ],
+    "repair":  "Implementation cycle1: POST専用操作の再ログイン戻り先を所属GET画面へ変更。Quality再レビューPASS",
+    "impact":  "QR-IMP-001: POST専用画面操作の再ログイン後リダイレクトが405(UI-16/CMN-10/E-022〜025-01/E-034-01/E-043〜045-01)",
+    "recommended_route":  "IMPLEMENTATION"
+}

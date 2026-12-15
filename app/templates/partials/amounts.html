@@ -1,0 +1,9 @@
+{# trace: SCR-005, SCR-006, SCR-010, SCR-103, FR-026, NFR-LG-02 #}
+<table class="amounts" aria-label="金額内訳">
+  <tr><th>小計（税抜）</th><td class="num">{{ amounts.subtotal|yen }}</td></tr>
+  <tr><th>割引額</th><td class="num">{{ amounts.discount_amount|yen }}</td></tr>
+  <tr><th>割引後小計</th><td class="num">{{ amounts.discounted_subtotal|yen }}</td></tr>
+  <tr><th>送料</th><td class="num">{{ amounts.shipping_fee|yen }}</td></tr>
+  <tr><th>消費税額</th><td class="num">{{ amounts.tax_amount|yen }}</td></tr>
+  <tr><th>合計（税込）</th><td class="num"><strong>{{ amounts.total|yen }}</strong></td></tr>
+</table>

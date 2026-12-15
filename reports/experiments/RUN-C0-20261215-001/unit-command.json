@@ -1,0 +1,47 @@
+{
+    "commands":  [
+                     [
+                         "python",
+                         "-m",
+                         "coverage",
+                         "erase",
+                         "--rcfile=app/.coveragerc"
+                     ],
+                     [
+                         "python",
+                         "-m",
+                         "coverage",
+                         "run",
+                         "--rcfile=app/.coveragerc",
+                         ".github/run_scoped_tests.py",
+                         "--repo-root",
+                         ".",
+                         "--kind",
+                         "unit",
+                         "--spec",
+                         "reports/unit-test/scoped-command-spec.json"
+                     ],
+                     [
+                         "python",
+                         "-m",
+                         "coverage",
+                         "json",
+                         "--rcfile=app/.coveragerc",
+                         "-o",
+                         "reports/unit-test/coverage.json"
+                     ],
+                     [
+                         "python",
+                         "reports/unit-test/tools/coverage_summary.py"
+                     ],
+                     [
+                         "python",
+                         ".github/skills/traceability-audit/scripts/trace_check.py",
+                         "--record-test-run",
+                         "unit_test"
+                     ]
+                 ],
+    "coverage":  "reports/unit-test/coverage.json",
+    "junit":  "reports/unit-test/junit.xml",
+    "timeout_seconds":  1200
+}

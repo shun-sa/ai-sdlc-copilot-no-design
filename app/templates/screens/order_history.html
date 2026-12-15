@@ -1,0 +1,24 @@
+{# trace: SCR-009, FR-032 #}
+{% extends "base.html" %}
+{% block title %}注文履歴一覧{% endblock %}
+{% block content %}
+<h1>注文履歴一覧</h1>
+{% if search_error %}
+<div class="page-error" role="alert">{{ search_error }}
+  <ul>{% for d in page_reason %}<li>ページ：{{ d.reason }}</li>{% endfor %}</ul>
+</div>
+{% elif result %}
+  {% if result.results %}
+  <p>{{ range_text }}</p>
+  <table>
+    <tr><th>注文番号</th><th>注文日時</th><th>状態</th><th>合計（税込）</th><th>合計点数</th></tr>
+    {% for o in result.results %}
+    <tr><td><a href="/orders/{{ o.order_id }}/">{{ o.order_number }}</a></td><td>{{ o.ordered_at|jst }}</td><td>{{ o.status|status_label }}</td><td class="num">{{ o.total|yen }}</td><td class="num">{{ o.total_quantity }}点</td></tr>
+    {% endfor %}
+  </table>
+  {% else %}
+  <p>注文履歴はありません。</p>
+  {% endif %}
+  {% include "partials/pager.html" %}
+{% endif %}
+{% endblock %}

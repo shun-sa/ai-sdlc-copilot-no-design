@@ -1,0 +1,97 @@
+{
+  "version": 3,
+  "status": "PASS",
+  "audit_scope": "FULL",
+  "method": "inline-annotation",
+  "source_baseline_sha256": null,
+  "trace_map": {
+    "path": "reports/traceability/trace-map.json",
+    "version": 3
+  },
+  "coverage": {
+    "expected_fr_to_implementation": {
+      "covered": 26,
+      "total": 26,
+      "rate": 100.0,
+      "unreachable": []
+    },
+    "requirement_to_addr": {
+      "covered": 0,
+      "total": 184,
+      "rate": 0.0
+    },
+    "requirement_to_implementation": {
+      "covered": 99,
+      "total": 184,
+      "rate": 53.8
+    },
+    "requirement_to_unit_test": {
+      "covered": 57,
+      "total": 184,
+      "rate": 31.0
+    },
+    "requirement_to_integration_test": {
+      "covered": 156,
+      "total": 184,
+      "rate": 84.8
+    }
+  },
+  "expected_fr": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-004",
+    "FR-010",
+    "FR-011",
+    "FR-012",
+    "FR-020",
+    "FR-021",
+    "FR-022",
+    "FR-023",
+    "FR-024",
+    "FR-025",
+    "FR-026",
+    "FR-030",
+    "FR-031",
+    "FR-032",
+    "FR-033",
+    "FR-034",
+    "FR-040",
+    "FR-041",
+    "FR-042",
+    "FR-043",
+    "FR-044",
+    "FR-045",
+    "FR-060"
+  ],
+  "excluded_fr": {},
+  "annotation_stats": {
+    "code": {
+      "files": 86,
+      "annotated_files": 86,
+      "trace_lines": 357,
+      "symbol_annotations": 261
+    },
+    "unit_test": {
+      "files": 12,
+      "annotated_files": 12,
+      "trace_lines": 233,
+      "symbol_annotations": 216
+    },
+    "integration_test": {
+      "files": 11,
+      "annotated_files": 11,
+      "trace_lines": 159,
+      "symbol_annotations": 138
+    }
+  },
+  "issues": [],
+  "workflow_unresolved": [],
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C03": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C04": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C09": "EXCLUDED_BY_PROFILE: no design/ADDR stage"
+  }
+}

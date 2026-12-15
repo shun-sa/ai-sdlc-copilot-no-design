@@ -1,0 +1,6 @@
+{
+  "check_id": "integration_test",
+  "command": ["python", ".github/skills/integration-test/scripts/validate_integration_test.py", "--repo-root", "."],
+  "result_path": "reports/loop-control/checks/integration-test.json",
+  "timeout_seconds": 300
+}

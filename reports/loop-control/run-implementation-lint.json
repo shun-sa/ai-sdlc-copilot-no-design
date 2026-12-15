@@ -1,0 +1,15 @@
+{
+  "check_id": "implementation_lint",
+  "command": [
+    "docker",
+    "compose",
+    "exec",
+    "-T",
+    "app",
+    "ruff",
+    "check",
+    "."
+  ],
+  "result_path": "reports/loop-control/checks/implementation-lint.json",
+  "timeout_seconds": 300
+}

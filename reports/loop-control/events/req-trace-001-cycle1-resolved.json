@@ -1,0 +1,17 @@
+{
+    "signature":  {
+                      "origin_phase":  "REQUIREMENTS",
+                      "classification":  "REQUIREMENT_ERROR",
+                      "artifact":  "docs/requirements",
+                      "requirement_reference":  "NFR-SC-14",
+                      "test_case":  "",
+                      "stable_error_type":  "trace_c01_undefined_requirement_reference_review_issue_id_in_requirements"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-20261215-001-REQ-TA-1",
+    "validation_result":  "reports/traceability/validation-result.json",
+    "repair":  "Requirements cycle1: 要件正本・チェックリストのSEC-REQ/QR-REQ指摘番号を文章へ言い換え(対応はinput-mapping 2.5のみ)。Traceability再監査PASS(C01/C11 0件)。同一原因のQuality QR-REQ-002も再レビューで解消",
+    "impact":  "隕∽ｻｶ豁｣譛ｬ(謾ｹ險ょｱ･豁ｴ繝ｻ譛ｪ豎ｺ莠矩・ｬ・縺ｫ繝ｬ繝薙Η繝ｼ謖・遭逡ｪ蜿ｷSEC-REQ-001縲・03繧定ｨ倩ｼ峨＠縺溘◆繧√ヾEC謗･鬆ｭ霎槭′隕∽ｻｶID蜿ら・縺ｨ縺励※隗｣驥医＆繧靴01 FAIL 8莉ｶ縲３EQUIREMENTS Traceability Gate FAIL",
+    "recommended_route":  "REQUIREMENTS"
+}

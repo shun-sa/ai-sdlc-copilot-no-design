@@ -1,0 +1,41 @@
+{# trace: SCR-002, FR-012, FR-021, NFR-LG-02 #}
+{% extends "base.html" %}
+{% block title %}商品詳細{% endblock %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+{% if page_error %}<div class="page-error" role="alert">{{ page_error }}</div>{% endif %}
+<table>
+  <tr><th>商品コード</th><td>{{ product.product_code }}</td></tr>
+  <tr><th>所属分類</th><td>{% for c in product.categories %}<a href="/?category={{ c.category_id }}">{{ c.name }}</a>{% if not forloop.last %}、{% endif %}{% empty %}－{% endfor %}</td></tr>
+  <tr><th>商品説明</th><td class="desc">{{ product.description|dash }}</td></tr>
+</table>
+<h2>規格</h2>
+<table>
+  <tr><th>SKU</th><th>規格名</th><th>価格</th><th>在庫数量</th><th>在庫状況</th></tr>
+  {% for u in product.stock_units %}
+  <tr><td>{{ u.sku }}</td><td>{{ u.spec_name }}</td><td>{{ u.price|price_both }}</td><td class="num">{{ u.stock_quantity }}個</td><td>{% if u.in_stock %}在庫あり{% else %}在庫切れ{% endif %}</td></tr>
+  {% endfor %}
+</table>
+{% if can_add %}
+  {% if all_out_of_stock %}
+    <p>この商品は現在すべての規格が在庫切れのため、カートに入れられません。</p>
+  {% else %}
+  <form method="post" action="/products/{{ product.product_id }}/add-to-cart/" data-once>
+    {% csrf_token %}
+    <fieldset>
+      <legend>カートに入れる</legend>
+      <p><label for="stock_unit_id">規格<span class="required">（必須）</span></label>
+      <select id="stock_unit_id" name="stock_unit_id">
+        {% for u in product.stock_units %}<option value="{{ u.stock_unit_id }}"{% if not u.in_stock %} disabled{% endif %}{% if form.stock_unit_id == u.stock_unit_id|stringformat:"s" %} selected{% endif %}>{{ u.spec_name }}</option>{% endfor %}
+      </select></p>
+      {% if unit_error %}<p class="field-error" role="alert">規格：{{ unit_error }}</p>{% endif %}
+      <p><label for="quantity">数量<span class="required">（必須）</span></label>
+      <input id="quantity" type="text" name="quantity" value="{{ form.quantity }}" inputmode="numeric"></p>
+      {% if quantity_error %}<p class="field-error" role="alert">数量：{{ quantity_error }}</p>{% endif %}
+      <button type="submit">カートに入れる</button>
+    </fieldset>
+  </form>
+  {% endif %}
+{% endif %}
+<p><a href="/">商品一覧へ戻る</a></p>
+{% endblock %}

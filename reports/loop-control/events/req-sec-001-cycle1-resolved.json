@@ -1,0 +1,20 @@
+{
+    "signature":  {
+                      "origin_phase":  "REQUIREMENTS",
+                      "classification":  "REQUIREMENT_ERROR",
+                      "artifact":  "docs/requirements/non_functional_requirements.md",
+                      "requirement_reference":  "NFR-SC-14",
+                      "test_case":  "",
+                      "stable_error_type":  "security_review_error_logging_audit_log_lacks_request_origin"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-20261215-001-REQ-SR-1",
+    "validation_result":  "reports/security-review/validation-result.json",
+    "errors":  [
+
+               ],
+    "repair":  "Requirements cycle1: LOG-04/DR-015(D-15-07)/CMN-24/FR-002/FR-003/UC-002に要求の識別子を追加、NFR-OM-03/NFR-SC-14の調査範囲明記、接続元記録要否をNOQ-08として未決登録。Security Review再監査PASS(blocking 0)",
+    "impact":  "SEC-REQ-001: 逶｣譟ｻ繝ｭ繧ｰ(LOG-04/DR-015)繝ｻ繧｢繧ｯ繧ｻ繧ｹ繝ｭ繧ｰ(LOG-03)縺ｫ隕∵ｱょ・/隕∵ｱりｭ伜挨蟄舌・髢｢騾｣莉倥￠縺後↑縺上¨FR-SC-14/NFR-OM-03縺ｮ荳肴ｭ｣繝ｭ繧ｰ繧､繝ｳ莠句ｾ瑚ｪｿ譟ｻ縺梧・遶九＠縺ｪ縺・３EQUIREMENTS Security Gate FAIL",
+    "recommended_route":  "REQUIREMENTS"
+}

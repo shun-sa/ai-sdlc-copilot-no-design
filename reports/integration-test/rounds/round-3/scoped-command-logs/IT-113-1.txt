@@ -1,0 +1,19 @@
+ruff: MIT
+pytest-django: pytest-django is released under the BSD (3-clause) license
+-
+gunicorn: MIT
+coverage: Apache-2.0
+pytest-cov: MIT
+typing_extensions: PSF-2.0
+pytest: MIT
+pluggy: MIT
+psycopg: LGPL-3.0-only
+sqlparse: License :: OSI Approved :: BSD License
+Django: BSD-3-Clause
+Pygments: BSD-2-Clause
+asgiref: BSD-3-Clause
+psycopg-binary: LGPL-3.0-only
+djangorestframework: BSD-3-Clause
+packaging: Apache-2.0 OR BSD-2-Clause
+iniconfig: MIT
+[PASS] NFR-EN-12: 0 violation(s)

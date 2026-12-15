@@ -1,0 +1,1 @@
+[PASS] NFR-SC-06: 0 violation(s)

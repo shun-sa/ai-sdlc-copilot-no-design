@@ -1,0 +1,17 @@
+{
+    "signature":  {
+                      "origin_phase":  "UNIT_TEST",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/core/api.py",
+                      "requirement_reference":  "NFR-SC-03",
+                      "test_case":  "UT-127",
+                      "stable_error_type":  "api_content_negotiation_before_authentication"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-20261215-001-UT-R2",
+    "validation_result":  "reports/unit-test/validation-result.json",
+    "repair":  "Implementation cycle1: ApiView.initial()で認証→権限→Accept判定の順に修正。Unit round2(unit-exec-2)で実施対象198件PASS、Unit Test Validator PASS",
+    "impact":  "UT-DEF-001: 未ログインでAccept非JSONの認証要APIが401でなく400(CMN-14 ①認証→③入力の順序違反, NFR-SC-03/NFR-SC-10)。Unit Test Validator FAIL",
+    "recommended_route":  "IMPLEMENTATION"
+}

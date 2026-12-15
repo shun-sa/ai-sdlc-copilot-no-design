@@ -1,0 +1,26 @@
+{# trace: SCR-008, FR-031, FR-033, IFR-001 #}
+{% extends "base.html" %}
+{% block title %}支払（模擬決済）{% endblock %}
+{% block content %}
+<h1>支払（模擬決済）</h1>
+{% if page_error %}<div class="page-error" role="alert">{{ page_error }}</div>{% endif %}
+<p>本リリースの支払は模擬決済です。実際の決済・請求は行われません。</p>
+{% if order.order_number %}
+<table>
+  <tr><th>注文番号</th><td>{{ order.order_number }}</td></tr>
+  <tr><th>合計（税込）</th><td>{{ order.amounts.total|yen }}</td></tr>
+  <tr><th>注文状態</th><td>{{ order.status|status_label }}</td></tr>
+</table>
+{% endif %}
+<form method="post" action="/orders/{{ order.order_id }}/payment/" data-once>
+  {% csrf_token %}
+  <fieldset>
+    <legend>模擬決済の結果<span class="required">（必須）</span></legend>
+    <label style="min-width:auto"><input type="radio" name="mock_instruction" value="approve"{% if selected == "approve" %} checked{% endif %}> 承認</label>
+    <label style="min-width:auto"><input type="radio" name="mock_instruction" value="decline"{% if selected == "decline" %} checked{% endif %}> 否認</label>
+  </fieldset>
+  {% if field_error %}<p class="field-error" role="alert">模擬決済の結果：{{ field_error }}</p>{% endif %}
+  <button type="submit">支払う</button>
+</form>
+<p><a href="/orders/{{ order.order_id }}/">注文詳細へ戻る</a></p>
+{% endblock %}

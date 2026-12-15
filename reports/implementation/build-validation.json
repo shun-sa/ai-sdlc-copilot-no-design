@@ -1,0 +1,538 @@
+{
+  "run_id": "RUN-C0-20261215-001",
+  "phase": "IMPLEMENTATION",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "environment": {
+    "host_os": "Windows",
+    "docker": "28.0.1 / Docker Compose v2.33.1",
+    "app_image": "python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016 + app/requirements.txt (17 packages pinned with == and SHA-256: Django 5.2.20, djangorestframework 3.18.3, psycopg/psycopg-binary 3.2.13, gunicorn 23.0.0, pytest 9.2.0, pytest-django 4.14.0, pytest-cov 7.1.0, ruff 0.17.7, asgiref 3.14.0, sqlparse 0.6.1, typing_extensions 4.16.0, packaging 26.4, iniconfig 2.3.1, pluggy 1.7.0, Pygments 2.21.0, coverage 7.18.0; pip 25.0.1 from the base image)",
+    "db_image": "postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"
+  },
+  "commands": [
+    {
+      "purpose": "build",
+      "command": [
+        "docker",
+        "compose",
+        "build"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "result_path": "reports/loop-control/checks/build.json"
+    },
+    {
+      "purpose": "compile",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "app",
+        "python",
+        "-m",
+        "compileall",
+        "-q",
+        "."
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "result_path": "reports/loop-control/checks/implementation-compile.json"
+    },
+    {
+      "purpose": "lint (NFR-EN-11)",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "app",
+        "ruff",
+        "check",
+        "."
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "output_summary": "All checks passed!",
+      "result_path": "reports/loop-control/checks/implementation-lint.json"
+    },
+    {
+      "purpose": "django system check",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "app",
+        "python",
+        "manage.py",
+        "check"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "output_summary": "System check identified no issues (0 silenced).",
+      "result_path": "reports/loop-control/checks/implementation-django-check.json"
+    },
+    {
+      "purpose": "start (NFR-OM-05)",
+      "command": [
+        "docker",
+        "compose",
+        "up",
+        "-d"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "output_summary": "db healthy, app started (migrations applied at start); GET http://localhost:8000/ -> 200"
+    },
+    {
+      "purpose": "migrate",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "app",
+        "python",
+        "manage.py",
+        "migrate"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "result_path": "reports/loop-control/checks/implementation-migrate.json"
+    },
+    {
+      "purpose": "seed (FR-060)",
+      "command": [
+        "docker",
+        "compose",
+        "exec",
+        "-T",
+        "app",
+        "python",
+        "manage.py",
+        "load_initial_data",
+        "seed/initial_data.json",
+        "--reset"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "output_summary": "users=4, suppliers=3, categories=6, products=6, product_categories=7, stock_units=8, coupons=2",
+      "result_path": "reports/loop-control/checks/implementation-seed.json"
+    },
+    {
+      "purpose": "C0 profile",
+      "command": [
+        "python",
+        ".github/workflow_profile.py",
+        "--repo-root",
+        "."
+      ],
+      "exit_code": 0,
+      "result": "PASS"
+    },
+    {
+      "purpose": "traceability self-check (no write)",
+      "command": [
+        "python",
+        ".github/skills/traceability-audit/scripts/trace_check.py",
+        "--scope",
+        "IMPLEMENTATION",
+        "--no-write"
+      ],
+      "exit_code": 1,
+      "result": "FAIL_ONLY_C11",
+      "output_summary": "C05/C06/C12 failures 0; C11 x5 (derived tables in reports/traceability are stale; regeneration belongs to Traceability Auditor)"
+    },
+    {
+      "purpose": "traceability coverage (temporary copy, write mode)",
+      "command": [
+        "python",
+        ".github/skills/traceability-audit/scripts/trace_check.py",
+        "--scope",
+        "IMPLEMENTATION"
+      ],
+      "exit_code": 0,
+      "result": "PASS",
+      "output_summary": "expected_fr_to_implementation covered 26/26 (100.0%), unreachable []",
+      "note": "executed on a temporary copy so that reports/traceability in the repository is not modified by Implementation"
+    }
+  ],
+  "existing_tests": {
+    "result": "NOT_EXECUTED",
+    "reason": "app/ has no existing tests (cycle=1 unchanged); common .github scripts were not changed"
+  },
+  "smoke_checks": {
+    "note": "Ad-hoc confirmation scripts (not test deliverables, not committed). Unit / integration tests are created by later phases.",
+    "results": [
+      "API: register 201 / validation 400 (all items) / duplicate 409; login 200 (expires_at = login + 24h); login failure 401; me 200; logout 204; reuse after logout 401",
+      "API: categories / products / detail 200, invalid search 400 (category_id, keyword, sort, page), unknown product 404, unknown API path 404 JSON",
+      "API: cart add / quantity limit 409 / coupon apply / already applied 409 / order 201 (PO-00000001) / empty cart 409 / decline 409 / approve 200 / repeated payment 409 / admin search, detail, ship, deliver 200 / cancel of shipped order 409 / buyer->admin API 403 / admin->cart API 403",
+      "PostgreSQL concurrency: 6 parallel confirmations on stock 3 -> 3 x 201, 3 x 409, stock 0; double submit of one cart -> 201 + 409; 2 parallel payments -> 200 + 409 with one approved record",
+      "Test hooks: payment delay 11 s -> 502 after 10.0 s with error record; malformed reference -> 502; fixed clock: token invalid at exactly +24h, valid at +23:59:59.999; screen session valid at 29m59s and expired at 30m; coupon valid at end time .999 and EXPIRED one second later; injected order confirmation fault -> 500 with no stock change",
+      "Screens: product list/detail 200, login redirect with return to SCR-002, add-to-cart message, input/business error messages kept on screen, checkout -> SCR-007, payment decline/approve, admin screens, buyer->admin screen 403, missing order 404 (SCR-901), screen POST without CSRF token 403",
+      "Logs: application log lines are JSON Lines with timestamp/level/request_id/method/path/status/user_id/duration_ms; no e-mail address, password, name, address, phone or bearer value found; X-Request-ID echoed when valid and regenerated when invalid"
+    ]
+  },
+  "repairs": [
+    {
+      "cause": "circular import between DRF settings and core.api (manage.py check failed)",
+      "cycle": 1,
+      "fix": "moved BearerTokenAuthentication to core/authentication.py",
+      "result": "RESOLVED"
+    },
+    {
+      "cause": "ruff E501 (full-width characters)",
+      "cycle": 1,
+      "fix": "wrapped long strings / trace header lines",
+      "result": "RESOLVED"
+    },
+    {
+      "cause": "trace C06 (symbol annotation IDs missing from file header)",
+      "cycle": 1,
+      "fix": "added IDs to file headers",
+      "result": "RESOLVED"
+    }
+  ],
+  "repair_cycle_1": {
+    "executed_at": "2026-12-15T22:48:00+09:00/2026-12-15T22:53:00+09:00",
+    "trigger": "IMPLEMENTATION Scope Assurance (reports/quality-review/quality-review-report.md, reports/security-review/security-review-report.md)",
+    "commands": [
+      {
+        "purpose": "build",
+        "command": [
+          "python",
+          ".github/skills/failure-triage/scripts/loop_control.py",
+          "--run-check",
+          "reports/loop-control/run-build.json"
+        ],
+        "wrapped": [
+          "docker",
+          "compose",
+          "build"
+        ],
+        "exit_code": 0,
+        "result": "PASS",
+        "result_path": "reports/loop-control/checks/build.json"
+      },
+      {
+        "purpose": "image content",
+        "command": [
+          "docker",
+          "run",
+          "--rm",
+          "--entrypoint",
+          "sh",
+          "ai-sdlc-copilot-no-design-app:latest",
+          "-c",
+          "python --version; pip freeze --all; pip check"
+        ],
+        "exit_code": 0,
+        "result": "PASS",
+        "output_summary": "Python 3.12.16; installed set equals app/requirements.txt; No broken requirements found."
+      },
+      {
+        "purpose": "start (NFR-OM-05)",
+        "command": [
+          "docker",
+          "compose",
+          "up",
+          "-d"
+        ],
+        "exit_code": 0,
+        "result": "PASS",
+        "output_summary": "db (pinned digest) healthy, app started; GET http://localhost:8000/ -> 200"
+      },
+      {
+        "purpose": "compile",
+        "command": [
+          "python",
+          ".github/skills/failure-triage/scripts/loop_control.py",
+          "--run-check",
+          "reports/loop-control/run-implementation-compile.json"
+        ],
+        "exit_code": 0,
+        "result": "PASS",
+        "result_path": "reports/loop-control/checks/implementation-compile.json"
+      },
+      {
+        "purpose": "lint (NFR-EN-11)",
+        "command": [
+          "python",
+          ".github/skills/failure-triage/scripts/loop_control.py",
+          "--run-check",
+          "reports/loop-control/run-implementation-lint.json"
+        ],
+        "exit_code": 0,
+        "result": "PASS",
+        "result_path": "reports/loop-control/checks/implementation-lint.json"
+      },
+      {
+        "purpose": "django system check",
+        "command": [
+          "python",
+          ".github/skills/failure-triage/scripts/loop_control.py",
+          "--run-check",
+          "reports/loop-control/run-implementation-django-check.json"
+        ],
+        "exit_code": 0,
+        "result": "PASS",
+        "result_path": "reports/loop-control/checks/implementation-django-check.json"
+      },
+      {
+        "purpose": "migrate",
+        "command": [
+          "python",
+          ".github/skills/failure-triage/scripts/loop_control.py",
+          "--run-check",
+          "reports/loop-control/run-implementation-migrate.json"
+        ],
+        "exit_code": 0,
+        "result": "PASS",
+        "result_path": "reports/loop-control/checks/implementation-migrate.json"
+      },
+      {
+        "purpose": "seed (FR-060)",
+        "command": [
+          "python",
+          ".github/skills/failure-triage/scripts/loop_control.py",
+          "--run-check",
+          "reports/loop-control/run-implementation-seed.json"
+        ],
+        "exit_code": 0,
+        "result": "PASS",
+        "result_path": "reports/loop-control/checks/implementation-seed.json"
+      },
+      {
+        "purpose": "C0 profile",
+        "command": [
+          "python",
+          ".github/workflow_profile.py",
+          "--repo-root",
+          "."
+        ],
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "purpose": "execution scope",
+        "command": [
+          "python",
+          ".github/execution_scope.py",
+          "validate",
+          "--repo-root",
+          "."
+        ],
+        "exit_code": 0,
+        "result": "PASS"
+      },
+      {
+        "purpose": "traceability self-check (no write)",
+        "command": [
+          "python",
+          ".github/skills/traceability-audit/scripts/trace_check.py",
+          "--scope",
+          "IMPLEMENTATION",
+          "--no-write"
+        ],
+        "exit_code": 1,
+        "result": "FAIL_ONLY_C11",
+        "output_summary": "C05/C06/C12 failures 0 (one C06 found and fixed: NFR-SC-03 added to app/core/api.py header); C11 x5 derived tables stale -> TRACEABILITY_REGENERATE (not generated by Implementation)"
+      },
+      {
+        "purpose": "informational (not contract)",
+        "command": [
+          "docker",
+          "compose",
+          "exec",
+          "-T",
+          "app",
+          "ruff",
+          "format",
+          "--check",
+          "."
+        ],
+        "exit_code": 1,
+        "result": "INFO",
+        "output_summary": "10 files would be reformatted; NFR-EN-11 contract is ruff check (0 findings)"
+      }
+    ],
+    "smoke_checks": {
+      "note": "Ad-hoc confirmation (not test deliverables, not committed).",
+      "results": [
+        "QR-IMP-001: 10 POST operations x (30-minute inactivity, anonymous) = 20/20: POST -> 302 /login/ -> re-login 302 to the owning GET screen -> 200; no data change",
+        "QR-IMP-002: payment_fault=connection_error on SCR-008 -> page message, exactly 1 LOG-02 line (error_type=payment_service_error, request_id, user_id); order stays created",
+        "QR-IMP-004: bogus instruction + absent order -> input error 200; approve + absent order -> 404 SCR-901; own order without selection -> input error with order shown; approve -> 302 SCR-010 paid",
+        "QR-IMP-003: OPTIONS /api/auth/register -> 404 NOT_FOUND without description; PUT /api/cart anonymous 401, buyer 404; PUT /api/admin/orders buyer 403; OPTIONS /api/orders buyer 404; invalid Host -> 400 VALIDATION_ERROR",
+        "SEC-IMP-003: GET /api/categories Accept text/html -> 400 VALIDATION_ERROR with no LOG-02; Accept JSON / no Accept -> 200 (also confirmed on running gunicorn via curl)",
+        "SEC-IMP-002: UUID (lower/upper) echoed; 090-1234-5678, bearer token, abc.DEF_123, UUID contained in Authorization -> replaced by new UUID; phone / token absent from logs",
+        "SEC-IMP-004: unset MINICOMMERCE_ENV + sqlite -> ImproperlyConfigured; unset -> IS_PRODUCTION True / SESSION_COOKIE_SECURE True; 'prod' -> rejected; 'test' -> starts",
+        "Total 46/46 PASS (temporary SQLite in /tmp of the app container, MINICOMMERCE_ENV=test, test hooks enabled; script not committed)"
+      ]
+    },
+    "fixes": [
+      {
+        "issue": "QR-IMP-001",
+        "unresolved_id": "UNRESOLVED-42cf616f380898c9",
+        "severity": "MEDIUM",
+        "blocking": true,
+        "cycle": 1,
+        "action": "FIXED",
+        "cause": "POST-only screen operations stored the operation URL as the post-login return target (GET -> 405)",
+        "fix": "login_redirect keeps request.path only for screens that accept GET; POST-only operations pass their screen via @screen(next_path=screen_path(...)): SCR-005 /cart/, SCR-010 /orders/{id}/, SCR-103 /backoffice/orders/{id}/; AuthenticationRequired inside views uses the same target",
+        "files": [
+          "app/core/screens.py",
+          "app/cart/views.py",
+          "app/orders/views.py",
+          "app/backoffice/views.py"
+        ],
+        "requirements": [
+          "UI-16",
+          "UI-17",
+          "CMN-10",
+          "E-022-01",
+          "E-023-01",
+          "E-024-01",
+          "E-025-01",
+          "E-031-01",
+          "E-034-01",
+          "E-043-01",
+          "E-044-01",
+          "E-045-01"
+        ],
+        "result": "RESOLVED"
+      },
+      {
+        "issue": "QR-IMP-002",
+        "unresolved_id": "UNRESOLVED-c3037d3bce23f3d6",
+        "severity": "MEDIUM",
+        "blocking": true,
+        "cycle": 1,
+        "action": "FIXED",
+        "cause": "SCR-008 payment link error wrote only LOG-01",
+        "fix": "jsonlog.error_log('payment_service_error') added (LOG-02) as in the Web API",
+        "files": [
+          "app/orders/views.py"
+        ],
+        "requirements": [
+          "LOG-02",
+          "ERR-07",
+          "E-031-07",
+          "CMN-34"
+        ],
+        "result": "RESOLVED"
+      },
+      {
+        "issue": "SEC-IMP-001",
+        "unresolved_id": "UNRESOLVED-92ce469341ac0ef4",
+        "severity": "MEDIUM",
+        "blocking": true,
+        "cycle": 1,
+        "action": "FIXED",
+        "cause": "dependency ranges and floating image tags (python:3.12-slim, postgres:16)",
+        "fix": "17 direct+indirect packages pinned with == and PyPI SHA-256 hashes; pip install --require-hashes --no-deps + pip check; images pinned by tag+digest",
+        "files": [
+          "app/requirements.txt",
+          "app/Dockerfile",
+          "compose.yaml",
+          "README.md"
+        ],
+        "requirements": [
+          "VUL-10",
+          "NFR-SC-21",
+          "NFR-SC-11",
+          "NFR-EN-09"
+        ],
+        "result": "RESOLVED"
+      },
+      {
+        "issue": "QR-IMP-003",
+        "severity": "LOW",
+        "blocking": false,
+        "cycle": 1,
+        "action": "FIXED",
+        "fix": "undefined methods / OPTIONS: access_rule (401/403) first, then 404 NOT_FOUND; DRF metadata disabled; handler400 -> VALIDATION_ERROR",
+        "files": [
+          "app/core/api.py",
+          "app/core/screens.py",
+          "app/config/settings.py",
+          "app/accounts/api_views.py",
+          "app/cart/api_views.py",
+          "app/orders/api_views.py",
+          "app/backoffice/api_views.py"
+        ],
+        "result": "RESOLVED"
+      },
+      {
+        "issue": "QR-IMP-004",
+        "severity": "LOW",
+        "blocking": false,
+        "cycle": 1,
+        "action": "FIXED",
+        "fix": "SCR-008 POST: input (E-031-03) before existence/ownership (E-031-04) and state",
+        "files": [
+          "app/orders/views.py",
+          "app/templates/screens/payment.html"
+        ],
+        "result": "RESOLVED"
+      },
+      {
+        "issue": "SEC-IMP-002",
+        "severity": "LOW",
+        "blocking": false,
+        "cycle": 1,
+        "action": "FIXED",
+        "fix": "X-Request-ID taken over only as canonical UUID not contained in Authorization/Cookie; otherwise discarded and UUID4 generated (NOQ-09 still open; rationale in report IH-12)",
+        "files": [
+          "app/core/request_context.py",
+          "app/core/middleware.py"
+        ],
+        "result": "RESOLVED"
+      },
+      {
+        "issue": "SEC-IMP-003",
+        "severity": "LOW",
+        "blocking": false,
+        "cycle": 1,
+        "action": "FIXED",
+        "fix": "NotAcceptable -> 400 VALIDATION_ERROR (LOG-01 only); other DRF 4xx -> ERR-01",
+        "files": [
+          "app/core/api.py"
+        ],
+        "result": "RESOLVED"
+      },
+      {
+        "issue": "SEC-IMP-004",
+        "severity": "LOW",
+        "blocking": false,
+        "cycle": 1,
+        "action": "FIXED",
+        "fix": "MINICOMMERCE_ENV unset -> production protections; unknown values rejected; ENV-01 sets development/test explicitly",
+        "files": [
+          "app/config/settings.py",
+          ".env.example",
+          "README.md"
+        ],
+        "result": "RESOLVED"
+      },
+      {
+        "issue": "SEC-IMP-005",
+        "severity": "LOW",
+        "blocking": false,
+        "cycle": 1,
+        "action": "FIXED",
+        "fix": "README and app/seed/README.md state ENV-01 only, not for production / rehearsal (JSON file cannot carry notes: E-060-03)",
+        "files": [
+          "README.md",
+          "app/seed/README.md"
+        ],
+        "result": "RESOLVED"
+      }
+    ]
+  }
+}

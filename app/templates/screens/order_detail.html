@@ -1,0 +1,35 @@
+{# trace: SCR-010, FR-033, FR-034 #}
+{% extends "base.html" %}
+{% block title %}注文詳細{% endblock %}
+{% block content %}
+<h1>注文詳細</h1>
+<table>
+  <tr><th>注文番号</th><td>{{ order.order_number }}</td></tr>
+  <tr><th>状態</th><td>{{ order.status|status_label }}</td></tr>
+  <tr><th>注文日時</th><td>{{ order.ordered_at|jst }}</td></tr>
+  <tr><th>支払日時</th><td>{{ order.paid_at|jst }}</td></tr>
+  <tr><th>出荷日時</th><td>{{ order.shipped_at|jst }}</td></tr>
+  <tr><th>配達完了日時</th><td>{{ order.delivered_at|jst }}</td></tr>
+  <tr><th>キャンセル日時</th><td>{{ order.cancelled_at|jst }}</td></tr>
+  <tr><th>配送伝票番号</th><td>{{ order.tracking_number|dash }}</td></tr>
+</table>
+{% if order.status == "paid" or order.status == "cancelled" and order.paid_at %}<p>支払済の注文をキャンセルした場合、返金は当社が5営業日以内に行います。</p>{% endif %}
+<p>
+{% if order.can_pay %}<a href="/orders/{{ order.order_id }}/payment/">支払う</a>{% endif %}
+</p>
+{% if order.can_cancel %}
+<form method="post" action="/orders/{{ order.order_id }}/cancel/" data-once
+  data-confirm="注文 {{ order.order_number }} をキャンセルします。よろしいですか？{% if order.status == 'paid' %}返金は当社が5営業日以内に行います。{% endif %}">
+  {% csrf_token %}<button type="submit">キャンセルする</button>
+</form>
+{% endif %}
+{% include "partials/order_body.html" %}
+<h2>状態履歴</h2>
+<table>
+  <tr><th>変更日時</th><th>変更前状態</th><th>変更後状態</th><th>実行者の利用者区分</th></tr>
+  {% for h in order.status_history %}
+  <tr><td>{{ h.changed_at|jst }}</td><td>{{ h.from_status|status_label }}</td><td>{{ h.to_status|status_label }}</td><td>{{ h.actor_role|role_label }}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="/orders/">注文履歴へ戻る</a></p>
+{% endblock %}

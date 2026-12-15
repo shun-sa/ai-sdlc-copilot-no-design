@@ -1,0 +1,1 @@
+[PASS] NFR-SC-23: 0 violation(s)

@@ -1,0 +1,58 @@
+{# trace: SCR-006, FR-020, FR-026, FR-030, NFR-US-04 #}
+{% extends "base.html" %}
+{% block title %}注文手続き{% endblock %}
+{% block content %}
+<h1>注文手続き（配送先入力・確認）</h1>
+{% if page_error %}
+<div class="page-error" role="alert">{{ page_error }}
+  {% if error_list %}<ul>{% for e in error_list %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+</div>
+{% endif %}
+{% if errors %}<div class="page-error" role="alert">入力内容に誤りがあります。各項目の理由を確認してください。</div>{% endif %}
+<h2>注文内容</h2>
+<table>
+  <tr><th>商品名</th><th>規格名</th><th>SKU</th><th>単価</th><th>数量</th><th>明細金額</th></tr>
+  {% for item in cart.items %}
+  <tr><td>{{ item.product_name }}</td><td>{{ item.spec_name }}</td><td>{{ item.sku }}</td><td>{{ item.unit_price|price_both }}</td><td class="num">{{ item.quantity }}</td><td class="num">{{ item.line_amount|yen }}（税抜）</td></tr>
+  {% endfor %}
+</table>
+<p>合計点数：{{ cart.total_quantity }}点</p>
+<h2>クーポン</h2>
+{% if cart.coupon %}
+  <p>{{ cart.coupon.coupon_code }} {{ cart.coupon.name }}（{{ cart.coupon|discount_label }}）：{% if cart.coupon.applicable %}適用中{% else %}適用条件を満たしていません{% endif %}</p>
+  {% if not cart.coupon.applicable %}<p class="field-error">適用中のクーポンは適用条件を満たしていません（{{ cart.coupon.reason_text }}）。カートでクーポンを解除するか、条件を満たしてから注文してください。</p>{% endif %}
+{% else %}
+  <p>クーポンなし</p>
+{% endif %}
+<h2>金額内訳</h2>
+{% include "partials/amounts.html" with amounts=cart.amounts %}
+<p>注文を確定すると在庫を確保します。金額は注文確定時点の価格で確定します。</p>
+<h2>配送先</h2>
+<form method="post" action="/checkout/" data-once novalidate
+  data-confirm="合計（税込）{{ cart.amounts.total|yen }}で注文を確定します。よろしいですか？">
+  {% csrf_token %}
+  <p><label for="recipient_name">受取人氏名<span class="required">（必須）</span></label>
+  <input id="recipient_name" type="text" name="recipient_name" value="{{ form.recipient_name }}"></p>
+  {% for r in errors.recipient_name %}<p class="field-error">受取人氏名：{{ r }}</p>{% endfor %}
+  <p><label for="postal_code">郵便番号<span class="required">（必須）</span></label>
+  <input id="postal_code" type="text" name="postal_code" value="{{ form.postal_code }}" placeholder="1234567 または 123-4567"></p>
+  {% for r in errors.postal_code %}<p class="field-error">郵便番号：{{ r }}</p>{% endfor %}
+  <p><label for="prefecture_code">都道府県<span class="required">（必須）</span></label>
+  <select id="prefecture_code" name="prefecture_code">
+    <option value="">選択してください</option>
+    {% for code, label in prefectures %}<option value="{{ code }}"{% if form.prefecture_code == code %} selected{% endif %}>{{ label }}</option>{% endfor %}
+  </select></p>
+  {% for r in errors.prefecture_code %}<p class="field-error">都道府県：{{ r }}</p>{% endfor %}
+  <p><label for="address1">住所1（市区町村・番地）<span class="required">（必須）</span></label>
+  <input id="address1" type="text" name="address1" value="{{ form.address1 }}" size="60"></p>
+  {% for r in errors.address1 %}<p class="field-error">住所1：{{ r }}</p>{% endfor %}
+  <p><label for="address2">住所2（建物名・部屋番号）</label>
+  <input id="address2" type="text" name="address2" value="{{ form.address2 }}" size="60"></p>
+  {% for r in errors.address2 %}<p class="field-error">住所2：{{ r }}</p>{% endfor %}
+  <p><label for="phone_number">電話番号<span class="required">（必須）</span></label>
+  <input id="phone_number" type="text" name="phone_number" value="{{ form.phone_number }}"></p>
+  {% for r in errors.phone_number %}<p class="field-error">電話番号：{{ r }}</p>{% endfor %}
+  <button type="submit">注文を確定する</button>
+</form>
+<p><a href="/cart/">カートに戻る</a></p>
+{% endblock %}

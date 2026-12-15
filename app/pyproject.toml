@@ -1,0 +1,17 @@
+# trace: NFR-EN-11, NFR-OM-06
+[tool.ruff]
+# NFR-EN-11: PEP 8 conformance checked by ruff (target: 0 findings)
+target-version = "py312"
+line-length = 120
+extend-exclude = ["seed"]
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "B", "UP"]
+
+[tool.ruff.lint.per-file-ignores]
+"*/migrations/*.py" = ["E501"]
+
+[tool.pytest.ini_options]
+# NFR-OM-06: automated tests run with pytest + pytest-django (test files: test_*.py)
+DJANGO_SETTINGS_MODULE = "config.settings"
+python_files = ["test_*.py"]

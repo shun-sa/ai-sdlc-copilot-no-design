@@ -1,0 +1,40 @@
+E501 Line too long (130 > 120)
+   --> tests/integration/test_it_browser.py:127:121
+    |
+127 | # trace: NFR-US-01, FR-001, FR-002, FR-021, FR-022, FR-023, FR-024, FR-025, FR-030, FR-031, FR-034, FR-041, FR-043, FR-044, FR-045
+    |                                                                                                                         ^^^^^^^^^^
+128 | def _full_operation_flow(page_factory, base, world, tag):
+129 |     """Every operation of every screen: search / sort / category, register, login, add, change, delete, coupon
+    |
+
+E501 Line too long (144 > 120)
+   --> tests/integration/test_it_dast.py:371:121
+    |
+371 | …CR-006, SCR-007, SCR-008, SCR-009, SCR-010, SCR-101, SCR-102, SCR-103, SCR-901
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+372 | …gs(live_world, live_server):
+373 | …3, SCR-901) and the APIs for visitor, buyer and
+    |
+
+Found 2 errors.
+[VIOLATION] NFR-EN-11: ruff check exit 1: E501 Line too long (130 > 120)
+   --> tests/integration/test_it_browser.py:127:121
+    |
+127 | # trace: NFR-US-01, FR-001, FR-002, FR-021, FR-022, FR-023, FR-024, FR-025, FR-030, FR-031, FR-034, FR-041, FR-043, FR-044, FR-045
+    |                                                                                                                         ^^^^^^^^^^
+128 | def _full_operation_flow(page_factory, base, world, tag):
+129 |     """Every operation of every screen: search / sort / category, register, login, add, change, delete, coupon
+    |
+
+E501 Line too long (144 > 120)
+   --> tests/integration/test_it_dast.py:371:121
+    |
+371 | …CR-006, SCR-007, SCR-008, SCR-009, SCR-010, SCR-101, SCR-102, SCR-103, SCR-901
+    |                                                        ^^^^^^^^^^^^^^^^^^^^^^^^
+372 | …gs(live_world, live_server):
+373 | …3, SCR-901) and the APIs for visitor, buyer and
+    |
+
+Found 2 errors.
+exit status 1
+[FAIL] NFR-EN-11: 1 violation(s)

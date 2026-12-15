@@ -1,0 +1,21 @@
+{
+    "signature":  {
+                      "origin_phase":  "IMPLEMENTATION",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/orders/views.py",
+                      "requirement_reference":  "FR-031",
+                      "test_case":  "",
+                      "stable_error_type":  "screen_payment_external_error_missing_log02"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-20261215-001-IMP-QR-1b",
+    "validation_result":  "reports/quality-review/validation-result.json",
+    "errors":  [
+                   "Applicable criterion is not PASS: cross-phase-consistency",
+                   "Unresolved blocking Quality Review Issue(s): 2"
+               ],
+    "repair":  "Implementation cycle1: SCR-008決済連携エラーでLOG-02出力。Quality再レビューPASS",
+    "impact":  "QR-IMP-002: SCR-008決済連携エラーでLOG-02未出力(LOG-02/ERR-07/E-031-07/CMN-34)",
+    "recommended_route":  "IMPLEMENTATION"
+}

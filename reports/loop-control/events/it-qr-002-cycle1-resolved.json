@@ -1,0 +1,17 @@
+{
+    "signature":  {
+                      "origin_phase":  "INTEGRATION_TEST",
+                      "classification":  "TEST_ERROR",
+                      "artifact":  "reports/integration-test/error-report.json",
+                      "requirement_reference":  "NFR-SC-29",
+                      "test_case":  "IT-085",
+                      "stable_error_type":  "integration_evidence_japanese_text_mojibake"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-20261215-001-IT-QR-1",
+    "validation_result":  "reports/quality-review/validation-result.json",
+    "repair":  "IntegrationTest cycle1: tools/triage.jsonの文字化け22項目を復元しerror-report/evidence/reportをUTF-8で再生成、completion-000005追加。Quality再レビューPASS",
+    "impact":  "QR-IT-002: error-report/evidence/integration-test-reportの日本語記述が?に置換され、修正理由(IT-085/IT-112/IT-DEF-001〜003)・OBS-03/05を証跡から追跡不能。INTEGRATION_TEST Quality Gate FAIL",
+    "recommended_route":  "INTEGRATION_TEST"
+}

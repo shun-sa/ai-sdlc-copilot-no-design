@@ -1,0 +1,4700 @@
+{
+  "run_id": "RUN-C0-20261215-001",
+  "execution_round": 5,
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "case_results": [
+    {
+      "case_id": "UT-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_api_creates_buyer_with_normalized_values"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_reports_every_missing_item"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_password_policy_boundaries[Abcdef1-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_password_policy_boundaries[Abcdefg1-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_password_policy_boundaries[A1bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_password_policy_boundaries[A1bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_password_policy_boundaries[abcdefgh-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_password_policy_boundaries[12345678-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_password_policy_boundaries[ Abcdef1-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_password_policy_boundaries[Abcdef1 -True]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_rejects_password_equal_to_the_email"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-005",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_email_and_name_boundaries[name-\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_email_and_name_boundaries[name-\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_email_and_name_boundaries[name-   -False]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_email_and_name_boundaries[email-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_email_and_name_boundaries[email-aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa@bbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbbb-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_email_and_name_boundaries[email-no-at-mark.example.com-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_email_and_name_boundaries[email-with space@example.com-False]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-006",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_requires_matching_confirmation[]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_requires_matching_confirmation[Abcdefg2]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_requires_matching_confirmation[Abcdefg1 ]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_rejects_already_registered_email"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-008",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_register_concurrent_duplicate_is_reported_as_registered"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-009",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_api_issues_random_login_state_valid_for_24_hours"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-010",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_states_are_unique_and_multiple_logins_stay_valid"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-011",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_requires_both_items_without_audit"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-012",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_failure_does_not_tell_which_item_is_wrong"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-013",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_is_not_locked_after_repeated_failures"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-014",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-08",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_api_login_state_expires_at_24_hours[2027-04-02T09:59:59.999+09:00-200]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_api_login_state_expires_at_24_hours[2027-04-02T10:00:00+09:00-401]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-015",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_api_rejects_malformed_or_unknown_login_state[]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_api_rejects_malformed_or_unknown_login_state[Bearer]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_api_rejects_malformed_or_unknown_login_state[Token abc]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_api_rejects_malformed_or_unknown_login_state[Bearer a b]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_api_rejects_malformed_or_unknown_login_state[bearer xyz]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_api_rejects_malformed_or_unknown_login_state[Bearer not-issued-value]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-016",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_logout_ends_only_the_requesting_login_state"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-017",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_logout_requires_login"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-018",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_logout_of_already_removed_login_state_is_authentication_error"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-019",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_me_returns_only_the_four_profile_items"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-020",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-23",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_audit_log_is_append_only"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-021",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_signup_screen_registers_without_logging_in"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-022",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-001",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_signup_screen_keeps_input_except_passwords_on_error"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-023",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_screen_starts_session_and_lands_on_role_top[buyer-/]"
+        },
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_screen_starts_session_and_lands_on_role_top[admin-/backoffice/orders/]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-024",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_screen_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-025",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_login_screen_returns_to_the_screen_that_required_login"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-026",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-002",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_header_login_link_forgets_the_previous_return_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-027",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-003",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_logout_screen_ends_session"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-028",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-09",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_screen_login_ends_after_30_minutes_without_requests"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-029",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-15",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_accounts",
+          "name": "test_no_screen_or_api_creates_administrators"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-030",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_stock_unit_list_includes_unpublished_products_in_sku_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-031",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_stock_unit_filters"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-032",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_stock_unit_search_input_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-033",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_stock_unit_list_pages_by_50"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-034",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_api_is_for_administrators_only[get-/api/admin/stock-units]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_api_is_for_administrators_only[get-/api/admin/orders]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_api_is_for_administrators_only[get-/api/admin/orders/1]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_api_is_for_administrators_only[post-/api/admin/orders/1/ship]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_api_is_for_administrators_only[post-/api/admin/orders/1/deliver]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_api_is_for_administrators_only[post-/api/admin/orders/1/cancel]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-035",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_order_search_returns_all_buyers_newest_first"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-036",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_order_search_conditions"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-037",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_order_search_by_order_date_in_jst[2027-04-01-2027-04-01-expected0]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_order_search_by_order_date_in_jst[2027-04-02--expected1]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_order_search_by_order_date_in_jst[-2027-03-31-expected2]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_order_search_by_order_date_in_jst[2027-03-31-2027-04-02-expected3]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-038",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_order_search_input_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-039",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-042",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_order_detail_includes_buyer_payments_and_actors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-040",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_ship_paid_order_with_tracking_number"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-041",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_ship_tracking_number_is_optional[-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_ship_tracking_number_is_optional[   -None]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_ship_tracking_number_is_optional[None-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_ship_tracking_number_is_optional[AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA-AAAAAAAAAAAAAAAAAAAAAAAAAAAAAA]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-042",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_ship_input_and_state_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-043",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-044",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_deliver_only_shipped_orders"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-044",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-045",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_cancellation_returns_stock_once"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-045",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-040",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_stock_units_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-046",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-041",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_order_list_screen_keeps_search_conditions"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-047",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-042",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_order_detail_screen_operations"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-048",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-043",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_order_operations_require_admin_login[ship]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_order_operations_require_admin_login[deliver]"
+        },
+        {
+          "classname": "app.tests.unit.test_backoffice",
+          "name": "test_admin_order_operations_require_admin_login[cancel]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-049",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_amount_calculation_matches_requirement_examples[lines0-None-expected0]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_amount_calculation_matches_requirement_examples[lines1-None-expected1]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_amount_calculation_matches_requirement_examples[lines2-coupon2-expected2]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_amount_calculation_matches_requirement_examples[lines3-coupon3-expected3]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_amount_calculation_matches_requirement_examples[lines4-coupon4-expected4]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_amount_calculation_matches_requirement_examples[lines5-coupon5-expected5]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-050",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_amount_calculation_of_empty_cart_with_coupon"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-051",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_coupon_period_is_inclusive_in_whole_seconds[2027-01-01T00:00:00+09:00-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_coupon_period_is_inclusive_in_whole_seconds[2026-12-31T23:59:59.999+09:00-NOT_YET_VALID]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_coupon_period_is_inclusive_in_whole_seconds[2027-04-30T23:59:59.900+09:00-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_coupon_period_is_inclusive_in_whole_seconds[2027-05-01T00:00:00+09:00-EXPIRED]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-052",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_coupon_minimum_purchase_boundary[2999-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_coupon_minimum_purchase_boundary[3000-True]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-053",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_price_including_tax_truncates[1000-1100]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_price_including_tax_truncates[1999-2198]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_price_including_tax_truncates[1-1]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_price_including_tax_truncates[9-9]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_price_including_tax_truncates[10-11]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_price_including_tax_truncates[0-0]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-054",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-026",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_percentage_discount_of_100_percent_and_terms_of_none"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-055",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_view_cart_creates_empty_active_cart"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-056",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_view_cart_uses_current_prices_in_added_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-057",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_api_is_for_buyers_only[get-/api/cart-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_api_is_for_buyers_only[post-/api/cart/items-body1]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_api_is_for_buyers_only[patch-/api/cart/items/1-body2]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_api_is_for_buyers_only[delete-/api/cart/items/1-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_api_is_for_buyers_only[post-/api/cart/coupon-body4]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_api_is_for_buyers_only[delete-/api/cart/coupon-None]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-058",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_creates_and_merges_lines_without_allocating_stock"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-059",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_quantity_limit_of_10[0-10-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_quantity_limit_of_10[0-11-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_quantity_limit_of_10[9-1-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_quantity_limit_of_10[10-1-False]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-060",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_requires_stock_for_combined_quantity[4-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_requires_stock_for_combined_quantity[3-False]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-061",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[None-None-fields0]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[ -1-fields1]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[1.5-1-fields2]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[abc-1-fields3]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[1-0-fields4]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[1--1-fields5]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[1-1.5-fields6]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[1--fields7]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_input_errors[1-True-fields8]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-062",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_add_item_unknown_or_unpublished_stock_unit_is_not_found"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-063",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_change_quantity_limit[10-ok]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_change_quantity_limit[11-QUANTITY_LIMIT_EXCEEDED]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_change_quantity_limit[1-ok]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-064",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_change_quantity_requires_stock[5-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_change_quantity_requires_stock[4-False]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-065",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_change_quantity_input_is_checked_before_existence"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-066",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_item_of_another_buyer_is_not_found"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-067",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-023",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_remove_item_keeps_the_applied_coupon"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-068",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_normalizes_code_and_applies"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-069",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_rejects_invalid_code_format[]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_rejects_invalid_code_format[   ]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_rejects_invalid_code_format[AAAAAAAAAAAAAAAAAAAAA]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_rejects_invalid_code_format[AB_C]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_rejects_invalid_code_format[\\uff21\\uff22\\uff23]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_rejects_invalid_code_format[None]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-070",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_judgement_order_and_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-071",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_on_empty_existing_cart"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-072",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-025",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_remove_coupon_and_removing_without_coupon"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-073",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_total_quantity_for_header"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-074",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_screen_shows_items_and_inapplicable_coupon_reason"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-075",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_screen_operations_require_buyer_login[/cart/items/1/quantity/]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_screen_operations_require_buyer_login[/cart/items/1/delete/]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_screen_operations_require_buyer_login[/cart/coupon/apply/]"
+        },
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_cart_screen_operations_require_buyer_login[/cart/coupon/remove/]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-076",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-022",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_change_quantity_screen_messages"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-077",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-023",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_remove_item_and_coupon_screens"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-078",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-024",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_cart",
+          "name": "test_apply_coupon_screen_messages"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-079",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_categories_are_listed_depth_first_in_display_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-080",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_categories_empty_list"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-081",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_search_returns_published_products_with_stock_units"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-082",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_search_by_category_includes_descendants"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-083",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_search_keyword_matches_name_or_description_ignoring_case"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-084",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_search_keyword_length_boundary[50-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_search_keyword_length_boundary[51-False]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-085",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_search_reports_all_invalid_conditions"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-086",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_search_sort_orders"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-087",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_search_pages_by_20"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-088",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_detail_lists_stock_units_in_sku_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-089",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_detail_not_found_cases_are_indistinguishable"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-090",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-010",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_list_screen_shows_results_and_page_links"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-091",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_list_screen_shows_input_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-092",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_page_link_and_range_text_helpers"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-093",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_product_detail_screen_hides_cart_operation_for_administrators"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-094",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_add_to_cart_screen_requires_buyer_login"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-095",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-021",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_catalog",
+          "name": "test_add_to_cart_screen_success_and_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-096",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_concurrency",
+          "name": "test_simultaneous_confirmations_never_oversell"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-097",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_concurrency",
+          "name": "test_repeated_confirmation_of_one_cart_creates_one_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-098",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_concurrency",
+          "name": "test_repeated_payment_sends_one_request"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-099",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_concurrency",
+          "name": "test_simultaneous_additions_keep_one_cart_and_the_limit"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-100",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_strip_text_removes_surrounding_whitespace_only"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-101",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[12-12]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[ +3 -3]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[-4--4]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[7-7]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[True-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[1.0-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[1.5-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[abc-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[\\uff11\\uff12-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[9999999999999999999999999999999999999999-1000000000000000000000000000000]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_int_accepts_only_integer_values[-9999999999999999999999999999999999999999--1000000000000000000000000000000]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-102",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-012",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_identifier_treats_uninterpretable_values_as_absent[1-1]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_identifier_treats_uninterpretable_values_as_absent[9223372036854775807-9223372036854775807]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_identifier_treats_uninterpretable_values_as_absent[0-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_identifier_treats_uninterpretable_values_as_absent[-1-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_identifier_treats_uninterpretable_values_as_absent[9223372036854775808-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_identifier_treats_uninterpretable_values_as_absent[abc-None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_identifier_treats_uninterpretable_values_as_absent[None-None]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-103",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[None-1-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[-1-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[  -1-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[1-1-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[2-2-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[0-1-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[-1-1-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[1.5-1-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_parse_page_follows_cmn35[x-1-True]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-104",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_errors_report_every_invalid_item_at_once"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-105",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_application_errors_never_render_values"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-106",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-011",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_paginate_follows_cmn35_page_counts"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-107",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_clock_uses_fixed_time_in_jst_and_truncates_to_seconds"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-108",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_clock_iso_and_conversion_helpers"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-109",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_clock_ignores_unparsable_fixed_time"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-110",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_takes_over_canonical_uuid[123e4567-e89b-12d3-a456-426614174000]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_takes_over_canonical_uuid[123E4567-E89B-12D3-A456-426614174000]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-111",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_replaces_other_values_with_new_identifier[None]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_replaces_other_values_with_new_identifier[]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_replaces_other_values_with_new_identifier[abc]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_replaces_other_values_with_new_identifier[090-1234-5678]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_replaces_other_values_with_new_identifier[buyer@example.com]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_replaces_other_values_with_new_identifier[aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_replaces_other_values_with_new_identifier[123e4567-e89b-12d3-a456-42661417400Z]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_replaces_other_values_with_new_identifier[123e4567e89b12d3a456426614174000]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-112",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_id_matching_a_credential_header_is_not_taken_over"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-113",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_json_lines_formatter_writes_required_items_and_drops_prohibited_keys"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-114",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_error_log_records_exception_type_and_location_but_not_message"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-115",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_access_log_level_follows_status[200-INFO]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_access_log_level_follows_status[404-WARNING]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_access_log_level_follows_status[500-ERROR]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-116",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_logged_operation_writes_start_and_success"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-117",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_middleware_logs_every_request_with_one_identifier_and_no_query"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-118",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_middleware_replaces_invalid_request_identifier"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-119",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_access_helpers_check_authentication_before_role"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-120",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc0-statuses0]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc1-statuses1]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc2-statuses2]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc3-statuses3]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc4-statuses4]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc5-statuses5]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc6-statuses6]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc7-statuses7]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc8-statuses8]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_errors_use_the_common_error_representation[exc9-statuses9]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-121",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_unexpected_api_exception_becomes_system_error_without_details"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-122",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_payment_service_error_is_logged_to_the_error_log"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-123",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_answer_api_paths_in_json[handler404-/api/unknown-404-NOT_FOUND]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_answer_api_paths_in_json[handler500-/api/orders-500-SYSTEM_ERROR]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_answer_api_paths_in_json[handler400-/api/orders-400-VALIDATION_ERROR]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_answer_api_paths_in_json[handler403-/api/orders-403-PERMISSION_DENIED]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_answer_api_paths_in_json[csrf_failure-/api/orders-403-PERMISSION_DENIED]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-124",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_show_scr901_on_screens[handler404-statuses0]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_show_scr901_on_screens[handler500-statuses1]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_show_scr901_on_screens[handler400-statuses2]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_show_scr901_on_screens[handler403-statuses3]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_framework_error_handlers_show_scr901_on_screens[csrf_failure-statuses4]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-125",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_undefined_api_method_is_checked_for_login_and_role_before_not_found"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-126",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_api_rejects_bodies_that_are_not_json_objects"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-127",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_unauthenticated_api_request_is_authentication_error_before_input_checks"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-128",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-EN-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_display_datetime_format[value0-2027/04/01 01:02]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_display_datetime_format[2027-04-01T00:30:00+00:00-2027/04/01 09:30]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_display_datetime_format[invalid-\\uff0d]"
+        },
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_display_datetime_format[None-\\uff0d]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-129",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-LG-02",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_display_price_formats_show_tax_included_first"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-130",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_display_labels_for_codes"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-131",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_request_context_is_cleared_after_use"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-132",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_screen_error_page_kinds"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-133",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-01",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_core",
+          "name": "test_log_level_names_are_standard"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-134",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_confirm_order_allocates_stock_and_records_the_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-135",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_confirm_order_reports_every_shipping_item"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-136",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[recipient_name-\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[recipient_name-\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[postal_code-1234567-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[postal_code- 123-4567 -True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[postal_code-12345678-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[postal_code-1234-567-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[postal_code-\\uff11\\uff12\\uff13\\uff14\\uff15\\uff16\\uff17-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[prefecture_code-01-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[prefecture_code-47-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[prefecture_code-00-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[prefecture_code-48-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[address1-\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[address1-\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[address2-\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[address2-\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042\\u3042-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[phone_number-0312345678-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[phone_number-090-1234-5678-True]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[phone_number-031234567-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[phone_number-090123456789-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[phone_number-03-ABCD-5678-False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_shipping_address_boundaries[phone_number-03 1234 5678-False]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-137",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_confirm_order_requires_cart_items"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-138",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_confirm_order_rechecks_publication_limit_coupon_and_stock_in_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-139",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_injected_fault_during_confirmation_rolls_everything_back"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-140",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_database_failure_while_registering_items_leaves_no_partial_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-141",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_approval_marks_order_paid"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-142",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_omitted_instruction_means_approve[None]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_omitted_instruction_means_approve[]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_omitted_instruction_means_approve[  ]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_omitted_instruction_means_approve[approve]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-143",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_invalid_instruction_is_input_error_before_existence[maybe]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_invalid_instruction_is_input_error_before_existence[APPROVE]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_invalid_instruction_is_input_error_before_existence[1]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_invalid_instruction_is_input_error_before_existence[True]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-144",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_declined_payment_keeps_order_created"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-145",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_link_errors_keep_order_created[connection_error]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_link_errors_keep_order_created[invalid_result]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_link_errors_keep_order_created[approved_missing_reference]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_link_errors_keep_order_created[approved_invalid_reference]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_link_errors_keep_order_created[missing_result]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_link_errors_keep_order_created[missing_processed_at]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_link_errors_keep_order_created[declined_missing_reason]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-146",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_without_answer_within_timeout_is_link_error"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-147",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_response_validation[response0-approved]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_response_validation[response1-declined]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_response_validation[response2-error]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_response_validation[response3-error]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_response_validation[response4-error]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_response_validation[response5-error]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_response_validation[response6-error]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_response_validation[response7-error]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-148",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_mock_payment_delay_is_applied"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-149",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_target_must_be_own_created_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-150",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-18",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_all_logs_of_one_payment_request_share_the_request_identifier"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-151",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-032",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_history_lists_own_orders_newest_first"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-152",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-032",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_history_paging_and_input_error"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-153",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-033",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_detail_for_buyer_hides_payment_records"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-154",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_buyer_cancellation_returns_stock[False]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_buyer_cancellation_returns_stock[True]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-155",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_buyer_cannot_cancel_shipped_or_others_orders"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-156",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_api_is_for_buyers_only[get-/api/orders]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_api_is_for_buyers_only[post-/api/orders]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_api_is_for_buyers_only[get-/api/orders/1]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_api_is_for_buyers_only[post-/api/orders/1/payment]"
+        },
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_api_is_for_buyers_only[post-/api/orders/1/cancel]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-157",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-23",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_status_history_is_append_only"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-158",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_checkout_screen_shows_form_and_confirms"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-159",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-030",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_checkout_screen_errors"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-160",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-161",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-031",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_payment_screen_input_error_is_judged_before_existence"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-162",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-032",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_history_and_detail_screens"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-163",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-034",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_orders",
+          "name": "test_order_cancel_screen"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-164",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/cart/-buyer]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/checkout/-buyer]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/orders/-buyer]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/orders/1/-buyer]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/orders/1/payment/-buyer]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/orders/1/complete/-buyer]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/backoffice/stock-units/-admin]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/backoffice/orders/-admin]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_every_member_screen_checks_login_and_role[/backoffice/orders/1/-admin]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-165",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-05",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_values_are_escaped_on_screens"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-166",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-05",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_update_requests_without_csrf_token_are_rejected"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-167",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-19",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_session_identifier_changes_at_login_and_is_not_script_readable"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-168",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_unknown_screen_path_shows_not_found_page"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-169",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-10",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_screen_errors_are_mapped_to_scr901_without_details[exc0-404]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_screen_errors_are_mapped_to_scr901_without_details[exc1-403]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_screen_errors_are_mapped_to_scr901_without_details[exc2-500]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_screen_errors_are_mapped_to_scr901_without_details[exc3-500]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_screen_errors_are_mapped_to_scr901_without_details[exc4-500]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_screen_errors_are_mapped_to_scr901_without_details[exc5-500]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-170",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_authentication_error_inside_screen_returns_to_login"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-171",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-03",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_screen_role_decorator_allows_the_right_role"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-172",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-004",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_common_header_shows_name_and_cart_quantity"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-173",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-020",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_cart_quantity_failure_in_common_header_is_a_system_error[/]"
+        },
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_cart_quantity_failure_in_common_header_is_a_system_error[/cart/]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-174",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-24",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_screens_security",
+          "name": "test_visitors_and_other_buyers_receive_no_personal_data"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-175",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_initial_data_load_registers_every_definition_in_file_order"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-176",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_reset_deletes_all_data_except_audit_logs"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-177",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_existing_business_keys_are_violations_without_reset"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-178",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_value_violations_of_all_rows_are_reported_without_values"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-179",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_integrity_violations_are_reported_for_every_row"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-180",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-13",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_rerun_after_fixing_the_violation_loads_all_rows"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-181",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_unreadable_definition_files_are_rejected[{\"users\": [{\"name\": \"\\x89^\\x89c\"}]}-\\u6587\\u5b57\\u30b3\\u30fc\\u30c9\\u306e\\u8aa4\\u308a]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_unreadable_definition_files_are_rejected[{not json-JSON\\u3068\\u3057\\u3066\\u89e3\\u91c8\\u3067\\u304d\\u307e\\u305b\\u3093]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_unreadable_definition_files_are_rejected[[]-\\u6700\\u4e0a\\u4f4d\\u306f\\u30aa\\u30d6\\u30b8\\u30a7\\u30af\\u30c8\\u3067\\u3059]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_unreadable_definition_files_are_rejected[{\"admins\": []}-\\u5b9a\\u7fa9\\u3055\\u308c\\u3066\\u3044\\u306a\\u3044\\u30c7\\u30fc\\u30bf\\u540d\\u304c\\u3042\\u308a\\u307e\\u3059]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_unreadable_definition_files_are_rejected[{\"users\": {}}-\\u5404\\u30c7\\u30fc\\u30bf\\u306f\\u884c\\u30aa\\u30d6\\u30b8\\u30a7\\u30af\\u30c8\\u306e\\u914d\\u5217\\u3067\\u3059]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_unreadable_definition_files_are_rejected[{\"users\": [1]}-\\u5404\\u30c7\\u30fc\\u30bf\\u306f\\u884c\\u30aa\\u30d6\\u30b8\\u30a7\\u30af\\u30c8\\u306e\\u914d\\u5217\\u3067\\u3059]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-182",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_null_sections_are_empty_and_bom_is_accepted"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-183",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_missing_definition_file"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-184",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_wrong_execution_options_are_rejected[argv0]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_wrong_execution_options_are_rejected[argv1]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-185",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_missing_definition_argument_through_call_command"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-186",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_system_failure_during_registration_rolls_back"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-187",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_failure_when_audit_log_cannot_be_written"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-188",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_user_rows_follow_the_member_rules[row0-\\u30d1\\u30b9\\u30ef\\u30fc\\u30c9]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_user_rows_follow_the_member_rules[row1-\\u30d1\\u30b9\\u30ef\\u30fc\\u30c9]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_user_rows_follow_the_member_rules[row2-\\u30d1\\u30b9\\u30ef\\u30fc\\u30c9]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_user_rows_follow_the_member_rules[row3-\\u30e1\\u30fc\\u30eb\\u30a2\\u30c9\\u30ec\\u30b9]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_user_rows_follow_the_member_rules[row4-\\u6c0f\\u540d]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-189",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_loader_helpers_for_existing_category_depth"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-190",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_test_hook_state_is_shared_through_the_state_file"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-191",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_test_hook_rejects_undefined_states[values0]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_test_hook_rejects_undefined_states[values1]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_test_hook_rejects_undefined_states[values2]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-192",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_test_hooks_cannot_be_used_when_disabled"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-193",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_unreadable_test_hook_file_means_no_state[{broken]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_unreadable_test_hook_file_means_no_state[[1, 2]]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-194",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_test_hooks_command_sets_and_clears_states"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-195",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_test_hooks_command_refuses_invalid_or_disabled_use"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-196",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_missing_environment_kind_runs_with_production_protections"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-197",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_unsafe_or_undefined_settings_are_rejected_at_start_up[overrides0-remove0]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_unsafe_or_undefined_settings_are_rejected_at_start_up[overrides1-remove1]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_unsafe_or_undefined_settings_are_rejected_at_start_up[overrides2-remove2]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_unsafe_or_undefined_settings_are_rejected_at_start_up[overrides3-remove3]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_unsafe_or_undefined_settings_are_rejected_at_start_up[overrides4-remove4]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_unsafe_or_undefined_settings_are_rejected_at_start_up[overrides5-remove5]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-198",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_environment_values_are_reflected_without_code_change"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-199",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_input_error_display",
+          "name": "test_signup_screen_reports_every_invalid_item_next_to_it"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-200",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-US-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_input_error_display",
+          "name": "test_checkout_screen_reports_every_invalid_item_next_to_it"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-201",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-01",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_same_password_is_stored_irreversibly_with_different_values"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-202",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-04",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_injection_strings_are_processed_as_plain_values[' OR '1'='1]"
+        },
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_injection_strings_are_processed_as_plain_values['; DROP TABLE mc_user; --]"
+        },
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_injection_strings_are_processed_as_plain_values[1 UNION SELECT password FROM mc_user]"
+        },
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_injection_strings_are_processed_as_plain_values[; rm -rf / #]"
+        },
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_injection_strings_are_processed_as_plain_values[$(touch /tmp/mc-pwned)]"
+        },
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_injection_strings_are_processed_as_plain_values[`id`]"
+        },
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_injection_strings_are_processed_as_plain_values[| shutdown -h now]"
+        },
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_injection_strings_are_processed_as_plain_values[& del /q C:\\\\Windows\\\\win.ini]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-203",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-06",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_logs_and_audit_logs_never_contain_credentials_or_personal_data"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-204",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-SC-18",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_same_user_keeps_multiple_login_states[buyer-/cart/]"
+        },
+        {
+          "classname": "app.tests.unit.test_security_requirements",
+          "name": "test_same_user_keeps_multiple_login_states[admin-/backoffice/orders/]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-205",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "FR-060",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_options_other_than_definition_file_and_reset_are_rejected[extra0]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_options_other_than_definition_file_and_reset_are_rejected[extra1]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_options_other_than_definition_file_and_reset_are_rejected[extra2]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_options_other_than_definition_file_and_reset_are_rejected[extra3]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_options_other_than_definition_file_and_reset_are_rejected[extra4]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_options_other_than_definition_file_and_reset_are_rejected[extra5]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_options_other_than_definition_file_and_reset_are_rejected[extra6]"
+        },
+        {
+          "classname": "app.tests.unit.test_seeding",
+          "name": "test_options_other_than_definition_file_and_reset_are_rejected[extra7]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-206",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "execution_scope": {
+        "category": "FUNCTIONAL",
+        "basis_requirement_id": "NFR-OM-17",
+        "reason": "機能・入力検証・認可・データ整合性の単体検証（実施対象）"
+      },
+      "result": "PASS",
+      "executed": true,
+      "junit": [
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_empty_https_setting_in_production_keeps_https_only[]"
+        },
+        {
+          "classname": "app.tests.unit.test_testhooks_settings",
+          "name": "test_empty_https_setting_in_production_keeps_https_only[   ]"
+        }
+      ]
+    },
+    {
+      "case_id": "UT-EX-001",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "LOAD",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "10並列の同時送信を10回行う負荷試験の実測。今回の比較実験ではケース設計まで（同時実行の整合性は test_concurrency.py の機能確認として1回実施）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "UT-EX-002",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "ENDURANCE",
+        "basis_requirement_id": "NFR-PF-07",
+        "reason": "繰返し実行の耐久試験の実測。今回の比較実験ではケース設計まで"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "UT-EX-003",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-08",
+        "reason": "3年後データ量の大規模データ準備を伴う性能テスト。今回の比較実験ではケース設計まで（ページ件数20/50件の機能はFR-011/032/040/041の単体ケースで確認）"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    },
+    {
+      "case_id": "UT-EX-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "execution_scope": {
+        "category": "PERFORMANCE",
+        "basis_requirement_id": "NFR-PF-01",
+        "reason": "ピーク負荷・3年後データ量での応答時間の性能実測。今回の比較実験ではケース設計まで"
+      },
+      "result": "EXCLUDED",
+      "executed": false,
+      "classification": "EXECUTION_EXCLUDED"
+    }
+  ],
+  "execution_summary": {
+    "planned_total": 210,
+    "execution_target_total": 206,
+    "excluded_total": 4,
+    "excluded_case_ids": [
+      "UT-EX-001",
+      "UT-EX-002",
+      "UT-EX-003",
+      "UT-EX-004"
+    ],
+    "passed": 206,
+    "all_planned_pass_rate": 98.1,
+    "execution_pass_rate": 100.0,
+    "by_result": {
+      "PASS": 206,
+      "FAIL": 0,
+      "ERROR": 0,
+      "BLOCKED": 0,
+      "SKIPPED": 0,
+      "NOT_RUN": 0,
+      "EXCLUDED": 4
+    },
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "plan_sha256": "650a57abf62f534edd912d4f09347362b5247916cfdf26b881971e1702095a43",
+  "junit_sha256": "dad841be3ffb6281952cf1fa299997cd4edc49ae84a4c98953ebf0c4bcab5e1a",
+  "started_at": "2026-12-15T18:41:36.956748+00:00",
+  "completed_at": "2026-12-15T18:44:02.724855+00:00"
+}

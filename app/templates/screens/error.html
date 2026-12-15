@@ -1,0 +1,8 @@
+{# trace: SCR-901, NFR-SC-10 #}
+{% extends "base.html" %}
+{% block title %}エラー{% endblock %}
+{% block content %}
+<h1>{{ error_heading }}</h1>
+<p>{{ error_message }}</p>
+<p><a href="{% if mc_is_admin %}/backoffice/orders/{% else %}/{% endif %}">トップへ戻る</a></p>
+{% endblock %}

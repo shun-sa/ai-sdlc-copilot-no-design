@@ -1,0 +1,9 @@
+{# trace: SCR-001, SCR-009, SCR-101, SCR-102, NFR-PF-08 #}
+{% if pager.show %}
+<nav class="pager" aria-label="ページ移動">
+  <span>{{ pager.page }}ページ目／全{{ pager.total_pages }}ページ</span>
+  {% if pager.has_prev %}<a href="?page=1{{ pager.base }}">先頭</a><a href="?page={{ pager.prev }}{{ pager.base }}">前へ</a>{% endif %}
+  {% for p in pager.pages %}{% if p == pager.page %}<span aria-current="page">{{ p }}</span>{% else %}<a href="?page={{ p }}{{ pager.base }}">{{ p }}</a>{% endif %}{% endfor %}
+  {% if pager.has_next %}<a href="?page={{ pager.next }}{{ pager.base }}">次へ</a><a href="?page={{ pager.last }}{{ pager.base }}">最終</a>{% endif %}
+</nav>
+{% endif %}

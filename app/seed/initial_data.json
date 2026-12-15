@@ -1,0 +1,43 @@
+{
+  "users": [
+    {"email": "admin01@example.com", "password": "Admin2027pass", "name": "運営 一郎", "role": "admin"},
+    {"email": "ship01@example.com", "password": "Ship2027pass", "name": "出荷 花子", "role": "admin"},
+    {"email": "buyer-a@example.com", "password": "Buyer2027pass", "name": "購入 太郎", "role": "buyer"},
+    {"email": "buyer-b@example.com", "password": "Buyer2027pass2", "name": "購入 次郎", "role": "buyer"}
+  ],
+  "suppliers": [
+    {"code": "SUP-A", "name": "青葉金物"},
+    {"code": "SUP-B", "name": "青葉木工"},
+    {"code": "SUP-C", "name": "みどり商事"}
+  ],
+  "categories": [
+    {"code": "kitchen", "name": "キッチン", "display_order": 1},
+    {"code": "tableware", "name": "食器", "parent_code": "kitchen", "display_order": 1},
+    {"code": "cookware", "name": "調理器具", "parent_code": "kitchen", "display_order": 2},
+    {"code": "fry-pan", "name": "フライパン", "parent_code": "cookware", "display_order": 1},
+    {"code": "living", "name": "リビング", "display_order": 2},
+    {"code": "storage", "name": "収納", "parent_code": "living", "display_order": 1}
+  ],
+  "products": [
+    {"code": "ITEM-001", "name": "ステンレスマグ", "description": "保温・保冷に優れたマグカップです。\n容量350ml。", "category_codes": ["tableware"], "registered_at": "2027-03-01T10:00:00+09:00"},
+    {"code": "ITEM-002", "name": "木製プレート", "description": "天然木のプレート。直径24cm。", "category_codes": ["tableware", "living"], "registered_at": "2027-03-02T10:00:00+09:00"},
+    {"code": "ITEM-003", "name": "鉄フライパン", "description": "使い込むほど馴染む鉄製フライパン。", "category_codes": ["fry-pan"], "registered_at": "2027-03-03T10:00:00+09:00"},
+    {"code": "ITEM-004", "name": "綿ふきん", "description": "吸水性の高い綿100%のふきん。", "category_codes": ["kitchen"], "registered_at": "2027-03-04T10:00:00+09:00"},
+    {"code": "ITEM-005", "name": "収納ボックス", "description": "積み重ねできる収納ボックス。", "category_codes": ["storage"], "registered_at": "2027-03-05T10:00:00+09:00"},
+    {"code": "ITEM-006", "name": "非公開マグ", "description": "販売準備中の商品です。", "is_published": false, "category_codes": ["tableware"]}
+  ],
+  "stock_units": [
+    {"sku": "MUG-001-BL", "product_code": "ITEM-001", "supplier_code": "SUP-A", "spec_name": "ブルー", "price": 1500, "stock_quantity": 20},
+    {"sku": "MUG-001-RD", "product_code": "ITEM-001", "supplier_code": "SUP-A", "spec_name": "レッド", "price": 1500, "stock_quantity": 20},
+    {"sku": "PLATE-BLU-02", "product_code": "ITEM-002", "supplier_code": "SUP-B", "spec_name": "ブルー／24cm", "price": 1850, "stock_quantity": 5},
+    {"sku": "PAN-010-24", "product_code": "ITEM-003", "supplier_code": "SUP-A", "spec_name": "24cm", "price": 3200, "stock_quantity": 10},
+    {"sku": "PAN-010-28", "product_code": "ITEM-003", "supplier_code": "SUP-A", "spec_name": "28cm", "price": 3800, "stock_quantity": 0},
+    {"sku": "CLO-002-WH", "product_code": "ITEM-004", "supplier_code": "SUP-C", "spec_name": "ホワイト", "price": 400, "stock_quantity": 30},
+    {"sku": "BOX-005-L", "product_code": "ITEM-005", "supplier_code": "SUP-B", "spec_name": "L", "price": 2500, "stock_quantity": 3},
+    {"sku": "XMUG-01", "product_code": "ITEM-006", "supplier_code": "SUP-A", "spec_name": "ホワイト", "price": 1200, "stock_quantity": 30}
+  ],
+  "coupons": [
+    {"code": "SPRING10", "name": "春の10%オフ", "discount_type": "percentage", "discount_value": 10, "min_purchase_amount": 0, "valid_from": "2026-01-01T00:00:00+09:00", "valid_to": "2030-12-31T23:59:59+09:00"},
+    {"code": "WELCOME1000", "name": "ようこそ1,000円引き", "discount_type": "fixed", "discount_value": 1000, "min_purchase_amount": 3000, "valid_from": "2026-01-01T00:00:00+09:00", "valid_to": "2030-12-31T23:59:59+09:00"}
+  ]
+}

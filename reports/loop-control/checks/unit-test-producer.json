@@ -1,0 +1,389 @@
+{
+  "status": "PASS",
+  "agent_status": "SUCCESS",
+  "phase": "UNIT_TEST",
+  "run_id": "RUN-C0-20261215-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "agent": "UnitTest",
+  "execution_round": 5,
+  "errors": [],
+  "implementation_fix_required": [],
+  "resolved_defects": [
+    {
+      "defect_id": "UT-DEF-001",
+      "issue_id": "UNRESOLVED-01aa06fec78c6838",
+      "classification": "IMPLEMENTATION_ERROR",
+      "case_id": "UT-127",
+      "related_requirement": [
+        "NFR-SC-03",
+        "NFR-SC-10"
+      ],
+      "fixed_by_phase": "IMPLEMENTATION",
+      "repair_cycle": 1,
+      "fix": "app/core/api.py ApiView.initial(): authentication -> permission -> Accept negotiation; undefined method 404 after auth/permission",
+      "regression_test": "app/tests/unit/test_core.py::test_unauthenticated_api_request_is_authentication_error_before_input_checks",
+      "rerun": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_evidence": {
+        "target_test": "reports/unit-test/reruns/round2-target-UT-127.xml",
+        "related_tests": "reports/unit-test/reruns/round2-related-test_core.xml",
+        "full_suite": "reports/unit-test/scoped-execution.json"
+      },
+      "rerun_evidence_sha256": {
+        "target_test": "da65e394e75562ddad7cf43d0da2e702f8a35448dad634c5e109e9f7636142aa",
+        "related_tests": "b77e2a53e358a843dc91078b565a916c8396e1564fe61f5c44b525a775e6671a",
+        "full_suite": "7ea7b9fd81e83cafed4bb1812107a90899780cc8f4f29b82e6a1eff3b6f71d04"
+      },
+      "resolved": true
+    },
+    {
+      "defect_id": "UT-DEF-002",
+      "issue_id": "UNRESOLVED-886f3d20765c761a",
+      "classification": "TEST_ERROR",
+      "quality_review_issue": "QR-UT-001",
+      "case_id": "UT-173",
+      "related_requirement": [
+        "FR-020",
+        "SCR-901",
+        "NFR-SC-10"
+      ],
+      "requirement_basis": "FR-020 ?????????????????????????, E-020-03, SCR-901-V03/NT04, LOG-02, NFR-SC-10, FR-020 6.8.6",
+      "fixed_by_phase": "IMPLEMENTATION (Production, QR-UT-001 cycle 1) + UNIT_TEST (expected result re-derived)",
+      "repair_cycle": 1,
+      "fix": "UT-173 expected result re-derived from requirements (500 SCR-901 system error heading+message, requested screen not shown, no internal details, no wrong quantity, buyer name/logout shown, cart read once, one LOG-02 record with exception type/request_id/user_id and no exception content, cart data unchanged, visitors do not read the quantity, keyword kept on SCR-001 only). Test function renamed test_common_header_never_hides_the_screen -> test_cart_quantity_failure_in_common_header_is_a_system_error; case ID UT-173 and its execution scope unchanged.",
+      "regression_test": "app/tests/unit/test_screens_security.py::test_cart_quantity_failure_in_common_header_is_a_system_error",
+      "rerun": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_evidence": {
+        "target_test": "reports/unit-test/reruns/round3-target-UT-173.xml",
+        "related_tests": "reports/unit-test/reruns/round3-related-test_screens_security-test_core.xml",
+        "full_suite": "reports/unit-test/scoped-execution.json"
+      },
+      "rerun_evidence_sha256": {
+        "target_test": "7884fee0684562c5d630001efb7f48d657b22f7932a582e4b289b7199390749c",
+        "related_tests": "3673e9f3c355f37abba3b8f692cbeb8702d3471a7a04c1d5bd898ac20b1d6b32",
+        "full_suite": "7ea7b9fd81e83cafed4bb1812107a90899780cc8f4f29b82e6a1eff3b6f71d04"
+      },
+      "resolved": true
+    }
+  ],
+  "test_summary": {
+    "junit_testcases": 431,
+    "passed": 431,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "case_summary": {
+    "planned": 210,
+    "execution_targets": 206,
+    "excluded": 4,
+    "excluded_case_ids": [
+      "UT-EX-001",
+      "UT-EX-002",
+      "UT-EX-003",
+      "UT-EX-004"
+    ],
+    "passed": 206,
+    "failed": 0,
+    "all_planned_pass_rate": 98.1,
+    "execution_pass_rate": 100.0,
+    "gap_fill_case_ids": [
+      "UT-199",
+      "UT-200",
+      "UT-201",
+      "UT-202",
+      "UT-203",
+      "UT-204",
+      "UT-205",
+      "UT-206"
+    ]
+  },
+  "round_comparison": {
+    "round_1": {
+      "recorder_event": "unit-exec-1",
+      "passed": 197,
+      "failed": 1,
+      "all_planned_pass_rate": 97.52,
+      "execution_pass_rate": 99.49
+    },
+    "round_2": {
+      "recorder_event": "unit-exec-2",
+      "passed": 198,
+      "failed": 0,
+      "all_planned_pass_rate": 98.02,
+      "execution_pass_rate": 100.0
+    },
+    "round_3": {
+      "recorder_event": "unit-exec-3",
+      "planned": 208,
+      "execution_targets": 204,
+      "excluded": 4,
+      "passed": 204,
+      "failed": 0,
+      "all_planned_pass_rate": 98.08,
+      "execution_pass_rate": 100.0,
+      "same_cohort_as_round_1": {
+        "planned_total": 202,
+        "execution_target_total": 198,
+        "passed_at_completion": 198,
+        "all_planned_pass_rate": 98.02,
+        "execution_pass_rate": 100.0
+      }
+    },
+    "round_4": {
+      "recorder_event": "unit-exec-4",
+      "trigger": "Upstream Change Invalidation (IT-DEF-001..003 Production fixes)",
+      "planned": 210,
+      "execution_targets": 206,
+      "excluded": 4,
+      "passed": 206,
+      "failed": 0,
+      "all_planned_pass_rate": 98.1,
+      "execution_pass_rate": 100.0,
+      "same_cohort_as_round_1": {
+        "planned_total": 202,
+        "execution_target_total": 198,
+        "passed_at_completion": 198,
+        "all_planned_pass_rate": 98.02,
+        "execution_pass_rate": 100.0
+      }
+    },
+    "round_5": {
+      "recorder_event": "unit-exec-5",
+      "trigger": "SR-TA-010: trace-execution.json input fingerprint e2deab90... stale after integration test annotation changes (app/tests/integration/test_it_dast.py, test_it_browser.py); re-execution to re-record the executed version only",
+      "planned": 210,
+      "execution_targets": 206,
+      "excluded": 4,
+      "passed": 206,
+      "failed": 0,
+      "all_planned_pass_rate": 98.1,
+      "execution_pass_rate": 100.0,
+      "same_cohort_as_round_1": {
+        "planned_total": 202,
+        "execution_target_total": 198,
+        "passed_at_completion": 198,
+        "all_planned_pass_rate": 98.02,
+        "execution_pass_rate": 100.0
+      }
+    }
+  },
+  "coverage": {
+    "statements": 98.57,
+    "branches": 96.42,
+    "branches_raw": {
+      "covered": 754,
+      "total": 782
+    },
+    "functions": 98.54,
+    "lines": 98.57,
+    "threshold_source": ".github/skills/unit-test/policy/unit-test-policy.yaml",
+    "policy_result": "PASS"
+  },
+  "checks": {
+    "unit_test_validator": "PASS (exit 0, reports/unit-test/validation-result.json, round 5)",
+    "unit_test": "PASS (loop_control --run-check exit 0, reports/loop-control/checks/unit-test.json, round 5)",
+    "trace_record_test_run": "recorded by the recorder command list right after JUnit (unit-exec-5): reports/unit-test/trace-execution.json (junit sha256 dad841be...; input fingerprint 050d3656...; matches the current input fingerprint after all report updates)",
+    "trace_self_check": "trace_check --scope UNIT_TEST --no-write: C11 x7 only (derived tables stale; regeneration is the Traceability Auditor's), C10 WARN 85 (unchanged), no C05/C06/C12 failure",
+    "lint": "not re-run in round 5 (app/ unchanged since round 4: ruff check exit 0; ruff format --check tests/unit already formatted)"
+  },
+  "item_tables": {
+    "start": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-start.json",
+    "start_sha256": "30158beafa66af02e7e544aad9abc607cd613f95dbfbf4d532405705323df9e8",
+    "start_overwritten": false,
+    "completion": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000005.json",
+    "completion_sha256": "a982042a00eb5751ec6f6665dadd435094922b99f2b6e70696c372c03973938b",
+    "previous_completions": [
+      "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000001.json",
+      "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000002.json",
+      "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000003.json",
+      "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000004.json"
+    ]
+  },
+  "artifacts": [
+    "app/tests/unit/",
+    "app/.coveragerc",
+    "reports/unit-test/unit-test-plan.json",
+    "reports/unit-test/scoped-command-spec.json",
+    "reports/unit-test/execution-scope-lock.json",
+    "reports/unit-test/scoped-execution.json",
+    "reports/unit-test/junit.xml",
+    "reports/unit-test/coverage.json",
+    "reports/unit-test/coverage-summary.json",
+    "reports/unit-test/trace-execution.json",
+    "reports/unit-test/unit-test-evidence.json",
+    "reports/unit-test/validation-result.json",
+    "reports/unit-test/unit-test-item-snapshots.json",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-start.json",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000001.json",
+    "reports/unit-test/unit-test-report.md",
+    "reports/experiments/RUN-C0-20261215-001/unit-command.json",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000002.json",
+    "reports/unit-test/reruns/round2-target-UT-127.xml",
+    "reports/unit-test/reruns/round2-related-test_core.xml",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000003.json",
+    "reports/unit-test/reruns/round3-target-UT-173.xml",
+    "reports/unit-test/reruns/round3-related-test_screens_security-test_core.xml",
+    "reports/unit-test/execution-scope-additions/",
+    "app/tests/unit/test_security_requirements.py",
+    "app/tests/unit/test_input_error_display.py",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000004.json",
+    "reports/unit-test/reruns/round4-target-gap-fill.xml",
+    "reports/unit-test/reruns/round4-related-seeding-settings-security-screens.xml",
+    "app/tests/unit/test_seeding.py",
+    "app/tests/unit/test_testhooks_settings.py",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000005.json"
+  ],
+  "measurement": {
+    "recorder_command": "python .github/skills/evaluation/scripts/experiment_recorder.py run-unit --run-id RUN-C0-20261215-001 --event-id unit-exec-5 --spec reports/experiments/RUN-C0-20261215-001/unit-command.json",
+    "recorder_exit_code": 0,
+    "recorder_events": [
+      "unit-exec-5:start",
+      "unit-exec-5:end (PASS)",
+      "unit-exec-5:coverage (exit_code=0, fresh=true, source_unchanged_during_execution=true)"
+    ],
+    "artifacts": {
+      "junit_sha256": "dad841be3ffb6281952cf1fa299997cd4edc49ae84a4c98953ebf0c4bcab5e1a",
+      "coverage_sha256": "c177c4b7692d1cf1ab3430fd2e27f58e3de104b719f0d0dc552dca4e30f8e5b8",
+      "scoped_execution_sha256": "7ea7b9fd81e83cafed4bb1812107a90899780cc8f4f29b82e6a1eff3b6f71d04"
+    },
+    "previous": [
+      {
+        "event": "unit-exec-1",
+        "recorder_exit_code": 1
+      },
+      {
+        "event": "unit-exec-2",
+        "recorder_exit_code": 0
+      },
+      {
+        "event": "unit-exec-3",
+        "recorder_exit_code": 0
+      },
+      {
+        "event": "unit-exec-4",
+        "recorder_exit_code": 0
+      }
+    ]
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "execution_scope_lock_changed": false,
+  "production_code_changed": false,
+  "environment_notes": [
+    "Preliminary UT-127 rerun first attempted without DB credentials in the shell (psycopg fe_sendauth: no password supplied) -> ENVIRONMENT, not a test/implementation defect; rerun after loading DB_NAME/DB_USER/DB_PASSWORD from .env into the process environment.",
+    "Round 4: unit-exec-4 run with MINICOMMERCE_ENV=test and DB_NAME/DB_USER/DB_PASSWORD loaded from the Git-ignored .env into the process environment (values not recorded). An earlier attempt was refused by the recorder because the phase was INTEGRATION_TEST; the parent recorded the UNIT_TEST transition (dispatch-unit-4) before unit-exec-4.",
+    "Round 5: unit-exec-5 run with MINICOMMERCE_ENV=test and DB settings loaded from the Git-ignored .env into the process environment (values not recorded). Coverage data file is reports/unit-test/.coverage per app/.coveragerc; SHA-256 of all 150 files under app/ (excluding __pycache__) identical before and after round 5."
+  ],
+  "completion_basis": "EXPERIMENT_EXECUTION_TARGETS (not all-NFR achievement)",
+  "generated_at": "2026-12-16T03:46:49+09:00",
+  "execution_scope_additions": {
+    "generation_stage": "GAP_FILL",
+    "case_ids": [
+      "UT-199",
+      "UT-200",
+      "UT-201",
+      "UT-202",
+      "UT-203",
+      "UT-204",
+      "UT-205",
+      "UT-206"
+    ],
+    "frozen_before_execution": "reports/unit-test/execution-scope-additions/*.json (run_scoped_tests freeze)"
+  },
+  "test_changes_round_3": {
+    "UT-173": "TEST_ERROR fix (QR-UT-001): expectation re-derived from FR-020/E-020-03/SCR-901/LOG-02/NFR-SC-10",
+    "requirement_limited_expectations (QR-UT-002)": [
+      "UT-004",
+      "UT-006",
+      "UT-048",
+      "UT-120",
+      "UT-124",
+      "UT-130"
+    ],
+    "gap_fill (SEC-UT-001 / C10)": {
+      "UT-199": "NFR-US-04 SCR-003",
+      "UT-200": "NFR-US-04 SCR-006",
+      "UT-201": "NFR-SC-01",
+      "UT-202": "NFR-SC-04",
+      "UT-203": "NFR-SC-06",
+      "UT-204": "NFR-SC-18"
+    }
+  },
+  "unit_not_testable_recorded_as_integration": [
+    "NFR-LG-01",
+    "NFR-LG-06",
+    "NFR-LG-07",
+    "NFR-LG-08",
+    "NFR-OM-05",
+    "NFR-OM-11",
+    "NFR-SC-21",
+    "NFR-US-01",
+    "NFR-US-02",
+    "NFR-US-05",
+    "NFR-US-06",
+    "NFR-US-07",
+    "NFR-US-08",
+    "NFR-US-09"
+  ],
+  "round_4": {
+    "trigger": "Upstream Change Invalidation: Production changes for IT-DEF-001..003 (Integration Test) re-validated at unit level; no unit expectation contradicted",
+    "test_changes": {
+      "UT-205": "GAP_FILL app/tests/unit/test_seeding.py::test_options_other_than_definition_file_and_reset_are_rejected (FR-060 E-060-01; source IT-DEF-003 / IT-065)",
+      "UT-206": "GAP_FILL app/tests/unit/test_testhooks_settings.py::test_empty_https_setting_in_production_keeps_https_only (NFR-OM-17, NFR-SC-02; source IT-DEF-002 / IT-119)"
+    },
+    "existing_case_scope_changed": false,
+    "rerun_sequence": {
+      "target_test": {
+        "result": "PASS",
+        "evidence": "reports/unit-test/reruns/round4-target-gap-fill.xml",
+        "testcases": 10,
+        "sha256": "5cc7ba62397c8e97c4677b36b602c0a0dc9c07bd25843a9d034d9ab84fd721c9"
+      },
+      "related_tests": {
+        "result": "PASS",
+        "evidence": "reports/unit-test/reruns/round4-related-seeding-settings-security-screens.xml",
+        "testcases": 89,
+        "sha256": "9cd8b99cc06b8b04a03f7ee0bd29e6cc17283bea9c7ec6c37021a9d7b0084a83"
+      },
+      "full_suite": {
+        "result": "PASS",
+        "evidence": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000004.json (scoped-execution.json superseded by round 5)",
+        "recorder_event": "unit-exec-4",
+        "sha256": "5ae3e3e1b35e6836944cb75d3602570a764cf769a66a29c678644226497e7e7f"
+      }
+    },
+    "new_defects": []
+  },
+  "round_5": {
+    "trigger": "SR-TA-010 (reports/traceability/semantic-review.md): executed-version record stale due to integration test annotation changes; Production Code and unit tests unchanged since round 4",
+    "app_changed": false,
+    "plan_changed": false,
+    "execution_scope_lock_changed": false,
+    "expected_results_changed": false,
+    "gap_fill": [],
+    "spec_change": "reports/unit-test/scoped-command-spec.json execution_round 4 -> 5 only",
+    "full_suite": {
+      "result": "PASS",
+      "evidence": "reports/unit-test/scoped-execution.json",
+      "recorder_event": "unit-exec-5",
+      "sha256": "7ea7b9fd81e83cafed4bb1812107a90899780cc8f4f29b82e6a1eff3b6f71d04"
+    },
+    "trace_execution": {
+      "path": "reports/unit-test/trace-execution.json",
+      "input_fingerprint": "050d3656aece189036115bd1c3ccd424dccbfacfb19ef8fa2842c3305c9882c1",
+      "matches_current": true
+    },
+    "new_defects": []
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event_id": "dispatch-back-impl-1",
+      "timestamp": "2026-12-15T14:36:08.681727+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "UNIT_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "単体試験UT-127でCMN-14判定順序違反(UT-DEF-001)を検出",
+      "trigger_agent": "UnitTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "dispatch-back-impl-2",
+      "timestamp": "2026-12-15T14:55:31.461225+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "UNIT_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "UNIT_TEST品質レビューでQR-UT-001(FR-020 E-020-03 カート点数取得失敗の握りつぶし)を検出",
+      "trigger_agent": "QualityReview",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "dispatch-back-impl-3",
+      "timestamp": "2026-12-15T17:21:01.235894+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "結合試験でIT-DEF-001(NFR-US-02横スクロール)/IT-DEF-002(NFR-OM-17設定一覧)/IT-DEF-003(FR-060 E-060-01)を検出",
+      "trigger_agent": "IntegrationTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "dispatch-unit-4",
+      "timestamp": "2026-12-15T17:59:17.252604+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "UNIT_TEST",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "結合試験不具合IT-DEF-001〜003修正によるProduction Code変更で単体テスト結果が無効化、正式再実行",
+      "trigger_agent": "IntegrationTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "dispatch-unit-5",
+      "timestamp": "2026-12-15T18:40:50.672509+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "UNIT_TEST",
+      "classification": "TEST_ERROR",
+      "reason": "SR-TA-010 結合試験コード変更(SR-TA-008注釈)で単体試験の実行版記録が陳腐化、コード無変更で正式再実行",
+      "trigger_agent": "TraceabilityAuditor",
+      "minor_refactoring": false
+    }
+  ]
+}

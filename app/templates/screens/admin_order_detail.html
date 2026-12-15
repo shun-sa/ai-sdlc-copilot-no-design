@@ -1,0 +1,65 @@
+{# trace: SCR-103, FR-042, FR-043, FR-044, FR-045 #}
+{% extends "base.html" %}
+{% block title %}注文詳細（管理）{% endblock %}
+{% block content %}
+<h1>注文詳細（管理）</h1>
+<table>
+  <tr><th>注文番号</th><td>{{ order.order_number }}</td></tr>
+  <tr><th>状態</th><td>{{ order.status|status_label }}</td></tr>
+  <tr><th>注文日時</th><td>{{ order.ordered_at|jst }}</td></tr>
+  <tr><th>支払日時</th><td>{{ order.paid_at|jst }}</td></tr>
+  <tr><th>出荷日時</th><td>{{ order.shipped_at|jst }}</td></tr>
+  <tr><th>配達完了日時</th><td>{{ order.delivered_at|jst }}</td></tr>
+  <tr><th>キャンセル日時</th><td>{{ order.cancelled_at|jst }}</td></tr>
+  <tr><th>配送伝票番号</th><td>{{ order.tracking_number|dash }}</td></tr>
+</table>
+<h2>購入者</h2>
+<table>
+  <tr><th>利用者ID</th><td>{{ order.buyer.user_id }}</td></tr>
+  <tr><th>氏名</th><td>{{ order.buyer.name }}</td></tr>
+  <tr><th>メールアドレス</th><td>{{ order.buyer.email }}</td></tr>
+</table>
+{% if order.status == "paid" %}<p>支払済の注文です。キャンセルした場合、返金は本システム外で5営業日以内に行ってください。</p>{% endif %}
+{% if order.can_ship %}
+<form method="post" action="/backoffice/orders/{{ order.order_id }}/ship/" data-once
+  data-confirm="注文 {{ order.order_number }} を出荷済にします。よろしいですか？">
+  {% csrf_token %}
+  <label for="tracking_number">配送伝票番号</label>
+  <input id="tracking_number" type="text" name="tracking_number" value="{{ tracking_input }}">
+  <button type="submit">出荷登録</button>
+</form>
+{% if tracking_error %}<p class="field-error" role="alert">配送伝票番号：{{ tracking_error }}</p>{% endif %}
+{% endif %}
+{% if order.can_deliver %}
+<form method="post" action="/backoffice/orders/{{ order.order_id }}/deliver/" data-once
+  data-confirm="注文 {{ order.order_number }} を配達完了にします。よろしいですか？">
+  {% csrf_token %}<button type="submit">配達完了登録</button>
+</form>
+{% endif %}
+{% if order.can_cancel %}
+<form method="post" action="/backoffice/orders/{{ order.order_id }}/cancel/" data-once
+  data-confirm="注文 {{ order.order_number }} をキャンセルし、在庫を戻します。よろしいですか？{% if order.status == 'paid' %}返金は本システム外で5営業日以内に行ってください。{% endif %}">
+  {% csrf_token %}<button type="submit">キャンセル</button>
+</form>
+{% endif %}
+{% include "partials/order_body.html" %}
+<h2>決済記録</h2>
+{% if order.payments %}
+<table>
+  <tr><th>処理日時</th><th>決済結果</th><th>金額</th><th>取引参照番号</th></tr>
+  {% for p in order.payments %}
+  <tr><td>{{ p.processed_at|jst }}</td><td>{{ p.result|payment_label }}</td><td class="num">{{ p.amount|yen }}</td><td>{{ p.transaction_ref|dash }}</td></tr>
+  {% endfor %}
+</table>
+{% else %}
+<p>決済記録はありません。</p>
+{% endif %}
+<h2>状態履歴</h2>
+<table>
+  <tr><th>変更日時</th><th>変更前状態</th><th>変更後状態</th><th>実行者の利用者区分</th><th>実行者の利用者ID</th></tr>
+  {% for h in order.status_history %}
+  <tr><td>{{ h.changed_at|jst }}</td><td>{{ h.from_status|status_label }}</td><td>{{ h.to_status|status_label }}</td><td>{{ h.actor_role|role_label }}</td><td>{{ h.actor_user_id }}</td></tr>
+  {% endfor %}
+</table>
+<p><a href="/backoffice/orders/?back=1">注文一覧へ戻る</a></p>
+{% endblock %}

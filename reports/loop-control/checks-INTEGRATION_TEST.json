@@ -1,0 +1,7 @@
+{
+    "producer":  "reports/loop-control/checks/integration-test-producer.json",
+    "integration_test":  "reports/loop-control/checks/integration-test.json",
+    "quality":  "reports/quality-review/validation-result.json",
+    "security":  "reports/security-review/validation-result.json",
+    "traceability":  "reports/traceability/validation-result.json"
+}

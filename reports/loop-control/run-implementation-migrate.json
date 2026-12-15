@@ -1,0 +1,15 @@
+{
+  "check_id": "implementation_migrate",
+  "command": [
+    "docker",
+    "compose",
+    "exec",
+    "-T",
+    "app",
+    "python",
+    "manage.py",
+    "migrate"
+  ],
+  "result_path": "reports/loop-control/checks/implementation-migrate.json",
+  "timeout_seconds": 300
+}

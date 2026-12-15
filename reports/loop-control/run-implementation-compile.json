@@ -1,0 +1,17 @@
+{
+  "check_id": "implementation_compile",
+  "command": [
+    "docker",
+    "compose",
+    "exec",
+    "-T",
+    "app",
+    "python",
+    "-m",
+    "compileall",
+    "-q",
+    "."
+  ],
+  "result_path": "reports/loop-control/checks/implementation-compile.json",
+  "timeout_seconds": 300
+}

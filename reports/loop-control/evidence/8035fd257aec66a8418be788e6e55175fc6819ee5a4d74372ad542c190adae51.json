@@ -1,0 +1,34 @@
+{
+    "status":  "SUCCESS",
+    "phase":  "REQUIREMENTS",
+    "run_id":  "RUN-C0-20261215-001",
+    "workflow_profile":  "NO_DESIGN_ADDR",
+    "agent":  "Requirements",
+    "errors":  [
+
+               ],
+    "artifacts":  [
+                      "docs/requirements/data_requirements.md",
+                      "docs/requirements/ui_report_requirements.md",
+                      "docs/requirements/expected-fr.txt",
+                      "docs/requirements/requirements_quality_checklist.md",
+                      ".github/project-context/project-ai-steering.md",
+                      "reports/requirements/input-mapping.md",
+                      "docs/requirements/non_functional_requirements.md",
+                      "docs/requirements/functional_requirements.md",
+                      "docs/requirements/use-cases/UC-002.md",
+                      "docs/requirements/test-execution-scope.json"
+                  ],
+    "human_review":  "BLOCKED (ISSUE-REVIEW-001: 闔・ｺ郢晢ｽｬ郢晁侭ﾎ礼ｹ晢ｽｼ隴幢ｽｪ陞ｳ貊灘多邵ｲ繧・ｽｷ・･驕槫ｭ｣ate邵ｺ・ｧ邵ｺ・ｯ邵ｺ・ｪ邵ｺ繝ｻ",
+    "execution_scope":  {
+                            "scope_id":  "FUNCTIONAL_STATIC_20261215",
+                            "path":  "docs/requirements/test-execution-scope.json",
+                            "sha256":  "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+                            "completion_basis":  "EXPERIMENT_EXECUTION_TARGETS"
+                        },
+    "repair_cycle":  1,
+    "repairs":  [
+                    "UNRESOLVED-3da844fe49c85650 cycle1: 監査ログへ要求の識別子追加",
+                    "UNRESOLVED-c82e7c1b738c6c4a cycle1: 要件本文からレビュー指摘IDを除去(Trace C01とQuality QR-REQ-002の同一原因)"
+                ]
+}

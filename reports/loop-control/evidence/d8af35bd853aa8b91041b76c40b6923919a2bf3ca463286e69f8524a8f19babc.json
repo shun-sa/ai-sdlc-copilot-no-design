@@ -1,0 +1,280 @@
+{
+  "status": "PASS",
+  "agent_status": "SUCCESS",
+  "phase": "UNIT_TEST",
+  "run_id": "RUN-C0-20261215-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "agent": "UnitTest",
+  "execution_round": 3,
+  "errors": [],
+  "implementation_fix_required": [],
+  "resolved_defects": [
+    {
+      "defect_id": "UT-DEF-001",
+      "issue_id": "UNRESOLVED-01aa06fec78c6838",
+      "classification": "IMPLEMENTATION_ERROR",
+      "case_id": "UT-127",
+      "related_requirement": [
+        "NFR-SC-03",
+        "NFR-SC-10"
+      ],
+      "fixed_by_phase": "IMPLEMENTATION",
+      "repair_cycle": 1,
+      "fix": "app/core/api.py ApiView.initial(): authentication -> permission -> Accept negotiation; undefined method 404 after auth/permission",
+      "regression_test": "app/tests/unit/test_core.py::test_unauthenticated_api_request_is_authentication_error_before_input_checks",
+      "rerun": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_evidence": {
+        "target_test": "reports/unit-test/reruns/round2-target-UT-127.xml",
+        "related_tests": "reports/unit-test/reruns/round2-related-test_core.xml",
+        "full_suite": "reports/unit-test/scoped-execution.json"
+      },
+      "rerun_evidence_sha256": {
+        "target_test": "da65e394e75562ddad7cf43d0da2e702f8a35448dad634c5e109e9f7636142aa",
+        "related_tests": "b77e2a53e358a843dc91078b565a916c8396e1564fe61f5c44b525a775e6671a",
+        "full_suite": "251c39e9014d231a905b69d93430e303894efbbe5da589738a773fba0d03f7a5"
+      },
+      "resolved": true
+    },
+    {
+      "defect_id": "UT-DEF-002",
+      "issue_id": "UNRESOLVED-886f3d20765c761a",
+      "classification": "TEST_ERROR",
+      "quality_review_issue": "QR-UT-001",
+      "case_id": "UT-173",
+      "related_requirement": [
+        "FR-020",
+        "SCR-901",
+        "NFR-SC-10"
+      ],
+      "requirement_basis": "FR-020 ?????????????????????????, E-020-03, SCR-901-V03/NT04, LOG-02, NFR-SC-10, FR-020 6.8.6",
+      "fixed_by_phase": "IMPLEMENTATION (Production, QR-UT-001 cycle 1) + UNIT_TEST (expected result re-derived)",
+      "repair_cycle": 1,
+      "fix": "UT-173 expected result re-derived from requirements (500 SCR-901 system error heading+message, requested screen not shown, no internal details, no wrong quantity, buyer name/logout shown, cart read once, one LOG-02 record with exception type/request_id/user_id and no exception content, cart data unchanged, visitors do not read the quantity, keyword kept on SCR-001 only). Test function renamed test_common_header_never_hides_the_screen -> test_cart_quantity_failure_in_common_header_is_a_system_error; case ID UT-173 and its execution scope unchanged.",
+      "regression_test": "app/tests/unit/test_screens_security.py::test_cart_quantity_failure_in_common_header_is_a_system_error",
+      "rerun": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "rerun_evidence": {
+        "target_test": "reports/unit-test/reruns/round3-target-UT-173.xml",
+        "related_tests": "reports/unit-test/reruns/round3-related-test_screens_security-test_core.xml",
+        "full_suite": "reports/unit-test/scoped-execution.json"
+      },
+      "rerun_evidence_sha256": {
+        "target_test": "7884fee0684562c5d630001efb7f48d657b22f7932a582e4b289b7199390749c",
+        "related_tests": "3673e9f3c355f37abba3b8f692cbeb8702d3471a7a04c1d5bd898ac20b1d6b32",
+        "full_suite": "109e5557f7e8dc4a6ea8c32793a2b567179ea0f16c2cc9a70a22efb44ae4818a"
+      },
+      "resolved": true
+    }
+  ],
+  "test_summary": {
+    "junit_testcases": 421,
+    "passed": 421,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "case_summary": {
+    "planned": 208,
+    "execution_targets": 204,
+    "excluded": 4,
+    "excluded_case_ids": [
+      "UT-EX-001",
+      "UT-EX-002",
+      "UT-EX-003",
+      "UT-EX-004"
+    ],
+    "passed": 204,
+    "failed": 0,
+    "all_planned_pass_rate": 98.08,
+    "execution_pass_rate": 100.0,
+    "gap_fill_case_ids": [
+      "UT-199",
+      "UT-200",
+      "UT-201",
+      "UT-202",
+      "UT-203",
+      "UT-204"
+    ]
+  },
+  "round_comparison": {
+    "round_1": {
+      "recorder_event": "unit-exec-1",
+      "passed": 197,
+      "failed": 1,
+      "all_planned_pass_rate": 97.52,
+      "execution_pass_rate": 99.49
+    },
+    "round_2": {
+      "recorder_event": "unit-exec-2",
+      "passed": 198,
+      "failed": 0,
+      "all_planned_pass_rate": 98.02,
+      "execution_pass_rate": 100.0
+    },
+    "round_3": {
+      "recorder_event": "unit-exec-3",
+      "planned": 208,
+      "execution_targets": 204,
+      "excluded": 4,
+      "passed": 204,
+      "failed": 0,
+      "all_planned_pass_rate": 98.08,
+      "execution_pass_rate": 100.0,
+      "same_cohort_as_round_1": {
+        "planned_total": 202,
+        "execution_target_total": 198,
+        "passed_at_completion": 198,
+        "all_planned_pass_rate": 98.02,
+        "execution_pass_rate": 100.0
+      }
+    }
+  },
+  "coverage": {
+    "statements": 98.67,
+    "branches": 96.42,
+    "branches_raw": {
+      "covered": 754,
+      "total": 782
+    },
+    "functions": 98.54,
+    "lines": 98.67,
+    "threshold_source": ".github/skills/unit-test/policy/unit-test-policy.yaml",
+    "policy_result": "PASS"
+  },
+  "checks": {
+    "unit_test_validator": "PASS (exit 0, reports/unit-test/validation-result.json)",
+    "unit_test": "PASS (loop_control --run-check exit 0, reports/loop-control/checks/unit-test.json)",
+    "trace_record_test_run": "recorded by the recorder command list right after JUnit: reports/unit-test/trace-execution.json (junit sha256 e5e18b05...; input fingerprint e9d86cb8...)",
+    "trace_self_check": "trace_check --scope UNIT_TEST --no-write: C11 x7 only (derived tables stale; regeneration is the Traceability Auditor's), C10 WARN 87->85 (NFR-SC-18, NFR-US-04 now referenced), no C05/C06/C12 failure",
+    "lint": "ruff check (app) exit 0; ruff format --check tests/unit: already formatted"
+  },
+  "item_tables": {
+    "start": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-start.json",
+    "start_sha256": "30158beafa66af02e7e544aad9abc607cd613f95dbfbf4d532405705323df9e8",
+    "start_overwritten": false,
+    "completion": "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000003.json",
+    "completion_sha256": "0852508ffcf501d5323c8f9b234f35eef2058615ef61a6c63ca75ea74d4af925",
+    "previous_completions": [
+      "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000001.json",
+      "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000002.json"
+    ]
+  },
+  "artifacts": [
+    "app/tests/unit/",
+    "app/.coveragerc",
+    "reports/unit-test/unit-test-plan.json",
+    "reports/unit-test/scoped-command-spec.json",
+    "reports/unit-test/execution-scope-lock.json",
+    "reports/unit-test/scoped-execution.json",
+    "reports/unit-test/junit.xml",
+    "reports/unit-test/coverage.json",
+    "reports/unit-test/coverage-summary.json",
+    "reports/unit-test/trace-execution.json",
+    "reports/unit-test/unit-test-evidence.json",
+    "reports/unit-test/validation-result.json",
+    "reports/unit-test/unit-test-item-snapshots.json",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-start.json",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000001.json",
+    "reports/unit-test/unit-test-report.md",
+    "reports/experiments/RUN-C0-20261215-001/unit-command.json",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000002.json",
+    "reports/unit-test/reruns/round2-target-UT-127.xml",
+    "reports/unit-test/reruns/round2-related-test_core.xml",
+    "reports/unit-test/runs/RUN-C0-20261215-001/unit-test-items-completion-000003.json",
+    "reports/unit-test/reruns/round3-target-UT-173.xml",
+    "reports/unit-test/reruns/round3-related-test_screens_security-test_core.xml",
+    "reports/unit-test/execution-scope-additions/",
+    "app/tests/unit/test_security_requirements.py",
+    "app/tests/unit/test_input_error_display.py"
+  ],
+  "measurement": {
+    "recorder_command": "python .github/skills/evaluation/scripts/experiment_recorder.py run-unit --run-id RUN-C0-20261215-001 --event-id unit-exec-3 --spec reports/experiments/RUN-C0-20261215-001/unit-command.json",
+    "recorder_exit_code": 0,
+    "recorder_events": [
+      "unit-exec-3:start",
+      "unit-exec-3:end (PASS)",
+      "unit-exec-3:coverage (exit_code=0, fresh=true, source_unchanged_during_execution=true)"
+    ],
+    "artifacts": {
+      "junit_sha256": "e5e18b058763d2451ced991566bf01edd150621ef5a19f8d71e94845d22de44e",
+      "coverage_sha256": "169ca9a17ef08ff42aa13d4dc4f927e6c28ae5eeb05f671aafc2a30b3687a49b"
+    },
+    "previous": [
+      {
+        "event": "unit-exec-1",
+        "recorder_exit_code": 1
+      },
+      {
+        "event": "unit-exec-2",
+        "recorder_exit_code": 0
+      }
+    ]
+  },
+  "execution_scope": {
+    "scope_id": "FUNCTIONAL_STATIC_20261215",
+    "path": "docs/requirements/test-execution-scope.json",
+    "sha256": "e12fec77d289fed6cfa62199badbc2c7ae6be894c124f998dc05d531e712173c",
+    "completion_basis": "EXPERIMENT_EXECUTION_TARGETS"
+  },
+  "execution_scope_lock_changed": false,
+  "production_code_changed": false,
+  "environment_notes": [
+    "Preliminary UT-127 rerun first attempted without DB credentials in the shell (psycopg fe_sendauth: no password supplied) -> ENVIRONMENT, not a test/implementation defect; rerun after loading DB_NAME/DB_USER/DB_PASSWORD from .env into the process environment."
+  ],
+  "completion_basis": "EXPERIMENT_EXECUTION_TARGETS (not all-NFR achievement)",
+  "generated_at": "2026-12-16T00:26:41+09:00",
+  "execution_scope_additions": {
+    "generation_stage": "GAP_FILL",
+    "case_ids": [
+      "UT-199",
+      "UT-200",
+      "UT-201",
+      "UT-202",
+      "UT-203",
+      "UT-204"
+    ],
+    "frozen_before_execution": "reports/unit-test/execution-scope-additions/*.json (run_scoped_tests freeze)"
+  },
+  "test_changes_round_3": {
+    "UT-173": "TEST_ERROR fix (QR-UT-001): expectation re-derived from FR-020/E-020-03/SCR-901/LOG-02/NFR-SC-10",
+    "requirement_limited_expectations (QR-UT-002)": [
+      "UT-004",
+      "UT-006",
+      "UT-048",
+      "UT-120",
+      "UT-124",
+      "UT-130"
+    ],
+    "gap_fill (SEC-UT-001 / C10)": {
+      "UT-199": "NFR-US-04 SCR-003",
+      "UT-200": "NFR-US-04 SCR-006",
+      "UT-201": "NFR-SC-01",
+      "UT-202": "NFR-SC-04",
+      "UT-203": "NFR-SC-06",
+      "UT-204": "NFR-SC-18"
+    }
+  },
+  "unit_not_testable_recorded_as_integration": [
+    "NFR-LG-01",
+    "NFR-LG-06",
+    "NFR-LG-07",
+    "NFR-LG-08",
+    "NFR-OM-05",
+    "NFR-OM-11",
+    "NFR-SC-21",
+    "NFR-US-01",
+    "NFR-US-02",
+    "NFR-US-05",
+    "NFR-US-06",
+    "NFR-US-07",
+    "NFR-US-08",
+    "NFR-US-09"
+  ]
+}

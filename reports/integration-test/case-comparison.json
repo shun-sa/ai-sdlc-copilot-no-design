@@ -1,0 +1,1856 @@
+{
+  "run_id": "RUN-C0-20261215-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "external_cases": "NOT_PROVIDED",
+  "items": [
+    {
+      "coverage_key": "FR-001:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-002"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-001:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-001"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-002:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-004"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-002:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-003"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-003:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-006"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-003:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-005"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-004:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-008"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-004:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-007"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-010:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-018"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-010:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-017"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-011:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-020"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-011:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-019"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-012:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-022"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-012:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-021"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-020:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-025"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-020:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-024"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-021:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-027"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-021:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-026"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-022:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-029"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-022:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-028"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-023:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-031"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-023:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-030"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-024:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-033"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-024:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-032"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-025:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-035"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-025:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-034"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-026:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-037"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-026:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-036"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-030:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-040"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-030:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-039"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-031:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-042"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-031:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-041"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-032:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-044"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-032:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-043"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-033:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-046"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-033:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-045"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-034:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-048"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-034:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-047"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-040:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-053"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-040:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-052"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-041:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-055"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-041:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-054"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-042:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-057"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-042:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-056"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-043:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-059"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-043:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-058"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-044:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-061"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-044:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-060"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-045:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-063"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-045:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-062"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-060:FUNCTIONAL:error",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-065"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "FR-060:FUNCTIONAL:normal",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-064"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-01:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-001"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-01:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-103"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-02:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-002"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-02:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-003"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-03:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-004"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-03:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-005"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-04:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-006"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-04:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-007"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-05:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-008"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-05:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-009"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-07:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-010"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-07:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-011"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-08:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-012"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-08:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-013"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-09:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-014"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-10:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-015"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-11:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-016"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-11:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-017"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-12:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-018"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-AV-12:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-019"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-01:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-104"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-02:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-105"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-03:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-020"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-03:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-106"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-04:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-068"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-04:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-021"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-04:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-107"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-05:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-022"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-05:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-108"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-06:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-023"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-06:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-024"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-07:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-109"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-08:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-110"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-09:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-111"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-10:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-025"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-11:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-112"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-12:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-113"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-EN-13:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-026"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-01:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-080"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-01:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-114"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-02:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-023"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-03:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-027"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-04:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-115"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-05:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-116"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-06:ENDURANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-028"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-06:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-038"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-06:LOAD",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-029"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-07:DYNAMIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-091"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-07:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-081"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-08:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-102"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-09:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-050"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-LG-10:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-030"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-MG-01:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-117"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-MG-02:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-031"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-MG-03:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-032"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-MG-04:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-033"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-MG-05:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-034"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-MG-06:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-035"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-MG-07:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-036"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-MG-08:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-037"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-01:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-069"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-01:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-038"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-02:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-039"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-02:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-040"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-03:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-041"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-03:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-042"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-04:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-066"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-04:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-043"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-05:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-082"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-05:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-044"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-06:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-083"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-06:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-045"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-06:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-118"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-08:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-046"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-08:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-047"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-09:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-048"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-09:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-049"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-10:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-050"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-10:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-051"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-11:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-070"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-11:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-052"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-13:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-067"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-13:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-053"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-14:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-054"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-14:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-055"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-15:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-056"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-16:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-057"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-16:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-058"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-17:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-084"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-17:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-059"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-17:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-119"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-18:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-071"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-18:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-060"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-19:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-061"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-OM-19:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-120"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-01:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-062"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-01:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-063"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-02:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-064"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-02:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-065"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-03:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-066"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-03:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-067"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-04:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-068"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-04:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-069"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-05:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-070"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-05:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-071"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-06:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-072"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-06:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-073"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-07:ENDURANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-074"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-07:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-049"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-07:LOAD",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-075"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-08:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-076"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-09:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-077"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-09:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-078"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-10:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-079"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-11:ENDURANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-080"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-11:LOAD",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-081"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-12:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-082"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-13:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-083"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-13:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-084"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-14:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-085"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-14:PERFORMANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-086"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-15:ENDURANCE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-087"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-15:LOAD",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-088"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-16:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-121"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-PF-17:STATIC_QUALITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-122"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-01:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-009"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-01:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-123"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-02:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-089"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-02:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-090"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-03:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-075"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-04:DYNAMIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-085"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-04:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-076"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-05:DYNAMIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-086"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-05:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-077"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-06:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-072"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-06:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-124"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-07:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-125"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-08:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-010"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-08:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-126"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-09:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-011"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-10:DYNAMIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-087"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-10:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-078"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-11:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-127"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-12:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-012"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-13:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-091"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-14:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-092"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-15:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-013"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-15:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-128"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-16:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-014"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-17:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-093"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-18:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-015"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-19:DYNAMIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-088"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-19:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-016"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-19:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-094"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-20:FUTURE_OPERATIONS",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-095"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-20:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-096"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-21:DYNAMIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-089"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-21:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-079"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-22:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-073"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-23:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-074"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-23:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-129"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-24:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-051"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-25:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-130"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-26:OPERATIONS_MEASUREMENT",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-097"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-26:STATIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-131"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-27:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-098"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-28:NOT_APPLICABLE",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-EX-099"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-SC-29:DYNAMIC_SECURITY",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-090"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-01:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-092"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-02:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-093"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-03:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-094"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-04:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-095"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-05:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-096"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-06:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-097"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-07:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-098"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-08:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-099"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-09:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-100"
+      ],
+      "external_case_ids": []
+    },
+    {
+      "coverage_key": "NFR-US-10:FUNCTIONAL",
+      "classification": "AI_ONLY",
+      "ai_case_ids": [
+        "IT-101"
+      ],
+      "external_case_ids": []
+    }
+  ],
+  "summary": {
+    "common": 0,
+    "ai_only": 230,
+    "external_only": 0,
+    "missing": 0,
+    "ai_initial_cases": 230,
+    "ai_gap_fill_cases": 0,
+    "external_cases": 0
+  }
+}

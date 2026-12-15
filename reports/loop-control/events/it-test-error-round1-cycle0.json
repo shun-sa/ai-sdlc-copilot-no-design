@@ -1,0 +1,28 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration",
+    "requirement_reference": "NFR-SC-19, FR-041, FR-060, FR-021, NFR-SC-05, NFR-SC-06, NFR-SC-10",
+    "test_case": "IT-012, IT-047, IT-058, IT-061, IT-063, IT-068, IT-071 (IT-TE-001..IT-TE-008)",
+    "stable_error_type": "integration_test_code_expectation_or_data_error"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-1",
+  "validation_result": "reports/integration-test/execution-logs/round-1-validation-result.json",
+  "errors": [
+    "IT-012: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "IT-047: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "IT-058: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "IT-061: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "IT-063: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "IT-068: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "IT-071: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "JUnit pass rate 89.74% < required 100.00%.",
+    "JUnit failed tests 8 > allowed 0."
+  ],
+  "repair": "",
+  "impact": "Integration test execution_round=1: 69/76 cases PASS (90.79%). All 7 failing cases were classified TEST_ERROR against the requirements (assertion scope / expected value / test data / browser operation errors in the test code); no Production Code or requirement defect. Integration gate FAIL until the test code is corrected and the full suite re-run.",
+  "recommended_route": "INTEGRATION_TEST"
+}

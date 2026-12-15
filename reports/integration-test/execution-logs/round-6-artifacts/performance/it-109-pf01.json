@@ -1,0 +1,83 @@
+{
+  "FR-010": {
+    "count": 4074,
+    "p95_s": 0.0153,
+    "max_s": 0.028,
+    "mean_s": 0.0114,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  },
+  "FR-011": {
+    "count": 6144,
+    "p95_s": 0.0218,
+    "max_s": 0.0355,
+    "mean_s": 0.0168,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  },
+  "FR-012": {
+    "count": 4982,
+    "p95_s": 0.0169,
+    "max_s": 0.0587,
+    "mean_s": 0.0132,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  },
+  "FR-020": {
+    "count": 2044,
+    "p95_s": 0.0197,
+    "max_s": 0.0351,
+    "mean_s": 0.0154,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  },
+  "FR-032": {
+    "count": 1603,
+    "p95_s": 0.0166,
+    "max_s": 0.0278,
+    "mean_s": 0.0135,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  },
+  "FR-033": {
+    "count": 1403,
+    "p95_s": 0.0178,
+    "max_s": 0.0352,
+    "mean_s": 0.0141,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  },
+  "FR-040": {
+    "count": 169,
+    "p95_s": 0.0196,
+    "max_s": 0.0247,
+    "mean_s": 0.0155,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  },
+  "FR-041": {
+    "count": 158,
+    "p95_s": 0.6342,
+    "max_s": 0.6762,
+    "mean_s": 0.3682,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  },
+  "FR-042": {
+    "count": 138,
+    "p95_s": 0.0235,
+    "max_s": 0.0276,
+    "mean_s": 0.0157,
+    "system_errors": 0,
+    "business_errors": 0,
+    "non_2xx_examples": []
+  }
+}

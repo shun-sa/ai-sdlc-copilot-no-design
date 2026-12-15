@@ -1,0 +1,42 @@
+{# trace: FR-041, SCR-102 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block title %}注文一覧（管理）{% endblock %}
+{% block content %}
+<h1>注文一覧（管理）</h1>
+{% if error_summary %}
+  <div class="error-box" role="alert"><p>{{ error_summary }}</p><ul>{% for item in error_items %}<li>{{ item }}</li>{% endfor %}</ul></div>
+{% endif %}
+<form method="get" action="{% url 'web:admin-orders' %}" class="search-form">
+  <p><label for="order_number">注文番号</label><input id="order_number" name="order_number" value="{{ form.order_number }}" placeholder="PO-00000001">
+     {% for reason in errors.order_number %}<span class="field-error" role="alert">注文番号：{{ reason }}</span>{% endfor %}</p>
+  <fieldset><legend>状態</legend>
+    {% for value, label in status_options %}<label><input type="checkbox" name="status" value="{{ value }}"{% if value in form.status %} checked{% endif %}> {{ label }}</label>{% endfor %}
+    {% for reason in errors.status %}<span class="field-error" role="alert">状態：{{ reason }}</span>{% endfor %}
+  </fieldset>
+  <p><label for="ordered_from">注文日（開始）</label><input id="ordered_from" name="ordered_from" type="date" value="{{ form.ordered_from }}">
+     {% for reason in errors.ordered_from %}<span class="field-error" role="alert">注文日（開始）：{{ reason }}</span>{% endfor %}
+     <label for="ordered_to">注文日（終了）</label><input id="ordered_to" name="ordered_to" type="date" value="{{ form.ordered_to }}">
+     {% for reason in errors.ordered_to %}<span class="field-error" role="alert">注文日（終了）：{{ reason }}</span>{% endfor %}</p>
+  <p><label for="buyer_email">購入者メールアドレス</label><input id="buyer_email" name="buyer_email" value="{{ form.buyer_email }}">
+     {% for reason in errors.buyer_email %}<span class="field-error" role="alert">購入者メールアドレス：{{ reason }}</span>{% endfor %}</p>
+  <button type="submit">検索</button>
+  <a href="{% url 'web:admin-orders' %}">条件をクリア</a>
+</form>
+{% if result %}
+  {% if result.results %}
+    <p>{{ range_text }}</p>
+    <table class="list">
+      <thead><tr><th scope="col">注文番号</th><th scope="col">注文日時</th><th scope="col">購入者メールアドレス</th><th scope="col">購入者氏名</th><th scope="col">状態</th><th scope="col">合計（税込）</th><th scope="col">合計点数</th></tr></thead>
+      <tbody>
+      {% for order in result.results %}
+        <tr><td><a href="{% url 'web:admin-order-detail' order.order_id %}">{{ order.order_number }}</a></td><td>{{ order.ordered_at|jst }}</td><td>{{ order.buyer_email }}</td><td>{{ order.buyer_name }}</td><td>{{ order.status|status_label }}</td><td>{{ order.total|yen }}</td><td>{{ order.total_quantity }}点</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% include "web/_pagination.html" %}
+  {% else %}
+    <p class="empty">該当する注文はありません。</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

@@ -1,0 +1,159 @@
+{
+    "check_id": "producer",
+    "audit_scope": "UNIT_TEST",
+    "run_id": "RUN-C0-MC-20261214-001",
+    "workflow_profile": "NO_DESIGN_ADDR",
+    "agent": "UnitTest",
+    "status": "SUCCESS",
+    "errors": [],
+    "blocked": [],
+    "requirement_error": [],
+    "known_unresolved": [],
+    "known_unresolved_out_of_unit_scope": [
+        "QR-IMPL-006 (IA-08)",
+        "SEC-IMP-007",
+        "SEC-REQ-001",
+        "QR-REQ-004"
+    ],
+    "new_repair_loop_started": false,
+    "test_summary": {
+        "total": 800,
+        "passed": 800,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+    },
+    "coverage_pct": {
+        "statements": 99.48,
+        "branches": 97.89,
+        "functions": 99.22,
+        "lines": 99.48
+    },
+    "coverage_raw": {
+        "statements": "3090/3106",
+        "branches": "787/804",
+        "functions": "255/257",
+        "lines": "3090/3106"
+    },
+    "expected_fr_with_unit_tests": 26,
+    "expected_fr_total": 26,
+    "validator": {
+        "command": "python .github/skills/unit-test/scripts/validate_unit_test.py",
+        "exit_code": 0,
+        "result": "PASS",
+        "errors": [],
+        "output": "reports/unit-test/validation-result.json"
+    },
+    "measurement": {
+        "executions": [
+            "unit-exec-1",
+            "unit-exec-2",
+            "unit-exec-3",
+            "unit-exec-4",
+            "unit-exec-5"
+        ],
+        "final": "unit-exec-5",
+        "recorder_exit_codes": [
+            1,
+            1,
+            1,
+            0,
+            0
+        ],
+        "trace_record": "python .github/skills/traceability-audit/scripts/trace_check.py --record-test-run unit_test (exit 0 after each run; unit-exec-5 JUnit sha256 a2cc9caa0758414ddf1cfb193a609a950ecdd971fe4eecc39631cd86ae08ef5c)"
+    },
+    "trace_check_unit_scope": {
+        "command": "python .github/skills/traceability-audit/scripts/trace_check.py --scope UNIT_TEST --no-write",
+        "exit_code": 1,
+        "failures": "C11 x7 only (derived traceability tables need regeneration by Traceability Auditor; not hand-edited)",
+        "warnings": "C10 x84 (NFRs judged not unit-testable, reasons in evidence)",
+        "note": "Result from after unit-exec-4. Not re-run after unit-exec-5 by Orchestrator instruction (scope run would overwrite reports/traceability/validation-result.json); only --record-test-run unit_test was executed."
+    },
+    "repair_cycles": [
+        {
+            "cause": "UT-DEF-002: test advanced the clock past the 24h login validity (TEST_ERROR)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED",
+            "full_suite": "PASS (unit-exec-4)"
+        },
+        {
+            "cause": "UT-DEF-001 / SEC-IMP-006: RecursionError not handled while decoding JSON (IMPLEMENTATION_ERROR)",
+            "ledger_issue": "UNRESOLVED-8e139dc0e252e8aa",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "fixed_by": "IMPLEMENTATION (app/api/parsers.py, app/operations/loader.py)",
+            "result": "RESOLVED",
+            "rerun": {
+                "target_test": "PASS",
+                "related_tests": "PASS",
+                "full_suite": "PASS (unit-exec-4)"
+            }
+        }
+    ],
+    "added_regression_tests": [
+        "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_changes_nothing_and_reveals_no_internals (2 cases)",
+        "app/tests/unit/test_loader.py::TestFileAndArgumentErrors::test_deeply_nested_file_is_format_error_and_changes_nothing (2 cases)"
+    ],
+    "report": "reports/unit-test/unit-test-report.md",
+    "assurance_findings_addressed": [
+        {
+            "id": "SEC-UT-001",
+            "classification": "TEST_ERROR",
+            "requirement": [
+                "NFR-SC-19",
+                "AC-UC-002-021"
+            ],
+            "test": "app/tests/unit/test_web_account.py::TestLoginScreen::test_session_cookie_is_http_only_and_renewed",
+            "action": "pre-login session is always established; asserts new session value, HttpOnly, and that a request with the pre-login value is treated as not logged in (no conditional skip)",
+            "mutation_check": "FAILS when session key renewal (cycle_key) is disabled in a temporary copy; old test passed"
+        },
+        {
+            "id": "QR-UT-002",
+            "classification": "TEST_ERROR",
+            "requirement": [
+                "NFR-SC-06",
+                "AC-UC-002-008",
+                "FR-002",
+                "FR-003"
+            ],
+            "test": [
+                "app/tests/unit/test_accounts.py::TestNoPersonalDataInLogs::test_api_login_state_value_never_reaches_application_or_audit_logs",
+                "app/tests/unit/test_accounts.py::TestNoPersonalDataInLogs::test_screen_login_state_value_never_reaches_logs"
+            ],
+            "action": "added: token / session value, e-mails, passwords and name absent from formatted log lines and audit log",
+            "mutation_check": "FAILS when token (INFO), bearer value (DEBUG) or session key (INFO) is logged in a temporary copy"
+        },
+        {
+            "id": "QR-UT-003",
+            "classification": "TEST_ERROR",
+            "requirement": [
+                "FR-021"
+            ],
+            "test": "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_changes_nothing_and_reveals_no_internals",
+            "action": "status_code in (200, 201) -> == 200",
+            "mutation_check": "FAILS (2 cases) when FR-021 returns 201 in a temporary copy"
+        },
+        {
+            "id": "SR-01",
+            "classification": "TEST_ERROR",
+            "requirement": [
+                "NFR-OM-13"
+            ],
+            "test": [
+                "app/tests/unit/test_loader.py::TestResetAndExistingData",
+                "app/tests/unit/test_loader.py::TestFileAndArgumentErrors",
+                "app/tests/unit/test_loader.py::TestResetAndExistingData::test_rerun_after_fixing_the_violating_row_registers_the_file_exactly_once"
+            ],
+            "action": "NFR-OM-13 annotated on the definitions that assert it; added rerun-after-fix test (violation -> 0 rows, fix -> file counts)"
+        },
+        {
+            "id": "QR-UT-001",
+            "classification": "TEST_ERROR",
+            "requirement": [],
+            "test": "reports/unit-test/unit-test-evidence.json",
+            "action": "regenerated in UTF-8 from a UTF-8 script file (cause: PowerShell pipe converted non-ASCII to '?'); DB test description updated from unit-exec-3/793 to unit-exec-5/800"
+        }
+    ],
+    "new_implementation_errors": []
+}

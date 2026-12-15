@@ -1,0 +1,21 @@
+{
+  "visited": [
+    "SCR-001",
+    "SCR-002",
+    "SCR-002",
+    "SCR-005",
+    "SCR-006",
+    "SCR-007",
+    "SCR-008",
+    "SCR-010"
+  ],
+  "distinct_screens": [
+    "SCR-001",
+    "SCR-002",
+    "SCR-005",
+    "SCR-006",
+    "SCR-007",
+    "SCR-008",
+    "SCR-010"
+  ]
+}

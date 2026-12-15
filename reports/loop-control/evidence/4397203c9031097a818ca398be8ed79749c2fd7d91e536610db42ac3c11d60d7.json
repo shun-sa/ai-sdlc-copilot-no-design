@@ -1,0 +1,309 @@
+{
+    "check_id": "producer",
+    "audit_scope": "IMPLEMENTATION",
+    "run_id": "RUN-C0-MC-20261214-001",
+    "workflow_profile": "NO_DESIGN_ADDR",
+    "agent": "Implementation",
+    "status": "SUCCESS",
+    "errors": [],
+    "blocked": [],
+    "requirement_error": [],
+    "expected_fr_implemented": 26,
+    "expected_fr_total": 26,
+    "assumptions": [
+        "IA-01",
+        "IA-02",
+        "IA-03",
+        "IA-04",
+        "IA-05",
+        "IA-06",
+        "IA-07",
+        "IA-08"
+    ],
+    "repair_cycles": [
+        {
+            "cause": "C06 trace annotation subset mismatch",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "Docker entrypoint script CRLF",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": ".gitignore *.sqlite3 excluded reports/experiments events.sqlite3 (existing regression)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "ruff I001 import order",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "SEC-IMP-001 vulnerable dependency versions (NFR-SC-11, ledger UNRESOLVED-06568d5d083029b9)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "ruff UP031 percent format in new app/api/parsers.py",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "QR-IMPL-005 / SEC-IMP-005 (LOW, post re-assurance)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        }
+    ],
+    "cycle1_findings": [
+        {
+            "id": "SEC-IMP-001",
+            "severity": "HIGH",
+            "response": "RESOLVED",
+            "change": "Django 5.2.7->5.2.20, djangorestframework 3.16.1->3.18.3, image pip 25.0.1->26.3.1; OSV all 0"
+        },
+        {
+            "id": "QR-IMPL-001",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "load_initial_data accepts only the definition file and --reset; Django standard options -> E-060-01"
+        },
+        {
+            "id": "QR-IMPL-002",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "FR-060 audit occurred_at = load time (success and failure)"
+        },
+        {
+            "id": "QR-IMPL-003",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "SCR-005 quantity business errors shown in message area (UI-08/UI-29)"
+        },
+        {
+            "id": "QR-IMPL-004",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "payment wait fixed at 10 s (no environment variable)"
+        },
+        {
+            "id": "SEC-IMP-002",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "MC_ENVIRONMENT required (fail-closed); compose requires it; .env.example/README updated"
+        },
+        {
+            "id": "SEC-IMP-003",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "parse_int rejects >100 significant digits -> 404/400 instead of 500"
+        },
+        {
+            "id": "SEC-IMP-004",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "seed/ excluded from image (.dockerignore); README states ENV-01 only / not for production (DCN-08, VUL-08)"
+        },
+        {
+            "id": "SEC-REVIEW-OBS-CART",
+            "severity": "OBSERVATION",
+            "response": "NOT_ADOPTED",
+            "change": "FR-020 6.8.1 defines header cart count display as an FR-020 trigger whose normal end creates the cart (6.8.4 step 4, 6.8.6); comment added only"
+        }
+    ],
+    "dependency_vulnerability_check": {
+        "queried_at": "2026-12-14T02:38:48+09:00",
+        "source": "OSV api.osv.dev/v1/querybatch (PyPI; package name and version only)",
+        "scope": "all pinned packages in app/requirements.txt + pip in image",
+        "packages": {
+            "Django": [
+                "5.2.20",
+                0
+            ],
+            "djangorestframework": [
+                "3.18.3",
+                0
+            ],
+            "psycopg": [
+                "3.2.10",
+                0
+            ],
+            "psycopg-binary": [
+                "3.2.10",
+                0
+            ],
+            "gunicorn": [
+                "23.0.0",
+                0
+            ],
+            "whitenoise": [
+                "6.8.2",
+                0
+            ],
+            "asgiref": [
+                "3.13.0",
+                0
+            ],
+            "sqlparse": [
+                "0.6.1",
+                0
+            ],
+            "typing_extensions": [
+                "4.16.0",
+                0
+            ],
+            "packaging": [
+                "26.4",
+                0
+            ],
+            "tzdata": [
+                "2026.6",
+                0
+            ],
+            "pytest": [
+                "9.1.1",
+                0
+            ],
+            "pytest-django": [
+                "4.14.0",
+                0
+            ],
+            "pytest-cov": [
+                "7.1.0",
+                0
+            ],
+            "coverage": [
+                "7.18.0",
+                0
+            ],
+            "pluggy": [
+                "1.7.0",
+                0
+            ],
+            "iniconfig": [
+                "2.3.1",
+                0
+            ],
+            "Pygments": [
+                "2.21.0",
+                0
+            ],
+            "colorama": [
+                "0.4.6",
+                0
+            ],
+            "ruff": [
+                "0.17.1",
+                0
+            ],
+            "pip (image)": [
+                "26.3.1",
+                0
+            ]
+        },
+        "total_known_vulnerabilities": 0,
+        "cvss_7_or_higher": 0,
+        "previous": {
+            "Django 5.2.7": 70,
+            "djangorestframework 3.16.1": 7,
+            "pip 25.0.1 (base image)": 12
+        },
+        "reference_os_packages": {
+            "queried_at": "2026-12-14T02:39:26+09:00",
+            "ecosystem": "Debian:13",
+            "judgement": "not part of NFR-SC-11 PASS (NFR-SC-29 scope); reported to parent",
+            "python:3.12.16-slim-trixie": {
+                "source_packages": 61,
+                "records": 106,
+                "fix_available": 27,
+                "cvss7_fix_available": 11,
+                "cvss7_no_fix": 18
+            },
+            "postgres:16.16-trixie": {
+                "source_packages": 96,
+                "records": 160,
+                "fix_available": 27,
+                "cvss7_fix_available": 11,
+                "cvss7_no_fix": 33
+            },
+            "cvss7_fix_available_packages": {
+                "glibc 2.41-12+deb13u5": "2.41-12+deb13u6 (DSA-6693-1)",
+                "openssl 3.5.9-1~deb13u1": "3.5.10-1~deb13u1 (DSA-6682-1)"
+            },
+            "note": "pinned digests equal the unpinned tags (python:3.12-slim, postgres:16) at query time"
+        }
+    },
+    "validation": {
+        "django_check": "PASS (MC_ENVIRONMENT=test, exit 0)",
+        "makemigrations_check": "PASS (exit 0)",
+        "migrate_disposable_db": "PASS",
+        "ruff": "PASS (exit 0 after 1 fix: UP031)",
+        "loop_control_build": "PASS (exit 0)",
+        "docker_compose_build_up_migrate_seed": "PASS (pinned digests; pip check OK; Python 3.12.16 / PostgreSQL 16.16; torn down with down -v --rmi local)",
+        "existing_regression": "PASS (630 passed, 53 subtests)",
+        "app_tests": "NOT_EXECUTED (no tests yet; pytest exit 5)",
+        "adhoc_smoke_cycle1": "60/60 PASS (disposable SQLite) + HTTP smoke on gunicorn/PostgreSQL 16",
+        "trace_check_implementation_no_write": "exit 1: C05/C06/C12 0 findings; 5 findings all C11 (derived tables pending regeneration)",
+        "adhoc_smoke_post_reassurance": "47/47 PASS, 0 5xx (disposable SQLite, deleted) + HTTP smoke on gunicorn/PostgreSQL 16.16 + FR-060 huge-integer range violation"
+    },
+    "open_non_blocking": [
+        "C11 derived traceability tables (5 files) require regeneration by Traceability Auditor",
+        "Pinned base images include Debian packages with fixes available (CVSS>=7: glibc 2, openssl 9 per image); remediation decision vs VUL-10 reproducibility needed (NFR-SC-29 scope)",
+        "check --deploy W004/W020 depend on OQ-PJ-003",
+        "ISSUE-REVIEW-001/QR-REQ-004 and SEC-REQ-001 unchanged",
+        "MC_ENVIRONMENT must be set outside Docker (e.g. test) for manage.py/pytest"
+    ],
+    "artifacts": [
+        "app/",
+        "compose.yaml",
+        ".env.example",
+        ".gitignore",
+        "reports/implementation/implementation-result.md",
+        "reports/loop-control/run-build.json",
+        "reports/loop-control/checks/build-IMPLEMENTATION.json",
+        "app/api/parsers.py",
+        "app/requirements.txt",
+        "app/Dockerfile",
+        "reports/loop-control/checks/producer-IMPLEMENTATION.json"
+    ],
+    "note": "Producer SUCCESS is not phase quality PASS. Quality/Security/Traceability are run independently by the parent.",
+    "post_reassurance_findings": [
+        {
+            "id": "QR-IMPL-005",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "parse_int saturates >100 significant digits to +/-10^100 (no huge int conversion, nothing huge reaches the DB); page -> empty list (CMN-35), quantity -> 409 (E-021-05/E-022-05), negative -> 400, ids -> 404 (CMN-18); JSON body (BoundedIntJSONParser) and FR-060 definition file use the same parse_int hook; IA-08 revised",
+            "files": [
+                "app/core/text.py",
+                "app/api/parsers.py",
+                "app/config/settings.py",
+                "app/operations/loader.py"
+            ]
+        },
+        {
+            "id": "SEC-IMP-005",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "all 20 packages incl. transitive pinned with == (win32-only tzdata/colorama with markers); image installs with --no-deps + pip check; base image python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016; db postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+            "files": [
+                "app/requirements.txt",
+                "app/Dockerfile",
+                "compose.yaml",
+                "app/README.md"
+            ]
+        }
+    ],
+    "pinned_images": {
+        "app_base": "python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+        "db": "postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"
+    }
+}

@@ -1,0 +1,1843 @@
+{
+  "check_id": "producer",
+  "audit_scope": "INTEGRATION_TEST",
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "agent": "IntegrationTest",
+  "status": "COMPLETE_WITH_UNRESOLVED",
+  "delegation": "SDLC Orchestrator 委譲（結合試験 round 10、修正後の再試験）：IT-DEF-R9-001（2.2.1 警告・延長、POST /session/extend）・IT-DEF-R9-002（SCR-001 分類一覧の入れ子リスト）の Implementation 修正（implementation-result.md 13章）後、影響ケースの特定、性能・耐久系（IT-109〜IT-118、round 8 を再利用）を除く全ケースの正式実行（execution_round 10）、IT-155 の全画面再判定",
+  "previous_delegation": {
+    "delegation": "SDLC Orchestrator ???AUTOMATION_BLOCKED ????? cycle 3????issue UNRESOLVED-30c5d8b8ce483a25??????? reports/requirements/blocked-nfr-confirmation.md ???? IT-155?NFR-US-05????????????IT-121/122/139/140 ????????26???????????Owner??????????execution_round 9???????????????????????????????????? round 8 ??????",
+    "status": "COMPLETE_WITH_UNRESOLVED",
+    "errors": [
+      "IMPLEMENTATION_ERROR: IT-155 FAIL?NFR-US-05 / JIS X 8341-3:2016 ?????A?: IT-DEF-R9-001 2.2.1 ????????? 10???IT-DEF-R9-002 1.3.1 ??????? SCR-001",
+      "AUTOMATION_BLOCKED: 26 cases (BLOCKED 22 / NOT_RUN 4) ? ?????? 22??????????????????4??????????????????",
+      "validator: exit 1, 26 errors"
+    ],
+    "validator_errors": 26,
+    "test_item_completion": "runs/RUN-C0-MC-20261214-001/integration-test-items-completion-000005.json"
+  },
+  "errors": [
+    "AUTOMATION_BLOCKED: 26 cases (BLOCKED 22 / NOT_RUN 4) — ユーザー判断と cycle 3 で未解決確定済み（再調査なし）",
+    "validator: exit 1, 16 errors（全て上記 BLOCKED/NOT_RUN 由来：criteria 3件、AUTOMATION_BLOCKED 1件、rerun.full_suite 12件）"
+  ],
+  "blocked": [
+    "IT-121",
+    "IT-122",
+    "IT-123",
+    "IT-124",
+    "IT-125",
+    "IT-126",
+    "IT-127",
+    "IT-128",
+    "IT-129",
+    "IT-130",
+    "IT-132",
+    "IT-133",
+    "IT-134",
+    "IT-135",
+    "IT-136",
+    "IT-137",
+    "IT-138",
+    "IT-139",
+    "IT-140",
+    "IT-141",
+    "IT-142",
+    "IT-146",
+    "IT-149",
+    "IT-150",
+    "IT-151",
+    "IT-152"
+  ],
+  "requirement_error": [],
+  "implementation_error": [
+    {
+      "case_id": "IT-155",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39",
+      "defects": [
+        {
+          "defect_id": "IT-DEF-R9-001",
+          "criterion": "2.2.1 ?????????",
+          "screens": [
+            "SCR-002",
+            "SCR-005",
+            "SCR-006",
+            "SCR-007",
+            "SCR-008",
+            "SCR-009",
+            "SCR-010",
+            "SCR-101",
+            "SCR-102",
+            "SCR-103"
+          ],
+          "evidence": "???30?????NFR-SC-09?CMN-10??????????????????????????????29?40???????31?????? SCR-004 ??",
+          "location": "app/core/middleware.py:165, app/web/static/web/app.js:6",
+          "constraint_kept": "NFR-SC-09, CMN-10"
+        },
+        {
+          "defect_id": "IT-DEF-R9-002",
+          "criterion": "1.3.1 ???????",
+          "screens": [
+            "SCR-001"
+          ],
+          "evidence": "??????????SCR-001-V01??????0px/19px???????DOM ???? ul?????aria-level??????",
+          "location": "app/web/templates/web/products.html:13, app/web/static/web/style.css:24"
+        }
+      ],
+      "route": "IMPLEMENTATION_FIX_REQUIRED?Implementation?",
+      "status": "RESOLVED",
+      "resolved_round": 10,
+      "retest": "round 10：IT-155 PASS（rerun target/related PASS、full_suite は未解決確定済みの BLOCKED/NOT_RUN 26件のため FAIL）"
+    }
+  ],
+  "environment_error": [],
+  "resolved_in_round_7": {
+    "IT-DEF-R3-001": {
+      "resolution": "Implementation：gunicorn のワーカー数を WEB_CONCURRENCY・GUNICORN_CMD_ARGS（compose.yaml・.env）で設定化しDockerfile CMD の --workers 固定を削除、app/README.md 8章に増強手順を記載。round 7：IT-079 PASS（手順書の記載、CMD にワーカー数の固定なし、WEB_CONCURRENCY=6・GUNICORN_CMD_ARGS='--threads 2' が設定だけで app へ渡ることをdocker compose config で確認、ログイン状態・カートは共有DB）",
+      "rerun": {
+        "round": 7,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-077",
+          "IT-078",
+          "IT-079",
+          "IT-080",
+          "IT-081",
+          "IT-082",
+          "IT-083",
+          "IT-084",
+          "IT-085",
+          "IT-086",
+          "IT-087",
+          "IT-088",
+          "IT-089",
+          "IT-090"
+        ],
+        "full_suite": "FAIL"
+      }
+    },
+    "IT-DEF-R3-002": {
+      "resolution": "Implementation：app/README.md 9章に ENV-01 の更新（データ構造の変更の適用を含む）・切戻し手順を記載。round 7：IT-080 PASS（手順書の記載確認に加え ENV-01・3年後データ量で9.1/9.2を1回実施：更新 13.0秒、切戻し 17.4秒、合計 30.3秒 ≤ 7,200秒、切戻し後の注文・カート・利用者・ログイン状態・監査ログ・在庫が更新直前と一致し、追加した列・表と更新後の注文・ログイン状態が残らない）",
+      "rerun": {
+        "round": 7,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-077",
+          "IT-078",
+          "IT-079",
+          "IT-080",
+          "IT-081",
+          "IT-082",
+          "IT-083",
+          "IT-084",
+          "IT-085",
+          "IT-086",
+          "IT-087",
+          "IT-088",
+          "IT-089",
+          "IT-090"
+        ],
+        "full_suite": "FAIL"
+      }
+    },
+    "IT-DEF-R3-003": {
+      "resolution": "Implementation：compose.yaml の db の ports を削除（内部ネットワークのみ）、app を 127.0.0.1:8000 に限定。round 7：IT-083 PASS（docker compose config で db の公開ポートなし）、IT-120 の VUL-08 内部サービス非公開も適合",
+      "rerun": {
+        "round": 7,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-077",
+          "IT-078",
+          "IT-079",
+          "IT-080",
+          "IT-081",
+          "IT-082",
+          "IT-083",
+          "IT-084",
+          "IT-085",
+          "IT-086",
+          "IT-087",
+          "IT-088",
+          "IT-089",
+          "IT-090",
+          "IT-119",
+          "IT-120"
+        ],
+        "full_suite": "FAIL"
+      }
+    },
+    "IT-DEF-R3-004": {
+      "resolution": "Implementation：Production Code を PEP 8（99/72）へ整形し ruff の E501 無効化を削除。Integration Test（QR-UT-004）：app/tests/integration を同じ規約へ整形し tests/** の一時除外を削除。round 7：IT-086 PASS（app 配下の全 Python 125 ファイル（Production Code・migrations・テストコード）で E/W 違反0件、プロジェクト設定の除外なし）",
+      "rerun": {
+        "round": 7,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-077",
+          "IT-078",
+          "IT-079",
+          "IT-080",
+          "IT-081",
+          "IT-082",
+          "IT-083",
+          "IT-084",
+          "IT-085",
+          "IT-086",
+          "IT-087",
+          "IT-088",
+          "IT-089",
+          "IT-090"
+        ],
+        "full_suite": "FAIL"
+      }
+    },
+    "IT-DEF-R3-005": {
+      "resolution": "Implementation：RequestContextMiddleware で全処理の開始時に LOG-01 process_start、終了時に process_end（結果・エラーの種類）を出力。round 7：IT-097 PASS（全機能の各操作で process_start/process_end が要求の識別子・日時・重要度・処理名・利用者（ログイン時）・結果（エラー時はエラーの種類）付きで出力、LOG-02〜LOG-07 も定めた内容）",
+      "rerun": {
+        "round": 7,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-094",
+          "IT-095",
+          "IT-096",
+          "IT-097",
+          "IT-098",
+          "IT-099",
+          "IT-100",
+          "IT-101",
+          "IT-102",
+          "IT-103"
+        ],
+        "full_suite": "FAIL"
+      }
+    },
+    "IT-DEF-R3-006": {
+      "resolution": "Implementation：SecurityHeadersMiddleware で全応答に Content-Security-Policy を付与。round 7：IT-119/IT-120 PASS（OWASP ZAP 2.17.1、記録URL 66、能動スキャン 21254 要求で 重大度 中 以上の該当0件。『CSP Header Not Set』は検出されず、CSP の設定不備を示す指摘もなし。High の Path Traversal 1件は再送検証で誤検知（IT-119 の診断レビュー）、Medium の HTTP Only Site は DIF-08）",
+      "rerun": {
+        "round": 7,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-119",
+          "IT-120"
+        ],
+        "full_suite": "FAIL"
+      }
+    },
+    "IT-ENV-R6-001": {
+      "resolution": "他の重い処理（ZAP・他の試験・データ作成）を同時に動かさずに2時間連続測定を再実施。round 7：IT-117 PASS（区分別の最初の10分間→最後の10分間の95パーセンタイル：照会系 32.3ms→26.6ms（-17.5%）、更新系 40.4ms→29.8ms（-26.3%）、認証系 149.7ms→134.5ms（-10.1%）、システムエラー 0件、要求 113694件）",
+      "rerun": {
+        "round": 7,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-109",
+          "IT-110",
+          "IT-111",
+          "IT-112",
+          "IT-113",
+          "IT-114",
+          "IT-115",
+          "IT-116",
+          "IT-117",
+          "IT-118"
+        ],
+        "full_suite": "FAIL"
+      }
+    }
+  },
+  "test_errors_resolved": {
+    "IT-TE-R3-001": "IT-068 不正Host応答コードの要件外期待値 → round 4 PASS",
+    "IT-TE-R4-001": "IT-117 PF-15 全要求まとめp95（二峰性）→ 区分別判定、round 5 PASS",
+    "IT-TE-R5-001": "IT-034 同時送信ハーネスの開始差10.9ms → 共通開始時刻待ち合わせ、round 6 PASS",
+    "IT-OBS-R7-002": "IT-106 axe-core のインライン注入が新しい CSP で拒否（実行前確認）→ DevTools プロトコル経由の読込み、round 7 PASS",
+    "IT-OBS-R7-003": "IT-034 送信開始差 12.3/10.8ms（IT-TE-R5-001 と同原因の再発、実行前確認）→ 開始待ち合わせ中の GC 停止、round 7 PASS"
+  },
+  "known_unresolved_inherited_not_reopened": [
+    "QR-IMPL-006",
+    "SEC-IMP-007",
+    "SEC-REQ-001",
+    "QR-REQ-004"
+  ],
+  "plan": {
+    "ai_initial_frozen": "reports/integration-test/ai-initial-cases.json (70 cases, unchanged)",
+    "plan": "reports/integration-test/integration-test-plan.json (159 cases = INITIAL 70 + GAP_FILL 89, sha256 db98aea3b809bbc14115427ebb0944d88d7d56d5922b9f45adf51e549fb482ab)",
+    "changes_round_8": [
+      "IT-143: BLOCKED → AUTOMATABLE（ネットワークを要する実施条件、期待結果 CVSS 7.0以上 0件は不変）",
+      "IT-131/144/145/147/148/153/154: NOT_RUN → AUTOMATABLE（根拠欄・対応方針の観測できる制約から期待結果を導出）",
+      "IT-156〜IT-159: GAP_FILL 追加（IT-155・IT-126・IT-140・IT-134/IT-152 の ENV-01 で確認できる部分）",
+      "残る27件の notes を依存先付きで更新（定義・期待結果は不変）",
+      "required-coverage: 8行を本文から導出し直し（key 不変）、RC-160〜RC-164 追加（164行）",
+      "変更前の定義: reports/integration-test/analysis/round-8-plan-changes.json"
+    ]
+  },
+  "nfr_c10_classification": {
+    "report": [
+      "reports/integration-test/nfr-c10-classification.json",
+      "reports/integration-test/nfr-c10-classification.md"
+    ],
+    "summary": {
+      "a": 53,
+      "a+c": 7,
+      "c": 20
+    }
+  },
+  "blocked_recheck": {
+    "report": "reports/integration-test/analysis/blocked-recheck-round-8.json",
+    "summary": {
+      "rechecked": 35,
+      "converted_executed": 8,
+      "converted_pass": 8,
+      "split_into_gap_fill": 4,
+      "gap_fill_pass": 4,
+      "still_blocked": 22,
+      "still_not_run": 5,
+      "results_round_8": {
+        "BLOCKED": 22,
+        "NOT_RUN": 5,
+        "PASS": 8
+      }
+    }
+  },
+  "qr_ut_004": {
+    "scope": "app/tests/integration（25 Python ファイル。新規 test_it_nfr_ops.py を含む）",
+    "method": "ruff format → コメント・docstring の72文字折返し（全角幅2）→ 長い文字列の暗黙連結・埋込みJS/SQL/スクリプトの改行 → 区切り線の短縮。CRLF 維持",
+    "behaviour_unchanged": "整形前後で AST 一致（6ファイルは文字列定数内の空白のみ相違：JS・SQL・埋込みスクリプト、スクリプトはコンパイル確認）、docstring は空白を除き一致、trace のファイル先頭IDは一致",
+    "ruff": {
+      "before": {
+        "E501": 893,
+        "W505": 198,
+        "I001": 4
+      },
+      "after": "ruff check app: All checks passed（0件）、isolated E/W 99/72 で app 全125ファイル 0件"
+    },
+    "pyproject": "app/pyproject.toml の [tool.ruff.lint.per-file-ignores] \"tests/**\" = [\"E501\", \"W505\", \"I001\"] を削除"
+  },
+  "it_086_scope_decision": "NFR-EN-11 の検証方法『全ソースコードを解析し、規約違反が0件であることを確認する』に照らし、検査対象をテストコード・migrations を含む app 配下の全 Python ソースへ訂正（判断根拠：要件本文の『全ソースコード』はテストコードを除外していない）。ruff の解析対象一覧が全125ファイルと一致すること、pyproject.toml に E/W の除外・per-file-ignores・ファイル除外が無いことも判定（期待結果『PEP 8の規約違反0件』は不変）",
+  "executions": [
+    {
+      "execution_round": 1,
+      "started_at": "2026-12-13T23:39:06.592612+00:00",
+      "finished_at": "2026-12-13T23:43:50.005634+00:00",
+      "cases": {
+        "total": 76,
+        "passed": 69,
+        "failed": 7,
+        "blocked": 0,
+        "not_run": 0,
+        "pass_rate": 90.79
+      },
+      "junit": {
+        "total": 78,
+        "passed": 70
+      },
+      "non_pass": [
+        "IT-012",
+        "IT-047",
+        "IT-058",
+        "IT-061",
+        "IT-063",
+        "IT-068",
+        "IT-071"
+      ]
+    },
+    {
+      "execution_round": 2,
+      "started_at": "2026-12-13T23:52:29.199366+00:00",
+      "finished_at": "2026-12-13T23:59:04.086938+00:00",
+      "cases": {
+        "total": 76,
+        "passed": 76,
+        "failed": 0,
+        "blocked": 0,
+        "not_run": 0,
+        "pass_rate": 100.0
+      },
+      "junit": {
+        "total": 78,
+        "passed": 78
+      },
+      "non_pass": []
+    },
+    {
+      "execution_round": 3,
+      "started_at": "2026-12-14T02:23:09.981919+00:00",
+      "finished_at": "2026-12-14T04:53:22.277971+00:00",
+      "cases": {
+        "total": 155,
+        "passed": 113,
+        "failed": 7,
+        "blocked": 23,
+        "not_run": 12,
+        "pass_rate": 72.9
+      },
+      "junit": {
+        "total": 122,
+        "passed": 115
+      },
+      "non_pass": [
+        "IT-068",
+        "IT-079",
+        "IT-080",
+        "IT-083",
+        "IT-086",
+        "IT-097",
+        "IT-120",
+        "IT-121",
+        "IT-122",
+        "IT-123",
+        "IT-124",
+        "IT-125",
+        "IT-126",
+        "IT-127",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-131",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-137",
+        "IT-138",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-143",
+        "IT-144",
+        "IT-145",
+        "IT-146",
+        "IT-147",
+        "IT-148",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-152",
+        "IT-153",
+        "IT-154",
+        "IT-155"
+      ]
+    },
+    {
+      "execution_round": 4,
+      "started_at": "2026-12-14T04:59:01.773644+00:00",
+      "finished_at": "2026-12-14T07:30:14.005843+00:00",
+      "cases": {
+        "total": 155,
+        "passed": 113,
+        "failed": 7,
+        "blocked": 23,
+        "not_run": 12,
+        "pass_rate": 72.9
+      },
+      "junit": {
+        "total": 122,
+        "passed": 115
+      },
+      "non_pass": [
+        "IT-079",
+        "IT-080",
+        "IT-083",
+        "IT-086",
+        "IT-097",
+        "IT-117",
+        "IT-120",
+        "IT-121",
+        "IT-122",
+        "IT-123",
+        "IT-124",
+        "IT-125",
+        "IT-126",
+        "IT-127",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-131",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-137",
+        "IT-138",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-143",
+        "IT-144",
+        "IT-145",
+        "IT-146",
+        "IT-147",
+        "IT-148",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-152",
+        "IT-153",
+        "IT-154",
+        "IT-155"
+      ]
+    },
+    {
+      "execution_round": 5,
+      "started_at": "2026-12-14T07:40:34.888489+00:00",
+      "finished_at": "2026-12-14T10:13:28.660841+00:00",
+      "cases": {
+        "total": 155,
+        "passed": 113,
+        "failed": 7,
+        "blocked": 23,
+        "not_run": 12,
+        "pass_rate": 72.9
+      },
+      "junit": {
+        "total": 122,
+        "passed": 115
+      },
+      "non_pass": [
+        "IT-034",
+        "IT-079",
+        "IT-080",
+        "IT-083",
+        "IT-086",
+        "IT-097",
+        "IT-120",
+        "IT-121",
+        "IT-122",
+        "IT-123",
+        "IT-124",
+        "IT-125",
+        "IT-126",
+        "IT-127",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-131",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-137",
+        "IT-138",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-143",
+        "IT-144",
+        "IT-145",
+        "IT-146",
+        "IT-147",
+        "IT-148",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-152",
+        "IT-153",
+        "IT-154",
+        "IT-155"
+      ]
+    },
+    {
+      "execution_round": 6,
+      "started_at": "2026-12-14T10:16:20.022255+00:00",
+      "finished_at": "2026-12-14T12:46:59.585413+00:00",
+      "cases": {
+        "total": 155,
+        "passed": 113,
+        "failed": 7,
+        "blocked": 23,
+        "not_run": 12,
+        "pass_rate": 72.9
+      },
+      "junit": {
+        "total": 122,
+        "passed": 115
+      },
+      "non_pass": [
+        "IT-079",
+        "IT-080",
+        "IT-083",
+        "IT-086",
+        "IT-097",
+        "IT-117",
+        "IT-120",
+        "IT-121",
+        "IT-122",
+        "IT-123",
+        "IT-124",
+        "IT-125",
+        "IT-126",
+        "IT-127",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-131",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-137",
+        "IT-138",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-143",
+        "IT-144",
+        "IT-145",
+        "IT-146",
+        "IT-147",
+        "IT-148",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-152",
+        "IT-153",
+        "IT-154",
+        "IT-155"
+      ]
+    },
+    {
+      "execution_round": 7,
+      "started_at": "2026-12-14T15:30:05.158454+00:00",
+      "finished_at": "2026-12-14T18:07:52.628641+00:00",
+      "cases": {
+        "total": 155,
+        "passed": 120,
+        "failed": 0,
+        "blocked": 23,
+        "not_run": 12,
+        "pass_rate": 77.42
+      },
+      "junit": {
+        "total": 123,
+        "passed": 123
+      },
+      "non_pass": [
+        "IT-121",
+        "IT-122",
+        "IT-123",
+        "IT-124",
+        "IT-125",
+        "IT-126",
+        "IT-127",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-131",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-137",
+        "IT-138",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-143",
+        "IT-144",
+        "IT-145",
+        "IT-146",
+        "IT-147",
+        "IT-148",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-152",
+        "IT-153",
+        "IT-154",
+        "IT-155"
+      ]
+    },
+    {
+      "execution_round": 8,
+      "started_at": "2026-12-14T18:39:06.599007+00:00",
+      "finished_at": "2026-12-14T21:14:52.138621+00:00",
+      "cases": {
+        "total": 159,
+        "passed": 132,
+        "failed": 0,
+        "blocked": 22,
+        "not_run": 5,
+        "pass_rate": 83.02
+      },
+      "junit": {
+        "total": 135,
+        "passed": 135
+      },
+      "non_pass": [
+        "IT-121",
+        "IT-122",
+        "IT-123",
+        "IT-124",
+        "IT-125",
+        "IT-126",
+        "IT-127",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-137",
+        "IT-138",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-146",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-152",
+        "IT-155"
+      ],
+      "command": "python app/tests/integration/run_integration.py --online-checks --junit reports/integration-test/junit.xml"
+    },
+    {
+      "execution_round": 9,
+      "started_at": "2026-12-14T23:43:33.882842+00:00",
+      "finished_at": "2026-12-15T00:01:26.561989+00:00",
+      "cases": {
+        "total": 159,
+        "passed": 132,
+        "failed": 1,
+        "blocked": 22,
+        "not_run": 4,
+        "pass_rate": 83.02
+      },
+      "junit": {
+        "total": 126,
+        "passed": 125
+      },
+      "non_pass": [
+        "IT-121",
+        "IT-122",
+        "IT-123",
+        "IT-124",
+        "IT-125",
+        "IT-126",
+        "IT-127",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-137",
+        "IT-138",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-146",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-152",
+        "IT-155"
+      ],
+      "reused_from_round_8": [
+        "IT-109",
+        "IT-110",
+        "IT-111",
+        "IT-112",
+        "IT-113",
+        "IT-114",
+        "IT-115",
+        "IT-116",
+        "IT-117",
+        "IT-118"
+      ],
+      "command": "python app/tests/integration/run_integration.py --online-checks --ignore=app/tests/integration/test_it_nfr_perf.py --junit reports/integration-test/junit.xml"
+    },
+    {
+      "execution_round": 10,
+      "started_at": "2026-12-15T01:41:07.943491+00:00",
+      "finished_at": "2026-12-15T01:59:19.117162+00:00",
+      "cases": {
+        "total": 159,
+        "passed": 133,
+        "failed": 0,
+        "errors": 0,
+        "blocked": 22,
+        "not_run": 4,
+        "pass_rate": 83.65
+      },
+      "junit": {
+        "total": 126,
+        "passed": 126
+      },
+      "non_pass": [
+        "IT-121",
+        "IT-122",
+        "IT-123",
+        "IT-124",
+        "IT-125",
+        "IT-126",
+        "IT-127",
+        "IT-128",
+        "IT-129",
+        "IT-130",
+        "IT-132",
+        "IT-133",
+        "IT-134",
+        "IT-135",
+        "IT-136",
+        "IT-137",
+        "IT-138",
+        "IT-139",
+        "IT-140",
+        "IT-141",
+        "IT-142",
+        "IT-146",
+        "IT-149",
+        "IT-150",
+        "IT-151",
+        "IT-152"
+      ],
+      "reused_from_round_8": [
+        "IT-109",
+        "IT-110",
+        "IT-111",
+        "IT-112",
+        "IT-113",
+        "IT-114",
+        "IT-115",
+        "IT-116",
+        "IT-117",
+        "IT-118"
+      ],
+      "command": "python app/tests/integration/run_integration.py --online-checks --ignore=app/tests/integration/test_it_nfr_perf.py --junit reports/integration-test/junit.xml"
+    }
+  ],
+  "test_summary": {
+    "ai_initial": {
+      "total": 70,
+      "passed": 70,
+      "failed": 0,
+      "blocked": 0,
+      "not_run": 0
+    },
+    "ai_gap_fill": {
+      "total": 89,
+      "passed": 63,
+      "failed": 0,
+      "blocked": 22,
+      "not_run": 4
+    },
+    "external": {
+      "total": 0,
+      "passed": 0,
+      "failed": 0,
+      "blocked": 0
+    },
+    "total": {
+      "total": 159,
+      "passed": 133,
+      "failed": 0,
+      "blocked": 22,
+      "not_run": 4,
+      "pass_rate": 83.65
+    }
+  },
+  "coverage": {
+    "required": 164,
+    "common": 0,
+    "ai_only": 73,
+    "external_only": 0,
+    "missing": 91,
+    "ai_initial_coverage_rate": 44.51,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 44.51,
+    "final_coverage_rate": 100.0,
+    "gap_fill_keys": [
+      "NFR-OM-18:request-trace",
+      "NFR-SC-10:internal-info",
+      "NFR-OM-06:hooks-guard",
+      "NFR-EN-05:no-external",
+      "IFR-001:no-external",
+      "NFR-SC-04:injection",
+      "SCR-009:screen",
+      "NFR-AV-01:no-periodic-stop",
+      "NFR-MG-01:no-transaction-data",
+      "NFR-PF-16:scale-out",
+      "NFR-OM-15:update-rollback",
+      "NFR-SC-23:append-only",
+      "NFR-SC-25:fictitious-data",
+      "NFR-SC-26:network",
+      "NFR-EN-03:compose",
+      "NFR-EN-07:os-independent",
+      "NFR-EN-11:pep8",
+      "NFR-LG-05:no-card-data",
+      "NFR-EN-10:support-period",
+      "NFR-SC-02:https-only",
+      "NFR-LG-01:handling",
+      "NFR-LG-06:screen-api-parity",
+      "NFR-LG-09:jis-x-0401",
+      "NFR-US-03:jis-level3-4",
+      "NFR-EN-01:python312",
+      "NFR-EN-02:postgresql16",
+      "NFR-OM-19:dev-runbook",
+      "NFR-OM-11:log-01-07",
+      "NFR-PF-10:initial-load-60s",
+      "NFR-MG-02:rehearsal-match",
+      "NFR-MG-03:admins-login",
+      "NFR-MG-04:one-shot",
+      "NFR-MG-07:rollback-rerun",
+      "NFR-EN-12:licenses",
+      "NFR-US-01:browsers",
+      "NFR-US-02:1280x720",
+      "NFR-US-05:level-a-machine",
+      "NFR-US-07:keyboard",
+      "NFR-US-08:seven-screens",
+      "NFR-PF-01:read-p95",
+      "NFR-PF-02:write-p95",
+      "NFR-PF-09:auth-p95",
+      "NFR-PF-05:155-users",
+      "NFR-PF-06:3-year-data",
+      "NFR-PF-03:screen-p95",
+      "NFR-PF-04:240-per-hour",
+      "NFR-PF-14:resource-reference",
+      "NFR-PF-15:2h-endurance",
+      "NFR-PF-11:overload",
+      "NFR-SC-29:dast",
+      "NFR-SC-21:vul-01-13",
+      "NFR-AV-02:availability",
+      "NFR-AV-03:planned-outage",
+      "NFR-AV-04:backup",
+      "NFR-AV-05:rto",
+      "NFR-AV-07:rpo",
+      "NFR-AV-08:rlo",
+      "NFR-AV-09:not-applicable",
+      "NFR-AV-10:not-applicable",
+      "NFR-AV-11:backup-storage",
+      "NFR-AV-12:restore",
+      "NFR-PF-12:not-applicable",
+      "NFR-PF-13:backup-window",
+      "NFR-OM-02:log-retention",
+      "NFR-OM-03:audit-retention",
+      "NFR-OM-08:staffed-hours",
+      "NFR-OM-09:monitoring",
+      "NFR-OM-10:notification",
+      "NFR-OM-14:patching",
+      "NFR-OM-16:inquiry",
+      "NFR-MG-05:migration-window",
+      "NFR-MG-06:not-applicable",
+      "NFR-SC-02:tls-version",
+      "NFR-SC-11:dependency-vulns",
+      "NFR-SC-13:not-applicable",
+      "NFR-SC-17:not-applicable",
+      "NFR-SC-20:encryption-at-rest",
+      "NFR-SC-27:not-applicable",
+      "NFR-SC-28:not-applicable",
+      "NFR-EN-06:location",
+      "NFR-EN-10:update-plan",
+      "NFR-EN-13:not-applicable",
+      "NFR-LG-03:retention",
+      "NFR-LG-04:out-of-scope",
+      "NFR-LG-10:not-applicable",
+      "NFR-US-05:level-a-human",
+      "NFR-US-05:level-a-operation",
+      "NFR-AV-08:env01-recovery",
+      "NFR-MG-05:stock-reflection",
+      "NFR-OM-03:env01-kept",
+      "NFR-LG-03:env01-kept"
+    ]
+  },
+  "test_item_snapshots": {
+    "index": "reports/integration-test/integration-test-item-snapshots.json",
+    "start": {
+      "path": "runs/RUN-C0-MC-20261214-001/integration-test-items-start.json",
+      "sha256": "d6ac1e4665ce8ae85105f260c5fa7175c657c724930c9afd0a915f0718011027",
+      "summary": {
+        "total": 76,
+        "passed": 69,
+        "pass_rate": 90.79,
+        "by_result": {
+          "PASS": 69,
+          "FAIL": 7,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0
+        }
+      }
+    },
+    "completion": {
+      "path": "runs/RUN-C0-MC-20261214-001/integration-test-items-completion-000006.json",
+      "sha256": "2e524728f9b7047e1e93e0aa529cdf231180a11c21ca3fcbde915acb9be53ebe",
+      "summary": {
+        "total": 159,
+        "passed": 133,
+        "pass_rate": 83.65,
+        "by_result": {
+          "PASS": 133,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 22,
+          "SKIPPED": 0,
+          "NOT_RUN": 4
+        }
+      }
+    },
+    "comparison": {
+      "first_execution_pass_rate": 90.79,
+      "completion_pass_rate": 83.65,
+      "pass_rate_change_points": -7.14,
+      "first_execution_total": 76,
+      "completion_total": 159,
+      "first_execution_cases_at_completion": {
+        "total": 76,
+        "passed": 76,
+        "pass_rate": 100.0,
+        "by_result": {
+          "PASS": 76,
+          "FAIL": 0,
+          "ERROR": 0,
+          "BLOCKED": 0,
+          "SKIPPED": 0,
+          "NOT_RUN": 0
+        }
+      },
+      "added_case_ids_count": 83
+    }
+  },
+  "validator": {
+    "command": "python .github/skills/integration-test/scripts/validate_integration_test.py",
+    "exit_code": 1,
+    "result": "FAIL",
+    "errors": 16,
+    "error_list": [
+      "Applicable criterion is not PASS: authentication",
+      "Applicable criterion is not PASS: database",
+      "Applicable criterion is not PASS: end-to-end-flow",
+      "AUTOMATION_BLOCKED count 26 > allowed 0.",
+      "IT-TE-R3-001: rerun.full_suite must be PASS.",
+      "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+      "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+      "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+      "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+      "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+      "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+      "IT-TE-R4-001: rerun.full_suite must be PASS.",
+      "IT-TE-R5-001: rerun.full_suite must be PASS.",
+      "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+      "IT-DEF-R9-001: rerun.full_suite must be PASS.",
+      "IT-DEF-R9-002: rerun.full_suite must be PASS."
+    ],
+    "copy": "reports/integration-test/execution-logs/round-10-validation-result.json"
+  },
+  "measurement": {
+    "snapshots": [
+      "it-plan-16",
+      "it-result-10"
+    ],
+    "snapshot_roles": {
+      "it-plan-16": "正式実行直前の計画（計画は round 9 から不変、sha256 0dd5a441…）",
+      "it-result-10": "round 10 の evidence"
+    },
+    "checkpoints": [],
+    "trace_record": "trace_check.py --record-test-run integration_test を実行直後と it-result-10 の後に実行（input_fingerprint 52a91644…、不変）、同条件の --no-write exit 0"
+  },
+  "loop_control": {
+    "ledger_not_touched": "R9 の2件（cycle 0）と UNRESOLVED-30c5d8b8ce483a25 は親が記録。retry-ledger は本工程で変更していない",
+    "checks_for_parent": {
+      "it-round10-junit": "reports/loop-control/checks/it-round10-junit.json (PASS: 126/126)",
+      "it-155-round10": "reports/loop-control/checks/it-155-round10.json (PASS: IT-DEF-R9-001/002 の再試験)",
+      "it-automation-blocked-round10": "reports/loop-control/checks/it-automation-blocked-round10.json (FAIL: 26、未解決確定済み)"
+    }
+  },
+  "environment_cleanup": {
+    "containers_left": [],
+    "networks_left": [],
+    "volumes_removed_with": "docker compose down -v / docker rm -f -v（mc-it、mc-it-nfr、mc-it-ops、mc-it-perf、mc-it-dast、mc-it-scope、mc-it-offline：全て 0、VDC 作成の mc-it-vdc も down -v）",
+    "pre_existing_volumes_not_touched": [
+      "606f5d0f…",
+      "2515ae58…",
+      "ai-sdlc-copilot_db-data",
+      "ai-sdlc-copilot_db_data"
+    ],
+    "temporary_files": "%TEMP%/mc-it-r10（開発確認・VDC 作成ログ・作業スクリプト）は削除。開発確認の JUnit は execution-logs/round-10-precheck-dev1〜2-junit.xml に保存",
+    "vdc_backup_kept_outside_repo": "%LOCALAPPDATA%/mc-it/vdc（091b6e1f…）、%LOCALAPPDATA%/mc-it/vdc-round7-c394e50f（round 8 の性能測定で使用した版）"
+  },
+  "reports": [
+    "reports/integration-test/integration-test-plan.json",
+    "reports/integration-test/case-comparison.json",
+    "reports/integration-test/coverage-gap-report.json",
+    "reports/integration-test/integration-test-evidence.json",
+    "reports/integration-test/error-report.json",
+    "reports/integration-test/error-report.md",
+    "reports/integration-test/integration-test-report.json",
+    "reports/integration-test/integration-test-report.md",
+    "reports/integration-test/junit.xml",
+    "reports/integration-test/validation-result.json",
+    "reports/integration-test/integration-test-item-snapshots.json",
+    "reports/integration-test/required-coverage.json",
+    "reports/integration-test/nfr-c10-classification.json",
+    "reports/integration-test/nfr-c10-classification.md",
+    "reports/integration-test/analysis/round-8.json",
+    "reports/integration-test/analysis/round-8-plan-changes.json",
+    "reports/integration-test/analysis/blocked-recheck-round-8.json",
+    "reports/integration-test/analysis/round-7.json",
+    "reports/integration-test/analysis/blocked-recheck-round-7.json",
+    "reports/integration-test/progress/round-8-progress.md",
+    "reports/integration-test/progress/round-7-progress.md",
+    "reports/integration-test/runs/RUN-C0-MC-20261214-001/integration-test-items-completion-000004.json",
+    "reports/integration-test/execution-logs/round-8-junit.xml",
+    "reports/integration-test/execution-logs/round-8-evidence.json",
+    "reports/integration-test/execution-logs/round-8-validation-result.json",
+    "reports/integration-test/execution-logs/round-8-artifacts",
+    "reports/integration-test/analysis/round-10.json",
+    "reports/integration-test/analysis/it-155-checklist-round-10.json",
+    "reports/integration-test/analysis/it-155-checklist-round-10.md",
+    "reports/integration-test/progress/round-10-progress.md",
+    "reports/integration-test/runs/RUN-C0-MC-20261214-001/integration-test-items-completion-000006.json",
+    "reports/integration-test/execution-logs/round-10-junit.xml",
+    "reports/integration-test/execution-logs/round-10-evidence.json",
+    "reports/integration-test/execution-logs/round-10-validation-result.json",
+    "reports/integration-test/execution-logs/round-10-artifacts"
+  ],
+  "test_code_changed": true,
+  "production_code_changed": false,
+  "production_code_changed_note": "本工程では Production Code を変更していない（変更は Implementation 13章。ソースの指紋 c394e50f… → 091b6e1f…）",
+  "recommended_route": "ORCHESTRATOR（IT-DEF-R9-001/002 は解決。残りは未解決確定済みの AUTOMATION_BLOCKED 26件のみ → CONTINUE_WITH_UNRESOLVED の判断と Quality/Security/Traceability の INTEGRATION_TEST Scope）",
+  "round_8": {
+    "converted_and_executed": {
+      "IT-131": {
+        "requirement_id": "NFR-PF-12",
+        "round_7": "NOT_RUN",
+        "round_8": "PASS",
+        "how": "根拠欄『定期的に実行するバッチ処理を持たない』を ENV-01 で観測"
+      },
+      "IT-143": {
+        "requirement_id": "NFR-SC-11",
+        "round_7": "BLOCKED",
+        "round_8": "PASS",
+        "how": "検証方法『公開されている脆弱性情報と照合する』をネットワークを要する実施条件付きで自動実行"
+      },
+      "IT-144": {
+        "requirement_id": "NFR-SC-13",
+        "round_7": "NOT_RUN",
+        "round_8": "PASS",
+        "how": "根拠欄『多要素認証を設けない』を ENV-01 で観測"
+      },
+      "IT-145": {
+        "requirement_id": "NFR-SC-17",
+        "round_7": "NOT_RUN",
+        "round_8": "PASS",
+        "how": "根拠欄『変更・再設定の機能は対象外、有効期限・初期パスワードの変更強制を設けない』を ENV-01 で観測"
+      },
+      "IT-147": {
+        "requirement_id": "NFR-SC-27",
+        "round_7": "NOT_RUN",
+        "round_8": "PASS",
+        "how": "根拠欄『送信元単位のリクエスト数の制限を行わない（ログイン試行回数の制限も対象外）』を ENV-01 で観測"
+      },
+      "IT-148": {
+        "requirement_id": "NFR-SC-28",
+        "round_7": "NOT_RUN",
+        "round_8": "PASS",
+        "how": "根拠欄『画面・API にファイルをアップロードする機能が無い』を ENV-01 で観測"
+      },
+      "IT-153": {
+        "requirement_id": "NFR-LG-04",
+        "round_7": "NOT_RUN",
+        "round_8": "PASS",
+        "how": "対応方針『本システムは法定事項の表示機能を持たない』と確認方法（1.2）を ENV-01・要件定義書で確認"
+      },
+      "IT-154": {
+        "requirement_id": "NFR-LG-10",
+        "round_7": "NOT_RUN",
+        "round_8": "PASS",
+        "how": "求められる事項『実在の決済サービス・外部サービスと接続しない』を外部への経路の無い ENV-01 で確認"
+      }
+    },
+    "split_gap_fill": {
+      "IT-156": {
+        "requirement_id": "NFR-US-05",
+        "split_from": [
+          "IT-155"
+        ],
+        "round_8": "PASS"
+      },
+      "IT-157": {
+        "requirement_id": "NFR-AV-08",
+        "split_from": [
+          "IT-126"
+        ],
+        "round_8": "PASS"
+      },
+      "IT-158": {
+        "requirement_id": "NFR-MG-05",
+        "split_from": [
+          "IT-140"
+        ],
+        "round_8": "PASS"
+      },
+      "IT-159": {
+        "requirement_id": "NFR-OM-03, NFR-LG-03",
+        "split_from": [
+          "IT-134",
+          "IT-152"
+        ],
+        "round_8": "PASS"
+      }
+    },
+    "still_blocked_or_not_run": {
+      "IT-121": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-02",
+            "NFR-AV-04",
+            "NFR-AV-05",
+            "NFR-OM-19",
+            "MON-01"
+          ],
+          "open_questions": [
+            "NOQ-01",
+            "NOQ-02"
+          ],
+          "differences": [
+            "DIF-02"
+          ],
+          "phase": "本番環境の構築・運用（ENV-02）、本番運用手順書の作成"
+        }
+      },
+      "IT-122": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-03",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-02"
+          ],
+          "phase": "本番運用手順書の作成・運用（ENV-02）"
+        }
+      },
+      "IT-123": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-04",
+            "MON-07"
+          ],
+          "open_questions": [
+            "NOQ-01",
+            "NOQ-02"
+          ],
+          "differences": [
+            "DIF-03"
+          ],
+          "phase": "本番環境の構築（ENV-02）"
+        }
+      },
+      "IT-124": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-05",
+            "NFR-OM-19",
+            "MON-01"
+          ],
+          "open_questions": [
+            "NOQ-01",
+            "NOQ-02",
+            "NOQ-03"
+          ],
+          "differences": [
+            "DIF-03"
+          ],
+          "phase": "本番運用手順書の作成・運用（ENV-02）"
+        }
+      },
+      "IT-125": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-07",
+            "NFR-AV-04",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-03"
+          ],
+          "phase": "本番環境の構築（ENV-02、本番稼働前のリストア）"
+        }
+      },
+      "IT-126": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-08",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-03"
+          ],
+          "phase": "本番運用手順書の作成・運用（ENV-02）"
+        }
+      },
+      "IT-127": {
+        "result": "NOT_RUN",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-09"
+          ],
+          "open_questions": [],
+          "differences": [],
+          "phase": "なし（目標値『不要』・検証方法『該当なし』）"
+        }
+      },
+      "IT-128": {
+        "result": "NOT_RUN",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-10"
+          ],
+          "open_questions": [],
+          "differences": [],
+          "phase": "なし（全欄『該当なし』）"
+        }
+      },
+      "IT-129": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-11",
+            "NFR-AV-04"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-03"
+          ],
+          "phase": "本番環境の構築（ENV-02）"
+        }
+      },
+      "IT-130": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-AV-12",
+            "NFR-AV-04",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-03"
+          ],
+          "phase": "本番環境の構築（ENV-02、本番稼働前のリストア）"
+        }
+      },
+      "IT-132": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-PF-13",
+            "NFR-AV-04",
+            "MON-07"
+          ],
+          "open_questions": [
+            "NOQ-01",
+            "NOQ-02"
+          ],
+          "differences": [
+            "DIF-03"
+          ],
+          "phase": "本番環境の構築（ENV-02）"
+        }
+      },
+      "IT-133": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-OM-02"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-06"
+          ],
+          "phase": "本番環境の構築・運用（ENV-02、稼働後90日）"
+        }
+      },
+      "IT-134": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-OM-03",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-06"
+          ],
+          "phase": "本番運用手順書の作成・運用（ENV-02）"
+        }
+      },
+      "IT-135": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-OM-08",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01",
+            "NOQ-03"
+          ],
+          "differences": [
+            "DIF-05"
+          ],
+          "phase": "本番運用体制の確定・運用（ENV-02）"
+        }
+      },
+      "IT-136": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-OM-09",
+            "MON-01〜MON-10"
+          ],
+          "open_questions": [
+            "NOQ-02",
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-04"
+          ],
+          "phase": "本番環境の構築（ENV-02、稼働前の閾値超過の擬似発生）"
+        }
+      },
+      "IT-137": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-OM-10",
+            "NFR-OM-09"
+          ],
+          "open_questions": [
+            "NOQ-02"
+          ],
+          "differences": [
+            "DIF-04"
+          ],
+          "phase": "本番環境の構築（ENV-02）"
+        }
+      },
+      "IT-138": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-OM-14",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-05"
+          ],
+          "phase": "本番運用（ENV-02）、本番運用手順書の作成"
+        }
+      },
+      "IT-139": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-OM-16",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01",
+            "NOQ-03"
+          ],
+          "differences": [
+            "DIF-05"
+          ],
+          "phase": "本番運用体制の確定・運用（ENV-02）"
+        }
+      },
+      "IT-140": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-MG-05"
+          ],
+          "open_questions": [
+            "NOQ-01",
+            "NOQ-03"
+          ],
+          "differences": [],
+          "phase": "本番移行計画の作成（稼働開始前 2027-03-29〜03-31）"
+        }
+      },
+      "IT-141": {
+        "result": "NOT_RUN",
+        "depends_on": {
+          "requirements": [
+            "NFR-MG-06"
+          ],
+          "open_questions": [],
+          "differences": [],
+          "phase": "なし（全欄『該当なし』）"
+        }
+      },
+      "IT-142": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-SC-02",
+            "MON-10"
+          ],
+          "open_questions": [
+            "NOQ-01",
+            "NOQ-04"
+          ],
+          "differences": [
+            "DIF-08"
+          ],
+          "phase": "本番環境の構築（ENV-02）"
+        }
+      },
+      "IT-146": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-SC-20",
+            "NFR-AV-11"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-07"
+          ],
+          "phase": "本番環境の構築（ENV-02）"
+        }
+      },
+      "IT-149": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-EN-06"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [
+            "DIF-07"
+          ],
+          "phase": "本番基盤の選定（ENV-02）"
+        }
+      },
+      "IT-150": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-EN-10"
+          ],
+          "open_questions": [
+            "NOQ-07"
+          ],
+          "differences": [],
+          "phase": "更新計画の作成（稼働開始前）"
+        }
+      },
+      "IT-151": {
+        "result": "NOT_RUN",
+        "depends_on": {
+          "requirements": [
+            "NFR-EN-13"
+          ],
+          "open_questions": [],
+          "differences": [],
+          "phase": "なし（全欄『該当なし』）"
+        }
+      },
+      "IT-152": {
+        "result": "BLOCKED",
+        "depends_on": {
+          "requirements": [
+            "NFR-LG-03",
+            "NFR-OM-19"
+          ],
+          "open_questions": [
+            "NOQ-01"
+          ],
+          "differences": [],
+          "phase": "本番運用手順書の作成（ENV-02）"
+        }
+      },
+      "IT-155": {
+        "result": "NOT_RUN",
+        "depends_on": {
+          "requirements": [
+            "NFR-US-05",
+            "NFR-LG-08"
+          ],
+          "open_questions": [],
+          "differences": [],
+          "phase": "人による互換性・操作性テスト（チェックリスト確認）"
+        }
+      }
+    },
+    "summary": {
+      "rechecked": 35,
+      "converted_executed": 8,
+      "converted_pass": 8,
+      "split_into_gap_fill": 4,
+      "gap_fill_pass": 4,
+      "still_blocked": 22,
+      "still_not_run": 5,
+      "results_round_8": {
+        "BLOCKED": 22,
+        "NOT_RUN": 5,
+        "PASS": 8
+      }
+    },
+    "it_143_osv": {
+      "queried_at": "2026-12-15T06:10:44+09:00",
+      "endpoint": "https://api.osv.dev/v1/querybatch",
+      "packages": 21,
+      "sent": "package name, version, ecosystem only",
+      "vulnerabilities": 0,
+      "cvss_7_or_higher": 0,
+      "artifact": "reports/integration-test/execution-logs/round-8-artifacts/vulnerability/it-143-osv.json"
+    },
+    "observations": [
+      "IT-OBS-R8-001",
+      "IT-OBS-R8-002",
+      "IT-OBS-R8-003",
+      "IT-OBS-R8-004"
+    ]
+  },
+  "round_9": {
+    "it_155": {
+      "result": "FAIL",
+      "classification": "IMPLEMENTATION_ERROR",
+      "summary": {
+        "jis_criteria": 25,
+        "screens": 14,
+        "judgements": 350,
+        "conform": 230,
+        "nonconform": 11,
+        "not_applicable": 109,
+        "criteria_with_nonconformity": [
+          "1.3.1",
+          "2.2.1"
+        ],
+        "wcag21_reference": {
+          "criteria": 5,
+          "conform": 28,
+          "nonconform": 0,
+          "not_applicable": 42
+        }
+      },
+      "checklist": [
+        "reports/integration-test/analysis/it-155-checklist-round-9.md",
+        "reports/integration-test/analysis/it-155-checklist-round-9.json"
+      ],
+      "artifacts": "reports/integration-test/execution-logs/round-9-artifacts/a11y/"
+    },
+    "notes_corrected": [
+      "IT-121",
+      "IT-122",
+      "IT-139",
+      "IT-140"
+    ],
+    "blocked_recheck": "reports/integration-test/analysis/blocked-recheck-round-9.json",
+    "plan_changes": "reports/integration-test/analysis/round-9-plan-changes.json",
+    "reused_from_round_8": {
+      "execution_round": 8,
+      "cases": [
+        "IT-109",
+        "IT-110",
+        "IT-111",
+        "IT-112",
+        "IT-113",
+        "IT-114",
+        "IT-115",
+        "IT-116",
+        "IT-117",
+        "IT-118"
+      ],
+      "reason": "ユーザー指示（Orchestrator 経由、2026-12-15）：長時間の性能・耐久試験（test_it_nfr_perf.py、2時間連続の IT-117 を含む）は round 9 で再実行しない。round 8 以降 Production Code が変わっていない（ソースの指紋 c394e50fe48d6aaa0615de069faa8e2bb755fe1f928e163aaf3fcac333695b62 が round 8 と同じ）ため round 8 の記録を使用",
+      "evidence": "reports/integration-test/execution-logs/round-8-evidence.json",
+      "evidence_sha256": "807e7419ae9c7835c1ba3cfe691cadc38d27f3e5acfbd2dc01f4c605b0efb7fd",
+      "junit": "reports/integration-test/execution-logs/round-8-junit.xml",
+      "junit_sha256": "d12a2a9955fb18fcbbedf41092143dd6fd0af8b865b17424be98f0cc3fea5894"
+    },
+    "aborted_attempt": {
+      "console": "reports/integration-test/execution-logs/round-9-aborted-attempt-console.txt",
+      "stopped_at": "IT-117 ????????????",
+      "reason": "??????????????????????????",
+      "junit": null,
+      "resources_removed": true
+    },
+    "plan_sha256": "0dd5a4417641e0fffbf701442a3f893583366f8e977587a5bf87f7f89f10fa63",
+    "evidence_sha256": "866e191d80958d27d07dad977c9157315483fb7422949a35f484bc4becdf9565"
+  },
+  "test_code_changes_round_10": {
+    "file": "app/tests/integration/test_it_nfr_browser.py",
+    "functions": [
+      "_time_limits",
+      "_extend (new)",
+      "_judge (2.2.1 rule)"
+    ],
+    "id": "IT-TE-R10-001",
+    "classification": "TEST_ERROR",
+    "reason": "2.2.1 の判定が『29分40秒の前後で画面の文字が変わった』だけで適合になり、延長の操作を確かめていなかった（偽の PASS の余地）。警告の操作部品を制限時間20秒前に押し、最初の要求から31分後の画面要求が受け付けられることを確認するよう修正。期待値・計画は不変",
+    "unit_test_execution_version_stale": "結合テストのファイルを変更したため、unit-exec-8 の実行版（入力の指紋）は古くなる可能性がある。単体テストのコード・Production Code は変更していない",
+    "ruff": "ruff check app: All checks passed; ruff format: clean"
+  },
+  "round_10": {
+    "execution_round": 10,
+    "command": "python app/tests/integration/run_integration.py --online-checks --ignore=app/tests/integration/test_it_nfr_perf.py --junit reports/integration-test/junit.xml",
+    "started_at": "2026-12-15T01:41:07.943491+00:00",
+    "finished_at": "2026-12-15T01:59:19.117162+00:00",
+    "junit": {
+      "total": 126,
+      "passed": 126,
+      "copy": "reports/integration-test/execution-logs/round-10-junit.xml",
+      "sha256": "0e25d3b63a3c73a3be959aaf53743b5671b470fb11b4880b3c4b8325216951bb"
+    },
+    "cases": {
+      "total": 159,
+      "passed": 133,
+      "failed": 0,
+      "errors": 0,
+      "blocked": 22,
+      "not_run": 4,
+      "pass_rate": 83.65
+    },
+    "it_155": {
+      "result": "PASS",
+      "summary": {
+        "jis_criteria": 25,
+        "screens": 14,
+        "judgements": 350,
+        "conform": 241,
+        "nonconform": 0,
+        "not_applicable": 109,
+        "criteria_with_nonconformity": [],
+        "wcag21_reference": {
+          "criteria": 5,
+          "conform": 28,
+          "nonconform": 0,
+          "not_applicable": 42
+        }
+      },
+      "checklist": [
+        "reports/integration-test/analysis/it-155-checklist-round-10.md",
+        "reports/integration-test/analysis/it-155-checklist-round-10.json"
+      ],
+      "artifacts": "reports/integration-test/execution-logs/round-10-artifacts/a11y/",
+      "change_from_round_9": "不適合 11 → 0（2.2.1×10画面、1.3.1×SCR-001 が適合へ）。適合 230 → 241、該当なし 109 は不変"
+    },
+    "defects_resolved": {
+      "IT-DEF-R9-001": {
+        "round": 10,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-104",
+          "IT-105",
+          "IT-106",
+          "IT-107",
+          "IT-108",
+          "IT-155",
+          "IT-156"
+        ],
+        "full_suite": "FAIL"
+      },
+      "IT-DEF-R9-002": {
+        "round": 10,
+        "target_cases": "PASS",
+        "related_cases": "PASS",
+        "related_case_ids": [
+          "IT-104",
+          "IT-105",
+          "IT-106",
+          "IT-107",
+          "IT-108",
+          "IT-155",
+          "IT-156"
+        ],
+        "full_suite": "FAIL"
+      }
+    },
+    "reused_from_round_8": {
+      "execution_round": 8,
+      "cases": [
+        "IT-109",
+        "IT-110",
+        "IT-111",
+        "IT-112",
+        "IT-113",
+        "IT-114",
+        "IT-115",
+        "IT-116",
+        "IT-117",
+        "IT-118"
+      ],
+      "reason": "ユーザー指示（Orchestrator 経由、round 10 の委譲 2026-12-15）：性能・耐久試験（test_it_nfr_perf.py、2時間連続の IT-117 を含む）は再実行しない。根拠は今回の Production Code の変更（IT-DEF-R9-001/002 の修正）が画面テンプレート・JS・CSS・新規の画面エンドポイント POST /session/extend で、API・DB の処理とデータ量に変更がないこと。round 8 の測定は変更前のソース（指紋 c394e50f…、現在 091b6e1f…）で行ったもので変更後は未測定。IT-114（NFR-PF-03 画面表示 p95）は変更された base.html・SCR-001 の分類一覧を描画する経路を含むため未測定の残存リスクとして analysis/round-10.json IT-OBS-R10-001 に記録",
+      "evidence": "reports/integration-test/execution-logs/round-8-evidence.json",
+      "evidence_sha256": "807e7419ae9c7835c1ba3cfe691cadc38d27f3e5acfbd2dc01f4c605b0efb7fd",
+      "junit": "reports/integration-test/execution-logs/round-8-junit.xml",
+      "junit_sha256": "d12a2a9955fb18fcbbedf41092143dd6fd0af8b865b17424be98f0cc3fea5894"
+    },
+    "impact_analysis": "reports/integration-test/progress/round-10-progress.md",
+    "analysis": "reports/integration-test/analysis/round-10.json",
+    "vdc_recreated": {
+      "reason": "IT-080 のバックアップのソース指紋が変わったため（テストデータの再作成）",
+      "source_fingerprint": "091b6e1f67e8b3eea8adea82fb247c9bda2dd20d40b9cb18e0ec0f1d0d8d1d80",
+      "dump_sha256": "c93a0a9fe864a1f8309b6b615a88c26d4b3767897c185bad52e9ff348d963ad0",
+      "seconds": 2531,
+      "location": "%LOCALAPPDATA%/mc-it/vdc (outside the repository)",
+      "previous_backup_kept": "%LOCALAPPDATA%/mc-it/vdc-round7-c394e50f"
+    },
+    "plan_sha256": "0dd5a4417641e0fffbf701442a3f893583366f8e977587a5bf87f7f89f10fa63",
+    "evidence_sha256": "9e1abee6ab84b695f2d4a9ede4daba8bdc48f4425508242c2c90e444e8dc38f9",
+    "observations": [
+      "IT-OBS-R10-001",
+      "IT-OBS-R10-002",
+      "IT-OBS-R10-003"
+    ]
+  }
+}

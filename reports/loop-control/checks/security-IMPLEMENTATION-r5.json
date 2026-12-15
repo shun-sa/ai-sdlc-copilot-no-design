@@ -1,0 +1,27 @@
+{
+  "status": "PASS",
+  "audit_scope": "IMPLEMENTATION",
+  "source_baseline_sha256": "401b688167c1613350c323a8410a0e66b4dd6b3af06a2aa0be5506b90c72dcc6",
+  "criteria": {
+    "discovered": [
+      "authentication-authorization",
+      "cross-phase-security-consistency",
+      "data-protection",
+      "dependency-configuration",
+      "error-logging",
+      "input-validation-injection",
+      "secret-credentials",
+      "security-test-coverage"
+    ],
+    "total": 8,
+    "pass": 7,
+    "not_applicable": 1,
+    "fail": 0
+  },
+  "issues": {
+    "total": 9,
+    "unresolved": 3,
+    "blocking": 0
+  },
+  "errors": []
+}

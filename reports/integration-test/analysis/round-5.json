@@ -1,0 +1,172 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 5,
+  "analysed_at": "2026-12-14T19:20:00+09:00",
+  "repair_cycle": 1,
+  "method": "round 4 の TEST_ERROR（IT-TE-R4-001：IT-117 の PF-15 劣化率の集計）だけを Test Code で修正し（目標値・システムエラー0件は不変、計画 IT-117 の手順・期待結果の記述を区分別判定に明確化）、全Suiteを再実行した。IMPLEMENTATION_ERROR 6原因（IT-DEF-R3-001〜006）は修正せず同じ期待値で再判定した。 round 5 で IT-117 は PASS（区分別 −28%/−24%/−5%）。新たに IT-034[3] が送信開始の差10.9msで FAIL：TEST_ERROR（ハーネス）と分類。",
+  "failures": {
+    "IT-079": {
+      "classification": "IMPLEMENTATION_ERROR",
+      "defect_id": "IT-DEF-R3-001",
+      "actual": "（round 4・5 の再実行でも同じ）(2) 画面セッション（SESSION_ENGINE=db）・APIトークン・カートは共有DBに保存されPASS。(1) README・docs に処理能力の増強（ワーカー数・台数）の手順が無く、gunicorn のワーカー数は Dockerfile CMD に --workers 3 と固定（環境変数では変更できない）、app はホストの 8000 番に固定公開で台数の追加もできない",
+      "cause": "NFR-PF-16 の検証方法『構成・設定レビュー（処理能力の増強の手順がプログラムの変更を伴わないことを確認する）』が前提とする増強手順・設定が存在しない。ワーカー数・台数を設定だけで増やす手段が無く、増強にはイメージ定義（Dockerfile CMD）の変更が必要",
+      "requirement_basis": "NFR-PF-16（現行想定の2倍までプログラム変更なし・構成追加のみで対応、検証方法：構成・設定レビュー／静的解析・コードレビュー）、NCN-01",
+      "error_location": {
+        "file": "app/Dockerfile",
+        "line": 30,
+        "function": "CMD (gunicorn --workers 3 固定)"
+      },
+      "additional_locations": [
+        {
+          "file": "app/README.md",
+          "line": 32,
+          "function": "3章 構築・起動・停止（増強手順なし）",
+          "defect_id": "IT-DEF-R3-001"
+        }
+      ]
+    },
+    "IT-080": {
+      "classification": "IMPLEMENTATION_ERROR",
+      "defect_id": "IT-DEF-R3-002",
+      "actual": "（round 4・5 の再実行でも同じ）README.md・app/README.md・docs（要件・フレームワーク文書を除く）に、プログラム更新（データ構造の変更の適用を含む）と更新前のプログラム・更新直前のデータ状態への切戻しの手順が無い（update/rollback/data_restore いずれも該当なし）",
+      "cause": "NFR-OM-15 の運用テスト『ENV-01 でプログラムの更新（データ構造の変更の適用を含む）と起動を行い所要時間を計測し、更新前の状態への切戻し手順を1回実施する』が前提とする更新・切戻し手順が存在しないため実施できない（NFR-OM-19 は本番運用手順書を本番基盤選定後に作成と定めるが、NFR-OM-15 の検証環境は ENV-01）",
+      "requirement_basis": "NFR-OM-15（更新時の停止時間120分以内（切戻しを含む）、測定条件 ENV-01、検証方法：運用テスト）",
+      "error_location": {
+        "file": "app/README.md",
+        "line": 32,
+        "function": "3章（更新・切戻し手順なし）"
+      }
+    },
+    "IT-083": {
+      "classification": "IMPLEMENTATION_ERROR",
+      "defect_id": "IT-DEF-R3-003",
+      "actual": "（round 4・5 の再実行でも同じ）compose.yaml（docker compose config で解決）で db のポートが 0.0.0.0:5432->5432 に公開され、ループバック以外のインタフェースから PostgreSQL に到達できる（app も 0.0.0.0:8000）",
+      "cause": "NFR-SC-26 の代替確認（ネットワーク設定の構成レビュー）で、内部サービス（データベース）を外部から到達できる形で公開している。DIF-07 の ENV-01（開発者のPC内からのみ接続）とも不一致",
+      "requirement_basis": "NFR-SC-26（外部から到達できるのは利用者向けサービスのみ、内部サービスに外部から到達できない）、DIF-07、VUL-08",
+      "error_location": {
+        "file": "compose.yaml",
+        "line": 15,
+        "function": "services.db.ports \"5432:5432\""
+      }
+    },
+    "IT-086": {
+      "classification": "IMPLEMENTATION_ERROR",
+      "defect_id": "IT-DEF-R3-004",
+      "actual": "（round 4・5 の再実行でも同じ）Production Code（tests・migrations除く）48ファイルで PEP 8 違反 540件（E501 行長>99 が295件、W505 コメント・docstring>72 が245件）。プロジェクト設定自身の line-length=120 を超える行も35件。pyproject.toml は E501 を ignore しており行長を検査していない",
+      "cause": "NFR-EN-11『PEP 8（静的解析による規約違反0件）』に対し、Production Code が PEP 8 の行長規約（チーム合意でも上限99文字、コメント・docstring 72文字）を満たさず、静的解析設定で E501 を無効化している",
+      "requirement_basis": "NFR-EN-11（PEP 8、静的解析による規約違反0件、検証方法：静的解析・コードレビュー）",
+      "error_location": {
+        "file": "app/pyproject.toml",
+        "line": 8,
+        "function": "[tool.ruff.lint] ignore = [\"E501\"]（line-length = 120）"
+      },
+      "additional_locations": [
+        {
+          "file": "app/web/views/orders.py",
+          "line": 87,
+          "function": "E501 例（115 > 99）",
+          "defect_id": "IT-DEF-R3-004"
+        }
+      ]
+    },
+    "IT-097": {
+      "classification": "IMPLEMENTATION_ERROR",
+      "defect_id": "IT-DEF-R3-005",
+      "actual": "（round 4・5 の再実行でも同じ）LOG-02〜LOG-07 は定めた内容で出力・記録された。LOG-01 は処理の終了（成功）時の1件のみで、処理の開始時のログが全処理で無い。参照系の処理（FR-004、FR-010〜012、FR-020、FR-032、FR-033、FR-040〜042）は LOG-01 が1件も出力されない（app_events: FR-010=[]、FR-030=['order_confirm'] 等）",
+      "cause": "6.3 LOG-01 の出力契機『処理の開始・終了時、業務エラー・入力エラー・認証エラー・権限エラー・対象なしエラーの応答時』のうち、処理の開始時の出力が実装されておらず、参照系処理は終了時の出力も無い（log_event は更新系サービスの完了時のみ呼ばれる）",
+      "requirement_basis": "NFR-OM-11（6.3 の LOG-01〜LOG-07 を出力・保管、検証方法：ENV-01 で全機能を1回以上実行し定めた内容で出力されていることを確認）、6.3 LOG-01",
+      "error_location": {
+        "file": "app/core/logging.py",
+        "line": 51,
+        "function": "log_event（処理完了時のみ呼出し）"
+      },
+      "additional_locations": [
+        {
+          "file": "app/orders/services.py",
+          "line": 374,
+          "function": "order_confirm（終了時のみ）",
+          "defect_id": "IT-DEF-R3-005"
+        }
+      ]
+    },
+    "IT-120": {
+      "classification": "IMPLEMENTATION_ERROR",
+      "defect_id": "IT-DEF-R3-006",
+      "actual": "（round 4・5 の再実行でも同じ）動的診断（OWASP ZAP 2.17.1、記録URL 66、能動スキャン 21,282要求）で重大度 中『Content Security Policy (CSP) Header Not Set』（CWE-693、OWASP 2021 A05 Security Misconfiguration、確度 High）が全画面20URLで検出。構成レビューでは VUL-08 の内部サービス公開（compose.yaml db 5432:5432＝IT-DEF-R3-003）が不適合。VUL-08 の本番ガード（DEBUG・試験用状態・秘密鍵なしで起動拒否）、開発用サーバー不使用、管理者初期パスワード、VUL-10、VUL-12 は適合。High は0件（IT-119：Path Traversal 1件は再送検証で誤検知と確認）",
+      "cause": "8.2 の各対策方針の『参照基準の該当項目に該当する脆弱性が診断で検出されないこと』に対し、A05（セキュリティの設定ミス）に該当する指摘（画面応答に Content-Security-Policy ヘッダーなし）が検出された。あわせて VUL-08（外部から到達できるのは利用者向けサービスのみ：NFR-SC-26）を満たさない",
+      "requirement_basis": "NFR-SC-21（8.2 の全項目 VUL-01〜VUL-13）、NFR-LG-07（OWASP Top 10 2021）、VUL-05、VUL-08、NFR-SC-29",
+      "error_location": {
+        "file": "app/config/settings.py",
+        "line": 185,
+        "function": "セキュリティヘッダー設定（X_FRAME_OPTIONS 等のみ、CSP 未設定）"
+      },
+      "additional_locations": [
+        {
+          "file": "compose.yaml",
+          "line": 15,
+          "function": "services.db.ports \"5432:5432\"（VUL-08）",
+          "defect_id": "IT-DEF-R3-003"
+        }
+      ]
+    },
+    "IT-034": {
+      "classification": "TEST_ERROR",
+      "defect_id": "IT-TE-R5-001",
+      "actual": "test_it_034_ten_parallel_confirmations[3] の試行2回目で、10スレッドの送信開始時刻の差が10.9ms（実施条件の10ミリ秒以内を満たさない）となり、試行の前提確認のassertionで失敗。業務上の判定（成功件数・在庫・引当合計）に到達していない。[5] と round 2〜4 の同ケースは PASS",
+      "cause": "Test Code（同時送信ハーネス concurrently）の揺らぎ。Barrier 解放後に各スレッドが GIL の切替え（既定 5ms 間隔）と端末上の他処理の影響で順に動き出すため、10並列では送信開始の差が10msを超えることがある。製品の同時実行制御とは無関係で、ケース定義の実施条件（差10ms以内）を満たす送信を安定して作れていない。ハーネスを共通の開始時刻まで待ち合わせてから送信し、待ち合わせ中のスレッド切替え間隔を短くするよう修正する（実施条件10ms以内の確認は維持）",
+      "requirement_basis": "IT-034 実施条件（同時要求の送信開始時刻の差が10ミリ秒以内）、NFR-PF-07",
+      "error_location": {
+        "file": "app/tests/integration/_helpers.py",
+        "line": 316,
+        "function": "concurrently"
+      },
+      "additional_locations": [
+        {
+          "file": "app/tests/integration/test_it_orders.py",
+          "line": 288,
+          "function": "test_it_034_ten_parallel_confirmations",
+          "defect_id": "IT-TE-R5-001"
+        }
+      ]
+    }
+  },
+  "defects": [
+    {
+      "defect_id": "IT-TE-R5-001",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-034"
+      ],
+      "root_cause": "同時送信ハーネスの送信開始の揃え方が端末の揺らぎに弱く、実施条件（差10ms以内）を満たせない試行が発生する",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/_helpers.py",
+        "line": 316
+      }
+    }
+  ],
+  "resolutions": {
+    "IT-TE-R4-001": "test_it_nfr_perf.py: PF-15 の劣化率を要求の区分（照会系・更新系・認証系）ごとの最初の10分間と最後の10分間の95パーセンタイルの差で判定（全要求まとめの95パーセンタイルと10分ごとの推移は参考値として記録）"
+  },
+  "assertion_notes": {
+    "IT-012": "QR-IT-001対応：ケース定義の期待結果どおり、値を持つ sessionid（ログイン状態）と csrftoken の Set-Cookie がすべて HttpOnly であることを判定（csrftoken は AC-UC-002-021 の『ログイン状態を示す情報』ではないが INITIAL 定義の期待結果に含まれ、要件と矛盾しない）",
+    "IT-068": "SEC-IT-001・QR-IT-001対応：手順の『不正Host』要求を実施し django.security.DisallowedHost の出力を確認。検索値に購入者・管理者の画面ログインの sessionid、管理者の Web API ログイン状態（token）、初期データの管理者のメールアドレス・パスワードを追加（NFR-SC-06 検証方法）"
+  },
+  "observations": [
+    {
+      "id": "IT-OBS-R3-001",
+      "related_case": "IT-109",
+      "requirement_id": "NFR-PF-06",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "検証データ VDC-03 の作成（prepare_vdc.py）は作成時だけ gunicorn 16 worker・MC_DB_CONN_MAX_AGE=60・127.0.0.1:18000 で実施（測定は変更なしのイメージ・設定）。1回目の作成は約400要求/秒でアプリ→DB の接続ポート枯渇による一時的な OperationalError が出たため破棄して再作成。再作成では作成用クライアント 64 スレッド中 9 本がホスト側のポート枯渇（WinError 10048）で終了し、その購入者の注文数が少ないが、件数は 12.2 の範囲内（注文110,843・明細332,529・決済記録120,701・状態履歴326,567）"
+    },
+    {
+      "id": "IT-OBS-R3-002",
+      "related_case": "IT-119",
+      "requirement_id": "NFR-SC-29",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "ZAP の High『Path Traversal』（/api/admin/skus の sku に URL のファイル名 skus を代入、確度 Low・証跡なし）は、ファイル参照の攻撃値7種を再送してもファイル内容が返らない（SKU 前方一致のDB照会）ことを試験内で確認し誤検知として除外。Medium『HTTP Only Site』は ENV-01 の HTTP 許容（DIF-08）によるもの"
+    }
+  ]
+}

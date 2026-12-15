@@ -1,0 +1,102 @@
+{
+  "axe_core": "4.14.1",
+  "rules": "wcag2a",
+  "screens": {
+    "SCR-001": {
+      "status": 200,
+      "violations": [],
+      "passes": 24,
+      "incomplete": []
+    },
+    "SCR-002": {
+      "status": 200,
+      "violations": [],
+      "passes": 24,
+      "incomplete": []
+    },
+    "SCR-003": {
+      "status": 200,
+      "violations": [],
+      "passes": 19,
+      "incomplete": []
+    },
+    "SCR-004": {
+      "status": 200,
+      "violations": [],
+      "passes": 20,
+      "incomplete": []
+    },
+    "SCR-005": {
+      "status": 200,
+      "violations": [],
+      "passes": 21,
+      "incomplete": []
+    },
+    "SCR-006": {
+      "status": 200,
+      "violations": [],
+      "passes": 22,
+      "incomplete": []
+    },
+    "SCR-007": {
+      "status": 200,
+      "violations": [],
+      "passes": 21,
+      "incomplete": []
+    },
+    "SCR-008": {
+      "status": 200,
+      "violations": [],
+      "passes": 21,
+      "incomplete": []
+    },
+    "SCR-009": {
+      "status": 200,
+      "violations": [],
+      "passes": 21,
+      "incomplete": []
+    },
+    "SCR-010": {
+      "status": 200,
+      "violations": [],
+      "passes": 23,
+      "incomplete": []
+    },
+    "SCR-101": {
+      "status": 200,
+      "violations": [],
+      "passes": 22,
+      "incomplete": []
+    },
+    "SCR-102": {
+      "status": 200,
+      "violations": [],
+      "passes": 21,
+      "incomplete": []
+    },
+    "SCR-103": {
+      "status": 200,
+      "violations": [],
+      "passes": 20,
+      "incomplete": []
+    },
+    "SCR-901": {
+      "status": 403,
+      "violations": [],
+      "passes": 19,
+      "incomplete": []
+    },
+    "SCR-003(入力エラー)": {
+      "status": 200,
+      "violations": [],
+      "passes": 19,
+      "incomplete": []
+    },
+    "SCR-006(入力エラー)": {
+      "status": 200,
+      "violations": [],
+      "passes": 22,
+      "incomplete": []
+    }
+  }
+}

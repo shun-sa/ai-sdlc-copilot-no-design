@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/pyproject.toml",
+    "requirement_reference": "NFR-EN-11",
+    "test_case": "IT-086",
+    "stable_error_type": "pep8_line_length_violations"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+  "errors": [],
+  "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：Production Code を PEP 8（99/72）へ整形し ruff の E501 無効化を削除。Integration Test（QR-UT-004）：app/tests/integration を同じ規約へ整形し tests/** の一時除外を削除。round 7：IT-086 PASS（app 配下の全 Python 125 ファイル（Production Code・migrations・テストコード）で E/W 違反0件、プロジェクト設定の除外なし）",
+  "impact": "IT-DEF-R3-004: IT-086 PASS in execution_round=7 (target/related PASS)",
+  "recommended_route": "IMPLEMENTATION"
+}

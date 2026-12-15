@@ -1,0 +1,6 @@
+# Test-only tooling for the browser cases of the integration tests (not part of the application image).
+# Install into the test environment: python -m pip install -r app/tests/integration/requirements-integration.txt
+# The installed Microsoft Edge is driven through its channel; no browser binary is downloaded.
+playwright==1.66.0
+# axe-core (bundled axe.min.js, MPL-2.0) for the machine-checkable JIS X 8341-3 level A criteria (IT-106).
+axe-playwright-python==0.1.10

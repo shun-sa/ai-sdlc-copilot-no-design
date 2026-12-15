@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "events": [
+    {
+      "event_id": "dispatch-back-impl-1",
+      "timestamp": "2026-12-13T18:33:34.949887+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "UNIT_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "Unit test detected UT-DEF-001 (SEC-IMP-006): deeply nested JSON returns 500",
+      "trigger_agent": "UnitTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "dispatch-back-impl-2",
+      "timestamp": "2026-12-14T12:51:55.240602+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "Integration test NFR gap fill detected IT-DEF-R3-001..006 (PF-16, OM-15, SC-26, EN-11, OM-11 LOG-01, SC-21 CSP)",
+      "trigger_agent": "IntegrationTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "dispatch-back-impl-3",
+      "timestamp": "2026-12-15T00:40:56.184215+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "IMPLEMENTATION",
+      "classification": "IMPLEMENTATION_ERROR",
+      "reason": "IT-155 accessibility non-conformities IT-DEF-R9-001 (WCAG 2.2.1) and IT-DEF-R9-002 (WCAG 1.3.1)",
+      "trigger_agent": "IntegrationTest",
+      "minor_refactoring": false
+    },
+    {
+      "event_id": "dispatch-unit-5",
+      "timestamp": "2026-12-15T02:03:43.318902+00:00",
+      "event_type": "PHASE_ROUTE",
+      "from_phase": "INTEGRATION_TEST",
+      "to_phase": "UNIT_TEST",
+      "classification": "TEST_ERROR",
+      "reason": "Re-record unit execution: integration test file changed in round 10 made unit-exec-8 trace record stale (no unit/production code change)",
+      "trigger_agent": "TraceabilityAuditor",
+      "minor_refactoring": false
+    }
+  ]
+}

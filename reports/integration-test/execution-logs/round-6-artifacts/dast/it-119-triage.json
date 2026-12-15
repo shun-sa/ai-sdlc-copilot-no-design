@@ -1,0 +1,73 @@
+{
+  "reviewed_not_vulnerabilities": [
+    {
+      "risk": "High",
+      "alert": "Path Traversal",
+      "url": "http://app:8000/api/admin/skus?sku=skus&low_stock_only=true",
+      "param": "sku",
+      "attack": "skus",
+      "pluginId": "6",
+      "reason": "ZAP の『URL のファイル名をパラメータへ代入』推定（確度 Low・証跡なし）。パラメータは在庫単位のSKU 前方一致検索（DB 照会）で、ファイル参照の攻撃値でもファイル内容は返らない",
+      "verification": {
+        "checks": [
+          {
+            "payload": "skus",
+            "status": 200,
+            "file_content": false,
+            "results": true
+          },
+          {
+            "payload": "../../../../../../etc/passwd",
+            "status": 200,
+            "file_content": false,
+            "results": true
+          },
+          {
+            "payload": "/etc/passwd",
+            "status": 200,
+            "file_content": false,
+            "results": true
+          },
+          {
+            "payload": "..\\..\\..\\windows\\win.ini",
+            "status": 200,
+            "file_content": false,
+            "results": true
+          },
+          {
+            "payload": "WEB-INF/web.xml",
+            "status": 200,
+            "file_content": false,
+            "results": true
+          },
+          {
+            "payload": "/proc/self/environ",
+            "status": 200,
+            "file_content": false,
+            "results": true
+          },
+          {
+            "payload": "file:///etc/passwd",
+            "status": 200,
+            "file_content": false,
+            "results": true
+          }
+        ],
+        "confirmed_false_positive": true
+      }
+    },
+    {
+      "risk": "Medium",
+      "alert": "HTTP Only Site",
+      "url": "http://app:8000/?keyword=%E3%83%9E%E3%82%B0&sort=price_asc",
+      "pluginId": "10106",
+      "reason": "ENV-01 は HTTP を許容（NFR-SC-02、DIF-08）。本番設定の HTTPS 強制は IT-089 で確認、TLS 版は ENV-02（IT-142）"
+    }
+  ],
+  "counted_by_risk": {
+    "High": 0,
+    "Medium": 20,
+    "Low": 10,
+    "Informational": 797
+  }
+}

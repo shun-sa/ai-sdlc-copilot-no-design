@@ -1,0 +1,18 @@
+{
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/Dockerfile",
+    "requirement_reference": "NFR-PF-16",
+    "test_case": "IT-079 (IT-DEF-R3-001)",
+    "stable_error_type": "capacity_increase_procedure_missing"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-7-dup-c92b2ecf",
+  "validation_result": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+  "errors": [],
+  "repair": "Same cause as INTEGRATION_TEST-origin issue (duplicate registration). Implementation cycle 1 fix (implementation-result.md ch.12); integration round 7 target/related cases PASS.",
+  "impact": "Resolved; duplicate of INTEGRATION_TEST-origin IT-DEF-R3 issue (not double-counted).",
+  "recommended_route": "IMPLEMENTATION"
+}

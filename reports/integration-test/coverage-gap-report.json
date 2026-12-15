@@ -1,0 +1,3675 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "derived_from": "docs/requirements（FR-001〜FR-060、7章CMN、8章、10章、NFR、IFR-001、UI/SCR、UC-001〜013 AC）と受領補足条件。ケースから逆算しない。",
+  "required_coverage": [
+    {
+      "coverage_id": "RC-001",
+      "coverage_key": "FR-001:register:api-db",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "Web API → 会員登録 → 利用者（DB）",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "正常な会員登録（認証有無を問わない）",
+      "expected_behavior": "購入者として作成、メール正規化、パスワードは一方向ハッシュ（6.1、CMN-06/08、AC-UC-001-001/003/014/015）"
+    },
+    {
+      "coverage_id": "RC-002",
+      "coverage_key": "FR-001:register:validation",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "Web API → 入力検証 → 利用者（DB）",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "condition": "複数項目不備・登録済みメール",
+      "expected_behavior": "全不備項目を一括通知、入力不備は登録済み判定より先、何も登録しない（E-001、CMN-14/16、AC-UC-001-004/011/013）"
+    },
+    {
+      "coverage_id": "RC-003",
+      "coverage_key": "FR-001:register:concurrency",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "同時要求 → 一意制約・トランザクション",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "同一メールの同時登録",
+      "expected_behavior": "1件のみ成功し他はメールアドレス登録済み（CMN-19、AC-UC-001-017）"
+    },
+    {
+      "coverage_id": "RC-004",
+      "coverage_key": "FR-001:register:screen",
+      "requirement_id": "FR-001, SCR-003, SCR-004",
+      "related_adr": null,
+      "integration_point": "画面（SCR-003）→ 会員登録 → SCR-004",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "画面からの登録・入力エラー",
+      "expected_behavior": "完了はSCR-004に表示、エラー時は入力保持（パスワード除く）（MSG-02、CMN-17、AC-UC-001-002/018）"
+    },
+    {
+      "coverage_id": "RC-005",
+      "coverage_key": "FR-002:login:api-audit",
+      "requirement_id": "FR-002",
+      "related_adr": null,
+      "integration_point": "Web API → 認証 → ログイン状態・監査ログ（DB）",
+      "test_category": "API",
+      "criterion": "authentication",
+      "condition": "成功・誤パスワード・未登録・未入力・連続失敗",
+      "expected_behavior": "トークン発行、失敗は区別しない、監査ログ記録（個人情報なし）、ロックなし（CMN-01/05/24/25、AC-UC-002-001〜007/019）"
+    },
+    {
+      "coverage_id": "RC-006",
+      "coverage_key": "FR-002:login:screen",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "integration_point": "画面ログイン → セッション → 遷移先",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "condition": "購入者・管理者・誘導元あり・失敗",
+      "expected_behavior": "区分別の遷移先、元画面へ復帰、失敗表示（AC-UC-002-003/016/017）"
+    },
+    {
+      "coverage_id": "RC-007",
+      "coverage_key": "FR-003:logout:token",
+      "requirement_id": "FR-003",
+      "related_adr": null,
+      "integration_point": "Web API ログアウト → ログイン状態の無効化",
+      "test_category": "API",
+      "criterion": "authentication",
+      "condition": "多重ログインの一方をログアウト",
+      "expected_behavior": "要求した状態のみ無効、他は有効、ログアウト監査（CMN-11/12、AC-UC-002-009/010/020）"
+    },
+    {
+      "coverage_id": "RC-008",
+      "coverage_key": "FR-004:me",
+      "requirement_id": "FR-004",
+      "related_adr": null,
+      "integration_point": "Web API → ログイン利用者情報",
+      "test_category": "API",
+      "criterion": "authentication",
+      "condition": "購入者・管理者・未ログイン",
+      "expected_behavior": "本人情報を返す、未ログインは認証エラー（6.4、AC-UC-002-013）"
+    },
+    {
+      "coverage_id": "RC-009",
+      "coverage_key": "NFR-SC-08:expiry",
+      "requirement_id": "NFR-SC-08, FR-002",
+      "related_adr": null,
+      "integration_point": "固定時刻（NFR-OM-06）→ Bearer認証の有効期限",
+      "test_category": "API",
+      "criterion": "authentication",
+      "condition": "ログイン+24時間ちょうど前後",
+      "expected_behavior": "期限ちょうど以降は認証エラー（CMN-09/29、AC-UC-002-011）"
+    },
+    {
+      "coverage_id": "RC-010",
+      "coverage_key": "NFR-SC-09:inactivity",
+      "requirement_id": "NFR-SC-09",
+      "related_adr": null,
+      "integration_point": "固定時刻 → 画面セッションの無操作判定",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "condition": "29分後・31分後の操作",
+      "expected_behavior": "29分は継続、31分はログイン画面へ遷移し切断表示（CMN-10、AC-UC-002-015）"
+    },
+    {
+      "coverage_id": "RC-011",
+      "coverage_key": "NFR-SC-19:fixation",
+      "requirement_id": "NFR-SC-19",
+      "related_adr": null,
+      "integration_point": "画面ログイン → セッション識別子 → Cookie属性",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "condition": "ログイン前の値・Cookie属性",
+      "expected_behavior": "ログイン前の値はログイン後無効、HttpOnly（AC-UC-002-020/021）"
+    },
+    {
+      "coverage_id": "RC-012",
+      "coverage_key": "NFR-SC-03:api-matrix",
+      "requirement_id": "NFR-SC-03",
+      "related_adr": null,
+      "integration_point": "全Web API → 認証・権限判定",
+      "test_category": "API",
+      "criterion": "authentication",
+      "condition": "未ログイン・権限外区分（入力不備付き）",
+      "expected_behavior": "401→403の順に拒否しデータ変更0件（CMN-02/03/14、5.1権限表）"
+    },
+    {
+      "coverage_id": "RC-013",
+      "coverage_key": "NFR-SC-03:screens",
+      "requirement_id": "NFR-SC-03, SCR-901, SCR-004",
+      "related_adr": null,
+      "integration_point": "全画面 → 認証・権限判定",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "condition": "未ログイン・権限外区分・他人の注文",
+      "expected_behavior": "ログイン誘導、SCR-901（権限なし・対象なし）、データ不変（MSG-03、CMN-02〜04）"
+    },
+    {
+      "coverage_id": "RC-014",
+      "coverage_key": "NFR-SC-03:screen-post",
+      "requirement_id": "NFR-SC-03",
+      "related_adr": null,
+      "integration_point": "画面POST（正規CSRF）→ 所有判定",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "condition": "他の購入者の注文・カート明細を指定した更新",
+      "expected_behavior": "対象なしで拒否しデータ不変（CMN-04、PRM-01）"
+    },
+    {
+      "coverage_id": "RC-015",
+      "coverage_key": "FR-010:tree",
+      "requirement_id": "FR-010",
+      "related_adr": null,
+      "integration_point": "Web API → 商品分類（DB）",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "0件・3階層",
+      "expected_behavior": "深さ優先・表示順→名称→登録順、0件は空配列（6.5、AC-UC-003-001/002）"
+    },
+    {
+      "coverage_id": "RC-016",
+      "coverage_key": "FR-011:search",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "integration_point": "Web API → 商品検索 → PostgreSQL（照合順序・LIKE）",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "分類・キーワード・並び順・ページ",
+      "expected_behavior": "公開かつSKUありのみ、配下分類、部分一致・記号リテラル、4並び順とコードポイント順、20件ページ（6.6、CMN-35/36/39）"
+    },
+    {
+      "coverage_id": "RC-017",
+      "coverage_key": "FR-011:validation",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "integration_point": "Web API → 検索条件の入力検証",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "condition": "不正な並び順・ページ・分類・51文字",
+      "expected_behavior": "全不備項目を一括通知（E-011-01）"
+    },
+    {
+      "coverage_id": "RC-018",
+      "coverage_key": "FR-012:detail",
+      "requirement_id": "FR-012",
+      "related_adr": null,
+      "integration_point": "Web API → 商品詳細（DB）",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "公開商品・非公開・SKUなし・不存在・非数値",
+      "expected_behavior": "SKU昇順・税込価格・仕入先なし、他は対象なし（6.7、CMN-18）"
+    },
+    {
+      "coverage_id": "RC-019",
+      "coverage_key": "SCR-002:screen-flow",
+      "requirement_id": "SCR-001, SCR-002, FR-021",
+      "related_adr": null,
+      "integration_point": "画面 SCR-001/002 → カート操作 → SCR-004 → 復帰",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "来訪者・管理者の画面操作",
+      "expected_behavior": "総額表示、来訪者はログイン後に商品詳細へ戻る、管理者はカート操作なし（AC-UC-003-018/019/021、AC-UC-004-024）"
+    },
+    {
+      "coverage_id": "RC-020",
+      "coverage_key": "FR-021:add",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "integration_point": "Web API → カート明細追加 → DB",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "合算・上限10・在庫境界・在庫0・判定順序",
+      "expected_behavior": "上限超過・在庫不足の業務エラー、在庫不変（6.9、AC-UC-004-001〜013/027）"
+    },
+    {
+      "coverage_id": "RC-021",
+      "coverage_key": "FR-021:concurrency",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "integration_point": "同時追加 → 行ロック",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "同一SKUの同時追加",
+      "expected_behavior": "合算数量は10を超えない（AC-UC-004-025）"
+    },
+    {
+      "coverage_id": "RC-022",
+      "coverage_key": "FR-022:change",
+      "requirement_id": "FR-022",
+      "related_adr": null,
+      "integration_point": "Web API → 数量変更 → 金額再計算",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "上限・在庫の判定",
+      "expected_behavior": "受付・拒否と再計算、在庫不変（6.10、AC-UC-004-005/006/011）"
+    },
+    {
+      "coverage_id": "RC-023",
+      "coverage_key": "FR-022:not-found",
+      "requirement_id": "FR-022, FR-023",
+      "related_adr": null,
+      "integration_point": "Web API → 明細の所有判定",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "condition": "他人・不存在・注文済カートの明細",
+      "expected_behavior": "対象なしでデータ不変（AC-UC-004-014、CMN-18）"
+    },
+    {
+      "coverage_id": "RC-024",
+      "coverage_key": "FR-023:delete",
+      "requirement_id": "FR-023",
+      "related_adr": null,
+      "integration_point": "Web API → 明細削除 → 金額再計算",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "削除・全削除",
+      "expected_behavior": "再計算、全削除でもクーポン維持・金額0（6.11、AC-UC-004-015/016）"
+    },
+    {
+      "coverage_id": "RC-025",
+      "coverage_key": "FR-020:cart-creation",
+      "requirement_id": "FR-020, FR-021, FR-025",
+      "related_adr": null,
+      "integration_point": "カート照会・追加・クーポン解除 → 利用中カート作成",
+      "test_category": "DATABASE",
+      "criterion": "state-transition",
+      "condition": "利用中カートがない状態での各操作",
+      "expected_behavior": "FR-020/021/025の正常終了時のみ作成（ST-CART-01、8.2.2補足、CMN-21）"
+    },
+    {
+      "coverage_id": "RC-026",
+      "coverage_key": "FR-026:amounts",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "integration_point": "カートAPI → 金額計算",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "送料境界・税・定率/定額クーポン",
+      "expected_behavior": "小計・割引・送料・税・合計が規則どおり（6.14、CMN-30/31、AC-UC-004-017/018、AC-UC-005-001〜004）"
+    },
+    {
+      "coverage_id": "RC-027",
+      "coverage_key": "FR-026:re-evaluate",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "integration_point": "カート操作・時刻経過 → 適用中クーポンの再判定",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "condition": "最低額割れ・再充足・期限切れ",
+      "expected_behavior": "クーポンは残り適用不可理由を示し割引0、再充足で復活（MSG-07、AC-UC-005-020〜022）"
+    },
+    {
+      "coverage_id": "RC-028",
+      "coverage_key": "FR-024:apply",
+      "requirement_id": "FR-024",
+      "related_adr": null,
+      "integration_point": "Web API → クーポン判定 → カート",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "condition": "形式・空カート・適用済み・不存在・期間・最低額",
+      "expected_behavior": "各業務エラーと判定順序（6.12、AC-UC-005-005〜017/030）"
+    },
+    {
+      "coverage_id": "RC-029",
+      "coverage_key": "FR-024:period-boundary",
+      "requirement_id": "FR-024, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "固定時刻 → 有効期間判定（秒単位）",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "開始前1秒・開始・終了・終了.900・終了翌秒",
+      "expected_behavior": "両端を含み秒単位で判定（CMN-29、AC-UC-005-012〜015/029）"
+    },
+    {
+      "coverage_id": "RC-030",
+      "coverage_key": "FR-025:remove",
+      "requirement_id": "FR-025",
+      "related_adr": null,
+      "integration_point": "Web API → クーポン解除",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "condition": "適用中・未適用",
+      "expected_behavior": "割引0、未適用でもエラーにしない（6.13、AC-UC-005-018/019）"
+    },
+    {
+      "coverage_id": "RC-031",
+      "coverage_key": "SCR-005:screen",
+      "requirement_id": "SCR-005, FR-020, FR-024",
+      "related_adr": null,
+      "integration_point": "画面 → カート（SCR-005）",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "追加・クーポン適用・最低額未満",
+      "expected_behavior": "完了メッセージ・合計点数・税込単価・内訳・エラー（AC-UC-004-023、AC-UC-005-026/027）"
+    },
+    {
+      "coverage_id": "RC-032",
+      "coverage_key": "FR-030:place",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "Web API → 注文確定（トランザクション）→ 注文・明細・配送先・履歴・在庫・カート",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "クーポン適用中のカートで確定",
+      "expected_behavior": "全データ作成・在庫一括減算・カート注文済・価格確定（6.15、ST-PO-01、CMN-26、AC-UC-006-001/002/005/006）"
+    },
+    {
+      "coverage_id": "RC-033",
+      "coverage_key": "FR-030:shipping-boundary",
+      "requirement_id": "FR-030, FR-026",
+      "related_adr": null,
+      "integration_point": "注文確定 → 金額計算",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "割引後小計4,999/5,000",
+      "expected_behavior": "送料500/0（AC-UC-006-003/004）"
+    },
+    {
+      "coverage_id": "RC-034",
+      "coverage_key": "FR-030:validation",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "Web API → 配送先検証",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "condition": "形式・上限値・未入力・空カート",
+      "expected_behavior": "全不備を一括通知し何も作成しない、配送先判定が空カートより先（AC-UC-006-007〜013）"
+    },
+    {
+      "coverage_id": "RC-035",
+      "coverage_key": "FR-030:business-errors",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "注文確定の業務判定 → ロールバック",
+      "test_category": "DATABASE",
+      "criterion": "error-handling",
+      "condition": "非公開・在庫不足・クーポン期限/最低額",
+      "expected_behavior": "非公開→クーポン→在庫の順に通知し無変更（AC-UC-006-014〜018/031/032）"
+    },
+    {
+      "coverage_id": "RC-036",
+      "coverage_key": "FR-030:failure-rollback",
+      "requirement_id": "FR-030, NFR-SC-10, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "障害注入 → 注文確定のトランザクション",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "condition": "確定途中の更新障害",
+      "expected_behavior": "システムエラー通知（内部情報なし）、何も変更しない（CMN-21、AC-UC-006-022）"
+    },
+    {
+      "coverage_id": "RC-037",
+      "coverage_key": "FR-030:concurrency-2buyers",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "integration_point": "同時確定 → 在庫行ロック",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "在庫1を2名が同時確定×10",
+      "expected_behavior": "1件のみ受付、在庫0（AC-UC-006-019）"
+    },
+    {
+      "coverage_id": "RC-038",
+      "coverage_key": "NFR-PF-07:10-parallel",
+      "requirement_id": "NFR-PF-07, FR-030",
+      "related_adr": null,
+      "integration_point": "10並列確定 → 在庫行ロック",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "在庫3・在庫5で10並列×10試行",
+      "expected_behavior": "引当合計が在庫を超えない、成功件数＝在庫数（NFR-PF-07、AC-UC-006-020）"
+    },
+    {
+      "coverage_id": "RC-039",
+      "coverage_key": "FR-030:double-submit",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "同一カートの二重送信 → カート行ロック",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "同一ログイン状態で2件同時＋1件",
+      "expected_behavior": "注文1件、他はカートが空（CMN-23、AC-UC-006-021）"
+    },
+    {
+      "coverage_id": "RC-040",
+      "coverage_key": "FR-031:pay",
+      "requirement_id": "FR-031, IFR-001",
+      "related_adr": null,
+      "integration_point": "Web API → 支払 → 模擬決済 → 決済記録・注文",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "承認・省略・否認→再支払",
+      "expected_behavior": "支払済・決済記録・取引参照番号MOCK-＋16桁・否認は注文受付のまま（6.16、IFR-001、AC-UC-007-001/003〜005/016）"
+    },
+    {
+      "coverage_id": "RC-041",
+      "coverage_key": "FR-031:errors",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "integration_point": "Web API → 支払の判定順序",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "condition": "状態不正・入力不正・他人/不存在・権限・未ログイン",
+      "expected_behavior": "各エラーと判定順序、決済記録不変（AC-UC-007-006〜012）"
+    },
+    {
+      "coverage_id": "RC-042",
+      "coverage_key": "IFR-001:timeout",
+      "requirement_id": "IFR-001, FR-031, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "模擬決済遅延（NFR-OM-06(2)）→ 応答待ち10秒",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "condition": "遅延12秒・8秒",
+      "expected_behavior": "10秒で連携エラー、自動再送なし、注文受付のまま（IFR-001、AC-UC-007-014）"
+    },
+    {
+      "coverage_id": "RC-043",
+      "coverage_key": "IFR-001:invalid-response",
+      "requirement_id": "IFR-001, FR-031",
+      "related_adr": null,
+      "integration_point": "模擬決済の接続不可・応答不正 → 応答検証",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "condition": "IF-01-EXC-04の各応答不正",
+      "expected_behavior": "連携エラー、注文受付のまま、error記録（AC-UC-007-015）"
+    },
+    {
+      "coverage_id": "RC-044",
+      "coverage_key": "FR-031:concurrency",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "integration_point": "同時支払 → 注文行ロック",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "同一注文の同時支払×10",
+      "expected_behavior": "承認の決済記録は1件（CMN-23、AC-UC-007-013）"
+    },
+    {
+      "coverage_id": "RC-045",
+      "coverage_key": "FR-031:pay-cancel-race",
+      "requirement_id": "FR-031, FR-034",
+      "related_adr": null,
+      "integration_point": "支払∥キャンセル → 注文行ロック",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "condition": "逐次・同時",
+      "expected_behavior": "逐次実行のいずれかと一致、在庫は1回だけ戻る（AC-UC-007-018/019）"
+    },
+    {
+      "coverage_id": "RC-046",
+      "coverage_key": "FR-032:list",
+      "requirement_id": "FR-032",
+      "related_adr": null,
+      "integration_point": "Web API → 注文履歴（DB）",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "21件・同時刻・他人・0件・不正ページ",
+      "expected_behavior": "本人のみ・日時降順・同時刻は番号降順・20件ページ（6.17、AC-UC-008-001〜005）"
+    },
+    {
+      "coverage_id": "RC-047",
+      "coverage_key": "FR-033:detail",
+      "requirement_id": "FR-033",
+      "related_adr": null,
+      "integration_point": "Web API → 注文詳細（所有判定）",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "各状態・他人・不存在",
+      "expected_behavior": "明細追加順・履歴昇順・可否・未発生値なし、他人/不存在は対象なし（6.18、AC-UC-008-006〜010/015）"
+    },
+    {
+      "coverage_id": "RC-048",
+      "coverage_key": "FR-034:cancel",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "integration_point": "Web API → キャンセル → 在庫・注文・決済記録",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "condition": "注文受付・支払済・出荷済・配達完了・キャンセル済",
+      "expected_behavior": "在庫戻し、決済記録不変、不可状態は状態不正（6.19、ST-PO-03/04、AC-UC-009-001/002/005/006/008）"
+    },
+    {
+      "coverage_id": "RC-049",
+      "coverage_key": "FR-034:concurrency",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "integration_point": "同時キャンセル → 注文行ロック",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "同一注文の同時キャンセル×10",
+      "expected_behavior": "在庫は1回だけ戻る（AC-UC-009-007）"
+    },
+    {
+      "coverage_id": "RC-050",
+      "coverage_key": "NFR-US-09:checkout-confirm",
+      "requirement_id": "FR-030, NFR-US-09, SCR-006, SCR-007",
+      "related_adr": null,
+      "integration_point": "ブラウザ → 確認ダイアログ → 注文確定 → SCR-007",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "確認の取消・承諾・入力不備",
+      "expected_behavior": "取消は無変更で入力保持、承諾で完了画面に注文番号・合計（MSG-01/02、AC-UC-006-026〜028）"
+    },
+    {
+      "coverage_id": "RC-051",
+      "coverage_key": "NFR-US-10:double-click",
+      "requirement_id": "NFR-US-10, FR-030, FR-031",
+      "related_adr": null,
+      "integration_point": "ブラウザ連続操作 → 画面 → サーバー",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "処理中の繰り返し操作",
+      "expected_behavior": "注文・承認決済記録とも1件（CMN-22、AC-UC-006-026、AC-UC-007-002）"
+    },
+    {
+      "coverage_id": "RC-052",
+      "coverage_key": "NFR-US-09:cancel-confirm",
+      "requirement_id": "FR-034, FR-023, NFR-US-09",
+      "related_adr": null,
+      "integration_point": "ブラウザ → 確認ダイアログ → キャンセル・明細削除",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "取消・承諾",
+      "expected_behavior": "承諾時のみ実行（MSG-01、AC-UC-009-003/004）"
+    },
+    {
+      "coverage_id": "RC-053",
+      "coverage_key": "FR-040:list",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "integration_point": "Web API → 在庫単位一覧（DB）",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "検索条件・低在庫・50件ページ・入力エラー・在庫変動",
+      "expected_behavior": "非公開含む・SKU昇順・各一致規則・低在庫≦5（6.20、AC-UC-010-001〜009）"
+    },
+    {
+      "coverage_id": "RC-054",
+      "coverage_key": "FR-041:search",
+      "requirement_id": "FR-041",
+      "related_adr": null,
+      "integration_point": "Web API → 注文一覧検索（DB）",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "番号・状態複数・期間・メール・組合せ・入力エラー",
+      "expected_behavior": "完全一致・OR・JST両端含む・部分一致・AND・20件（6.21、AC-UC-011-001〜008）"
+    },
+    {
+      "coverage_id": "RC-055",
+      "coverage_key": "FR-042:detail",
+      "requirement_id": "FR-042",
+      "related_adr": null,
+      "integration_point": "Web API → 注文詳細（管理）",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "否認→承認の注文",
+      "expected_behavior": "購入者情報・決済記録・履歴・操作可否（6.22、AC-UC-011-009）"
+    },
+    {
+      "coverage_id": "RC-056",
+      "coverage_key": "FR-043:ship",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "integration_point": "Web API → 出荷登録 → 注文・履歴",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "condition": "伝票番号の有無・形式・状態不正・不存在",
+      "expected_behavior": "支払済のみ出荷済、伝票番号の検証（6.23、ST-PO-05、AC-UC-011-010/012〜014/017）"
+    },
+    {
+      "coverage_id": "RC-057",
+      "coverage_key": "FR-044:deliver",
+      "requirement_id": "FR-044",
+      "related_adr": null,
+      "integration_point": "Web API → 配達完了登録 → 注文・履歴",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "condition": "出荷済・それ以外",
+      "expected_behavior": "出荷済のみ配達完了（6.24、ST-PO-06、AC-UC-011-015/016）"
+    },
+    {
+      "coverage_id": "RC-058",
+      "coverage_key": "FR-043:concurrency",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "integration_point": "同時出荷登録 → 注文行ロック",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "2名の管理者が同時に出荷×10",
+      "expected_behavior": "1件のみ成功（AC-UC-011-020）"
+    },
+    {
+      "coverage_id": "RC-059",
+      "coverage_key": "FR-045:cancel",
+      "requirement_id": "FR-045, FR-033",
+      "related_adr": null,
+      "integration_point": "Web API → 管理者キャンセル → 在庫・注文 → 購入者照会",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "condition": "各状態・不存在",
+      "expected_behavior": "在庫戻し・決済記録不変・購入者に反映（6.25、AC-UC-012-001〜006）"
+    },
+    {
+      "coverage_id": "RC-060",
+      "coverage_key": "FR-045:concurrency",
+      "requirement_id": "FR-045, FR-034, FR-043, FR-031",
+      "related_adr": null,
+      "integration_point": "管理者キャンセル∥購入者キャンセル/出荷/支払",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "各組合せ×10",
+      "expected_behavior": "逐次実行と同じ結果（AC-UC-012-009〜011、CMN-19）"
+    },
+    {
+      "coverage_id": "RC-061",
+      "coverage_key": "NFR-US-09:admin-confirm",
+      "requirement_id": "FR-043, FR-044, FR-045, NFR-US-09",
+      "related_adr": null,
+      "integration_point": "ブラウザ → SCR-103 確認ダイアログ",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "取消・承諾",
+      "expected_behavior": "承諾時のみ実行（AC-UC-011-011、AC-UC-012-003）"
+    },
+    {
+      "coverage_id": "RC-062",
+      "coverage_key": "FR-060:load",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "運用者コマンド → 一括投入 → 全マスタ → API",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "定義ファイル投入・省略値",
+      "expected_behavior": "件数一致・既定値・ログイン可・公開状態反映（6.26、AC-UC-013-001〜003/010）"
+    },
+    {
+      "coverage_id": "RC-063",
+      "coverage_key": "FR-060:reset",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "運用者コマンド（--reset）→ 全データ削除・再投入",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "注文・カートがある状態",
+      "expected_behavior": "監査ログ以外削除、監査ログ1件追記（NFR-OM-04、AC-UC-013-004）"
+    },
+    {
+      "coverage_id": "RC-064",
+      "coverage_key": "FR-060:violations",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "integration_point": "運用者コマンド → 検証 → ロールバック",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "condition": "値域・参照・重複・既存重複・読込不可",
+      "expected_behavior": "全件不投入・既存不変・違反全件提示（AC-UC-013-005〜007/009）"
+    },
+    {
+      "coverage_id": "RC-065",
+      "coverage_key": "FR-060:audit",
+      "requirement_id": "FR-060, NFR-SC-06",
+      "related_adr": null,
+      "integration_point": "運用者コマンド → 結果通知・監査ログ",
+      "test_category": "SECURITY",
+      "criterion": "error-handling",
+      "condition": "成功・失敗",
+      "expected_behavior": "個人情報・パスワードを出力・記録しない（CMN-25、AC-UC-013-008）"
+    },
+    {
+      "coverage_id": "RC-066",
+      "coverage_key": "FR-060:no-web",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "integration_point": "Web画面・Web API → ルーティング",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "condition": "管理者による投入相当の要求",
+      "expected_behavior": "受け付けない（CMN-37、AC-UC-013-011）"
+    },
+    {
+      "coverage_id": "RC-067",
+      "coverage_key": "NFR-SC-05:xss",
+      "requirement_id": "NFR-SC-05, NFR-SC-19",
+      "related_adr": null,
+      "integration_point": "ブラウザ → 全画面の出力エスケープ・Cookie",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "condition": "スクリプトを含む値の全画面表示",
+      "expected_behavior": "スクリプト実行0件、ログイン状態をスクリプトから参照不可（NFR-SC-05/19）"
+    },
+    {
+      "coverage_id": "RC-068",
+      "coverage_key": "NFR-SC-05:csrf",
+      "requirement_id": "NFR-SC-05",
+      "related_adr": null,
+      "integration_point": "他サイトからの画面更新要求 → CSRF対策",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "condition": "全画面更新操作",
+      "expected_behavior": "拒否しデータ変更0件（NFR-SC-05）"
+    },
+    {
+      "coverage_id": "RC-069",
+      "coverage_key": "SCR:ui44",
+      "requirement_id": "SCR-001〜SCR-010, SCR-101〜SCR-103, SCR-901",
+      "related_adr": null,
+      "integration_point": "全画面 → 共通表示",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "全画面",
+      "expected_behavior": "UI-44の検証用途表示（BCN-02）"
+    },
+    {
+      "coverage_id": "RC-070",
+      "coverage_key": "NFR-OM-05:startup",
+      "requirement_id": "NFR-OM-05, FR-060",
+      "related_adr": null,
+      "integration_point": "docker compose up -d → db・app → 商品一覧",
+      "test_category": "ENVIRONMENT",
+      "criterion": "end-to-end-flow",
+      "condition": "停止状態から1操作",
+      "expected_behavior": "全構成要素が起動し商品一覧表示、Seedコマンド成功（NFR-OM-05、受領補足条件2.4）"
+    },
+    {
+      "coverage_id": "RC-071",
+      "coverage_key": "E2E:buyer-admin-flow",
+      "requirement_id": "FR-001〜FR-044（主フロー）",
+      "related_adr": null,
+      "integration_point": "ENV-01（gunicorn・PostgreSQL）全体",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "condition": "購入者・管理者の主フロー",
+      "expected_behavior": "登録から配達完了までの連携が成立（UC-001〜UC-011 主フロー）"
+    },
+    {
+      "coverage_id": "RC-072",
+      "coverage_key": "NFR-SC-06:env01-logs",
+      "requirement_id": "NFR-SC-06",
+      "related_adr": null,
+      "integration_point": "ENV-01 全ログ（標準出力・django.security）",
+      "test_category": "SECURITY",
+      "criterion": "error-handling",
+      "condition": "全主要機能の実行後",
+      "expected_behavior": "禁止項目の出力0件（NFR-SC-06、AC-UC-002-008、AC-UC-001-016、AC-UC-006-023）"
+    },
+    {
+      "coverage_id": "RC-073",
+      "coverage_key": "NFR-OM-01:format",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "ENV-01 アプリケーションログ",
+      "test_category": "ENVIRONMENT",
+      "criterion": "error-handling",
+      "condition": "要求ごとのログ",
+      "expected_behavior": "JSON Lines・必須項目・X-Request-ID引継ぎ（NFR-OM-01、受領補足条件2.2.2）"
+    },
+    {
+      "coverage_id": "RC-074",
+      "coverage_key": "NFR-OM-18:request-trace",
+      "requirement_id": "NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "ENV-01 LOG-01〜03・LOG-06 → 要求の識別子",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "condition": "システムエラー・決済連携エラーの要求",
+      "expected_behavior": "1要求の全ログ（エラーログ・外部連携ログ含む）を識別子で追跡、値は出力しない（NFR-OM-18、LOG-02/06）"
+    },
+    {
+      "coverage_id": "RC-075",
+      "coverage_key": "NFR-SC-10:internal-info",
+      "requirement_id": "NFR-SC-10",
+      "related_adr": null,
+      "integration_point": "存在しない要求先・形式不正・DB停止 → エラー応答",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "condition": "NFR-SC-10の想定状況",
+      "expected_behavior": "スタックトレース・SQL・パス・ライブラリ名と版を含まない（NFR-SC-10）"
+    },
+    {
+      "coverage_id": "RC-076",
+      "coverage_key": "NFR-OM-06:hooks-guard",
+      "requirement_id": "NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "試験用状態API・設定 → 環境区分",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "無効時・本番設定",
+      "expected_behavior": "無効時は設定不可（404）、本番では有効化できない（NFR-OM-06）"
+    },
+    {
+      "coverage_id": "RC-077",
+      "coverage_key": "NFR-EN-05:no-external",
+      "requirement_id": "NFR-EN-05",
+      "related_adr": null,
+      "integration_point": "画面・静的ファイル → 外部参照",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "condition": "全画面の表示",
+      "expected_behavior": "外部CDN・外部URL参照0件（NFR-EN-05）"
+    },
+    {
+      "coverage_id": "RC-078",
+      "coverage_key": "IFR-001:no-external",
+      "requirement_id": "IFR-001, NFR-EN-05",
+      "related_adr": null,
+      "integration_point": "支払 → 模擬決済（本システム内）→ ソケット接続",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "承認・否認の支払",
+      "expected_behavior": "外部ネットワーク接続0件（IFR-001、AC-UC-007-016）"
+    },
+    {
+      "coverage_id": "RC-079",
+      "coverage_key": "NFR-SC-04:injection",
+      "requirement_id": "NFR-SC-04",
+      "related_adr": null,
+      "integration_point": "全入力 → 検証・パラメータ化クエリ",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "SQL/OSコマンドインジェクション文字列",
+      "expected_behavior": "入力エラーまたは通常処理、DBエラー・意図しない変更0件（NFR-SC-04）"
+    },
+    {
+      "coverage_id": "RC-080",
+      "coverage_key": "SCR-009:screen",
+      "requirement_id": "FR-032, FR-033, SCR-009, SCR-010",
+      "related_adr": null,
+      "integration_point": "画面 SCR-009/SCR-010 → 表示形式・操作",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "注文受付・支払済・出荷済の注文",
+      "expected_behavior": "日時YYYY/MM/DD HH:MM・金額・状態表示名、可否と操作の一致（MSG-06、AC-UC-008-008/013）"
+    },
+    {
+      "coverage_id": "RC-081",
+      "coverage_key": "NFR-AV-01:no-periodic-stop",
+      "requirement_id": "NFR-AV-01",
+      "related_adr": null,
+      "integration_point": "compose.yaml・Dockerfile・依存ライブラリ・INSTALLED_APPS・管理コマンド → 実行される処理",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "condition": "compose.yamlの全サービス、DockerfileのCMD/ENTRYPOINT、requirements.txt、settingsのINSTALLED_APPS、管理コマンドを読み、定期実行（cron・スケジューラ・定期ジョブ）の仕組みとサービス停止を伴う処理を探す",
+      "expected_behavior": "定期実行の仕組み（cron/スケジューラ/定期ジョブのサービス・依存・設定）0件。サービスはapp・dbのみ、appの起動はmigrate→gunicornの常駐のみ、管理コマンドは運用者が手動実行する初期データ一括投入のみ（NFR-AV-01 代替確認）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-082",
+      "coverage_key": "NFR-MG-01:no-transaction-data",
+      "requirement_id": "NFR-MG-01",
+      "related_adr": null,
+      "integration_point": "初期データ定義（受け付けるデータ名）→ loader → DB（注文系テーブル）",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "condition": "loaderが受け付けるデータ名とapp/seed/initial_data.jsonを確認し、orders等の注文系データ名を含む定義を投入、--reset指定で定義を投入した後の注文系データ件数を確認する",
+      "expected_behavior": "定義で受け付けるデータは利用者・仕入先・商品分類・商品・在庫単位・クーポンのみ。注文系データ名を含む定義は違反として何も投入しない。seed定義に注文系データ0件。--reset投入後の注文・注文明細・配送先・決済記録・注文状態履歴・カートは0件（NFR-MG-01）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-083",
+      "coverage_key": "NFR-PF-16:scale-out",
+      "requirement_id": "NFR-PF-16",
+      "related_adr": null,
+      "integration_point": "手順書・compose.yaml・Dockerfile（処理能力の増強手順）、settings・モデル（ログイン状態・カートの保存先）",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "condition": "(1) 手順書・設定に処理能力の増強（ワーカー数・アプリケーションの台数）の手順があり、ソースコード・イメージ定義を変更せず設定だけで行えるかを確認する (2) 画面のログイン状態・APIのログイン状態・カートの保存先がプロセス内メモリ・ローカルファイルでなく共有DBかを確認する",
+      "expected_behavior": "(1) 増強の手順が手順書に記載され、プログラム（ソースコード・イメージ定義）を変更せずに設定だけでワーカー数・アプリケーションの台数を増やせる (2) 画面セッション・APIトークン・カートは共有DBに保存され、プロセス内メモリ・ローカルファイルに依存しない（NFR-PF-16）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-084",
+      "coverage_key": "NFR-OM-15:update-rollback",
+      "requirement_id": "NFR-OM-15",
+      "related_adr": null,
+      "integration_point": "手順書（app/README.md 等）→ ENV-01（イメージ再構築・データ構造変更の適用・起動・切戻し）",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "condition": "リポジトリの手順書から、プログラム更新（データ構造の変更の適用を含む）と、更新前のプログラム・更新直前のデータ状態への切戻しの手順を取り出す（手順がある場合はENV-01で1回実施し所要時間を計測する）",
+      "expected_behavior": "更新手順（データ構造の変更の適用を含む）と切戻し手順（更新前のプログラムと更新直前のデータ状態へ戻す）が手順書に記載され、ENV-01で1回実施した更新・切戻しの所要時間が120分以内（NFR-OM-15）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-085",
+      "coverage_key": "NFR-SC-23:append-only",
+      "requirement_id": "NFR-SC-23",
+      "related_adr": null,
+      "integration_point": "Production Code（ORM・SQL）、API/画面のURL定義 → 監査ログ・注文状態履歴",
+      "test_category": "SECURITY",
+      "criterion": "database",
+      "condition": "Production CodeからAuditLog・OrderStatusHistoryへのupdate・既存行のsave・delete・生SQLを列挙し、API・画面のURL定義に両者を変更・削除する要求先が無いことを確認する",
+      "expected_behavior": "監査ログを変更・削除する処理0件、注文状態履歴を変更する処理0件、注文状態履歴の削除は初期データ一括投入の--reset（監査ログ以外の全削除）のみ。API・画面から監査ログ・注文状態履歴を変更・削除する手段0件（NFR-SC-23）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-086",
+      "coverage_key": "NFR-SC-25:fictitious-data",
+      "requirement_id": "NFR-SC-25",
+      "related_adr": null,
+      "integration_point": "app/seed/initial_data.json・結合試験の検証データ生成（VDC）・リポジトリ内ファイル",
+      "test_category": "SECURITY",
+      "criterion": "database",
+      "condition": "初期データと検証データ（VDC-01〜VDC-04の生成処理）のメールアドレス・電話番号の値域を確認し、リポジトリにDBバックアップ・ダンプファイルや本番バックアップをENV-01へリストアする手順が無いことを確認する",
+      "expected_behavior": "初期データ・検証データのメールアドレスは全件 example ドメイン（RFC 2606 予約）で架空、DBバックアップ・ダンプファイル0件、本番バックアップのリストア手順0件（NFR-SC-25）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-087",
+      "coverage_key": "NFR-SC-26:network",
+      "requirement_id": "NFR-SC-26",
+      "related_adr": null,
+      "integration_point": "compose.yaml（NFR-EN-03の実行基盤のネットワーク設定）→ db / app の公開ポート",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "condition": "compose.yamlの各サービスのports定義を読み、データベース（db）の公開先インタフェースを確認する",
+      "expected_behavior": "データベース（db）のポートをループバック以外のインタフェースへ公開しない（公開する場合も127.0.0.1に限定）。外部から到達できるのは利用者向けサービスのみ（NFR-SC-26、DIF-07：ENV-01は開発者のPC内からのみ接続）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-088",
+      "coverage_key": "NFR-EN-03:compose",
+      "requirement_id": "NFR-EN-03",
+      "related_adr": null,
+      "integration_point": "compose.yaml・Dockerfile・requirements.txt・Production Code → 実行基盤",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "condition": "compose.yamlのサービス・イメージ・ビルド定義、requirements.txt、Production Codeとsettingsからクラウド事業者固有のSDK・メタデータエンドポイント・基盤固有の設定への依存を探す",
+      "expected_behavior": "実行基盤はcompose.yamlのapp・dbの2サービス（公開イメージとリポジトリ内のDockerfile）で完結し、クラウド固有SDK・メタデータエンドポイント・基盤固有の設定の参照0件、環境ごとの値は環境変数のみ（NFR-EN-03）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-089",
+      "coverage_key": "NFR-EN-07:os-independent",
+      "requirement_id": "NFR-EN-07",
+      "related_adr": null,
+      "integration_point": "Production Code（import・パス）・Dockerfile・compose.yaml → OS",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "condition": "Production CodeのimportからOS固有モジュール（winreg・msvcrt・_winapi・fcntl・pwd・grp・resource・termios等）とOS固有パスを、Dockerfile・compose.yamlからOS固有の設定（platform固定・Windowsパス）を探す",
+      "expected_behavior": "OS固有モジュール・パス・設定の参照0件。実行はDockerのLinuxコンテナのみで、特定のサーバーOSに依存しない（NFR-EN-07）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-090",
+      "coverage_key": "NFR-EN-11:pep8",
+      "requirement_id": "NFR-EN-11",
+      "related_adr": null,
+      "integration_point": "全ソースコード（app配下のPython：Production Code・migrations・テストコード）→ 静的解析（pycodestyle規則）、プロジェクト設定（app/pyproject.toml）",
+      "test_category": "STATIC_ANALYSIS",
+      "criterion": "end-to-end-flow",
+      "condition": "ruff 0.17.1 の pycodestyle 全規則（E・W、preview有効）で app 配下の全Pythonソースを解析する（解析対象にテストコード・migrationsを含むことも確認）。行長はPEP 8が許す上限（チーム合意で99文字、コメント・docstringは72文字）で判定し、プロジェクト設定（pyproject.toml）の除外（ignore・per-file-ignores・exclude）が無いことも確認する",
+      "expected_behavior": "PEP 8の規約違反0件（NFR-EN-11）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-091",
+      "coverage_key": "NFR-LG-05:no-card-data",
+      "requirement_id": "NFR-LG-05",
+      "related_adr": null,
+      "integration_point": "モデル・API・画面テンプレート・決済要求 → カード情報",
+      "test_category": "SECURITY",
+      "criterion": "database",
+      "condition": "モデルのフィールド、APIの受付項目、画面テンプレートの入力項目、決済要求の項目をカード情報の語（card/cvv/cvc/expir/pan/カード番号/有効期限/セキュリティコード）で検査する",
+      "expected_behavior": "カード情報の入力項目・保存項目・送信項目0件。支払の入力は模擬決済指示（承認／否認）のみ（NFR-LG-05）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-092",
+      "coverage_key": "NFR-EN-10:support-period",
+      "requirement_id": "NFR-EN-10",
+      "related_adr": null,
+      "integration_point": "requirements.txt・Dockerfile・compose.yaml → 採用製品の版",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "condition": "requirements.txt・Dockerfile・compose.yamlの版を読み、要件記載の製品別の期限（Django 5.2 LTS 2028-04、Python 3.12 2028-10、PostgreSQL 16 2028-11）と照合する",
+      "expected_behavior": "採用版はDjango 5.2.x・Python 3.12.x・PostgreSQL 16.xで、要件記載の期限は全て2028-04以降（NFR-EN-10。更新計画はIT-150）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-093",
+      "coverage_key": "NFR-SC-02:https-only",
+      "requirement_id": "NFR-SC-02",
+      "related_adr": null,
+      "integration_point": "本番設定のDjango（SecurityMiddleware・Cookie設定）← HTTP/HTTPS要求",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "condition": "HTTPで商品一覧API・ログイン画面・ログインAPIを要求し応答を確認、HTTPSでログイン画面・画面ログインを行いSet-Cookie属性を確認する",
+      "expected_behavior": "HTTPの要求は全て301でhttps://へ転送され本文に業務データを含まない。HTTPSのSet-Cookie（sessionid・csrftoken）はSecure属性付き（NFR-SC-02 代替確認：暗号化通信の設定。TLS版の確認はENV-02：IT-142）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-094",
+      "coverage_key": "NFR-LG-01:handling",
+      "requirement_id": "NFR-LG-01",
+      "related_adr": null,
+      "integration_point": "Production Code・テンプレート（ファイル出力）、決済要求（PaymentRequest）→ 模擬決済",
+      "test_category": "SECURITY",
+      "criterion": "database",
+      "condition": "Production Code・テンプレートからファイル出力（Content-Disposition・text/csv・application/pdf・FileResponse）を検索し、決済要求の項目定義と送信値を確認する",
+      "expected_behavior": "個人情報を含む帳票・ファイル出力0件、決済要求の項目は注文番号・決済金額・通貨・模擬決済指示のみ（NFR-LG-01の対応方針。アクセス制限・ログ出力禁止はIT-009/053/065/068、通信・保存時暗号化と所在地はENV-02：IT-142/147/150）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-095",
+      "coverage_key": "NFR-LG-06:screen-api-parity",
+      "requirement_id": "NFR-LG-06",
+      "related_adr": null,
+      "integration_point": "画面（フォーム送信）/ Web API → cart・orders services → DB",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "condition": "同じ境界条件（同一SKU合計10個と11個目、在庫数量超過、最低購入金額未満と以上のクーポン、出荷済注文のキャンセル）を画面とAPIの両方から操作し、受付・拒否とDBの変化を比較する",
+      "expected_behavior": "各境界で画面・APIとも同じ判定（10個目まで受付・11個目拒否、在庫超過拒否、最低額未満拒否・以上受付、出荷済のキャンセル拒否）となり、拒否時のデータ変更0件（NFR-LG-06、VUL-07）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-096",
+      "coverage_key": "NFR-LG-09:jis-x-0401",
+      "requirement_id": "NFR-LG-09",
+      "related_adr": null,
+      "integration_point": "Web API（注文確定）→ 入力検証 → 配送先（DB）→ 注文詳細（購入者・管理者）",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "condition": "注文確定APIに都道府県コード\"01\"〜\"47\"の各値と\"00\"・\"48\"・\"1\"・\"AA\"・\"130\"を送り、受付・入力エラーと注文詳細の都道府県名を確認する",
+      "expected_behavior": "\"01\"〜\"47\"は受け付け、注文詳細（購入者・管理者）の都道府県名がJIS X 0401の名称と一致。それ以外は入力エラー（400、prefecture_code）で注文を作成しない（NFR-LG-09）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-097",
+      "coverage_key": "NFR-US-03:jis-level3-4",
+      "requirement_id": "NFR-US-03",
+      "related_adr": null,
+      "integration_point": "画面（会員登録・注文手続き）→ DB（UTF-8）→ 画面（注文詳細：購入者・管理者）",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "画面の会員登録で氏名に第3水準（𠀋・𠮟・剝）・第4水準（𩸽・𠂉）の漢字を含む値を登録し、画面の注文手続きで受取人氏名・住所に同じ文字を入力して注文確定、購入者・管理者の注文詳細画面とDBの保存値を確認する",
+      "expected_behavior": "登録・保存・表示の全てで入力と同じ文字（UTF-8、置換・欠落なし）。画面の表示言語は日本語（html lang=\"ja\"）（NFR-US-03）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-098",
+      "coverage_key": "NFR-EN-01:python312",
+      "requirement_id": "NFR-EN-01",
+      "related_adr": null,
+      "integration_point": "Dockerfile（ベースイメージ）→ ENV-01 appコンテナのPython",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "condition": "Dockerfileのベースイメージと起動中のappコンテナの python --version を確認する",
+      "expected_behavior": "ベースイメージ・実行中のPythonが3.12.x（NFR-EN-01）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-099",
+      "coverage_key": "NFR-EN-02:postgresql16",
+      "requirement_id": "NFR-EN-02",
+      "related_adr": null,
+      "integration_point": "compose.yaml（dbイメージ）→ ENV-01 db（server_version）← app（接続エンジン）",
+      "test_category": "CONFIGURATION",
+      "criterion": "database",
+      "condition": "compose.yamlのdbイメージ、起動中dbの SHOW server_version、appコンテナのDjango接続エンジンを確認する",
+      "expected_behavior": "PostgreSQL 16.x で、appはpostgresqlエンジンで接続（NFR-EN-02）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-100",
+      "coverage_key": "NFR-OM-19:dev-runbook",
+      "requirement_id": "NFR-OM-19",
+      "related_adr": null,
+      "integration_point": "app/README.md（手順）→ docker compose → ENV-01（app・db）",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "condition": "README の記載（環境ごとの設定（秘密情報を含む）の作成、構築・起動・停止、DB初期化、初期データ一括投入、自動テスト、静的解析）を確認し、3章のコマンド（build・up -d・migrate・load_initial_data --reset・ruff check・down）をENV-01で順に実行する",
+      "expected_behavior": "6項目が全て記載され、各コマンドが終了コード0で完了し商品一覧画面が表示される（NFR-OM-19。本番運用手順書は要件どおり本番基盤選定後の作成）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-101",
+      "coverage_key": "NFR-OM-11:log-01-07",
+      "requirement_id": "NFR-OM-11",
+      "related_adr": null,
+      "integration_point": "HTTP/管理コマンド → gunicorn/Django（minicommerce.*ロガー）→ 標準出力、DB（監査ログ・注文状態履歴）",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "condition": "ENV-01で全機能（FR-001〜004、010〜012、020〜026、030〜034、040〜045、060）を1回以上実行し（業務・入力・認証・権限・対象なし・システム・連携エラー、DB接続断を含む）、docker compose logs とDB（監査ログ・注文状態履歴）を検査する",
+      "expected_behavior": "LOG-01：処理の開始・終了時と各エラー応答時に日時・重要度・要求の識別子・利用者（ログイン時）・処理名と結果（業務エラー時はエラーの種類）／LOG-02：システムエラー・連携エラー・DB接続断で日時・要求の識別子・エラーの種類・例外の種類と発生箇所（値なし）／LOG-03：要求ごとに1件（日時・重要度・識別子・種類・要求先（検索条件なし）・応答結果・利用者・処理時間）／LOG-04：ログイン成功・失敗・ログアウト・初期データ一括投入ごとに1件（発生日時・種別・利用者・結果・詳細）／LOG-05：投入ごとのデータ別件数、検証エラー時の違反内容（値なし）／LOG-06：決済要求の送信時・応答受信時（日時・識別子・注文番号・金額・通貨・結果・取引参照番号（承認時）・所要時間）／LOG-07：注文状態の全遷移ごとに変更前後の状態・日時・実行者（NFR-OM-11、6.3）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-102",
+      "coverage_key": "NFR-PF-10:initial-load-60s",
+      "requirement_id": "NFR-PF-10",
+      "related_adr": null,
+      "integration_point": "管理コマンド load_initial_data（ENV-01 appコンテナ）→ PostgreSQL",
+      "test_category": "PERFORMANCE",
+      "criterion": "database",
+      "condition": "注文を作成した後のENV-01で `python manage.py load_initial_data <VDC-04> --reset` を実行し、開始から投入件数の通知終了までを計測する",
+      "expected_behavior": "60秒以内に終了コード0で完了し、データ別投入件数（利用者7・仕入先20・商品分類30・商品300・在庫単位800）を通知（NFR-PF-10）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-103",
+      "coverage_key": "NFR-MG-02:rehearsal-match",
+      "requirement_id": "NFR-MG-02, NFR-MG-08",
+      "related_adr": null,
+      "integration_point": "定義ファイル（VDC-04）→ load_initial_data → PostgreSQL（業務キー）",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "condition": "本番と同じ手順（--reset指定で1回実行）でVDC-04を投入し、通知されたデータ別件数を定義ファイルの件数と、DBの業務キー（メールアドレス・仕入先コード・分類コード・商品コード・SKU）を定義ファイルの全件と照合する",
+      "expected_behavior": "件数の不一致0件・業務キーの登録漏れ0件（NFR-MG-02）。本番投入前のリハーサルを1回以上実施（NFR-MG-08）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-104",
+      "coverage_key": "NFR-MG-03:admins-login",
+      "requirement_id": "NFR-MG-03",
+      "related_adr": null,
+      "integration_point": "load_initial_data → 利用者（管理者）→ Web API/画面ログイン",
+      "test_category": "MIGRATION",
+      "criterion": "authentication",
+      "condition": "VDC-04投入後、定義ファイルの管理者7名のメールアドレス・パスワードでAPIと画面にログインする",
+      "expected_behavior": "7名全員がAPI・画面でログインに成功し、利用者区分は管理者（NFR-MG-03）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-105",
+      "coverage_key": "NFR-MG-04:one-shot",
+      "requirement_id": "NFR-MG-04",
+      "related_adr": null,
+      "integration_point": "load_initial_data --reset → PostgreSQL（全データ・監査ログ）",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "condition": "注文・カートを作成したENV-01で--reset指定の投入を1回実行し、注文・カート件数、定義どおりの件数、監査ログの増減を確認する",
+      "expected_behavior": "1回の実行（終了コード0）で完了、注文・注文明細・カートは0件、各件数が定義どおり、実行前の監査ログが全て残り1件増える（NFR-MG-04）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-106",
+      "coverage_key": "NFR-MG-07:rollback-rerun",
+      "requirement_id": "NFR-MG-07",
+      "related_adr": null,
+      "integration_point": "load_initial_data（失敗→再実行）→ PostgreSQL",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "condition": "既存データがある状態で違反行を含む定義を--reset指定で実行して失敗させ、データ不変を確認後、修正版を同じ指定で再実行し所要時間を計測する",
+      "expected_behavior": "失敗時は終了コード1・違反内容を全件提示・既存データ（--reset指定でも）不変・投入0件。修正版の再実行で定義どおり登録され、失敗の実行開始から再実行完了まで1時間以内（定義ファイルの修正時間を除く）（NFR-MG-07）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-107",
+      "coverage_key": "NFR-EN-12:licenses",
+      "requirement_id": "NFR-EN-12",
+      "related_adr": null,
+      "integration_point": "app/requirements.txt → ENV-01 appイメージに導入されたパッケージのメタデータ",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "condition": "appイメージに導入された全パッケージ（requirements.txt）のメタデータ（License・License-Expression・分類子）を取得する",
+      "expected_behavior": "requirements.txtの全依存ライブラリのライセンスを特定でき、AGPL・ライセンス不明0件（NFR-EN-12）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-108",
+      "coverage_key": "NFR-US-01:browsers",
+      "requirement_id": "NFR-US-01, NFR-US-06",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Chrome・Edge）→ 画面（SCR-001〜010・101〜103・901）→ DB",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "両ブラウザで来訪者（商品一覧・検索・並び替え・ページ送り・商品詳細・会員登録・ログイン）、購入者（カート追加・数量変更・削除・クーポン適用/解除・注文手続き・注文確定・支払・注文履歴・注文詳細・キャンセル・ログアウト）、管理者（在庫単位一覧検索・注文一覧検索・注文詳細・出荷登録・配達完了登録・キャンセル）、エラー画面（SCR-901）を操作する",
+      "expected_behavior": "全14画面が両ブラウザで表示され、全操作が成功してDBに反映される（ページのスクリプトエラー0件）。実行端末はWindows 11のPC（NFR-US-01、NFR-US-06）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-109",
+      "coverage_key": "NFR-US-02:1280x720",
+      "requirement_id": "NFR-US-02",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Chrome・Edge、viewport 1280×720）→ 全画面",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "両ブラウザの表示領域を幅1280px・高さ720pxにして全14画面を表示し、文書の横方向のスクロール幅と表示幅を比較する",
+      "expected_behavior": "両ブラウザで全14画面の横方向のスクロール幅が表示幅以下（横スクロールバー0件）（NFR-US-02）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-110",
+      "coverage_key": "NFR-US-05:level-a-machine",
+      "requirement_id": "NFR-US-05, NFR-LG-08",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Edge）→ 全画面のDOM → axe-core（WCAG 2.0 Level A 規則）",
+      "test_category": "ACCESSIBILITY",
+      "criterion": "end-to-end-flow",
+      "condition": "全14画面（エラー表示を含む状態）でaxe-coreのWCAG 2.0 Level A 規則を実行し、違反を集計する",
+      "expected_behavior": "機械検査できる適合レベルAの達成基準の違反0件（NFR-US-05、NFR-LG-08。人による判定が必要な達成基準はIT-155）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-111",
+      "coverage_key": "NFR-US-07:keyboard",
+      "requirement_id": "NFR-US-07",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Edge）キーボード操作 → 画面 → DB",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "会員登録→ログイン→商品一覧→商品詳細→カート追加→カート→注文手続き→注文確定→支払、管理者ログイン→注文一覧→注文詳細→出荷登録をキーボードだけで操作する",
+      "expected_behavior": "全手順がキーボードだけで完了し、会員・注文・決済記録（承認）が作成され注文が出荷済になる（NFR-US-07）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-112",
+      "coverage_key": "NFR-US-08:seven-screens",
+      "requirement_id": "NFR-US-08",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Edge）→ SCR-001→002→005→006→007→008→010",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "商品一覧から画面上のリンク・ボタンだけで支払完了まで操作し、経由した画面（URL）を数える",
+      "expected_behavior": "経由画面7以内（商品一覧→商品詳細→カート→注文手続き→注文完了→支払→注文詳細）で支払が完了する（NFR-US-08）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-113",
+      "coverage_key": "NFR-PF-01:read-p95",
+      "requirement_id": "NFR-PF-01",
+      "related_adr": null,
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "condition": "ピーク負荷のランプアップ後30分間、照会系API（FR-010・011・012・020・032・033・040・041・042）を測定条件の内訳で要求し、API種別ごとの95パーセンタイル・件数・システムエラー・業務エラーを集計する",
+      "expected_behavior": "API種別ごとの95パーセンタイル1.0秒以内、件数（FR-010/011/012 各1,000以上、FR-020 200以上、他100以上）、システムエラー0件・業務エラー0件（NFR-PF-01）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-114",
+      "coverage_key": "NFR-PF-02:write-p95",
+      "requirement_id": "NFR-PF-02",
+      "related_adr": null,
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "condition": "IT-109と同じ負荷の中で更新系API（FR-021〜025、030、031、034、043、044、045）を測定条件どおり（平均3明細・5点、半数でクーポン、支払は承認、各状態の対象注文）要求し、API種別ごとに集計する",
+      "expected_behavior": "API種別ごとの95パーセンタイル2.0秒以内、件数（カート操作・クーポン適用/解除・注文確定 各200以上、他100以上）、システムエラー0件・業務エラー0件（NFR-PF-02）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-115",
+      "coverage_key": "NFR-PF-09:auth-p95",
+      "requirement_id": "NFR-PF-09",
+      "related_adr": null,
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ パスワード照合・保存 → PostgreSQL",
+      "test_category": "PERFORMANCE",
+      "criterion": "authentication",
+      "condition": "IT-109と同じ負荷の中で会員登録（未登録メール）・ログイン（登録済み）・ログイン利用者情報照会・ログアウト（ログイン中）を要求し集計する",
+      "expected_behavior": "API種別ごとの95パーセンタイル2.0秒以内、各100要求以上、システムエラー0件・業務エラー0件（NFR-PF-09）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-116",
+      "coverage_key": "NFR-PF-05:155-users",
+      "requirement_id": "NFR-PF-05",
+      "related_adr": null,
+      "integration_point": "負荷ツール（仮想利用者155）→ ENV-01",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "condition": "仮想利用者155を同時に動作させ（照会:更新=8:2、思考時間5〜15秒、管理者は注文一覧・詳細・出荷・配達完了・キャンセル・在庫単位一覧）、同時利用者数・要求比率とPF-01・PF-02・PF-03・PF-09の判定を確認する",
+      "expected_behavior": "測定中の同時利用者155（購入者・来訪者150、管理者5）、照会:更新の比率8:2、PF-01・PF-02・PF-03・PF-09の目標値を全て満たす（NFR-PF-05）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-117",
+      "coverage_key": "NFR-PF-06:3-year-data",
+      "requirement_id": "NFR-PF-06",
+      "related_adr": null,
+      "integration_point": "PostgreSQL（VDC-01〜03）→ ENV-01 → 負荷ツール",
+      "test_category": "PERFORMANCE",
+      "criterion": "database",
+      "condition": "測定前に各データ件数を照会してVDC-01〜03の件数（±10%）であることを確認し、IT-109・IT-110・IT-114と同じ測定の結果を判定する",
+      "expected_behavior": "データ件数がVDC-01〜03の範囲内で、照会系API 1.0秒以内・更新系API 2.0秒以内・画面表示2.0秒以内（95パーセンタイル）（NFR-PF-06）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-118",
+      "coverage_key": "NFR-PF-03:screen-p95",
+      "requirement_id": "NFR-PF-03",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Chrome・Edge）→ 画面（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "test_category": "PERFORMANCE",
+      "criterion": "end-to-end-flow",
+      "condition": "ピーク負荷中に両ブラウザから全14画面を各30回以上表示し、画面要求の送信（ナビゲーション開始）からloadイベント終了までを計測する",
+      "expected_behavior": "画面ごとの表示完了時間の95パーセンタイル2.0秒以内（各画面30回以上）（NFR-PF-03）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-119",
+      "coverage_key": "NFR-PF-04:240-per-hour",
+      "requirement_id": "NFR-PF-04",
+      "related_adr": null,
+      "integration_point": "負荷ツール（4件/分の一定間隔の注文確定）→ ENV-01 → 在庫引当・注文作成",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "condition": "ピーク負荷中、15秒間隔（1分あたり4件）で60分間、異なる購入者の注文確定を要求し成功件数と応答時間を集計する",
+      "expected_behavior": "60分間の注文確定の成功240件以上、注文確定の応答時間の95パーセンタイル2.0秒以内（NFR-PF-04）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-120",
+      "coverage_key": "NFR-PF-14:resource-reference",
+      "requirement_id": "NFR-PF-14",
+      "related_adr": null,
+      "integration_point": "docker stats（app・dbコンテナ）← ピーク負荷",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "condition": "IT-109の30分間にapp・dbのCPU使用率・メモリ使用率を記録し、30分平均を算出して目標値80%と比較した参考値を記録する",
+      "expected_behavior": "app・dbそれぞれの記録が測定30分の90%以上を網羅し、30分平均のCPU・メモリ使用率と80%との比較を参考値として記録（NFR-PF-14 代替確認。判定はENV-02で運用時に測定：DIF-01）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-121",
+      "coverage_key": "NFR-PF-15:2h-endurance",
+      "requirement_id": "NFR-PF-15",
+      "related_adr": null,
+      "integration_point": "負荷ツール（2時間）→ ENV-01 → PostgreSQL",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "condition": "ピーク負荷を2時間継続し、最初の10分間と最後の10分間の95パーセンタイルを要求の区分（照会系・更新系・認証系：NFR-PF-01/02/09）ごとに算出し、システムエラー件数、10分ごとの応答時間とapp・dbのメモリ使用量の推移を記録する（全要求をまとめた95パーセンタイルは参考値）",
+      "expected_behavior": "区分ごとの最初の10分間と最後の10分間の95パーセンタイルの差が開始時比20%以内、システムエラー0件（NFR-PF-15）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-122",
+      "coverage_key": "NFR-PF-11:overload",
+      "requirement_id": "NFR-PF-11",
+      "related_adr": null,
+      "integration_point": "負荷ツール（仮想利用者310）→ ENV-01 → PostgreSQL（在庫単位・注文）",
+      "test_category": "PERFORMANCE",
+      "criterion": "database",
+      "condition": "310利用者の負荷を10分間与え、受け付けた要求の応答（正常・業務エラー・システムエラー）を集計し、負荷後に全在庫単位の在庫数量と全注文の金額整合をDBで確認する",
+      "expected_behavior": "システムエラー応答の割合1%以下、在庫数量が0未満の在庫単位0件、金額整合（割引後小計＝小計−割引額、合計＝割引後小計＋送料＋消費税額）を満たさない注文0件（NFR-PF-11）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-123",
+      "coverage_key": "NFR-SC-29:dast",
+      "requirement_id": "NFR-SC-29",
+      "related_adr": null,
+      "integration_point": "OWASP ZAP（プロキシ記録・能動スキャン）→ ENV-01（全画面・全API）",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "condition": "全画面（SCR-001〜010、101〜103、901）と全API（来訪者・購入者・管理者）の要求をZAP経由で送信して記録し、能動スキャンを実行して指摘を集計する",
+      "expected_behavior": "重大度 高（High）以上の指摘0件（NFR-SC-29）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-124",
+      "coverage_key": "NFR-SC-21:vul-01-13",
+      "requirement_id": "NFR-SC-21, NFR-LG-07",
+      "related_adr": null,
+      "integration_point": "OWASP ZAP診断結果、compose.yaml・Dockerfile・settings・テンプレート・Production Code",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "condition": "IT-119の診断結果を重大度別に集計し、VUL-08（本番で開発用機能・デバッグ無効、開発用サーバー不使用、内部サービス非公開、管理者の初期パスワードの作成方法）、VUL-10（依存・実行環境の版固定、外部CDN非依存）、VUL-12（利用者入力に基づく外部要求なし）を構成・コードで確認する",
+      "expected_behavior": "動的診断で重大度 中（Medium）以上の脆弱性0件、かつVUL-08・VUL-10・VUL-12の構成・設定レビュー項目を全て満たす（NFR-SC-21、NFR-LG-07。VUL-01〜07・09・11・13のセキュリティテストは既存ケース：IT-009/053/064/065/063/075/071/068/005/008/011/012等）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-125",
+      "coverage_key": "NFR-AV-02:availability",
+      "requirement_id": "NFR-AV-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（MON-01の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "月次でMON-01の記録から稼働率を算出する。代替確認はNFR-AV-04・NFR-AV-05の復旧手順書の整備の確認",
+      "expected_behavior": "稼働率99.0%以上（ENV-02）。復旧手順が整備されている",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-126",
+      "coverage_key": "NFR-AV-03:planned-outage",
+      "requirement_id": "NFR-AV-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（計画停止の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "計画停止の実績時刻を記録する。代替確認は運用手順書に停止時間帯・周知手順が記載されていることの確認",
+      "expected_behavior": "月1回以内・1回2時間以内・7日前までに周知。運用手順書に停止時間帯・周知手順が記載",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-127",
+      "coverage_key": "NFR-AV-04:backup",
+      "requirement_id": "NFR-AV-04",
+      "related_adr": null,
+      "integration_point": "ENV-02（バックアップ設定・MON-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "毎日の取得結果をMON-07で確認する。代替確認はバックアップの取得設定・保持世代の確認",
+      "expected_behavior": "日次（毎日3:00開始）・7世代",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-128",
+      "coverage_key": "NFR-AV-05:rto",
+      "requirement_id": "NFR-AV-05",
+      "related_adr": null,
+      "integration_point": "ENV-02（障害発生時の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "障害の検知時刻と再開時刻を記録する。代替確認は復旧手順書の手順と所要時間見積りの確認",
+      "expected_behavior": "業務再開まで6時間以内",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-129",
+      "coverage_key": "NFR-AV-07:rpo",
+      "requirement_id": "NFR-AV-07",
+      "related_adr": null,
+      "integration_point": "ENV-02（本番でのリストア）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "本番稼働前に本番環境でリストアし最終更新日時を確認する。代替確認は日次バックアップの設定とリストア手順の確認",
+      "expected_behavior": "障害発生の24時間前以降のデータを復元",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-130",
+      "coverage_key": "NFR-AV-08:rlo",
+      "requirement_id": "NFR-AV-08",
+      "related_adr": null,
+      "integration_point": "ENV-02（復旧後の操作確認）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "復旧後に全機能の操作確認を行う。代替確認は復旧手順書に全機能の確認手順が含まれることの確認",
+      "expected_behavior": "全業務を再開",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-131",
+      "coverage_key": "NFR-AV-09:not-applicable",
+      "requirement_id": "NFR-AV-09",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "（検証方法：該当なし）",
+      "expected_behavior": "目標値：不要",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-132",
+      "coverage_key": "NFR-AV-10:not-applicable",
+      "requirement_id": "NFR-AV-10",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "（検証方法：該当なし）",
+      "expected_behavior": "目標値：該当なし",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-133",
+      "coverage_key": "NFR-AV-11:backup-storage",
+      "requirement_id": "NFR-AV-11",
+      "related_adr": null,
+      "integration_point": "ENV-02（保管先）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "本番環境構築時に保管先を確認する。代替確認はバックアップの保管先の設定の確認",
+      "expected_behavior": "保管期間7日",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-134",
+      "coverage_key": "NFR-AV-12:restore",
+      "requirement_id": "NFR-AV-12",
+      "related_adr": null,
+      "integration_point": "ENV-02（本番でのリストア）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "本番稼働前に本番環境でリストアし所要時間を記録する。代替確認はリストア手順書の手順と所要時間見積りの確認",
+      "expected_behavior": "リストア所要時間4時間以内",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-135",
+      "coverage_key": "NFR-PF-12:not-applicable",
+      "requirement_id": "NFR-PF-12",
+      "related_adr": null,
+      "integration_point": "ENV-01（app・db のプロセス、DB）← 現在日時",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "condition": "根拠欄：本システムは定期的に実行するバッチ処理を持たない（未払い注文の自動キャンセル、保存期間経過データの自動削除は本リリースの対象外）。初期データ一括投入は運用者が手動で実行する",
+      "expected_behavior": "定期実行の仕組み0件、時間の経過で注文状態・データが自動で変化・削除されない",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 8,
+      "revision_reason": "NOT_RUN/BLOCKED の再確認：要件本文（根拠欄・対応方針・検証方法）が観測できる振る舞い・制約を定めているため、その内容から条件・期待動作を導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-136",
+      "coverage_key": "NFR-PF-13:backup-window",
+      "requirement_id": "NFR-PF-13",
+      "related_adr": null,
+      "integration_point": "ENV-02（MON-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "MON-07で開始・終了時刻を記録する。代替確認はバックアップの取得がサービスの停止を伴わない設定であることの確認",
+      "expected_behavior": "03:00〜04:00（1時間以内に完了）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-137",
+      "coverage_key": "NFR-OM-02:log-retention",
+      "requirement_id": "NFR-OM-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（ログ保管領域）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "稼働後90日時点で初日のログを検索する。代替確認はログの保管期間の設定の確認",
+      "expected_behavior": "90日以上",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-138",
+      "coverage_key": "NFR-OM-03:audit-retention",
+      "requirement_id": "NFR-OM-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用手順書）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "年1回の削除前に直近1年分を確認する。代替確認は削除手順が1年以内の監査ログを削除しない条件であることの確認",
+      "expected_behavior": "1年以上",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-139",
+      "coverage_key": "NFR-OM-08:staffed-hours",
+      "requirement_id": "NFR-OM-08",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用体制）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "対応記録で対応時刻を確認する。代替確認は運用手順書に対応時間帯と連絡先が記載されていることの確認",
+      "expected_behavior": "平日9:00〜18:00",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-140",
+      "coverage_key": "NFR-OM-09:monitoring",
+      "requirement_id": "NFR-OM-09",
+      "related_adr": null,
+      "integration_point": "ENV-02（監視ツール）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "本番稼働前に閾値超過を擬似発生させ通知を確認する。代替確認は監視設定の一覧が6.2と一致することの確認",
+      "expected_behavior": "6.2の全項目",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-141",
+      "coverage_key": "NFR-OM-10:notification",
+      "requirement_id": "NFR-OM-10",
+      "related_adr": null,
+      "integration_point": "ENV-02（監視ツール）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "NFR-OM-09の確認時に検知時刻と受信時刻の差を記録する。代替確認は通知設定の確認",
+      "expected_behavior": "5分以内",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-142",
+      "coverage_key": "NFR-OM-14:patching",
+      "requirement_id": "NFR-OM-14",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "パッチの公開日と適用日を記録する。代替確認は運用手順書にパッチの確認頻度（月1回）と適用手順が記載されていることの確認",
+      "expected_behavior": "30日以内",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-143",
+      "coverage_key": "NFR-OM-16:inquiry",
+      "requirement_id": "NFR-OM-16",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用体制）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "受付時刻と一次回答時刻を記録する。代替確認は運用手順書に連絡経路・受付時間・回答期限が記載されていることの確認",
+      "expected_behavior": "受付から4時間以内",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-144",
+      "coverage_key": "NFR-MG-05:migration-window",
+      "requirement_id": "NFR-MG-05",
+      "related_adr": null,
+      "integration_point": "ENV-02（移行計画）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "移行計画に実施日・実施者・在庫数量の確定時刻が記載されていることを確認する",
+      "expected_behavior": "2027-03-29〜2027-03-31",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-145",
+      "coverage_key": "NFR-MG-06:not-applicable",
+      "requirement_id": "NFR-MG-06",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "（検証方法：該当なし）",
+      "expected_behavior": "目標値：該当なし",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-146",
+      "coverage_key": "NFR-SC-02:tls-version",
+      "requirement_id": "NFR-SC-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（TLS終端）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "authentication",
+      "condition": "本番環境の構築時に、TLS 1.1以下での接続失敗とTLS 1.2以上での接続、HTTPで業務データを送受信できないことを確認する",
+      "expected_behavior": "TLS 1.2以上",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-147",
+      "coverage_key": "NFR-SC-11:dependency-vulns",
+      "requirement_id": "NFR-SC-11",
+      "related_adr": null,
+      "integration_point": "app/requirements.txt の固定版全件＋イメージの導入済みパッケージ（pip を含む）→ 公開脆弱性DB（OSV、オンライン）",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "condition": "リリース前に全依存ライブラリを公開されている脆弱性情報と照合する（ネットワークを要する）",
+      "expected_behavior": "CVSS 7.0以上 0件",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 8,
+      "revision_reason": "NOT_RUN/BLOCKED の再確認：要件本文（根拠欄・対応方針・検証方法）が観測できる振る舞い・制約を定めているため、その内容から条件・期待動作を導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-148",
+      "coverage_key": "NFR-SC-13:not-applicable",
+      "requirement_id": "NFR-SC-13",
+      "related_adr": null,
+      "integration_point": "Web API・画面のログイン → 認証",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "condition": "根拠欄：本リリースは多要素認証を設けない",
+      "expected_behavior": "メールアドレスとパスワードだけで認証が完了し、2要素目の要求・入力項目・URL 0件",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 8,
+      "revision_reason": "NOT_RUN/BLOCKED の再確認：要件本文（根拠欄・対応方針・検証方法）が観測できる振る舞い・制約を定めているため、その内容から条件・期待動作を導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-149",
+      "coverage_key": "NFR-SC-17:not-applicable",
+      "requirement_id": "NFR-SC-17",
+      "related_adr": null,
+      "integration_point": "URL 構成・全画面・ログイン ← 現在日時",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "condition": "根拠欄：パスワードの変更・再設定の機能は対象外（OOS-09）。有効期限・再利用禁止世代・初期パスワードの変更強制を設けない",
+      "expected_behavior": "変更・再設定の機能0件、時間が経過しても同じパスワードでログインでき変更を強制されない",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 8,
+      "revision_reason": "NOT_RUN/BLOCKED の再確認：要件本文（根拠欄・対応方針・検証方法）が観測できる振る舞い・制約を定めているため、その内容から条件・期待動作を導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-150",
+      "coverage_key": "NFR-SC-20:encryption-at-rest",
+      "requirement_id": "NFR-SC-20",
+      "related_adr": null,
+      "integration_point": "ENV-02（保存媒体）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "本番環境の構築時に保存媒体・バックアップが判読できない設定であることを確認する",
+      "expected_behavior": "ENV-02の全データとバックアップが判読できない",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-151",
+      "coverage_key": "NFR-SC-27:not-applicable",
+      "requirement_id": "NFR-SC-27",
+      "related_adr": null,
+      "integration_point": "同一送信元 → Web API・画面",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "condition": "根拠欄：本リリースのアプリケーションでは送信元単位のリクエスト数の制限を行わない（ログイン試行回数の制限も対象外：OOS-11）",
+      "expected_behavior": "連続要求・連続したログイン失敗の後も制限による拒否0件",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 8,
+      "revision_reason": "NOT_RUN/BLOCKED の再確認：要件本文（根拠欄・対応方針・検証方法）が観測できる振る舞い・制約を定めているため、その内容から条件・期待動作を導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-152",
+      "coverage_key": "NFR-SC-28:not-applicable",
+      "requirement_id": "NFR-SC-28",
+      "related_adr": null,
+      "integration_point": "全画面・全 Web API → DB・ファイル",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "condition": "根拠欄：画面・API にファイルをアップロードする機能が無い",
+      "expected_behavior": "ファイル入力欄・ファイル項目0件、送られたファイルを保存しない",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 8,
+      "revision_reason": "NOT_RUN/BLOCKED の再確認：要件本文（根拠欄・対応方針・検証方法）が観測できる振る舞い・制約を定めているため、その内容から条件・期待動作を導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-153",
+      "coverage_key": "NFR-EN-06:location",
+      "requirement_id": "NFR-EN-06",
+      "related_adr": null,
+      "integration_point": "ENV-02（設置場所）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "本番基盤の選定・構築時に所在地を確認する",
+      "expected_behavior": "日本国内",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-154",
+      "coverage_key": "NFR-EN-10:update-plan",
+      "requirement_id": "NFR-EN-10",
+      "related_adr": null,
+      "integration_point": "更新計画（NOQ-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "稼働開始前に各製品のサポート期限を確認し、更新計画に記載されていることを確認する",
+      "expected_behavior": "期限到来前の後継版への更新計画",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-155",
+      "coverage_key": "NFR-EN-13:not-applicable",
+      "requirement_id": "NFR-EN-13",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "（検証方法：該当なし）",
+      "expected_behavior": "目標値：該当なし",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-156",
+      "coverage_key": "NFR-LG-03:retention",
+      "requirement_id": "NFR-LG-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用手順書）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "condition": "保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であることを確認する",
+      "expected_behavior": "注文日から7年以内を削除しない",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    },
+    {
+      "coverage_id": "RC-157",
+      "coverage_key": "NFR-LG-04:out-of-scope",
+      "requirement_id": "NFR-LG-04",
+      "related_adr": null,
+      "integration_point": "非機能要件定義書 1.2・全画面・URL 構成",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "condition": "対応方針：本システムの対象外とし（OOS-16）、本システムは法定事項の表示機能を持たない。確認方法：1.2 で対象外であることを確認する",
+      "expected_behavior": "1.2 に OOS-16 が記載され、法定事項の表示・リンク0件",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 8,
+      "revision_reason": "NOT_RUN/BLOCKED の再確認：要件本文（根拠欄・対応方針・検証方法）が観測できる振る舞い・制約を定めているため、その内容から条件・期待動作を導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-158",
+      "coverage_key": "NFR-LG-10:not-applicable",
+      "requirement_id": "NFR-LG-10",
+      "related_adr": null,
+      "integration_point": "支払 → 決済サービス（本システム内の模擬機能）",
+      "test_category": "API",
+      "criterion": "api",
+      "condition": "求められる事項：本リリースは実在の決済サービス・外部サービスと契約・接続しない（外部への接続が無いことは NFR-EN-05 の運用テストで確認）",
+      "expected_behavior": "外部へ接続できない状態で支払（承認・否認）が完了する",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 8,
+      "revision_reason": "NOT_RUN/BLOCKED の再確認：要件本文（根拠欄・対応方針・検証方法）が観測できる振る舞い・制約を定めているため、その内容から条件・期待動作を導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-159",
+      "coverage_key": "NFR-US-05:level-a-human",
+      "requirement_id": "NFR-US-05",
+      "related_adr": null,
+      "integration_point": "ブラウザ → 全画面（SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901）→ 適合レベルA の達成基準のチェックリスト",
+      "test_category": "ACCESSIBILITY",
+      "criterion": "end-to-end-flow",
+      "condition": "測定条件『対象：全画面（SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901）。環境：ENV-01』、検証方法『互換性・操作性テスト（適合レベル A の達成基準のチェックリストで全画面を確認する）』。実施者の指定なし",
+      "expected_behavior": "全画面で JIS X 8341-3:2016 適合レベルA の全達成基準を満たす（不適合0件）",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）",
+      "revised_in_round": 9,
+      "revision_reason": "要件側確認（reports/requirements/blocked-nfr-confirmation.md）：要件本文の測定条件・検証方法は ENV-01 で全画面をチェックリスト確認することを定め、実施者を指定していない。round 3 の行の『人が確認する』『人による適合確認』は本文に根拠がないため本文から導出し直した（coverage_key は不変）"
+    },
+    {
+      "coverage_id": "RC-160",
+      "coverage_key": "NFR-US-05:level-a-operation",
+      "requirement_id": "NFR-US-05",
+      "related_adr": null,
+      "integration_point": "ブラウザのキーボード操作・入力操作 → 全画面",
+      "test_category": "ACCESSIBILITY",
+      "criterion": "end-to-end-flow",
+      "condition": "検証方法『適合レベル A の達成基準のチェックリストで全画面を確認する』のうち、ブラウザ操作で機械的に判定できる達成基準（2.1.2 キーボードトラップなし、3.2.1 フォーカス時、3.2.2 入力時、2.2.2・2.3.1 動き・点滅、2.4.3 の正の tabindex）",
+      "expected_behavior": "全画面で違反0件",
+      "added_in_round": 8,
+      "added_reason": "round 8（AUTOMATION_BLOCKED 修正ループ cycle 2）：BLOCKED の要件のうち ENV-01 で観測できる部分を、要件本文と 12.3 の差異（DIF）の記載から分割（ケースから逆算しない）。元の行（ENV-02・人の判定の部分）は残す"
+    },
+    {
+      "coverage_id": "RC-161",
+      "coverage_key": "NFR-AV-08:env01-recovery",
+      "requirement_id": "NFR-AV-08",
+      "related_adr": null,
+      "integration_point": "ENV-01（停止・起動）→ 全業務",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "condition": "要件内容『障害からの復旧時に、障害前に提供していた全機能を再開すること（段階的な再開は行わない）』のうち ENV-01 で再現できる想定障害（NFR-AV-05：アプリケーション・データベースの停止）",
+      "expected_behavior": "復旧後に目標値の全業務が成功し、一部だけが再開した状態0件",
+      "added_in_round": 8,
+      "added_reason": "round 8（AUTOMATION_BLOCKED 修正ループ cycle 2）：BLOCKED の要件のうち ENV-01 で観測できる部分を、要件本文と 12.3 の差異（DIF）の記載から分割（ケースから逆算しない）。元の行（ENV-02・人の判定の部分）は残す"
+    },
+    {
+      "coverage_id": "RC-162",
+      "coverage_key": "NFR-MG-05:stock-reflection",
+      "requirement_id": "NFR-MG-05",
+      "related_adr": null,
+      "integration_point": "定義ファイル → 初期データ一括投入 → 在庫単位",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "condition": "要件内容『在庫数量は投入時点の在庫管理表の値を反映すること』のうち、初期データ一括投入が定義ファイルの在庫数量をそのまま登録すること（ENV-01）",
+      "expected_behavior": "全在庫単位の在庫数量が投入した定義ファイルの値と一致",
+      "added_in_round": 8,
+      "added_reason": "round 8（AUTOMATION_BLOCKED 修正ループ cycle 2）：BLOCKED の要件のうち ENV-01 で観測できる部分を、要件本文と 12.3 の差異（DIF）の記載から分割（ケースから逆算しない）。元の行（ENV-02・人の判定の部分）は残す"
+    },
+    {
+      "coverage_id": "RC-163",
+      "coverage_key": "NFR-OM-03:env01-kept",
+      "requirement_id": "NFR-OM-03",
+      "related_adr": null,
+      "integration_point": "ENV-01（再起動・API・初期データ一括投入）→ 監査ログ",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "要件内容『監査ログを1年以上保管すること。保管期間を経過した監査ログは運用者が年1回手順に従って削除する』のうち、システムの処理が保管期間内の監査ログを削除・変更しないこと（DIF-06：ENV-01 は監査ログを記録する）",
+      "expected_behavior": "1年経過の直前まで監査ログが全て残る",
+      "added_in_round": 8,
+      "added_reason": "round 8（AUTOMATION_BLOCKED 修正ループ cycle 2）：BLOCKED の要件のうち ENV-01 で観測できる部分を、要件本文と 12.3 の差異（DIF）の記載から分割（ケースから逆算しない）。元の行（ENV-02・人の判定の部分）は残す"
+    },
+    {
+      "coverage_id": "RC-164",
+      "coverage_key": "NFR-LG-03:env01-kept",
+      "requirement_id": "NFR-LG-03",
+      "related_adr": null,
+      "integration_point": "ENV-01（再起動・API・初期データ一括投入）→ 注文関連データ",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "condition": "対応方針『注文関連データを注文日から7年保存する。登録後に更新・削除しない。期間経過後の削除は運用者が年1回手順に従って行う』のうち、システムの処理が7年以内の注文関連データを削除・変更しないこと",
+      "expected_behavior": "注文日から7年経過の直前まで注文関連データが作成時と同じで照会できる",
+      "added_in_round": 8,
+      "added_reason": "round 8（AUTOMATION_BLOCKED 修正ループ cycle 2）：BLOCKED の要件のうち ENV-01 で観測できる部分を、要件本文と 12.3 の差異（DIF）の記載から分割（ケースから逆算しない）。元の行（ENV-02・人の判定の部分）は残す"
+    }
+  ],
+  "initial_metrics": {
+    "required": 164,
+    "common": 0,
+    "ai_only": 73,
+    "external_only": 0,
+    "missing": 91,
+    "ai_initial_coverage_rate": 44.51,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 44.51
+  },
+  "final_metrics": {
+    "covered": 164,
+    "missing": 0,
+    "final_coverage_rate": 100.0
+  },
+  "gaps": [
+    {
+      "coverage_key": "NFR-OM-18:request-trace",
+      "coverage_id": "RC-074",
+      "requirement_id": "NFR-OM-18",
+      "integration_point": "ENV-01 LOG-01〜03・LOG-06 → 要求の識別子",
+      "condition": "システムエラー・決済連携エラーの要求",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-072"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-10:internal-info",
+      "coverage_id": "RC-075",
+      "requirement_id": "NFR-SC-10",
+      "integration_point": "存在しない要求先・形式不正・DB停止 → エラー応答",
+      "condition": "NFR-SC-10の想定状況",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-071"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-06:hooks-guard",
+      "coverage_id": "RC-076",
+      "requirement_id": "NFR-OM-06",
+      "integration_point": "試験用状態API・設定 → 環境区分",
+      "condition": "無効時・本番設定",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-073"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-05:no-external",
+      "coverage_id": "RC-077",
+      "requirement_id": "NFR-EN-05",
+      "integration_point": "画面・静的ファイル → 外部参照",
+      "condition": "全画面の表示",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-074"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "IFR-001:no-external",
+      "coverage_id": "RC-078",
+      "requirement_id": "IFR-001, NFR-EN-05",
+      "integration_point": "支払 → 模擬決済（本システム内）→ ソケット接続",
+      "condition": "承認・否認の支払",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-074"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-04:injection",
+      "coverage_id": "RC-079",
+      "requirement_id": "NFR-SC-04",
+      "integration_point": "全入力 → 検証・パラメータ化クエリ",
+      "condition": "SQL/OSコマンドインジェクション文字列",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-075"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "SCR-009:screen",
+      "coverage_id": "RC-080",
+      "requirement_id": "FR-032, FR-033, SCR-009, SCR-010",
+      "integration_point": "画面 SCR-009/SCR-010 → 表示形式・操作",
+      "condition": "注文受付・支払済・出荷済の注文",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-076"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-01:no-periodic-stop",
+      "coverage_id": "RC-081",
+      "requirement_id": "NFR-AV-01",
+      "integration_point": "compose.yaml・Dockerfile・依存ライブラリ・INSTALLED_APPS・管理コマンド → 実行される処理",
+      "condition": "compose.yamlの全サービス、DockerfileのCMD/ENTRYPOINT、requirements.txt、settingsのINSTALLED_APPS、管理コマンドを読み、定期実行（cron・スケジューラ・定期ジョブ）の仕組みとサービス停止を伴う処理を探す",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-077"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-MG-01:no-transaction-data",
+      "coverage_id": "RC-082",
+      "requirement_id": "NFR-MG-01",
+      "integration_point": "初期データ定義（受け付けるデータ名）→ loader → DB（注文系テーブル）",
+      "condition": "loaderが受け付けるデータ名とapp/seed/initial_data.jsonを確認し、orders等の注文系データ名を含む定義を投入、--reset指定で定義を投入した後の注文系データ件数を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-078"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-16:scale-out",
+      "coverage_id": "RC-083",
+      "requirement_id": "NFR-PF-16",
+      "integration_point": "手順書・compose.yaml・Dockerfile（処理能力の増強手順）、settings・モデル（ログイン状態・カートの保存先）",
+      "condition": "(1) 手順書・設定に処理能力の増強（ワーカー数・アプリケーションの台数）の手順があり、ソースコード・イメージ定義を変更せず設定だけで行えるかを確認する (2) 画面のログイン状態・APIのログイン状態・カートの保存先がプロセス内メモリ・ローカルファイルでなく共有DBかを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-079"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-15:update-rollback",
+      "coverage_id": "RC-084",
+      "requirement_id": "NFR-OM-15",
+      "integration_point": "手順書（app/README.md 等）→ ENV-01（イメージ再構築・データ構造変更の適用・起動・切戻し）",
+      "condition": "リポジトリの手順書から、プログラム更新（データ構造の変更の適用を含む）と、更新前のプログラム・更新直前のデータ状態への切戻しの手順を取り出す（手順がある場合はENV-01で1回実施し所要時間を計測する）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-080"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-23:append-only",
+      "coverage_id": "RC-085",
+      "requirement_id": "NFR-SC-23",
+      "integration_point": "Production Code（ORM・SQL）、API/画面のURL定義 → 監査ログ・注文状態履歴",
+      "condition": "Production CodeからAuditLog・OrderStatusHistoryへのupdate・既存行のsave・delete・生SQLを列挙し、API・画面のURL定義に両者を変更・削除する要求先が無いことを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-081"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-25:fictitious-data",
+      "coverage_id": "RC-086",
+      "requirement_id": "NFR-SC-25",
+      "integration_point": "app/seed/initial_data.json・結合試験の検証データ生成（VDC）・リポジトリ内ファイル",
+      "condition": "初期データと検証データ（VDC-01〜VDC-04の生成処理）のメールアドレス・電話番号の値域を確認し、リポジトリにDBバックアップ・ダンプファイルや本番バックアップをENV-01へリストアする手順が無いことを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-082"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-26:network",
+      "coverage_id": "RC-087",
+      "requirement_id": "NFR-SC-26",
+      "integration_point": "compose.yaml（NFR-EN-03の実行基盤のネットワーク設定）→ db / app の公開ポート",
+      "condition": "compose.yamlの各サービスのports定義を読み、データベース（db）の公開先インタフェースを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-083"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-03:compose",
+      "coverage_id": "RC-088",
+      "requirement_id": "NFR-EN-03",
+      "integration_point": "compose.yaml・Dockerfile・requirements.txt・Production Code → 実行基盤",
+      "condition": "compose.yamlのサービス・イメージ・ビルド定義、requirements.txt、Production Codeとsettingsからクラウド事業者固有のSDK・メタデータエンドポイント・基盤固有の設定への依存を探す",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-084"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-07:os-independent",
+      "coverage_id": "RC-089",
+      "requirement_id": "NFR-EN-07",
+      "integration_point": "Production Code（import・パス）・Dockerfile・compose.yaml → OS",
+      "condition": "Production CodeのimportからOS固有モジュール（winreg・msvcrt・_winapi・fcntl・pwd・grp・resource・termios等）とOS固有パスを、Dockerfile・compose.yamlからOS固有の設定（platform固定・Windowsパス）を探す",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-085"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-11:pep8",
+      "coverage_id": "RC-090",
+      "requirement_id": "NFR-EN-11",
+      "integration_point": "全ソースコード（app配下のPython：Production Code・migrations・テストコード）→ 静的解析（pycodestyle規則）、プロジェクト設定（app/pyproject.toml）",
+      "condition": "ruff 0.17.1 の pycodestyle 全規則（E・W、preview有効）で app 配下の全Pythonソースを解析する（解析対象にテストコード・migrationsを含むことも確認）。行長はPEP 8が許す上限（チーム合意で99文字、コメント・docstringは72文字）で判定し、プロジェクト設定（pyproject.toml）の除外（ignore・per-file-ignores・exclude）が無いことも確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-086"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-LG-05:no-card-data",
+      "coverage_id": "RC-091",
+      "requirement_id": "NFR-LG-05",
+      "integration_point": "モデル・API・画面テンプレート・決済要求 → カード情報",
+      "condition": "モデルのフィールド、APIの受付項目、画面テンプレートの入力項目、決済要求の項目をカード情報の語（card/cvv/cvc/expir/pan/カード番号/有効期限/セキュリティコード）で検査する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-087"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-10:support-period",
+      "coverage_id": "RC-092",
+      "requirement_id": "NFR-EN-10",
+      "integration_point": "requirements.txt・Dockerfile・compose.yaml → 採用製品の版",
+      "condition": "requirements.txt・Dockerfile・compose.yamlの版を読み、要件記載の製品別の期限（Django 5.2 LTS 2028-04、Python 3.12 2028-10、PostgreSQL 16 2028-11）と照合する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-088"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-02:https-only",
+      "coverage_id": "RC-093",
+      "requirement_id": "NFR-SC-02",
+      "integration_point": "本番設定のDjango（SecurityMiddleware・Cookie設定）← HTTP/HTTPS要求",
+      "condition": "HTTPで商品一覧API・ログイン画面・ログインAPIを要求し応答を確認、HTTPSでログイン画面・画面ログインを行いSet-Cookie属性を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-089"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-LG-01:handling",
+      "coverage_id": "RC-094",
+      "requirement_id": "NFR-LG-01",
+      "integration_point": "Production Code・テンプレート（ファイル出力）、決済要求（PaymentRequest）→ 模擬決済",
+      "condition": "Production Code・テンプレートからファイル出力（Content-Disposition・text/csv・application/pdf・FileResponse）を検索し、決済要求の項目定義と送信値を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-090"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-LG-06:screen-api-parity",
+      "coverage_id": "RC-095",
+      "requirement_id": "NFR-LG-06",
+      "integration_point": "画面（フォーム送信）/ Web API → cart・orders services → DB",
+      "condition": "同じ境界条件（同一SKU合計10個と11個目、在庫数量超過、最低購入金額未満と以上のクーポン、出荷済注文のキャンセル）を画面とAPIの両方から操作し、受付・拒否とDBの変化を比較する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-091"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-LG-09:jis-x-0401",
+      "coverage_id": "RC-096",
+      "requirement_id": "NFR-LG-09",
+      "integration_point": "Web API（注文確定）→ 入力検証 → 配送先（DB）→ 注文詳細（購入者・管理者）",
+      "condition": "注文確定APIに都道府県コード\"01\"〜\"47\"の各値と\"00\"・\"48\"・\"1\"・\"AA\"・\"130\"を送り、受付・入力エラーと注文詳細の都道府県名を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-092"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-US-03:jis-level3-4",
+      "coverage_id": "RC-097",
+      "requirement_id": "NFR-US-03",
+      "integration_point": "画面（会員登録・注文手続き）→ DB（UTF-8）→ 画面（注文詳細：購入者・管理者）",
+      "condition": "画面の会員登録で氏名に第3水準（𠀋・𠮟・剝）・第4水準（𩸽・𠂉）の漢字を含む値を登録し、画面の注文手続きで受取人氏名・住所に同じ文字を入力して注文確定、購入者・管理者の注文詳細画面とDBの保存値を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-093"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-01:python312",
+      "coverage_id": "RC-098",
+      "requirement_id": "NFR-EN-01",
+      "integration_point": "Dockerfile（ベースイメージ）→ ENV-01 appコンテナのPython",
+      "condition": "Dockerfileのベースイメージと起動中のappコンテナの python --version を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-094"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-02:postgresql16",
+      "coverage_id": "RC-099",
+      "requirement_id": "NFR-EN-02",
+      "integration_point": "compose.yaml（dbイメージ）→ ENV-01 db（server_version）← app（接続エンジン）",
+      "condition": "compose.yamlのdbイメージ、起動中dbの SHOW server_version、appコンテナのDjango接続エンジンを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-095"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-19:dev-runbook",
+      "coverage_id": "RC-100",
+      "requirement_id": "NFR-OM-19",
+      "integration_point": "app/README.md（手順）→ docker compose → ENV-01（app・db）",
+      "condition": "README の記載（環境ごとの設定（秘密情報を含む）の作成、構築・起動・停止、DB初期化、初期データ一括投入、自動テスト、静的解析）を確認し、3章のコマンド（build・up -d・migrate・load_initial_data --reset・ruff check・down）をENV-01で順に実行する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-096"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-11:log-01-07",
+      "coverage_id": "RC-101",
+      "requirement_id": "NFR-OM-11",
+      "integration_point": "HTTP/管理コマンド → gunicorn/Django（minicommerce.*ロガー）→ 標準出力、DB（監査ログ・注文状態履歴）",
+      "condition": "ENV-01で全機能（FR-001〜004、010〜012、020〜026、030〜034、040〜045、060）を1回以上実行し（業務・入力・認証・権限・対象なし・システム・連携エラー、DB接続断を含む）、docker compose logs とDB（監査ログ・注文状態履歴）を検査する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-097"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-10:initial-load-60s",
+      "coverage_id": "RC-102",
+      "requirement_id": "NFR-PF-10",
+      "integration_point": "管理コマンド load_initial_data（ENV-01 appコンテナ）→ PostgreSQL",
+      "condition": "注文を作成した後のENV-01で `python manage.py load_initial_data <VDC-04> --reset` を実行し、開始から投入件数の通知終了までを計測する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-098"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-MG-02:rehearsal-match",
+      "coverage_id": "RC-103",
+      "requirement_id": "NFR-MG-02, NFR-MG-08",
+      "integration_point": "定義ファイル（VDC-04）→ load_initial_data → PostgreSQL（業務キー）",
+      "condition": "本番と同じ手順（--reset指定で1回実行）でVDC-04を投入し、通知されたデータ別件数を定義ファイルの件数と、DBの業務キー（メールアドレス・仕入先コード・分類コード・商品コード・SKU）を定義ファイルの全件と照合する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-099"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-MG-03:admins-login",
+      "coverage_id": "RC-104",
+      "requirement_id": "NFR-MG-03",
+      "integration_point": "load_initial_data → 利用者（管理者）→ Web API/画面ログイン",
+      "condition": "VDC-04投入後、定義ファイルの管理者7名のメールアドレス・パスワードでAPIと画面にログインする",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-100"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-MG-04:one-shot",
+      "coverage_id": "RC-105",
+      "requirement_id": "NFR-MG-04",
+      "integration_point": "load_initial_data --reset → PostgreSQL（全データ・監査ログ）",
+      "condition": "注文・カートを作成したENV-01で--reset指定の投入を1回実行し、注文・カート件数、定義どおりの件数、監査ログの増減を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-101"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-MG-07:rollback-rerun",
+      "coverage_id": "RC-106",
+      "requirement_id": "NFR-MG-07",
+      "integration_point": "load_initial_data（失敗→再実行）→ PostgreSQL",
+      "condition": "既存データがある状態で違反行を含む定義を--reset指定で実行して失敗させ、データ不変を確認後、修正版を同じ指定で再実行し所要時間を計測する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-102"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-12:licenses",
+      "coverage_id": "RC-107",
+      "requirement_id": "NFR-EN-12",
+      "integration_point": "app/requirements.txt → ENV-01 appイメージに導入されたパッケージのメタデータ",
+      "condition": "appイメージに導入された全パッケージ（requirements.txt）のメタデータ（License・License-Expression・分類子）を取得する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-103"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-US-01:browsers",
+      "coverage_id": "RC-108",
+      "requirement_id": "NFR-US-01, NFR-US-06",
+      "integration_point": "ブラウザ（Chrome・Edge）→ 画面（SCR-001〜010・101〜103・901）→ DB",
+      "condition": "両ブラウザで来訪者（商品一覧・検索・並び替え・ページ送り・商品詳細・会員登録・ログイン）、購入者（カート追加・数量変更・削除・クーポン適用/解除・注文手続き・注文確定・支払・注文履歴・注文詳細・キャンセル・ログアウト）、管理者（在庫単位一覧検索・注文一覧検索・注文詳細・出荷登録・配達完了登録・キャンセル）、エラー画面（SCR-901）を操作する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-104"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-US-02:1280x720",
+      "coverage_id": "RC-109",
+      "requirement_id": "NFR-US-02",
+      "integration_point": "ブラウザ（Chrome・Edge、viewport 1280×720）→ 全画面",
+      "condition": "両ブラウザの表示領域を幅1280px・高さ720pxにして全14画面を表示し、文書の横方向のスクロール幅と表示幅を比較する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-105"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-US-05:level-a-machine",
+      "coverage_id": "RC-110",
+      "requirement_id": "NFR-US-05, NFR-LG-08",
+      "integration_point": "ブラウザ（Edge）→ 全画面のDOM → axe-core（WCAG 2.0 Level A 規則）",
+      "condition": "全14画面（エラー表示を含む状態）でaxe-coreのWCAG 2.0 Level A 規則を実行し、違反を集計する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-106"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-US-07:keyboard",
+      "coverage_id": "RC-111",
+      "requirement_id": "NFR-US-07",
+      "integration_point": "ブラウザ（Edge）キーボード操作 → 画面 → DB",
+      "condition": "会員登録→ログイン→商品一覧→商品詳細→カート追加→カート→注文手続き→注文確定→支払、管理者ログイン→注文一覧→注文詳細→出荷登録をキーボードだけで操作する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-107"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-US-08:seven-screens",
+      "coverage_id": "RC-112",
+      "requirement_id": "NFR-US-08",
+      "integration_point": "ブラウザ（Edge）→ SCR-001→002→005→006→007→008→010",
+      "condition": "商品一覧から画面上のリンク・ボタンだけで支払完了まで操作し、経由した画面（URL）を数える",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-108"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-01:read-p95",
+      "coverage_id": "RC-113",
+      "requirement_id": "NFR-PF-01",
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "condition": "ピーク負荷のランプアップ後30分間、照会系API（FR-010・011・012・020・032・033・040・041・042）を測定条件の内訳で要求し、API種別ごとの95パーセンタイル・件数・システムエラー・業務エラーを集計する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-109"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-02:write-p95",
+      "coverage_id": "RC-114",
+      "requirement_id": "NFR-PF-02",
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "condition": "IT-109と同じ負荷の中で更新系API（FR-021〜025、030、031、034、043、044、045）を測定条件どおり（平均3明細・5点、半数でクーポン、支払は承認、各状態の対象注文）要求し、API種別ごとに集計する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-110"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-09:auth-p95",
+      "coverage_id": "RC-115",
+      "requirement_id": "NFR-PF-09",
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ パスワード照合・保存 → PostgreSQL",
+      "condition": "IT-109と同じ負荷の中で会員登録（未登録メール）・ログイン（登録済み）・ログイン利用者情報照会・ログアウト（ログイン中）を要求し集計する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-111"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-05:155-users",
+      "coverage_id": "RC-116",
+      "requirement_id": "NFR-PF-05",
+      "integration_point": "負荷ツール（仮想利用者155）→ ENV-01",
+      "condition": "仮想利用者155を同時に動作させ（照会:更新=8:2、思考時間5〜15秒、管理者は注文一覧・詳細・出荷・配達完了・キャンセル・在庫単位一覧）、同時利用者数・要求比率とPF-01・PF-02・PF-03・PF-09の判定を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-112"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-06:3-year-data",
+      "coverage_id": "RC-117",
+      "requirement_id": "NFR-PF-06",
+      "integration_point": "PostgreSQL（VDC-01〜03）→ ENV-01 → 負荷ツール",
+      "condition": "測定前に各データ件数を照会してVDC-01〜03の件数（±10%）であることを確認し、IT-109・IT-110・IT-114と同じ測定の結果を判定する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-113"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-03:screen-p95",
+      "coverage_id": "RC-118",
+      "requirement_id": "NFR-PF-03",
+      "integration_point": "ブラウザ（Chrome・Edge）→ 画面（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "condition": "ピーク負荷中に両ブラウザから全14画面を各30回以上表示し、画面要求の送信（ナビゲーション開始）からloadイベント終了までを計測する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-114"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-04:240-per-hour",
+      "coverage_id": "RC-119",
+      "requirement_id": "NFR-PF-04",
+      "integration_point": "負荷ツール（4件/分の一定間隔の注文確定）→ ENV-01 → 在庫引当・注文作成",
+      "condition": "ピーク負荷中、15秒間隔（1分あたり4件）で60分間、異なる購入者の注文確定を要求し成功件数と応答時間を集計する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-115"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-14:resource-reference",
+      "coverage_id": "RC-120",
+      "requirement_id": "NFR-PF-14",
+      "integration_point": "docker stats（app・dbコンテナ）← ピーク負荷",
+      "condition": "IT-109の30分間にapp・dbのCPU使用率・メモリ使用率を記録し、30分平均を算出して目標値80%と比較した参考値を記録する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-116"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-15:2h-endurance",
+      "coverage_id": "RC-121",
+      "requirement_id": "NFR-PF-15",
+      "integration_point": "負荷ツール（2時間）→ ENV-01 → PostgreSQL",
+      "condition": "ピーク負荷を2時間継続し、最初の10分間と最後の10分間の95パーセンタイルを要求の区分（照会系・更新系・認証系：NFR-PF-01/02/09）ごとに算出し、システムエラー件数、10分ごとの応答時間とapp・dbのメモリ使用量の推移を記録する（全要求をまとめた95パーセンタイルは参考値）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-117"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-11:overload",
+      "coverage_id": "RC-122",
+      "requirement_id": "NFR-PF-11",
+      "integration_point": "負荷ツール（仮想利用者310）→ ENV-01 → PostgreSQL（在庫単位・注文）",
+      "condition": "310利用者の負荷を10分間与え、受け付けた要求の応答（正常・業務エラー・システムエラー）を集計し、負荷後に全在庫単位の在庫数量と全注文の金額整合をDBで確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-118"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-29:dast",
+      "coverage_id": "RC-123",
+      "requirement_id": "NFR-SC-29",
+      "integration_point": "OWASP ZAP（プロキシ記録・能動スキャン）→ ENV-01（全画面・全API）",
+      "condition": "全画面（SCR-001〜010、101〜103、901）と全API（来訪者・購入者・管理者）の要求をZAP経由で送信して記録し、能動スキャンを実行して指摘を集計する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-119"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-21:vul-01-13",
+      "coverage_id": "RC-124",
+      "requirement_id": "NFR-SC-21, NFR-LG-07",
+      "integration_point": "OWASP ZAP診断結果、compose.yaml・Dockerfile・settings・テンプレート・Production Code",
+      "condition": "IT-119の診断結果を重大度別に集計し、VUL-08（本番で開発用機能・デバッグ無効、開発用サーバー不使用、内部サービス非公開、管理者の初期パスワードの作成方法）、VUL-10（依存・実行環境の版固定、外部CDN非依存）、VUL-12（利用者入力に基づく外部要求なし）を構成・コードで確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-120"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-02:availability",
+      "coverage_id": "RC-125",
+      "requirement_id": "NFR-AV-02",
+      "integration_point": "ENV-02（MON-01の記録）",
+      "condition": "月次でMON-01の記録から稼働率を算出する。代替確認はNFR-AV-04・NFR-AV-05の復旧手順書の整備の確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-121"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-03:planned-outage",
+      "coverage_id": "RC-126",
+      "requirement_id": "NFR-AV-03",
+      "integration_point": "ENV-02（計画停止の記録）",
+      "condition": "計画停止の実績時刻を記録する。代替確認は運用手順書に停止時間帯・周知手順が記載されていることの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-122"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-04:backup",
+      "coverage_id": "RC-127",
+      "requirement_id": "NFR-AV-04",
+      "integration_point": "ENV-02（バックアップ設定・MON-07）",
+      "condition": "毎日の取得結果をMON-07で確認する。代替確認はバックアップの取得設定・保持世代の確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-123"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-05:rto",
+      "coverage_id": "RC-128",
+      "requirement_id": "NFR-AV-05",
+      "integration_point": "ENV-02（障害発生時の記録）",
+      "condition": "障害の検知時刻と再開時刻を記録する。代替確認は復旧手順書の手順と所要時間見積りの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-124"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-07:rpo",
+      "coverage_id": "RC-129",
+      "requirement_id": "NFR-AV-07",
+      "integration_point": "ENV-02（本番でのリストア）",
+      "condition": "本番稼働前に本番環境でリストアし最終更新日時を確認する。代替確認は日次バックアップの設定とリストア手順の確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-125"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-08:rlo",
+      "coverage_id": "RC-130",
+      "requirement_id": "NFR-AV-08",
+      "integration_point": "ENV-02（復旧後の操作確認）",
+      "condition": "復旧後に全機能の操作確認を行う。代替確認は復旧手順書に全機能の確認手順が含まれることの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-126"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-09:not-applicable",
+      "coverage_id": "RC-131",
+      "requirement_id": "NFR-AV-09",
+      "integration_point": "該当なし",
+      "condition": "（検証方法：該当なし）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-127"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-10:not-applicable",
+      "coverage_id": "RC-132",
+      "requirement_id": "NFR-AV-10",
+      "integration_point": "該当なし",
+      "condition": "（検証方法：該当なし）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-128"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-11:backup-storage",
+      "coverage_id": "RC-133",
+      "requirement_id": "NFR-AV-11",
+      "integration_point": "ENV-02（保管先）",
+      "condition": "本番環境構築時に保管先を確認する。代替確認はバックアップの保管先の設定の確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-129"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-12:restore",
+      "coverage_id": "RC-134",
+      "requirement_id": "NFR-AV-12",
+      "integration_point": "ENV-02（本番でのリストア）",
+      "condition": "本番稼働前に本番環境でリストアし所要時間を記録する。代替確認はリストア手順書の手順と所要時間見積りの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-130"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-12:not-applicable",
+      "coverage_id": "RC-135",
+      "requirement_id": "NFR-PF-12",
+      "integration_point": "ENV-01（app・db のプロセス、DB）← 現在日時",
+      "condition": "根拠欄：本システムは定期的に実行するバッチ処理を持たない（未払い注文の自動キャンセル、保存期間経過データの自動削除は本リリースの対象外）。初期データ一括投入は運用者が手動で実行する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-131"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-PF-13:backup-window",
+      "coverage_id": "RC-136",
+      "requirement_id": "NFR-PF-13",
+      "integration_point": "ENV-02（MON-07）",
+      "condition": "MON-07で開始・終了時刻を記録する。代替確認はバックアップの取得がサービスの停止を伴わない設定であることの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-132"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-02:log-retention",
+      "coverage_id": "RC-137",
+      "requirement_id": "NFR-OM-02",
+      "integration_point": "ENV-02（ログ保管領域）",
+      "condition": "稼働後90日時点で初日のログを検索する。代替確認はログの保管期間の設定の確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-133"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-03:audit-retention",
+      "coverage_id": "RC-138",
+      "requirement_id": "NFR-OM-03",
+      "integration_point": "ENV-02（運用手順書）",
+      "condition": "年1回の削除前に直近1年分を確認する。代替確認は削除手順が1年以内の監査ログを削除しない条件であることの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-134"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-08:staffed-hours",
+      "coverage_id": "RC-139",
+      "requirement_id": "NFR-OM-08",
+      "integration_point": "ENV-02（運用体制）",
+      "condition": "対応記録で対応時刻を確認する。代替確認は運用手順書に対応時間帯と連絡先が記載されていることの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-135"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-09:monitoring",
+      "coverage_id": "RC-140",
+      "requirement_id": "NFR-OM-09",
+      "integration_point": "ENV-02（監視ツール）",
+      "condition": "本番稼働前に閾値超過を擬似発生させ通知を確認する。代替確認は監視設定の一覧が6.2と一致することの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-136"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-10:notification",
+      "coverage_id": "RC-141",
+      "requirement_id": "NFR-OM-10",
+      "integration_point": "ENV-02（監視ツール）",
+      "condition": "NFR-OM-09の確認時に検知時刻と受信時刻の差を記録する。代替確認は通知設定の確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-137"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-14:patching",
+      "coverage_id": "RC-142",
+      "requirement_id": "NFR-OM-14",
+      "integration_point": "ENV-02（運用記録）",
+      "condition": "パッチの公開日と適用日を記録する。代替確認は運用手順書にパッチの確認頻度（月1回）と適用手順が記載されていることの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-138"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-16:inquiry",
+      "coverage_id": "RC-143",
+      "requirement_id": "NFR-OM-16",
+      "integration_point": "ENV-02（運用体制）",
+      "condition": "受付時刻と一次回答時刻を記録する。代替確認は運用手順書に連絡経路・受付時間・回答期限が記載されていることの確認",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-139"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-MG-05:migration-window",
+      "coverage_id": "RC-144",
+      "requirement_id": "NFR-MG-05",
+      "integration_point": "ENV-02（移行計画）",
+      "condition": "移行計画に実施日・実施者・在庫数量の確定時刻が記載されていることを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-140"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-MG-06:not-applicable",
+      "coverage_id": "RC-145",
+      "requirement_id": "NFR-MG-06",
+      "integration_point": "該当なし",
+      "condition": "（検証方法：該当なし）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-141"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-02:tls-version",
+      "coverage_id": "RC-146",
+      "requirement_id": "NFR-SC-02",
+      "integration_point": "ENV-02（TLS終端）",
+      "condition": "本番環境の構築時に、TLS 1.1以下での接続失敗とTLS 1.2以上での接続、HTTPで業務データを送受信できないことを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-142"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-11:dependency-vulns",
+      "coverage_id": "RC-147",
+      "requirement_id": "NFR-SC-11",
+      "integration_point": "app/requirements.txt の固定版全件＋イメージの導入済みパッケージ（pip を含む）→ 公開脆弱性DB（OSV、オンライン）",
+      "condition": "リリース前に全依存ライブラリを公開されている脆弱性情報と照合する（ネットワークを要する）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-143"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-13:not-applicable",
+      "coverage_id": "RC-148",
+      "requirement_id": "NFR-SC-13",
+      "integration_point": "Web API・画面のログイン → 認証",
+      "condition": "根拠欄：本リリースは多要素認証を設けない",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-144"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-17:not-applicable",
+      "coverage_id": "RC-149",
+      "requirement_id": "NFR-SC-17",
+      "integration_point": "URL 構成・全画面・ログイン ← 現在日時",
+      "condition": "根拠欄：パスワードの変更・再設定の機能は対象外（OOS-09）。有効期限・再利用禁止世代・初期パスワードの変更強制を設けない",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-145"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-20:encryption-at-rest",
+      "coverage_id": "RC-150",
+      "requirement_id": "NFR-SC-20",
+      "integration_point": "ENV-02（保存媒体）",
+      "condition": "本番環境の構築時に保存媒体・バックアップが判読できない設定であることを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-146"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-27:not-applicable",
+      "coverage_id": "RC-151",
+      "requirement_id": "NFR-SC-27",
+      "integration_point": "同一送信元 → Web API・画面",
+      "condition": "根拠欄：本リリースのアプリケーションでは送信元単位のリクエスト数の制限を行わない（ログイン試行回数の制限も対象外：OOS-11）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-147"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-SC-28:not-applicable",
+      "coverage_id": "RC-152",
+      "requirement_id": "NFR-SC-28",
+      "integration_point": "全画面・全 Web API → DB・ファイル",
+      "condition": "根拠欄：画面・API にファイルをアップロードする機能が無い",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-148"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-06:location",
+      "coverage_id": "RC-153",
+      "requirement_id": "NFR-EN-06",
+      "integration_point": "ENV-02（設置場所）",
+      "condition": "本番基盤の選定・構築時に所在地を確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-149"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-10:update-plan",
+      "coverage_id": "RC-154",
+      "requirement_id": "NFR-EN-10",
+      "integration_point": "更新計画（NOQ-07）",
+      "condition": "稼働開始前に各製品のサポート期限を確認し、更新計画に記載されていることを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-150"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-EN-13:not-applicable",
+      "coverage_id": "RC-155",
+      "requirement_id": "NFR-EN-13",
+      "integration_point": "該当なし",
+      "condition": "（検証方法：該当なし）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-151"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-LG-03:retention",
+      "coverage_id": "RC-156",
+      "requirement_id": "NFR-LG-03",
+      "integration_point": "ENV-02（運用手順書）",
+      "condition": "保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であることを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-152"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-LG-04:out-of-scope",
+      "coverage_id": "RC-157",
+      "requirement_id": "NFR-LG-04",
+      "integration_point": "非機能要件定義書 1.2・全画面・URL 構成",
+      "condition": "対応方針：本システムの対象外とし（OOS-16）、本システムは法定事項の表示機能を持たない。確認方法：1.2 で対象外であることを確認する",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-153"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-LG-10:not-applicable",
+      "coverage_id": "RC-158",
+      "requirement_id": "NFR-LG-10",
+      "integration_point": "支払 → 決済サービス（本システム内の模擬機能）",
+      "condition": "求められる事項：本リリースは実在の決済サービス・外部サービスと契約・接続しない（外部への接続が無いことは NFR-EN-05 の運用テストで確認）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-154"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-US-05:level-a-human",
+      "coverage_id": "RC-159",
+      "requirement_id": "NFR-US-05",
+      "integration_point": "ブラウザ → 全画面（SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901）→ 適合レベルA の達成基準のチェックリスト",
+      "condition": "測定条件『対象：全画面（SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901）。環境：ENV-01』、検証方法『互換性・操作性テスト（適合レベル A の達成基準のチェックリストで全画面を確認する）』。実施者の指定なし",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-155"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-US-05:level-a-operation",
+      "coverage_id": "RC-160",
+      "requirement_id": "NFR-US-05",
+      "integration_point": "ブラウザのキーボード操作・入力操作 → 全画面",
+      "condition": "検証方法『適合レベル A の達成基準のチェックリストで全画面を確認する』のうち、ブラウザ操作で機械的に判定できる達成基準（2.1.2 キーボードトラップなし、3.2.1 フォーカス時、3.2.2 入力時、2.2.2・2.3.1 動き・点滅、2.4.3 の正の tabindex）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-156"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-AV-08:env01-recovery",
+      "coverage_id": "RC-161",
+      "requirement_id": "NFR-AV-08",
+      "integration_point": "ENV-01（停止・起動）→ 全業務",
+      "condition": "要件内容『障害からの復旧時に、障害前に提供していた全機能を再開すること（段階的な再開は行わない）』のうち ENV-01 で再現できる想定障害（NFR-AV-05：アプリケーション・データベースの停止）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-157"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-MG-05:stock-reflection",
+      "coverage_id": "RC-162",
+      "requirement_id": "NFR-MG-05",
+      "integration_point": "定義ファイル → 初期データ一括投入 → 在庫単位",
+      "condition": "要件内容『在庫数量は投入時点の在庫管理表の値を反映すること』のうち、初期データ一括投入が定義ファイルの在庫数量をそのまま登録すること（ENV-01）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-158"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-OM-03:env01-kept",
+      "coverage_id": "RC-163",
+      "requirement_id": "NFR-OM-03",
+      "integration_point": "ENV-01（再起動・API・初期データ一括投入）→ 監査ログ",
+      "condition": "要件内容『監査ログを1年以上保管すること。保管期間を経過した監査ログは運用者が年1回手順に従って削除する』のうち、システムの処理が保管期間内の監査ログを削除・変更しないこと（DIF-06：ENV-01 は監査ログを記録する）",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-159"
+      ],
+      "final_status": "FILLED"
+    },
+    {
+      "coverage_key": "NFR-LG-03:env01-kept",
+      "coverage_id": "RC-164",
+      "requirement_id": "NFR-LG-03",
+      "integration_point": "ENV-01（再起動・API・初期データ一括投入）→ 注文関連データ",
+      "condition": "対応方針『注文関連データを注文日から7年保存する。登録後に更新・削除しない。期間経過後の削除は運用者が年1回手順に従って行う』のうち、システムの処理が7年以内の注文関連データを削除・変更しないこと",
+      "reason": "AI INITIAL（ai-initial-cases.json）にこのcoverage_keyを持つケースがない",
+      "filled_by_gap_fill": [
+        "IT-159"
+      ],
+      "final_status": "FILLED"
+    }
+  ],
+  "final_missing": [],
+  "expected_fr": {
+    "source": "docs/requirements/expected-fr.txt",
+    "total": 26,
+    "with_integration_cases": 26,
+    "all_cases_pass": 26,
+    "rows": [
+      {
+        "requirement_id": "FR-001",
+        "cases": [
+          "IT-001",
+          "IT-002",
+          "IT-003",
+          "IT-004",
+          "IT-067",
+          "IT-068"
+        ],
+        "required_coverage_keys": [
+          "FR-001:register:api-db",
+          "FR-001:register:validation",
+          "FR-001:register:concurrency"
+        ],
+        "final_results": {
+          "IT-001": "PASS",
+          "IT-002": "PASS",
+          "IT-003": "PASS",
+          "IT-004": "PASS",
+          "IT-067": "PASS",
+          "IT-068": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-002",
+        "cases": [
+          "IT-005",
+          "IT-006",
+          "IT-008",
+          "IT-010",
+          "IT-011",
+          "IT-012",
+          "IT-067",
+          "IT-068"
+        ],
+        "required_coverage_keys": [
+          "FR-002:login:api-audit"
+        ],
+        "final_results": {
+          "IT-005": "PASS",
+          "IT-006": "PASS",
+          "IT-008": "PASS",
+          "IT-010": "PASS",
+          "IT-011": "PASS",
+          "IT-012": "PASS",
+          "IT-067": "PASS",
+          "IT-068": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-003",
+        "cases": [
+          "IT-006",
+          "IT-068"
+        ],
+        "required_coverage_keys": [
+          "FR-003:logout:token"
+        ],
+        "final_results": {
+          "IT-006": "PASS",
+          "IT-068": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-004",
+        "cases": [
+          "IT-007"
+        ],
+        "required_coverage_keys": [
+          "FR-004:me"
+        ],
+        "final_results": {
+          "IT-007": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-010",
+        "cases": [
+          "IT-013"
+        ],
+        "required_coverage_keys": [
+          "FR-010:tree"
+        ],
+        "final_results": {
+          "IT-013": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-011",
+        "cases": [
+          "IT-014",
+          "IT-015",
+          "IT-017",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-011:search",
+          "FR-011:validation"
+        ],
+        "final_results": {
+          "IT-014": "PASS",
+          "IT-015": "PASS",
+          "IT-017": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-012",
+        "cases": [
+          "IT-016",
+          "IT-017",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-012:detail"
+        ],
+        "final_results": {
+          "IT-016": "PASS",
+          "IT-017": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-020",
+        "cases": [
+          "IT-009",
+          "IT-021",
+          "IT-025",
+          "IT-027",
+          "IT-067"
+        ],
+        "required_coverage_keys": [],
+        "final_results": {
+          "IT-009": "PASS",
+          "IT-021": "PASS",
+          "IT-025": "PASS",
+          "IT-027": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-021",
+        "cases": [
+          "IT-009",
+          "IT-017",
+          "IT-018",
+          "IT-025",
+          "IT-026",
+          "IT-027",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-021:add",
+          "FR-021:concurrency"
+        ],
+        "final_results": {
+          "IT-009": "PASS",
+          "IT-017": "PASS",
+          "IT-018": "PASS",
+          "IT-025": "PASS",
+          "IT-026": "PASS",
+          "IT-027": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-022",
+        "cases": [
+          "IT-019",
+          "IT-020",
+          "IT-065"
+        ],
+        "required_coverage_keys": [
+          "FR-022:change"
+        ],
+        "final_results": {
+          "IT-019": "PASS",
+          "IT-020": "PASS",
+          "IT-065": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-023",
+        "cases": [
+          "IT-019",
+          "IT-020",
+          "IT-061",
+          "IT-065"
+        ],
+        "required_coverage_keys": [
+          "FR-023:delete"
+        ],
+        "final_results": {
+          "IT-019": "PASS",
+          "IT-020": "PASS",
+          "IT-061": "PASS",
+          "IT-065": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-024",
+        "cases": [
+          "IT-021",
+          "IT-022",
+          "IT-023",
+          "IT-027",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-024:apply"
+        ],
+        "final_results": {
+          "IT-021": "PASS",
+          "IT-022": "PASS",
+          "IT-023": "PASS",
+          "IT-027": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-025",
+        "cases": [
+          "IT-024",
+          "IT-025"
+        ],
+        "required_coverage_keys": [
+          "FR-025:remove"
+        ],
+        "final_results": {
+          "IT-024": "PASS",
+          "IT-025": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-026",
+        "cases": [
+          "IT-019",
+          "IT-021",
+          "IT-024",
+          "IT-029",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-026:amounts",
+          "FR-026:re-evaluate"
+        ],
+        "final_results": {
+          "IT-019": "PASS",
+          "IT-021": "PASS",
+          "IT-024": "PASS",
+          "IT-029": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-030",
+        "cases": [
+          "IT-009",
+          "IT-028",
+          "IT-029",
+          "IT-030",
+          "IT-031",
+          "IT-032",
+          "IT-033",
+          "IT-034",
+          "IT-035",
+          "IT-059",
+          "IT-060",
+          "IT-067",
+          "IT-068"
+        ],
+        "required_coverage_keys": [
+          "FR-030:place",
+          "FR-030:validation",
+          "FR-030:business-errors",
+          "FR-030:double-submit"
+        ],
+        "final_results": {
+          "IT-009": "PASS",
+          "IT-028": "PASS",
+          "IT-029": "PASS",
+          "IT-030": "PASS",
+          "IT-031": "PASS",
+          "IT-032": "PASS",
+          "IT-033": "PASS",
+          "IT-034": "PASS",
+          "IT-035": "PASS",
+          "IT-059": "PASS",
+          "IT-060": "PASS",
+          "IT-067": "PASS",
+          "IT-068": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-031",
+        "cases": [
+          "IT-009",
+          "IT-036",
+          "IT-037",
+          "IT-038",
+          "IT-039",
+          "IT-040",
+          "IT-041",
+          "IT-052",
+          "IT-060",
+          "IT-065",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-031:errors",
+          "FR-031:concurrency"
+        ],
+        "final_results": {
+          "IT-009": "PASS",
+          "IT-036": "PASS",
+          "IT-037": "PASS",
+          "IT-038": "PASS",
+          "IT-039": "PASS",
+          "IT-040": "PASS",
+          "IT-041": "PASS",
+          "IT-052": "PASS",
+          "IT-060": "PASS",
+          "IT-065": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-032",
+        "cases": [
+          "IT-042",
+          "IT-067",
+          "IT-076"
+        ],
+        "required_coverage_keys": [
+          "FR-032:list"
+        ],
+        "final_results": {
+          "IT-042": "PASS",
+          "IT-067": "PASS",
+          "IT-076": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-033",
+        "cases": [
+          "IT-043",
+          "IT-051",
+          "IT-067",
+          "IT-076"
+        ],
+        "required_coverage_keys": [
+          "FR-033:detail"
+        ],
+        "final_results": {
+          "IT-043": "PASS",
+          "IT-051": "PASS",
+          "IT-067": "PASS",
+          "IT-076": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-034",
+        "cases": [
+          "IT-041",
+          "IT-044",
+          "IT-045",
+          "IT-052",
+          "IT-061",
+          "IT-065"
+        ],
+        "required_coverage_keys": [
+          "FR-034:cancel",
+          "FR-034:concurrency"
+        ],
+        "final_results": {
+          "IT-041": "PASS",
+          "IT-044": "PASS",
+          "IT-045": "PASS",
+          "IT-052": "PASS",
+          "IT-061": "PASS",
+          "IT-065": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-040",
+        "cases": [
+          "IT-009",
+          "IT-046"
+        ],
+        "required_coverage_keys": [
+          "FR-040:list"
+        ],
+        "final_results": {
+          "IT-009": "PASS",
+          "IT-046": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-041",
+        "cases": [
+          "IT-047",
+          "IT-067",
+          "IT-068"
+        ],
+        "required_coverage_keys": [
+          "FR-041:search"
+        ],
+        "final_results": {
+          "IT-047": "PASS",
+          "IT-067": "PASS",
+          "IT-068": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-042",
+        "cases": [
+          "IT-048",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-042:detail"
+        ],
+        "final_results": {
+          "IT-048": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-043",
+        "cases": [
+          "IT-009",
+          "IT-049",
+          "IT-050",
+          "IT-052",
+          "IT-062",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-043:ship",
+          "FR-043:concurrency"
+        ],
+        "final_results": {
+          "IT-009": "PASS",
+          "IT-049": "PASS",
+          "IT-050": "PASS",
+          "IT-052": "PASS",
+          "IT-062": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-044",
+        "cases": [
+          "IT-049",
+          "IT-062",
+          "IT-067"
+        ],
+        "required_coverage_keys": [
+          "FR-044:deliver"
+        ],
+        "final_results": {
+          "IT-049": "PASS",
+          "IT-062": "PASS",
+          "IT-067": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-045",
+        "cases": [
+          "IT-009",
+          "IT-051",
+          "IT-052",
+          "IT-062"
+        ],
+        "required_coverage_keys": [],
+        "final_results": {
+          "IT-009": "PASS",
+          "IT-051": "PASS",
+          "IT-052": "PASS",
+          "IT-062": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      },
+      {
+        "requirement_id": "FR-060",
+        "cases": [
+          "IT-054",
+          "IT-055",
+          "IT-056",
+          "IT-057",
+          "IT-058",
+          "IT-066",
+          "IT-068"
+        ],
+        "required_coverage_keys": [
+          "FR-060:violations",
+          "FR-060:no-web"
+        ],
+        "final_results": {
+          "IT-054": "PASS",
+          "IT-055": "PASS",
+          "IT-056": "PASS",
+          "IT-057": "PASS",
+          "IT-058": "PASS",
+          "IT-066": "PASS",
+          "IT-068": "PASS"
+        },
+        "covered": true,
+        "all_pass": true
+      }
+    ]
+  }
+}

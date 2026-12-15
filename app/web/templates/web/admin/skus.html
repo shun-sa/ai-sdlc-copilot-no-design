@@ -1,0 +1,44 @@
+{# trace: FR-040, SCR-101 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block title %}在庫単位一覧（管理）{% endblock %}
+{% block content %}
+<h1>在庫単位一覧（管理）</h1>
+{% if error_summary %}
+  <div class="error-box" role="alert"><p>{{ error_summary }}</p><ul>{% for item in error_items %}<li>{{ item }}</li>{% endfor %}</ul></div>
+{% endif %}
+<form method="get" action="{% url 'web:admin-skus' %}" class="search-form">
+  <p><label for="sku">SKU</label><input id="sku" name="sku" value="{{ form.sku }}">
+     {% for reason in errors.sku %}<span class="field-error" role="alert">SKU：{{ reason }}</span>{% endfor %}</p>
+  <p><label for="product_name">商品名</label><input id="product_name" name="product_name" value="{{ form.product_name }}">
+     {% for reason in errors.product_name %}<span class="field-error" role="alert">商品名：{{ reason }}</span>{% endfor %}</p>
+  <p><label for="supplier_id">仕入先</label>
+     <select id="supplier_id" name="supplier_id">
+       <option value="">指定なし</option>
+       {% for supplier in suppliers %}<option value="{{ supplier.supplier_id }}"{% if form.supplier_id == supplier.supplier_id|stringformat:"s" %} selected{% endif %}>{{ supplier.name }}</option>{% endfor %}
+     </select></p>
+  <p><label for="low_stock_only">低在庫のみ</label>
+     <select id="low_stock_only" name="low_stock_only">
+       <option value="false"{% if form.low_stock_only != "true" %} selected{% endif %}>指定しない</option>
+       <option value="true"{% if form.low_stock_only == "true" %} selected{% endif %}>指定する</option>
+     </select></p>
+  <button type="submit">検索</button>
+  <a href="{% url 'web:admin-skus' %}">条件をクリア</a>
+</form>
+{% if result %}
+  {% if result.results %}
+    <p>{{ range_text }}</p>
+    <table class="list">
+      <thead><tr><th scope="col">SKU</th><th scope="col">商品コード</th><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">公開状態</th><th scope="col">仕入先名</th><th scope="col">税抜価格</th><th scope="col">在庫数量</th><th scope="col">低在庫</th></tr></thead>
+      <tbody>
+      {% for sku in result.results %}
+        <tr><td>{{ sku.sku }}</td><td>{{ sku.product_code }}</td><td>{{ sku.product_name }}</td><td>{{ sku.spec_name }}</td><td>{% if sku.is_published %}公開{% else %}非公開{% endif %}</td><td>{{ sku.supplier_name }}</td><td>{{ sku.price|yen }}</td><td>{{ sku.stock_quantity }}個</td><td>{% if sku.low_stock %}<strong>低在庫</strong>{% else %}－{% endif %}</td></tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% include "web/_pagination.html" %}
+  {% else %}
+    <p class="empty">該当する在庫単位はありません。</p>
+  {% endif %}
+{% endif %}
+{% endblock %}

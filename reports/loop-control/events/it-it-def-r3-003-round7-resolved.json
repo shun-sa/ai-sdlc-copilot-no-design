@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "compose.yaml",
+    "requirement_reference": "NFR-SC-26",
+    "test_case": "IT-083",
+    "stable_error_type": "internal_db_port_exposed"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+  "errors": [],
+  "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：compose.yaml の db の ports を削除（内部ネットワークのみ）、app を 127.0.0.1:8000 に限定。round 7：IT-083 PASS（docker compose config で db の公開ポートなし）、IT-120 の VUL-08 内部サービス非公開も適合",
+  "impact": "IT-DEF-R3-003: IT-083 PASS in execution_round=7 (target/related PASS)",
+  "recommended_route": "IMPLEMENTATION"
+}

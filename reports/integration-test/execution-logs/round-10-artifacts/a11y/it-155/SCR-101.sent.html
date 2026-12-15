@@ -1,0 +1,121 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>在庫単位一覧（管理）｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer></script>
+</head>
+<body>
+
+<section id="mc-session-warning" class="session-warning" aria-labelledby="mc-session-warning-title" tabindex="-1" hidden data-limit-seconds="1800" data-warning-seconds="120">
+  <p id="mc-session-warning-title" class="session-warning-title">まもなくログインが切れます</p>
+  <p id="mc-session-warning-message" role="alert"></p>
+  <form method="post" action="/session/extend" data-session-extend><input type="hidden" name="csrfmiddlewaretoken" value="UYjKTQo3FkPBxAHQbYSBmIezILFR7VdHjXrWXLx0bSBdnvdnfOVCEioE7166tYXK"><input type="hidden" name="return_to" value="/admin/skus"><button type="submit">ログインを延長する</button></form>
+</section>
+<p id="mc-session-status" class="session-status" role="status"></p>
+
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/admin/orders">MiniCommerce</a>
+  <nav class="global-nav" aria-label="管理者メニュー">
+    <a href="/admin/skus">在庫単位一覧</a>
+    <a href="/admin/orders">注文一覧</a>
+    <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="UYjKTQo3FkPBxAHQbYSBmIezILFR7VdHjXrWXLx0bSBdnvdnfOVCEioE7166tYXK"><button type="submit">ログアウト</button></form>
+  </nav>
+
+</header>
+<main>
+
+
+<h1>在庫単位一覧（管理）</h1>
+
+<form method="get" action="/admin/skus" class="search-form">
+  <p><label for="sku">SKU</label><input id="sku" name="sku" value="">
+     </p>
+  <p><label for="product_name">商品名</label><input id="product_name" name="product_name" value="">
+     </p>
+  <p><label for="supplier_id">仕入先</label>
+     <select id="supplier_id" name="supplier_id">
+       <option value="">指定なし</option>
+       <option value="53">仕入先A</option>
+     </select></p>
+  <p><label for="low_stock_only">低在庫のみ</label>
+     <select id="low_stock_only" name="low_stock_only">
+       <option value="false" selected>指定しない</option>
+       <option value="true">指定する</option>
+     </select></p>
+  <button type="submit">検索</button>
+  <a href="/admin/skus">条件をクリア</a>
+</form>
+
+  
+    <p>全25件（1〜25件目を表示）</p>
+    <table class="list">
+      <thead><tr><th scope="col">SKU</th><th scope="col">商品コード</th><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">公開状態</th><th scope="col">仕入先名</th><th scope="col">税抜価格</th><th scope="col">在庫数量</th><th scope="col">低在庫</th></tr></thead>
+      <tbody>
+      
+        <tr><td>SKU-00557</td><td>P-00532</td><td>ブラウザ商品ck00</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,000円</td><td>49個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00558</td><td>P-00533</td><td>ブラウザ商品ck01</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,010円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00559</td><td>P-00534</td><td>ブラウザ商品ck02</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,020円</td><td>49個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00560</td><td>P-00535</td><td>ブラウザ商品ck03</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,030円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00561</td><td>P-00536</td><td>ブラウザ商品ck04</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,040円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00562</td><td>P-00537</td><td>ブラウザ商品ck05</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,050円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00563</td><td>P-00538</td><td>ブラウザ商品ck06</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,060円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00564</td><td>P-00539</td><td>ブラウザ商品ck07</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,070円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00565</td><td>P-00540</td><td>ブラウザ商品ck08</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,080円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00566</td><td>P-00541</td><td>ブラウザ商品ck09</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,090円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00567</td><td>P-00542</td><td>ブラウザ商品ck10</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,100円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00568</td><td>P-00543</td><td>ブラウザ商品ck11</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,110円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00569</td><td>P-00544</td><td>ブラウザ商品ck12</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,120円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00570</td><td>P-00545</td><td>ブラウザ商品ck13</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,130円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00571</td><td>P-00546</td><td>ブラウザ商品ck14</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,140円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00572</td><td>P-00547</td><td>ブラウザ商品ck15</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,150円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00573</td><td>P-00548</td><td>ブラウザ商品ck16</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,160円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00574</td><td>P-00549</td><td>ブラウザ商品ck17</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,170円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00575</td><td>P-00550</td><td>ブラウザ商品ck18</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,180円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00576</td><td>P-00551</td><td>ブラウザ商品ck19</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,190円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00577</td><td>P-00552</td><td>ブラウザ商品ck20</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,200円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00578</td><td>P-00553</td><td>ブラウザ商品ck21</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,210円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00579</td><td>P-00554</td><td>ブラウザ商品ck22</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,220円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00580</td><td>P-00555</td><td>ブラウザ商品ck23</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,230円</td><td>50個</td><td>－</td></tr>
+      
+        <tr><td>SKU-00581</td><td>P-00556</td><td>ブラウザ商品ck24</td><td>標準</td><td>公開</td><td>仕入先A</td><td>1,240円</td><td>50個</td><td>－</td></tr>
+      
+      </tbody>
+    </table>
+    
+
+
+  
+
+
+</main>
+</body>
+</html>

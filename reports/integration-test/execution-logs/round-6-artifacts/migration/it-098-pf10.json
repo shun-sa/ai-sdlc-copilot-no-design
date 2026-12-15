@@ -1,0 +1,5 @@
+{
+  "seconds": 2.44,
+  "rows": 1157,
+  "stdout": "初期データ一括投入が完了しました。投入件数：\n  利用者：7件\n  仕入先：20件\n  商品分類：30件\n  商品：300件\n  商品分類所属：300件\n  在庫単位：800件\n  クーポン：0件\n{\"timestamp\": \"2026-12-14T19:27:30.543+09:00\", \"level\": \"INFO\", \"logger\": \"minicommerce.job\", \"request_id\": null, \"user_id\": null, \"event\": \"initial_data_load\", \"result\": \"success\", \"counts\": {\"users\": 7, \"suppliers\": 20, \"categories\": 30, \"products\": 300, \"product_categories\": 300, \"skus\": 800, \"coupons\": 0}, \"reset\": true}\n"
+}

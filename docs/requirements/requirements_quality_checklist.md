@@ -1,7 +1,7 @@
 ---
 document_type: "仕様品質チェックリスト"
 system_name: "MiniCommerce"
-version: "1.4"
+version: "1.6"
 status: "作成中"
 created: "2026-10-09"
 last_updated: "2026-12-14"
@@ -20,6 +20,8 @@ author: "MiniCommerce 要件定義チーム"
 | 1.2 | 2026-11-09 | 設計情報（API物理仕様・物理名・実装方式・画面配置等）を削除し要件表現に整理 | MiniCommerce 要件定義チーム |
 | 1.3 | 2026-12-13 | レビュー対象のデータ要件・外部IF要件を実ファイルの版1.2へ整合。レビュー結果は変更なし | AI支援による形式整合 |
 | 1.4 | 2026-12-14 | 実験の追加人承認Gateではないことを明記し、レビュー対象版を現行ファイルと整合。未実施の判定は維持 | AI支援による整合修正 |
+| 1.5 | 2026-12-14 | 要件定義工程でデータ要件1.4・画面帳票要件1.3へ改訂（関連FR／親FRの明記のみ）したため、3章の対象版を整合。人レビューは未実施のまま、判定（BLOCKED）は変更なし | Requirements Agent（RUN-C0-MC-20261214-001） |
+| 1.6 | 2026-12-14 | Quality Review指摘（QR-REQ-001・QR-REQ-002）対応でデータ要件1.5・UC-004 1.4へ改訂（文言の明確化・関連FRの補記のみ）したため、3章の対象版を整合。人レビューは未実施のまま、判定（BLOCKED）は変更なし | Requirements Agent（RUN-C0-MC-20261214-001） |
 
 ## 1. 本書の目的と適用範囲
 
@@ -54,14 +56,14 @@ author: "MiniCommerce 要件定義チーム"
 | business_requirements.md（業務要件定義書） | 業務要件 | 1.2 / レビュー中 | レビュー未実施 |
 | functional_requirements.md（機能要件定義書） | 機能要件 | 1.2 / レビュー中 | レビュー未実施 |
 | non_functional_requirements.md（非機能要件定義書） | 非機能要件 | 1.2 / レビュー中 | レビュー未実施 |
-| data_requirements.md（データ要件定義書） | データ要件 | 1.3 / レビュー中 | レビュー未実施 |
+| data_requirements.md（データ要件定義書） | データ要件 | 1.5 / レビュー中 | レビュー未実施 |
 | external_interface_requirements.md（外部インターフェース要件一覧） | 外部IF要件 | 1.3 / レビュー中 | レビュー未実施 |
-| ui_report_requirements.md（画面・帳票要件レイアウト/一覧） | 画面帳票要件 | 1.2 / レビュー中 | レビュー未実施 |
+| ui_report_requirements.md（画面・帳票要件レイアウト/一覧） | 画面帳票要件 | 1.3 / レビュー中 | レビュー未実施 |
 | use-case-user-story-index.md（ユースケース／ユーザーストーリー一覧） | Use Case | 1.3 / 作成中 | レビュー未実施 |
 | use-cases/UC-001.md（ユースケース定義書） | Use Case | 1.3 / 作成中 | レビュー未実施 |
 | use-cases/UC-002.md（ユースケース定義書） | Use Case | 1.3 / 作成中 | レビュー未実施 |
 | use-cases/UC-003.md（ユースケース定義書） | Use Case | 1.3 / 作成中 | レビュー未実施 |
-| use-cases/UC-004.md（ユースケース定義書） | Use Case | 1.3 / 作成中 | レビュー未実施 |
+| use-cases/UC-004.md（ユースケース定義書） | Use Case | 1.4 / 作成中 | レビュー未実施 |
 | use-cases/UC-005.md（ユースケース定義書） | Use Case | 1.3 / 作成中 | レビュー未実施 |
 | use-cases/UC-006.md（ユースケース定義書） | Use Case | 1.3 / 作成中 | レビュー未実施 |
 | use-cases/UC-007.md（ユースケース定義書） | Use Case | 1.3 / 作成中 | レビュー未実施 |

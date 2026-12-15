@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="3" time="55.700" timestamp="2026-12-15T06:44:50.527293+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_106_level_a_machine_checkable_criteria" time="5.545" /><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_156_level_a_criteria_checked_by_browser_operation" time="16.458" /><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_155_level_a_checklist_on_every_screen" time="33.432"><failure message="AssertionError: [('SCR-001', '1.3.1', '不適合', [&quot;字下げだけで階層を示す平らなリスト ul.category-tree (字下げ [0, 19]px: ['すべての商品（選択中） @0px', 'ブラウザ分類ck @0px'... ('SCR-008', '2.2.1', '不適合', ['無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない']), ...]&#10;assert [('SCR-001', ...当たらない']), ...] == []&#10;  &#10;  Left contains 11 more items, first extra item: ('SCR-001', '1.3.1', '不適合', [&quot;字下げだけで階層を示す平らなリスト ul.category-tree (字下げ [0, 19]px: ['すべての商品（選択中） @0px', 'ブラウザ分類ck @0px', 'ブラウザ子分類ck @19px'])&quot;])&#10;  Use -v to get more diff">base = 'http://localhost:55051'
+hooks = &lt;tests.integration._helpers.Hooks object at 0x000002461B69F9B0&gt;
+catalog = &lt;tests.integration._helpers.Catalog object at 0x000002461B7BFE90&gt;
+edge_browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=C:\Users\shuns\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe&gt; version=159.0.4402.55&gt;
+
+    def test_it_155_level_a_checklist_on_every_screen(base, hooks, catalog, edge_browser):
+        import axe_playwright_python
+    
+        axe_source = (
+            Path(axe_playwright_python.__file__).with_name("axe.min.js").read_text(encoding="utf-8")
+        )
+        folder = artifact_dir("a11y") / "it-155"
+        folder.mkdir(parents=True, exist_ok=True)
+        data = _dataset(catalog, hooks, "ck")
+        observed = [
+            _observe_state(state, scr, session, raw, axe_source, folder) | {"status": status}
+            for state, scr, session, raw, status in _checklist_states(edge_browser, base, data)
+        ]
+        timing = _time_limits(edge_browser, base, hooks, data)
+        time_controls = sorted({m for o in observed for m in TIME_CONTROL.findall(o["body_text"])})
+        screens: dict = {scr: {} for scr in SCREEN_NAMES}
+        for o in observed:
+            judged = _judge(o, timing, o["state"] != o["screen"], time_controls)
+            for sc, value in judged.items():
+                if value is not None:
+                    verdict, reason, evidence = value
+                    screens[o["screen"]].setdefault(sc, {})[o["state"]] = {
+                        "verdict": verdict,
+                        "reason": reason,
+                        "evidence": evidence,
+                    }
+        checklist, summary, problems = {}, {}, []
+        for scr, criteria in screens.items():
+            checklist[scr] = {}
+            for sc, _name, jis in LEVEL_A:
+                states = criteria.get(sc, {})
+                verdicts = {v["verdict"] for v in states.values()}
+                verdict = NG if NG in verdicts else OK if OK in verdicts else NA if verdicts else None
+                checklist[scr][sc] = {"verdict": verdict, "states": states}
+                summary.setdefault(sc, {OK: 0, NG: 0, NA: 0, None: 0})[verdict] += 1
+                if jis and verdict != OK and verdict != NA:
+                    problems.append((scr, sc, verdict, [v["reason"] for v in states.values()]))
+        cross = {}
+        for name in ("it-106-axe-wcag2a.json", "it-156-level-a-operation.json"):
+            path = artifact_dir("browsers") / name
+            cross[name] = json.loads(path.read_text(encoding="utf-8")) if path.exists() else None
+        write_artifact(
+            "a11y",
+            "it-155-checklist.json",
+            {
+                "standard": "JIS X 8341-3:2016（=WCAG 2.0）適合レベルA 25 達成基準。"
+                "WCAG 2.1 で追加された適合レベルA 5 達成基準は参考判定",
+                "criteria": [{"sc": sc, "name": n, "jis_x_8341_3_2016": j} for sc, n, j in LEVEL_A],
+                "screens": list(SCREEN_NAMES),
+                "states": [o["state"] for o in observed],
+                "summary": {sc: {str(k): v for k, v in s.items()} for sc, s in summary.items()},
+                "checklist": checklist,
+                "time_limits": timing,
+                "time_limit_controls_on_screens": time_controls,
+                "cross_reference": {
+                    "it-106": cross["it-106-axe-wcag2a.json"]
+                    and {
+                        scr: len(v["violations"])
+                        for scr, v in cross["it-106-axe-wcag2a.json"]["screens"].items()
+                    },
+                    "it-156": cross["it-156-level-a-operation.json"] is not None,
+                },
+                "observations": observed,
+                "nonconformities": problems,
+            },
+        )
+        assert len(observed) == 21 and all(o["status"] in (200, 403) for o in observed), [
+            (o["state"], o["status"]) for o in observed
+        ]
+        assert all(
+            checklist[scr][sc]["verdict"] is not None for scr in SCREEN_NAMES for sc, *_ in LEVEL_A
+        )
+&gt;       assert problems == [], problems
+E       AssertionError: [('SCR-001', '1.3.1', '不適合', ["字下げだけで階層を示す平らなリスト ul.category-tree (字下げ [0, 19]px: ['すべての商品（選択中） @0px', 'ブラウザ分類ck @0px'... ('SCR-008', '2.2.1', '不適合', ['無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない']), ...]
+E       assert [('SCR-001', ...当たらない']), ...] == []
+E         
+E         Left contains 11 more items, first extra item: ('SCR-001', '1.3.1', '不適合', ["字下げだけで階層を示す平らなリスト ul.category-tree (字下げ [0, 19]px: ['すべての商品（選択中） @0px', 'ブラウザ分類ck @0px', 'ブラウザ子分類ck @19px'])"])
+E         Use -v to get more diff
+
+app\tests\integration\test_it_nfr_browser.py:1624: AssertionError</failure></testcase></testsuite></testsuites>

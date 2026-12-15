@@ -1,0 +1,21 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "AUTOMATION_BLOCKED",
+    "artifact": "reports/integration-test/nfr-c10-classification.json",
+    "requirement_reference": "NFR",
+    "test_case": "",
+    "stable_error_type": "nfr_not_executable_in_env01"
+  },
+  "action": "OBSERVE",
+  "cycle": 3,
+  "run_id": "RUN-C0-MC-20261214-001-it-final-producer",
+  "validation_result": "reports/loop-control/checks/producer-INTEGRATION_TEST.json",
+  "errors": [
+    "AUTOMATION_BLOCKED: 26 cases (BLOCKED 22 / NOT_RUN 4) — ユーザー判断と cycle 3 で未解決確定済み（再調査なし）",
+    "validator: exit 1, 16 errors（全て上記 BLOCKED/NOT_RUN 由来：criteria 3件、AUTOMATION_BLOCKED 1件、rerun.full_suite 12件）"
+  ],
+  "repair": "No additional repair. Observation of dependent check result.",
+  "impact": "producer: result derives from the confirmed unresolved 26 NFR plan items (BLOCKED 22 / NOT_RUN 4); no own blocking defects.",
+  "recommended_route": "REQUIREMENTS"
+}

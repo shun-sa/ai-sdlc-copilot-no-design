@@ -1,0 +1,34 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/Dockerfile",
+    "requirement_reference": "NFR-PF-16",
+    "test_case": "IT-079",
+    "stable_error_type": "scale_out_procedure_missing"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [
+    "Applicable criterion is not PASS: api",
+    "Applicable criterion is not PASS: authentication",
+    "Applicable criterion is not PASS: database",
+    "Applicable criterion is not PASS: end-to-end-flow",
+    "IT-079: error-report contains unresolved error.",
+    "IT-079: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "IT-DEF-R3-001: defect is unresolved.",
+    "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-001: rerun.related_cases must be PASS.",
+    "IT-DEF-R3-001: rerun.target_cases must be PASS.",
+    "IT-TE-R3-001: rerun.full_suite must be PASS.",
+    "IT-TE-R4-001: rerun.full_suite must be PASS.",
+    "IT-TE-R5-001: rerun.full_suite must be PASS.",
+    "JUnit failed tests 7 > allowed 0.",
+    "JUnit pass rate 94.26% < required 100.00%."
+  ],
+  "repair": "",
+  "impact": "IT-DEF-R3-001: IT-079 FAIL (NFR-PF-16). Integration Test Validator FAIL.",
+  "recommended_route": "IMPLEMENTATION"
+}

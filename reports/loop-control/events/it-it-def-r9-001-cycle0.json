@@ -1,0 +1,27 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/core/middleware.py",
+    "requirement_reference": "NFR-US-05",
+    "test_case": "IT-155",
+    "stable_error_type": "wcag_2_2_1_session_timeout_no_warning"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-9",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [
+    "IT-155: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "IT-DEF-R9-001: defect is unresolved.",
+    "IT-DEF-R9-001: rerun.target_cases must be PASS.",
+    "IT-DEF-R9-001: rerun.related_cases must be PASS.",
+    "IT-DEF-R9-001: rerun.full_suite must be PASS.",
+    "IT-155: error-report contains unresolved error.",
+    "JUnit pass rate 99.21% < required 100.00%.",
+    "JUnit failed tests 1 > allowed 0."
+  ],
+  "repair": "",
+  "impact": "IT-DEF-R9-001: WCAG Level A non-conformity found by IT-155 (NFR-US-05).",
+  "recommended_route": "IMPLEMENTATION"
+}

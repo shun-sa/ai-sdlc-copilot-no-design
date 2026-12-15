@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "AUTOMATION_BLOCKED",
+    "artifact": "reports/integration-test/nfr-c10-classification.json",
+    "requirement_reference": "NFR",
+    "test_case": "",
+    "stable_error_type": "nfr_not_executable_in_env01"
+  },
+  "action": "OBSERVE",
+  "cycle": 3,
+  "run_id": "RUN-C0-MC-20261214-001-it-final-quality",
+  "validation_result": "reports/loop-control/checks/quality-INTEGRATION_TEST.json",
+  "errors": [
+    "Integration Test validation-result status is not PASS: 'FAIL'"
+  ],
+  "repair": "No additional repair. Observation of dependent check result.",
+  "impact": "quality: result derives from the confirmed unresolved 26 NFR plan items (BLOCKED 22 / NOT_RUN 4); no own blocking defects.",
+  "recommended_route": "REQUIREMENTS"
+}

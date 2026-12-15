@@ -1,0 +1,3668 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 1,
+  "generated_at": "2026-12-13T23:49:23.582183+00:00",
+  "plan": {
+    "path": "reports/integration-test/integration-test-plan.json",
+    "sha256": "033eb5a70050f2cdf5ed98a94354abf36ffc8ff4eb35de6742e872528f75d58f"
+  },
+  "execution": {
+    "command": "python app/tests/integration/run_integration.py --junit reports/integration-test/junit.xml",
+    "runner_exit_code": 1,
+    "started_at": "2026-12-13T23:39:06.592612+00:00",
+    "finished_at": "2026-12-13T23:43:50.005634+00:00",
+    "python": "3.12.9",
+    "junit": {
+      "path": "reports/integration-test/junit.xml",
+      "sha256": "21e7027d7ebce46e9c66ac09350e6ae60f5636704d7a9b588f39dc8d3aebbceb"
+    },
+    "trace_execution": {
+      "path": "reports/integration-test/trace-execution.json",
+      "sha256": "fc7048b99d76dfdcbf1fc031bd014600de6074e193cf358c4f815930f8af7b05"
+    }
+  },
+  "summary": {
+    "total": 76,
+    "passed": 69,
+    "failed": 7,
+    "errors": 0,
+    "blocked": 0,
+    "skipped": 0,
+    "not_run": 0,
+    "pass_rate": 90.79,
+    "junit_testcases": 78,
+    "junit_passed": 70
+  },
+  "summary_by_stage": {
+    "INITIAL": {
+      "total": 70,
+      "passed": 64,
+      "failed": 6,
+      "blocked": 0,
+      "not_run": 0
+    },
+    "GAP_FILL": {
+      "total": 6,
+      "passed": 5,
+      "failed": 1,
+      "blocked": 0,
+      "not_run": 0
+    }
+  },
+  "case_results": [
+    {
+      "case_id": "IT-001",
+      "title": "会員登録APIからDBまでの登録連携（購入者作成・メール正規化・パスワード一方向ハッシュ）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users → accounts.services → mc_user（PostgreSQL）",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "201応答。応答とDBの利用者は利用者区分buyer、メールは前後空白除去・英小文字、氏名は前後空白除去。DBのパスワード列に平文・入力値が含まれず一方向ハッシュ形式。認証の有無にかかわらず登録できる（AC-UC-001-001/003/014/015）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 3.352,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_001_register_api_to_db",
+          "result": "PASS",
+          "duration_seconds": 3.352,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-002",
+      "title": "会員登録の複数項目不備は全項目を一括通知し、入力不備は登録済み判定より優先し、何も登録しない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users → 入力検証 → mc_user",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "①400 VALIDATION_ERROR、detailsに不備の全項目（email/password/password_confirmation/name）②409 メールアドレス登録済み ③400（入力不備を先に通知）。いずれも利用者件数は増えない（AC-UC-001-004/011/013）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.502,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_002_register_validation_and_order",
+          "result": "PASS",
+          "duration_seconds": 0.502,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-003",
+      "title": "同一メールアドレスの同時会員登録は1件のみ成功する（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users ×2並列 → mc_user UNIQUE / トランザクション",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各試行で201が1件、409（メールアドレス登録済み）が1件。DBの当該メールの利用者は1件のみ。500は0件（AC-UC-001-017、CMN-19）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 3.568,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_003_concurrent_registration_same_email",
+          "result": "PASS",
+          "duration_seconds": 3.568,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-004",
+      "title": "画面での会員登録完了→ログイン画面の完了表示、エラー時の入力値保持（パスワード非保持）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, SCR-003, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET/POST /signup（CSRF・セッション）→ accounts.services → mc_user → /login",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "正常時はSCR-004（ログイン）へ遷移し登録完了メッセージを表示、DBに1件登録。不備時は項目近傍に理由を表示し、メール・氏名は保持、パスワード欄は空、登録0件（AC-UC-001-002/018）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.554,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_004_screen_signup_flow",
+          "result": "PASS",
+          "duration_seconds": 0.554,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-005",
+      "title": "ログインAPIの成功・失敗と監査ログの記録（メール・パスワード非記録、失敗は区別しない）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002",
+      "related_adr": null,
+      "integration_point": "POST /api/auth/login → accounts.services → mc_api_token / mc_audit_log",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "成功は200でtoken・expires_at・user（区分）。誤パスワードと未登録は同じ401 INVALID_CREDENTIALS・同一message。未入力は400。監査ログにlogin_success/login_failure（未登録はuser_idなし）が記録され、detail等にメール・パスワード・トークンを含まない。10回失敗後もログインできる（AC-UC-002-001/002/004/005/006/007/019）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 5.437,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_005_login_api_and_audit_log",
+          "result": "PASS",
+          "duration_seconds": 5.437,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-006",
+      "title": "ログアウトは要求したログイン状態のみ無効化し、多重ログインの他の状態は有効、ログアウト監査を記録",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-003, FR-002, NFR-SC-08",
+      "related_adr": null,
+      "integration_point": "POST /api/auth/logout → mc_api_token（revoked）→ Bearer認証",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "ログアウトは204本文なし。Aでの要求は401 AUTHENTICATION_REQUIRED、Bは200。A・Bは異なる値。監査ログにlogout（成功）1件（AC-UC-002-009/010/020、CMN-11/12）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.133,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_006_logout_only_that_login_state",
+          "result": "PASS",
+          "duration_seconds": 1.133,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-007",
+      "title": "ログイン利用者情報照会で本人の利用者ID・メール・氏名・区分を返す",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-004",
+      "related_adr": null,
+      "integration_point": "GET /api/auth/me → Bearer認証 → mc_user",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "200で本人のuser_id/email/name/role。トークンなしは401（AC-UC-002-013）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.406,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_007_me_returns_own_information",
+          "result": "PASS",
+          "duration_seconds": 1.406,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-008",
+      "title": "Web APIログイン状態の有効期限境界（ログイン＋24時間ちょうど以降は認証エラー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-08, FR-002",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/clock → Bearer認証の有効期限判定",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "23:59:59.900（秒切捨てで有効期限未満）は200、24:00:00ちょうどと以降は401 AUTHENTICATION_REQUIRED（AC-UC-002-011、CMN-09/29）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.947,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_008_token_expiry_boundary",
+          "result": "PASS",
+          "duration_seconds": 0.947,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-009",
+      "title": "全Web APIの認証・権限判定（未ログイン401→権限403→入力400の順、拒否時のデータ不変）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-03, FR-020, FR-021, FR-030, FR-031, FR-040, FR-043, FR-045",
+      "related_adr": null,
+      "integration_point": "全 /api エンドポイント → api.authentication / accounts.access",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "①は全件401、②③は全件403（入力不備より優先）。拒否された要求によるDB変更0件（AC-UC-002-012/014、AC-UC-004-021/022、AC-UC-005-024/025、AC-UC-006-025、AC-UC-007-011/012、AC-UC-008-011/012、AC-UC-009-009/010、AC-UC-010-010/011、AC-UC-011-018/019、AC-UC-012-007/008）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.96,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_009_api_authentication_and_permission_matrix",
+          "result": "PASS",
+          "duration_seconds": 1.96,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-010",
+      "title": "画面ログインの遷移（購入者→商品一覧、管理者→注文一覧、誘導元画面へ復帰、失敗表示）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET 保護画面 → /login?next → POST /login → セッション → 遷移先",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "購入者はSCR-001、管理者はSCR-102へ。未ログインで要求したカート画面へ復帰。失敗時はSCR-004にメールまたはパスワードが誤っている旨（区別しない）を表示（AC-UC-002-003/016/017）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.389,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_010_screen_login_destinations",
+          "result": "PASS",
+          "duration_seconds": 2.389,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-011",
+      "title": "画面ログイン状態は無操作30分で切断し、切断後はログイン画面へ遷移して切断メッセージを表示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-09, FR-002",
+      "related_adr": null,
+      "integration_point": "固定時刻 → SessionInactivityMiddleware → セッション → /login",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "29分後は表示継続。31分後はSCR-004へ遷移し切断された旨を表示、以後も未ログイン扱い（AC-UC-002-015、CMN-10）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.927,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_011_screen_session_inactivity",
+          "result": "PASS",
+          "duration_seconds": 0.927,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-012",
+      "title": "セッション固定化の防止（ログイン前のセッション値はログイン後に無効）とCookieのHttpOnly属性",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-19, FR-002",
+      "related_adr": null,
+      "integration_point": "POST /login → SessionMiddleware（session key回転）→ Set-Cookie",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "ログイン後のsessionidはログイン前と異なり、旧値での要求は未ログイン扱い（ログイン画面へ）。sessionid/csrftokenのSet-CookieにHttpOnly（AC-UC-002-020/021）",
+      "result": "FAIL",
+      "classification": "TEST_ERROR",
+      "actual_result": "ログイン時のSet-Cookieに sessionid の削除指示（値が空・Max-Age=0・HttpOnlyなし）と発行（値あり・HttpOnly）の2件があり、削除指示にもHttpOnlyを要求したassertionが失敗。発行されたログイン状態のCookieはHttpOnly、ログイン前の値と異なる値が発行されている",
+      "duration_seconds": 0.818,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_accounts::test_it_012_session_fixation_and_httponly",
+          "result": "FAIL",
+          "duration_seconds": 0.818,
+          "message": "assert (['sessionid=\"\"; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax', 'sessionid=lyezxeh6fnobezbxfp4077go9ugllr2w; expires=Mon, 14 Dec 2026 00:09:33 GMT; HttpOnly; Max-Age=1800; Path=/; SameSite=Lax'] and False)\n +  where False = all(<generator object test_it_012_session_fixation_and_httponly.<locals>.<genexpr> at 0x00000206724DEB50>)"
+        }
+      ],
+      "error_message": "assert (['sessionid=\"\"; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax', 'sessionid=lyezxeh6fnobezbxfp4077go9ugllr2w; expires=Mon, 14 Dec 2026 00:09:33 GMT; HttpOnly; Max-Age=1800; Path=/; SameSite=Lax'] and False)\n +  where False = all(<generator object test_it_012_session_fixation_and_httponly.<locals>.<genexpr> at 0x00000206724DEB50>)",
+      "error_cause": "Test Codeの判定対象誤り。NFR-SC-19／AC-UC-002-021の対象は『画面のログイン状態を示す情報』であり、値を持たない削除指示ヘッダーはログイン状態を示す情報ではない。値を持つsessionid（発行されたログイン状態）だけをHttpOnly判定の対象にすべきだった",
+      "error_location": [
+        {
+          "file": "app/tests/integration/test_it_accounts.py",
+          "line": 289,
+          "function": "test_it_012_session_fixation_and_httponly"
+        }
+      ],
+      "defect_ids": [
+        "IT-TE-001"
+      ],
+      "requirement_basis": "NFR-SC-19、AC-UC-002-020、AC-UC-002-021"
+    },
+    {
+      "case_id": "IT-013",
+      "title": "商品分類一覧は親子の木構造の順（表示順→登録順）で全件を配列で返し、0件は空配列",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-010",
+      "related_adr": null,
+      "integration_point": "GET /api/categories → catalog.services → mc_category（PostgreSQL）",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "0件は200で[]。登録後は親→子の深さ優先・同階層は表示順（同値は登録順）で全件、ページング形式を用いない（AC-UC-003-001/002）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.218,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_catalog::test_it_013_category_tree_order",
+          "result": "PASS",
+          "duration_seconds": 0.218,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-014",
+      "title": "商品一覧検索（分類配下・キーワード大小無視/記号リテラル・並び順4種・コードポイント順・20件ページング）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "integration_point": "GET /api/products → catalog.services → PostgreSQL（照合順序・LIKEエスケープ）",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "公開かつ在庫単位ありの商品のみ。分類は配下を含み重複なし。キーワードは部分一致・大小無視・記号は文字として扱う。nameはUnicodeコードポイント順、同値は登録順。1ページ20件、総ページ超過は空results。税込最低価格は1円未満切捨て、全SKU在庫0は在庫切れ（AC-UC-003-003〜008/013/014、CMN-36）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.564,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_catalog::test_it_014_product_search_on_postgresql",
+          "result": "PASS",
+          "duration_seconds": 0.564,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-015",
+      "title": "商品一覧の入力不備（並び順・ページ・分類・キーワード51文字）を全項目一括で通知する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "integration_point": "GET /api/products（クエリ）→ 入力検証",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "400 VALIDATION_ERROR、detailsに全不備項目。keyword50文字は受付（AC-UC-003-009〜012）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.239,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_catalog::test_it_015_product_search_validation",
+          "result": "PASS",
+          "duration_seconds": 0.239,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-016",
+      "title": "商品詳細（在庫単位はSKU昇順、税込価格、仕入先を含まない）と対象なし（非公開・在庫単位なし・不存在・非数値ID）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-012",
+      "related_adr": null,
+      "integration_point": "GET /api/products/{id} → catalog.services → mc_product/mc_sku",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "200で在庫単位がSKU昇順、price/price_incl_tax、在庫数量、仕入先情報なし。区分によらず同一内容。他は404（区別しない）（AC-UC-003-015/016/017、CMN-18）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.493,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_catalog::test_it_016_product_detail_and_not_found",
+          "result": "PASS",
+          "duration_seconds": 1.493,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-017",
+      "title": "商品画面（SCR-001/002）の表示・来訪者のカート操作でログイン誘導→商品詳細へ復帰・管理者はカート操作非表示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "SCR-001, SCR-002, FR-011, FR-012, FR-021",
+      "related_adr": null,
+      "integration_point": "GET / ・/products/{id} → POST add-to-cart → /login?next → 復帰",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "一覧・詳細に税込価格（税抜併記）。来訪者のカート操作はSCR-004へ遷移しログイン後に商品詳細へ戻る（カートは未変更）。管理者の詳細には「カートに入れる」なし（AC-UC-003-018/019/021、AC-UC-004-024）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.542,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_catalog::test_it_017_product_screens_and_login_redirect",
+          "result": "PASS",
+          "duration_seconds": 1.542,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-018",
+      "title": "カート明細追加（合算・上限10・在庫境界・在庫0・判定順序）とDBの明細・在庫不変",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items → cart.services → mc_cart/mc_cart_item（PostgreSQL）",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "8+2=10は受付（1明細に合算）、合算11は409数量上限超過で10のまま、新規11も上限超過。別SKUは別に数える。在庫一致は受付、超過は409在庫不足（context: SKU・要求数量・在庫数量）、在庫0も在庫不足。両方該当は数量上限超過。在庫数量はいずれも不変（AC-UC-004-001〜004/007〜010/027）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.721,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_018_add_item_merge_limit_stock",
+          "result": "PASS",
+          "duration_seconds": 1.721,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-019",
+      "title": "カート明細の数量変更・削除と金額再計算（在庫数量は不変、全削除でもクーポン維持・金額0円）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-022, FR-023, FR-026",
+      "related_adr": null,
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} → cart.services → mc_cart_item",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "10は受付し金額再計算、11は409上限超過で10のまま、在庫超過は409在庫不足。削除で明細減・再計算。全削除後もcouponは残り金額はすべて0。在庫数量は不変（AC-UC-004-005/006/011/015/016）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.037,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_019_change_and_delete_with_recalculation",
+          "result": "PASS",
+          "duration_seconds": 1.037,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-020",
+      "title": "他人の明細・存在しない明細・注文済カートの明細の変更/削除は対象なしでデータ不変",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-022, FR-023",
+      "related_adr": null,
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} → 所有判定 → mc_cart_item",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "すべて404 CART_ITEM_NOT_FOUND。Aの明細・数量は不変（AC-UC-004-014、CMN-18）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.677,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_020_foreign_missing_and_ordered_items_are_not_found",
+          "result": "PASS",
+          "duration_seconds": 1.677,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-021",
+      "title": "注文金額計算（送料境界・消費税・定率/定額クーポン・割引上限）がカートAPIの金額内訳に反映される",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-026, FR-020, FR-024",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items・/api/cart/coupon → cart.pricing → GET /api/cart",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "4,999→送料500・税549・合計6,048、5,000→送料0・税500・合計5,500、5,550×10%→割引555・合計6,044、6,000-1,000→送料0・合計5,500、800-1,000→割引800・合計550、1,999×15%→割引299・合計2,420（AC-UC-004-017/018、AC-UC-005-001〜004）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 4.214,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_021_amount_breakdown",
+          "result": "PASS",
+          "duration_seconds": 4.214,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-022",
+      "title": "クーポン適用の入力・業務エラーと判定順序（形式→空カート→適用済み→不存在→期間→最低額）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-024",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/coupon → cart.services → mc_coupon/mc_cart",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "形式不正は400（空カートより先）、空カートは409、正規化して適用、20文字は形式OK、適用済みは409で適用中不変、未登録409、期間前/終了409（有効開始/終了日時を通知）、2,999は409最低額（最低額と小計を通知）、3,000は適用（AC-UC-005-005〜011/016/017/030）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.216,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_022_coupon_apply_errors_and_order",
+          "result": "PASS",
+          "duration_seconds": 1.216,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-023",
+      "title": "クーポン有効期間の秒境界（開始1秒前・開始ちょうど・終了ちょうど・終了の.900・終了の翌秒）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-024, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/clock → POST /api/cart/coupon → 有効期間判定（秒単位）",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "開始1秒前は409有効期間前、開始ちょうど・終了ちょうど・終了.900は適用、05-01 00:00:00は409有効期間終了（AC-UC-005-012〜015/029、CMN-29）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.376,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_023_coupon_period_second_boundaries",
+          "result": "PASS",
+          "duration_seconds": 2.376,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-024",
+      "title": "クーポン解除と適用中クーポンの再評価（最低額割れで適用不可、再充足で自動復活、期限切れの照会）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-025, FR-026",
+      "related_adr": null,
+      "integration_point": "DELETE /api/cart/coupon・PATCH 明細 → cart.pricing → GET /api/cart",
+      "criterion": "state-transition",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "最低額割れはcoupon残存・applicable=false・理由below_minimum・割引0。再充足で割引復活。期限切れは理由expired・割引0。解除で割引0・coupon null。未適用解除は200で変化なし（AC-UC-005-018〜022、MSG-07）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.276,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_024_coupon_remove_and_reevaluation",
+          "result": "PASS",
+          "duration_seconds": 1.276,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-025",
+      "title": "利用中カートの作成はFR-020/021/025の正常終了時のみ（FR-022/023/024失敗では作成しない）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-020, FR-021, FR-025",
+      "related_adr": null,
+      "integration_point": "GET /api/cart・POST /api/cart/items・DELETE /api/cart/coupon → mc_cart（ST-CART-01）",
+      "criterion": "state-transition",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "FR-022/023/024の失敗後は利用中カート0件。照会で空カートを1件だけ作成（2回目も1件）、追加・解除でも1件作成（AC-UC-004-020、ST-CART-01、8.2.2補足）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.853,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_025_cart_created_only_by_fr020_021_025",
+          "result": "PASS",
+          "duration_seconds": 2.853,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-026",
+      "title": "同一在庫単位の同時追加でも合算数量は10個を超えない（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items ×並列 → 行ロック → mc_cart_item",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各試行で受付1件・数量上限超過1件、明細数量は10（11以上にならない）（AC-UC-004-025）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.382,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_026_concurrent_add_same_sku",
+          "result": "PASS",
+          "duration_seconds": 1.382,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-027",
+      "title": "カート画面：追加完了メッセージ・合計点数、税込単価と金額内訳、クーポン適用表示と最低額エラー表示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "SCR-005, FR-020, FR-021, FR-024",
+      "related_adr": null,
+      "integration_point": "POST /products/{id}/add-to-cart・/cart/coupon/apply → セッション → GET /cart（テンプレート）",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "完了メッセージとヘッダーのカート合計点数、カートに税込単価・小計・割引・送料・税・合計、適用中クーポン、最低額未満は最低購入金額と小計を含むエラー（AC-UC-004-023、AC-UC-005-026/027）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.243,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_cart::test_it_027_cart_screen",
+          "result": "PASS",
+          "duration_seconds": 1.243,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-028",
+      "title": "注文確定でDBに注文・明細・配送先・状態履歴を作成し、在庫を一括減算しカートを注文済にする（クーポン・価格スナップショット）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → orders.services（トランザクション）→ mc_order/mc_order_item/mc_shipping_address/mc_order_status_history/mc_sku/mc_cart",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "201で注文受付。DBに注文1・明細2（追加順）・配送先（ハイフン/空白除去）・履歴1（変更前なし）。在庫は数量分減少、カートは注文済・注文済日時記録。クーポン内容と割引後金額を記録、価格変更後も確定時単価（AC-UC-006-001/002/005/006）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.985,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_028_place_order_persists_everything",
+          "result": "PASS",
+          "duration_seconds": 0.985,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-029",
+      "title": "送料境界：割引後小計4,999円は送料500円、5,000円は送料0円で注文確定する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, FR-026",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → cart.pricing → mc_order",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "4,999円は送料500円、5,000円は送料0円、税・合計は（割引後小計＋送料）×10/100切捨てに基づく（AC-UC-006-003/004）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.626,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_029_shipping_fee_boundary_at_confirmation",
+          "result": "PASS",
+          "duration_seconds": 1.626,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-030",
+      "title": "配送先の入力エラー（全項目一括・郵便番号形式・都道府県・電話・文字数上限）と空カート判定順序、上限値の受付",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → validate_shipping → 何も作成しない",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "上限値は201。不備はすべて400 VALIDATION_ERRORで全不備項目を一括通知し注文0件・在庫不変。空カート＋不備は400（配送先判定が先）、空カート＋正常配送先は409カートが空（AC-UC-006-007〜013）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.812,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_030_shipping_validation",
+          "result": "PASS",
+          "duration_seconds": 1.812,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-031",
+      "title": "確定時の業務エラー（非公開商品・複数在庫不足・クーポン期限切れ/最低額）の判定順序と無変更",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → 公開→クーポン→在庫の順の判定 → ロールバック",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "非公開は409（在庫単位ID一覧）、在庫不足は409で不足する全SKU（SKU・要求数量・在庫数量）、期限切れ409、.900は確定成功、最低額409、全該当は非公開を通知。失敗時は在庫・注文・カートとも不変（AC-UC-006-014〜018/031/032）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 3.759,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_031_business_errors_and_order_of_judgement",
+          "result": "PASS",
+          "duration_seconds": 3.759,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-032",
+      "title": "注文確定途中の更新障害でシステムエラーを通知し、何も変更しない（内部情報を含めない）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, NFR-SC-10, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/failures → POST /api/orders → トランザクションロールバック",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "500 INTERNAL_ERRORで再実行を促す文言のみ（スタックトレース・SQL・パス・ライブラリ名なし）。在庫10/5のまま、注文・明細・配送先・履歴0件、カートは利用中で2明細（AC-UC-006-022、CMN-21）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.97,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_032_failure_during_confirmation_rolls_back",
+          "result": "PASS",
+          "duration_seconds": 0.97,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-033",
+      "title": "在庫数量1の在庫単位を2名が同時に確定すると1件だけ成功し在庫0（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "integration_point": "POST /api/orders ×2並列 → 在庫行ロック → mc_sku/mc_order",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各試行で201が1件、409在庫不足（TRV-009-NA・要求1・在庫0）が1件。在庫0（負にならない）、注文1・履歴1、失敗側カートは利用中で明細残存（AC-UC-006-019）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.332,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_033_two_buyers_race_for_last_unit",
+          "result": "PASS",
+          "duration_seconds": 2.332,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-034",
+      "title": "同一在庫単位への10並列の注文確定で引当合計が在庫数量を超えない（在庫3・在庫5 各10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-PF-07, FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders ×10並列 → 在庫行ロック → mc_sku/mc_order_item",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "在庫3：受付3・在庫不足7・在庫0・数量合計3。在庫5：受付5・在庫不足5・在庫0・数量合計5。全試行で一致、失敗者のカートは利用中（AC-UC-006-020、NFR-PF-07）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 19.413,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_034_ten_parallel_confirmations[3]",
+          "result": "PASS",
+          "duration_seconds": 9.704,
+          "message": null
+        },
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_034_ten_parallel_confirmations[5]",
+          "result": "PASS",
+          "duration_seconds": 9.709,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-035",
+      "title": "同一カートの二重送信では注文を1件だけ作成し、2件目・3件目はカートが空（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "同一トークン POST /api/orders ×2並列＋1 → カート行ロック → mc_order",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各試行で201が1件、409 CART_EMPTYが2件（同時の2件目と3件目）。注文1件・履歴1件・在庫は1だけ減少（AC-UC-006-021、CMN-23）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.622,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_035_double_submission_of_same_cart",
+          "result": "PASS",
+          "duration_seconds": 1.622,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-036",
+      "title": "支払（模擬決済）：承認・指示省略は承認・否認後の再支払、決済記録と状態履歴、取引参照番号形式",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, IFR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/payment → payments.gateway → MockPaymentGateway → mc_payment_record/mc_order",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "否認は409 PAYMENT_DECLINED、注文受付のまま否認の決済記録1件（金額=合計）。省略は承認として200で支払済・paid_at記録・履歴+1。承認記録の取引参照番号は MOCK-＋英数字16桁、金額=注文合計（AC-UC-007-001/003/004/005/016）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.079,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_036_mock_payment_flow",
+          "result": "PASS",
+          "duration_seconds": 1.079,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-037",
+      "title": "支払の状態不正・入力エラー優先・他人/不存在の対象なし・管理者権限・未ログイン",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/payment → 判定順序（認証→権限→入力→所有→状態）",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "状態不正は409 INVALID_ORDER_STATUS（現在状態を通知）で変更なし、不正instructionは400（所有・状態より先）、他人・不存在は404（区別しない）、管理者403、未ログイン401。決済記録は増えない（AC-UC-007-006〜012）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.676,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_037_payment_errors_and_judgement_order",
+          "result": "PASS",
+          "duration_seconds": 2.676,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-038",
+      "title": "模擬決済の応答待ち10秒上限：遅延12秒で連携エラー・自動再送なし・注文受付のまま・error記録",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "IFR-001, FR-031, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/payment-mock（delay 12秒）→ POST payment → gateway timeout（10秒）→ mc_payment_record",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "12秒遅延：約10秒（10秒以上12秒未満）で502 PAYMENT_SERVICE_ERROR、注文受付のまま、決済記録はerror 1件のみ（再送なし）。8秒遅延：承認され支払済（AC-UC-007-014、IFR-001）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 21.99,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_038_payment_timeout_without_resend",
+          "result": "PASS",
+          "duration_seconds": 21.99,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-039",
+      "title": "模擬決済の接続不可・応答不正（結果不正/欠落・参照番号欠落/形式不正・処理日時欠落・否認理由欠落）は連携エラー",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "IFR-001, FR-031",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/payment-mock（mode）→ POST payment → 応答検証 → mc_payment_record",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "すべて502 PAYMENT_SERVICE_ERROR、注文は注文受付のまま、決済記録error 1件ずつ、応答に内部情報なし（AC-UC-007-015、IF-01-EXC-04）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.131,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_039_payment_connection_failure_and_malformed_responses",
+          "result": "PASS",
+          "duration_seconds": 1.131,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-040",
+      "title": "同一注文への同時支払では承認の決済記録が1件だけ（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "integration_point": "POST payment ×2並列 → 注文行ロック → mc_payment_record",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各試行で200が1件、409状態不正が1件。承認の決済記録1件、履歴（受付→支払済）1件（AC-UC-007-013、CMN-23）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.639,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_040_concurrent_payments_single_approval",
+          "result": "PASS",
+          "duration_seconds": 1.639,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-041",
+      "title": "支払とキャンセルの順序・同時実行（逐次実行のいずれかの結果と一致）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, FR-034",
+      "related_adr": null,
+      "integration_point": "POST payment ∥ POST cancel → 注文行ロック → mc_order/mc_sku/mc_payment_record",
+      "criterion": "state-transition",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "逐次：キャンセル後の支払は409状態不正、支払後のキャンセルは成功（決済記録は承認のまま）。同時：(支払成功→キャンセル成功、最終キャンセル済・承認1件)または(キャンセル成功→支払409、最終キャンセル済・承認0件)のいずれか。在庫は1回だけ戻る（AC-UC-007-018/019）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.845,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_041_payment_and_cancellation_ordering",
+          "result": "PASS",
+          "duration_seconds": 1.845,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-042",
+      "title": "注文履歴一覧（本人のみ・注文日時降順・同時刻は注文番号降順・20件ページ・0件・不正ページ）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-032",
+      "related_adr": null,
+      "integration_point": "GET /api/orders?page → orders.services → mc_order（PostgreSQL）",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "Aの21件のみ（Bを含まない）、日時降順・同時刻は注文番号降順、page1=20件・page2=1件・page3=空、total_count=21・total_pages=2。0件は空。不正pageは400（AC-UC-008-001〜005、CMN-35）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 3.722,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_042_order_history_list",
+          "result": "PASS",
+          "duration_seconds": 3.722,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-043",
+      "title": "注文詳細（明細は追加順・状態履歴昇順・支払/キャンセル可否・未発生値はnull）と他人/不存在は対象なし",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-033",
+      "related_adr": null,
+      "integration_point": "GET /api/orders/{id} → 所有判定 → mc_order/mc_order_status_history",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "明細は追加順、状態履歴は変更日時昇順、can_pay/can_cancelが状態に一致、未発生日時・未登録伝票番号・未適用クーポンはnull。他人・不存在・非数値は404 ORDER_NOT_FOUND（AC-UC-008-006〜010/015、CMN-04/18）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.693,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_043_order_detail_content_and_ownership",
+          "result": "PASS",
+          "duration_seconds": 2.693,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-044",
+      "title": "購入者キャンセル（在庫戻し・支払済は決済記録不変・出荷済/配達完了不可・再キャンセルで二重戻しなし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/cancel → orders.services → mc_sku/mc_order/mc_payment_record",
+      "criterion": "state-transition",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "受付・支払済は200でキャンセル済・在庫戻し・履歴+1、支払済の決済記録は不変。再キャンセルは409で在庫は2回戻らない。出荷済・配達完了は409で在庫不変。他人・不存在は404（AC-UC-009-001/002/005/006/008）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.593,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_044_buyer_cancellation",
+          "result": "PASS",
+          "duration_seconds": 2.593,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-045",
+      "title": "同一注文への同時キャンセルでは在庫が1回だけ戻る（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "integration_point": "POST cancel ×2並列 → 注文行ロック → mc_sku",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各試行で200が1件・409状態不正が1件、在庫は3だけ戻る、履歴のキャンセルは1件（AC-UC-009-007）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.675,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_orders::test_it_045_concurrent_cancellations",
+          "result": "PASS",
+          "duration_seconds": 1.675,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-046",
+      "title": "在庫単位一覧（非公開含む・SKU昇順・SKU前方一致/商品名部分一致（大小無視）・仕入先完全一致・低在庫5/6・AND・50件ページ・入力エラー・注文後の反映）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/skus → catalog.services → PostgreSQL",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "全SKUをSKU昇順、50件/ページ、総ページ超過は空。各条件の一致規則どおり、在庫5は低在庫に含み6は含まない、不正は400で全項目通知。確定後は減少、キャンセル後は戻った在庫を表示（AC-UC-010-001〜009）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.754,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_admin::test_it_046_sku_list_for_administrators",
+          "result": "PASS",
+          "duration_seconds": 1.754,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-047",
+      "title": "管理者の注文一覧検索（番号完全一致・状態複数・注文日JST両端含む・メール部分一致大小無視・AND・20件・入力エラー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-041",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/orders → orders.services → PostgreSQL",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "全購入者の注文を日時降順、番号は完全一致、状態はOR、期間はJSTで両端日を含む、メールは部分一致・大小無視、条件はAND、20件ページ。from>to・形式不正は400（AC-UC-011-001〜008）",
+      "result": "FAIL",
+      "classification": "TEST_ERROR",
+      "actual_result": "order_number=PO-0000000（数字7桁）で 400 VALIDATION_ERROR（注文番号は「PO-」と数字8桁で入力してください。）",
+      "duration_seconds": 9.991,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_admin::test_it_047_admin_order_search",
+          "result": "FAIL",
+          "duration_seconds": 9.991,
+          "message": "AssertionError: <Response 400 '{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"入力内容に誤りがあります。\",\"details\":[{\"field\":\"order_number\",\"reason\":\"注文番号は「PO-」と数字8桁で入力してください。\"}],\"context\":{}}}'>\nassert 400 == 200\n +  where 400 = <Response 400 '{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"入力内容に誤りがあります。\",\"details\":[{\"field\":\"order_number\",\"reason\":\"注文番号は「PO-」と数字8桁で入力してください。\"}],\"context\":{}}}'>.status"
+        }
+      ],
+      "error_message": "AssertionError: <Response 400 '{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"入力内容に誤りがあります。\",\"details\":[{\"field\":\"order_number\",\"reason\":\"注文番号は「PO-」と数字8桁で入力してください。\"}],\"context\":{}}}'>\nassert 400 == 200\n +  where 400 = <Response 400 '{\"error\":{\"code\":\"VALIDATION_ERROR\",\"message\":\"入力内容に誤りがあります。\",\"details\":[{\"field\":\"order_number\",\"reason\":\"注文番号は「PO-」と数字8桁で入力してください。\"}],\"context\":{}}}'>.status",
+      "error_cause": "Test Codeの入力値誤り。完全一致（部分一致しない）の確認に、FR-041の入力条件（『PO-』に続く数字8桁）を満たさない7桁の値を使った。FR-041手順4／E-041-03により400が正しい。部分一致しないことは形式を満たす別の注文番号で確認し、7桁は入力エラーとして確認すべきだった",
+      "error_location": [
+        {
+          "file": "app/tests/integration/test_it_admin.py",
+          "line": 130,
+          "function": "test_it_047_admin_order_search"
+        }
+      ],
+      "defect_ids": [
+        "IT-TE-002"
+      ],
+      "requirement_basis": "FR-041 6章入力（注文番号）・手順4・E-041-03、SCR-102-OP01"
+    },
+    {
+      "case_id": "IT-048",
+      "title": "管理者の注文詳細に購入者情報・決済記録・状態履歴・操作可否を含む",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-042",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/orders/{id} → mc_order/mc_payment_record/mc_user",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "購入者（ID・メール・氏名）、決済記録2件（declined/approved、金額・参照番号・処理日時）、状態履歴、出荷可否等。不存在は404（AC-UC-011-009/017）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.601,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_admin::test_it_048_admin_order_detail",
+          "result": "PASS",
+          "duration_seconds": 1.601,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-049",
+      "title": "出荷登録・配達完了登録（伝票番号省略/30文字/31文字/不正文字、状態不正、対象なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "POST /api/admin/orders/{id}/shipment・/delivery → orders.services → mc_order/mc_order_status_history",
+      "criterion": "state-transition",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "出荷は200で出荷済・shipped_at・伝票番号保存（省略はnull）。31文字・不正文字は400。支払済以外は409状態不正。配達完了は200でdelivered_at、出荷済以外409。不存在404。履歴は成功時のみ+1（AC-UC-011-010/012〜017）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.308,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_admin::test_it_049_shipment_and_delivery",
+          "result": "PASS",
+          "duration_seconds": 2.308,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-050",
+      "title": "同一注文への同時出荷登録は1件だけ成功する（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "integration_point": "POST shipment ×2並列 → 注文行ロック → mc_order_status_history",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各試行で200が1件・409状態不正が1件、出荷済の履歴は1件（AC-UC-011-020）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.999,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_admin::test_it_050_concurrent_shipments",
+          "result": "PASS",
+          "duration_seconds": 2.999,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-051",
+      "title": "管理者キャンセル（在庫戻し・決済記録不変・購入者の注文詳細に反映・不可状態・対象なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-045, FR-033",
+      "related_adr": null,
+      "integration_point": "POST /api/admin/orders/{id}/cancel → mc_order/mc_sku → GET /api/orders/{id}（購入者）",
+      "criterion": "state-transition",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "受付・支払済は200でキャンセル済・在庫戻し（決済記録不変）、購入者の詳細にキャンセル済・履歴（実行者区分admin）。出荷済・配達完了・キャンセル済は409で在庫不変。不存在404（AC-UC-012-001/002/004/005/006）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.892,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_admin::test_it_051_admin_cancellation",
+          "result": "PASS",
+          "duration_seconds": 1.892,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-052",
+      "title": "管理者キャンセルと購入者キャンセル・出荷登録・支払の同時実行（逐次結果と一致、10試行ずつ）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-045, FR-034, FR-043, FR-031",
+      "related_adr": null,
+      "integration_point": "POST admin cancel ∥ buyer cancel / shipment / payment → 注文行ロック",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "①成功1・409 1、在庫は1回だけ戻る ②どちらか一方のみ成功（最終状態がキャンセル済なら在庫戻し、出荷済なら在庫不変）③逐次のいずれかの結果（支払→キャンセル：キャンセル済・承認1件／キャンセル→支払409：承認0件）（AC-UC-012-009/010/011）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 4.701,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_admin::test_it_052_admin_cancellation_races",
+          "result": "PASS",
+          "duration_seconds": 4.701,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-053",
+      "title": "画面での権限エラー（SCR-901）・未ログインのログイン誘導（SCR-004）・存在しない対象（SCR-901）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-03, SCR-901, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET/POST 画面URL → web.views（role判定）→ SCR-901/SCR-004",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "未ログインはSCR-004へ遷移、権限なしはSCR-901（403相当の権限がない旨）、他人の注文は対象なし（SCR-901）でデータ不変（AC-UC-008-011/012、AC-UC-010-010/011、AC-UC-011-018/019、CMN-02/03）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.408,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_admin::test_it_053_screen_authorization",
+          "result": "PASS",
+          "duration_seconds": 2.408,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-054",
+      "title": "初期データ一括投入（PostgreSQL）：件数一致・既定値・投入した利用者でログイン・公開状態が一覧に反映",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data <file> → operations.loader → 全マスタ（PostgreSQL）→ /api/auth/login・/api/products・/api/admin/skus",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "終了コード0、データ別投入件数が定義ファイルと一致、display_order等の省略値は既定値、ログイン成功、非公開商品は商品一覧に出ず在庫単位一覧には出る（AC-UC-013-001〜003/010）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 3.92,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_initial_data::test_it_054_load_seed_and_use_it",
+          "result": "PASS",
+          "duration_seconds": 3.92,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-055",
+      "title": "--reset 指定で監査ログ以外（注文・カート・決済記録・履歴を含む）を削除してから投入し、監査ログは1件追記",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data --reset → operations.loader（トランザクション・advisory lock）→ PostgreSQL",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "終了コード0。注文・明細・カート・決済記録・履歴は0件、マスタ件数は定義どおり、実行前の監査ログは残り initial_data_load が1件増加（AC-UC-013-004、NFR-OM-04）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 4.821,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_initial_data::test_it_055_reset_reload_keeps_only_audit_log",
+          "result": "PASS",
+          "duration_seconds": 4.821,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-056",
+      "title": "違反（値域・参照先不存在・重複・既存と業務キー重複・読込不可）が1件でもあれば全件不投入・既存不変・違反全件提示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data → 検証 → ロールバック",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "終了コード0以外、違反を全件（データ名・行番号・項目名・理由、値なし）表示、DBは実行前と同一（--resetでも削除されない）、監査ログはfailure 1件追記（AC-UC-013-005/006/007/009）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 5.764,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_initial_data::test_it_056_violations_change_nothing",
+          "result": "PASS",
+          "duration_seconds": 5.764,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-057",
+      "title": "初期データ投入の監査ログ・結果通知に個人情報・パスワードを出力しない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060, NFR-SC-06",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data → 標準出力/標準エラー・mc_audit_log",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "監査ログ initial_data_load（user_idなし、結果、データ別件数）。出力・監査ログにメール・パスワード・氏名が含まれない（AC-UC-013-008、CMN-25）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.052,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_initial_data::test_it_057_no_personal_data_in_load_output_or_audit",
+          "result": "PASS",
+          "duration_seconds": 2.052,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-058",
+      "title": "初期データ一括投入はWeb画面・Web APIから実行できない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "integration_point": "HTTP（/api/*・画面URL）→ ルーティング",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "いずれも404等で受け付けず、マスタ・監査ログ不変（AC-UC-013-011、CMN-37）",
+      "result": "FAIL",
+      "classification": "TEST_ERROR",
+      "actual_result": "管理者トークンで POST /api/admin/initial-data → 403 PERMISSION_DENIED（投入は行われず、件数・監査ログの確認前にassertionで停止）",
+      "duration_seconds": 1.187,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_initial_data::test_it_058_initial_load_not_reachable_from_web",
+          "result": "FAIL",
+          "duration_seconds": 1.187,
+          "message": "AssertionError: ('/api/admin/initial-data', <Response 403 '{\"error\": {\"code\": \"PERMISSION_DENIED\", \"message\": \"\\\\u3053\\\\u306e\\\\u64cd\\\\...\\u3092\\\\u884c\\\\u3046\\\\u6a29\\\\u9650\\\\u304c\\\\u3042\\\\u308a\\\\u307e\\\\u305b\\\\u3093\\\\u3002\", \"details\": [], \"context\": {}}}'>)\nassert 403 == 404\n +  where 403 = <Response 403 '{\"error\": {\"code\": \"PERMISSION_DENIED\", \"message\": \"\\\\u3053\\\\u306e\\\\u64cd\\\\u4f5c\\\\u3092\\\\u884c\\\\u3046\\\\u6a29\\\\u9650\\\\u304c\\\\u3042\\\\u308a\\\\u307e\\\\u305b\\\\u3093\\\\u3002\", \"details\": [], \"context\": {}}}'>.status"
+        }
+      ],
+      "error_message": "AssertionError: ('/api/admin/initial-data', <Response 403 '{\"error\": {\"code\": \"PERMISSION_DENIED\", \"message\": \"\\\\u3053\\\\u306e\\\\u64cd\\\\...\\u3092\\\\u884c\\\\u3046\\\\u6a29\\\\u9650\\\\u304c\\\\u3042\\\\u308a\\\\u307e\\\\u305b\\\\u3093\\\\u3002\", \"details\": [], \"context\": {}}}'>)\nassert 403 == 404\n +  where 403 = <Response 403 '{\"error\": {\"code\": \"PERMISSION_DENIED\", \"message\": \"\\\\u3053\\\\u306e\\\\u64cd\\\\u4f5c\\\\u3092\\\\u884c\\\\u3046\\\\u6a29\\\\u9650\\\\u304c\\\\u3042\\\\u308a\\\\u307e\\\\u305b\\\\u3093\\\\u3002\", \"details\": [], \"context\": {}}}'>.status",
+      "error_cause": "Test Codeの期待値の過剰限定。ケース定義の期待結果は『いずれも404等で受け付けず、マスタ・監査ログ不変』であり、FR-060/CMN-37も『Web画面・Web APIからは起動できない／受け付けない』ことのみを求める。404だけを許容したassertionは要件・ケース定義より狭い。受け付けない応答（403/404/405）と、マスタ・監査ログ不変を判定すべきだった",
+      "error_location": [
+        {
+          "file": "app/tests/integration/test_it_initial_data.py",
+          "line": 192,
+          "function": "test_it_058_initial_load_not_reachable_from_web"
+        }
+      ],
+      "defect_ids": [
+        "IT-TE-003"
+      ],
+      "requirement_basis": "FR-060 起動契機、CMN-37、AC-UC-013-011"
+    },
+    {
+      "case_id": "IT-059",
+      "title": "【ブラウザ】注文確定の確認ダイアログ：取り消すと注文なし・配送先保持、承諾で注文完了画面に注文番号と合計金額",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, NFR-US-09, SCR-006, SCR-007",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-006 form(data-confirm) → window.confirm → POST /checkout → SCR-007",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "ダイアログに合計金額を含む確認文言。取消時は注文0件・在庫不変・入力値保持。承諾時はSCR-007に注文番号・合計金額、注文1件。不備時は項目別理由と入力値保持（AC-UC-006-026/027/028）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 4.721,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_browser::test_it_059_checkout_confirmation_dialog",
+          "result": "PASS",
+          "duration_seconds": 4.721,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-060",
+      "title": "【ブラウザ】注文確定・支払の処理中の連続操作でも注文・承認の決済記録は1件だけ",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-US-10, FR-030, FR-031",
+      "related_adr": null,
+      "integration_point": "Edge → 二重クリック → app.js（送信抑止）＋formguard（サーバー）→ mc_order/mc_payment_record",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "注文1件、承認の決済記録1件（決済要求1回）、支払完了はSCR-010に表示。同一フォームの再送は更新されない（AC-UC-006-026、AC-UC-007-002、CMN-22、NFR-US-10）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 8.769,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_browser::test_it_060_repeated_clicks_create_one_order_and_one_payment",
+          "result": "PASS",
+          "duration_seconds": 8.769,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-061",
+      "title": "【ブラウザ】購入者キャンセル・カート明細削除の確認ダイアログ（不承諾は変更なし、承諾時のみ実行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-034, FR-023, NFR-US-09",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-010/SCR-005 form(data-confirm) → POST cancel/delete",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "不承諾は注文状態・在庫・明細とも不変、承諾でキャンセル済・在庫戻し・明細削除（AC-UC-009-003/004、MSG-01）",
+      "result": "FAIL",
+      "classification": "TEST_ERROR",
+      "actual_result": "ダイアログ不承諾後、注文はcreatedのまま・在庫7（在庫10から注文3を減算）。テストは在庫6を期待",
+      "duration_seconds": 2.572,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_browser::test_it_061_cancel_and_delete_confirmation",
+          "result": "FAIL",
+          "duration_seconds": 2.572,
+          "message": "AssertionError: assert (['注文 PO-00000001 をキャンセルします。よろしいですか？'] and 'created' == 'created'\n +  where ['注文 PO-00000001 をキャンセルします。よろしいですか？'] = <tests.integration.test_it_browser.Dialogs object at 0x0000020673179F70>.messages\n   == 6)\n    created and 7\n +  and   7 = stock_of(<Sku: Sku object (66)>)"
+        }
+      ],
+      "error_message": "AssertionError: assert (['注文 PO-00000001 をキャンセルします。よろしいですか？'] and 'created' == 'created'\n +  where ['注文 PO-00000001 をキャンセルします。よろしいですか？'] = <tests.integration.test_it_browser.Dialogs object at 0x0000020673179F70>.messages\n   == 6)\n    created and 7\n +  and   7 = stock_of(<Sku: Sku object (66)>)",
+      "error_cause": "Test Codeの期待値計算誤り。カート明細追加は在庫数量を変更しない（FR-021手順9、CMN-38）ため、注文3個確定後の在庫は7、承諾でキャンセルした後は10。テストはカート追加1個も在庫から引いて6/9と計算していた",
+      "error_location": [
+        {
+          "file": "app/tests/integration/test_it_browser.py",
+          "line": 176,
+          "function": "test_it_061_cancel_and_delete_confirmation"
+        }
+      ],
+      "defect_ids": [
+        "IT-TE-004"
+      ],
+      "requirement_basis": "FR-021 手順9、FR-034、CMN-38、AC-UC-009-003/004"
+    },
+    {
+      "case_id": "IT-062",
+      "title": "【ブラウザ】管理者の出荷登録・配達完了登録・キャンセルの確認ダイアログ（承諾時のみ実行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043, FR-044, FR-045, NFR-US-09",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-103 form(data-confirm) → POST ship/deliver/cancel",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "不承諾時は状態不変、承諾時のみ出荷済→配達完了／キャンセル済（AC-UC-011-011、AC-UC-012-003）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 4.781,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_browser::test_it_062_admin_confirmation_dialogs",
+          "result": "PASS",
+          "duration_seconds": 4.781,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-063",
+      "title": "【ブラウザ】XSS：氏名・商品名・説明・規格名・配送先・クーポン名のスクリプトが全画面で実行されず、セッションCookieはスクリプトから参照不可",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-05, NFR-SC-19",
+      "related_adr": null,
+      "integration_point": "Edge → 全画面テンプレート（自動エスケープ）→ document.cookie",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "全画面でスクリプト実行0件（alert/フラグ発生なし、値は文字として表示）。document.cookieにsessionidを含まない（NFR-SC-05、AC-UC-002-021）",
+      "result": "FAIL",
+      "classification": "TEST_ERROR",
+      "actual_result": "全画面のスクリプト非実行・document.cookieにsessionidなし・HttpOnlyの判定は成立。最後の会員登録エラー再表示の確認で、メールアドレス欄（type=email）に形式不正値を入れて送信したためブラウザの入力検証で送信されず、画面遷移待ちが30秒でタイムアウト",
+      "duration_seconds": 36.695,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_browser::test_it_063_no_script_execution_and_httponly_session",
+          "result": "FAIL",
+          "duration_seconds": 36.695,
+          "message": "playwright._impl._errors.TimeoutError: Page.expect_navigation: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================"
+        }
+      ],
+      "error_message": "playwright._impl._errors.TimeoutError: Page.expect_navigation: Timeout 30000ms exceeded.\n=========================== logs ===========================\nwaiting for navigation until \"load\"\n============================================================",
+      "error_cause": "Test Codeの操作手順誤り（ブラウザ側の入力検証で要求が送信されない）。サーバー側の入力エラーで再表示させるには、メール形式は満たしパスワード未入力などサーバー側で入力エラーとなる値を使うべきだった",
+      "error_location": [
+        {
+          "file": "app/tests/integration/test_it_browser.py",
+          "line": 272,
+          "function": "test_it_063_no_script_execution_and_httponly_session"
+        }
+      ],
+      "defect_ids": [
+        "IT-TE-005"
+      ],
+      "requirement_basis": "NFR-SC-05、FR-001（入力エラー時の入力値保持）"
+    },
+    {
+      "case_id": "IT-064",
+      "title": "CSRF：ログイン状態の画面からの全更新操作で、CSRFトークンなし・他オリジンからの要求を拒否しデータ不変",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-05",
+      "related_adr": null,
+      "integration_point": "POST 画面URL（Cookieのみ）→ CsrfViewMiddleware → csrf_failure",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "すべて403で拒否し、DB件数・状態・在庫・ログイン状態は不変（NFR-SC-05）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.35,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_security::test_it_064_csrf_rejected_for_every_screen_update",
+          "result": "PASS",
+          "duration_seconds": 2.35,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-065",
+      "title": "画面POSTで他の購入者の資源（注文の支払・キャンセル、カート明細）を指定した要求は対象なしで拒否しデータ不変",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-03, FR-031, FR-034, FR-022, FR-023",
+      "related_adr": null,
+      "integration_point": "POST /orders/{id}/payment・cancel・/cart/items/{id}/* → 所有判定",
+      "criterion": "authentication",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "対象なし（SCR-901、存在有無を明かさない）。Aの注文状態・決済記録・在庫・明細は不変（NFR-SC-03、CMN-04）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.608,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_security::test_it_065_screen_posts_on_other_buyers_resources",
+          "result": "PASS",
+          "duration_seconds": 1.608,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-066",
+      "title": "ENV-01：docker compose up -d の1操作で全構成要素が起動し商品一覧画面を表示、seedコマンドで初期データ投入",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-OM-05, FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "docker compose up -d → db(healthcheck) → app(migrate→gunicorn) → GET / ・docker compose exec app python manage.py load_initial_data seed/initial_data.json --reset",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "起動操作1回で200の商品一覧（UI-44表示）。Seedは終了コード0で件数を表示し、商品一覧APIに公開商品5件（NFR-OM-05、AC-UC-013-001）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 16.445,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_env01::test_it_066_env01_single_start_and_seed",
+          "result": "PASS",
+          "duration_seconds": 16.445,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-067",
+      "title": "ENV-01（gunicorn）での業務フロー：会員登録→ログイン→検索→カート→クーポン→確定→支払→出荷→配達完了→履歴/詳細",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, FR-002, FR-011, FR-012, FR-020, FR-021, FR-024, FR-026, FR-030, FR-031, FR-032, FR-033, FR-041, FR-042, FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "HTTP → gunicorn → Django → PostgreSQL（ENV-01）",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各段階が要件のステータスで成功し、在庫減算・状態遷移（受付→支払済→出荷済→配達完了）と履歴4件、金額は小計・割引・送料・税・合計の計算規則どおり（UC-001〜UC-011の主フロー）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.833,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_env01::test_it_067_env01_business_flow_on_gunicorn",
+          "result": "PASS",
+          "duration_seconds": 0.833,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-068",
+      "title": "ENV-01の全ログ（標準出力・django.securityロガー含む）にパスワード・トークン・メール・氏名・住所・電話番号・検索条件が出力されない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-06, FR-001, FR-002, FR-003, FR-030, FR-041, FR-060",
+      "related_adr": null,
+      "integration_point": "HTTP → gunicorn/Django（minicommerce.*・django.security）→ コンテナ標準出力/標準エラー（docker compose logs）",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "全ログ行で試験値（パスワード・トークン・メール・氏名・住所・郵便番号・電話・キーワード）の出現0件。django.securityのログも出力され禁止項目なし（AC-UC-002-008、AC-UC-001-016、AC-UC-006-023、NFR-SC-06）",
+      "result": "FAIL",
+      "classification": "TEST_ERROR",
+      "actual_result": "商品一覧の先頭（登録日時が最新の収納ボックス）の在庫単位 BOX-001-M（初期データで在庫数量0）をカートへ追加し 409 INSUFFICIENT_STOCK。ログ検査に到達せず",
+      "duration_seconds": 0.463,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_env01::test_it_068_env01_logs_contain_no_secrets",
+          "result": "FAIL",
+          "duration_seconds": 0.463,
+          "message": "assert 409 == 200\n +  where 409 = <Response 409 '{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"在庫が不足しています（現在の在庫数量：0個）。\",\"details\":[],\"context\":{\"items\":[{\"sku_id\":6,\"sku\":\"BOX-001-M\",\"requested_quantity\":1,\"stock_quantity\":0}]}}}'>.status\n +    where <Response 409 '{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"在庫が不足しています（現在の在庫数量：0個）。\",\"details\":[],\"context\":{\"items\":[{\"sku_id\":6,\"sku\":\"BOX-001-M\",\"requested_quantity\":1,\"stock_quantity\":0}]}}}'> = post('/api/cart/items', json={'sku_id': 6, 'quantity': 1})\n +      where post = <tests.integration._helpers.Http object at 0x000002067324AB10>."
+        }
+      ],
+      "error_message": "assert 409 == 200\n +  where 409 = <Response 409 '{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"在庫が不足しています（現在の在庫数量：0個）。\",\"details\":[],\"context\":{\"items\":[{\"sku_id\":6,\"sku\":\"BOX-001-M\",\"requested_quantity\":1,\"stock_quantity\":0}]}}}'>.status\n +    where <Response 409 '{\"error\":{\"code\":\"INSUFFICIENT_STOCK\",\"message\":\"在庫が不足しています（現在の在庫数量：0個）。\",\"details\":[],\"context\":{\"items\":[{\"sku_id\":6,\"sku\":\"BOX-001-M\",\"requested_quantity\":1,\"stock_quantity\":0}]}}}'> = post('/api/cart/items', json={'sku_id': 6, 'quantity': 1})\n +      where post = <tests.integration._helpers.Http object at 0x000002067324AB10>.",
+      "error_cause": "Test Dataの選択誤り。初期データ定義（app/seed/initial_data.json）でBOX-001-Mは在庫0であり、FR-021 E-021-06により409が正しい。在庫のある在庫単位（綿ふきん CLO-002-WH 等）を選ぶべきだった",
+      "error_location": [
+        {
+          "file": "app/tests/integration/test_it_env01.py",
+          "line": 178,
+          "function": "test_it_068_env01_logs_contain_no_secrets"
+        }
+      ],
+      "defect_ids": [
+        "IT-TE-006"
+      ],
+      "requirement_basis": "FR-021 手順8・E-021-06、FR-011（並び順の既定）"
+    },
+    {
+      "case_id": "IT-069",
+      "title": "ENV-01のアプリケーションログはJSON Linesで必須項目を持ち、X-Request-IDで1要求の全ログを追跡できる",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "HTTP（X-Request-ID）→ RequestContextMiddleware → payments.gateway → 標準出力",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "Django/アプリのログ行はすべてJSONとして解析可能。アクセスログに timestamp(+09:00)・level・request_id・method・path（クエリなし）・status・user_id（ログイン時）・duration_ms。応答X-Request-IDは指定値／生成値。指定IDで支払のaccess・payment_request_sent・payment_response_receivedを抽出できる（NFR-OM-01/18）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.397,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_env01::test_it_069_env01_log_format_and_request_id",
+          "result": "PASS",
+          "duration_seconds": 1.397,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-070",
+      "title": "全画面にUI-44の検証用途表示（稼働確認用：決済・出荷は模擬です…）を常時表示する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "SCR-001, SCR-002, SCR-003, SCR-004, SCR-005, SCR-006, SCR-007, SCR-008, SCR-009, SCR-010, SCR-101, SCR-102, SCR-103, SCR-901",
+      "related_adr": null,
+      "integration_point": "GET 全画面URL → base.html（context_processors）",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "全画面に「稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。」を表示（UI-44、BCN-02）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.336,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_security::test_it_070_ui44_notice_on_every_screen",
+          "result": "PASS",
+          "duration_seconds": 2.336,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-071",
+      "title": "エラー応答・画面に内部情報を含めない（存在しない要求先・形式不正の要求・DB停止）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-10",
+      "related_adr": null,
+      "integration_point": "不正要求 → api.errors/Django → 応答、ENV-01 db停止 → gunicorn → 応答",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "各エラーは要件のステータス（404/400/405/500等）で、本文にスタックトレース・SQL・ファイルパス・ライブラリ名と版を含まない。DB停止時はAPIはINTERNAL_ERROR、画面はシステムエラー（SCR-901）のみを通知（NFR-SC-10、ERR-08）",
+      "result": "FAIL",
+      "classification": "TEST_ERROR",
+      "actual_result": "(a) sku_id=1・quantity=10^30 → 404 SKU_NOT_FOUND（内部情報なし）、テストは400を期待。(b) ENV-01でdb停止中に GET /login → 200（通常のログイン画面、内部情報なし）、テストは500を期待。/api/products・/api/categories・/ は500で内部情報なしを確認済み",
+      "duration_seconds": 16.184,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_gap::test_it_071_internal_info_on_malformed_requests",
+          "result": "FAIL",
+          "duration_seconds": 0.883,
+          "message": "AssertionError: <Response 404 '{\"error\":{\"code\":\"SKU_NOT_FOUND\",\"message\":\"指定した商品の規格が見つかりません。\",\"details\":[],\"context\":{}}}'>\nassert 404 in (400,)\n +  where 404 = <Response 404 '{\"error\":{\"code\":\"SKU_NOT_FOUND\",\"message\":\"指定した商品の規格が見つかりません。\",\"details\":[],\"context\":{}}}'>.status"
+        },
+        {
+          "test": "app.tests.integration.test_it_env01::test_it_071_internal_info_when_database_stopped",
+          "result": "FAIL",
+          "duration_seconds": 15.301,
+          "message": "AssertionError: ('/login', <Response 200 '\n  \n  <!DOCTYPE html>\n  <html lang=\"ja\">\n  <head>\n  <meta charset=\"utf-8\">\n  <title>ログイン｜MiniComme...er></script>\n  </head>\n  <body>\n  <div class=\"verification-notice\" role=\"note\">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>'>)\nassert 200 == 500\n +  where 200 = <Response 200 '\\n\\n<!DOCTYPE html>\\n<html lang=\"ja\">\\n<head>\\n<meta charset=\"utf-8\">\\n<title>ログイン｜MiniCommerce</title>...fer></script>\\n</head>\\n<body>\\n<div class=\"verification-notice\" role=\"note\">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>'>.status"
+        }
+      ],
+      "error_message": "AssertionError: <Response 404 '{\"error\":{\"code\":\"SKU_NOT_FOUND\",\"message\":\"指定した商品の規格が見つかりません。\",\"details\":[],\"context\":{}}}'>\nassert 404 in (400,)\n +  where 404 = <Response 404 '{\"error\":{\"code\":\"SKU_NOT_FOUND\",\"message\":\"指定した商品の規格が見つかりません。\",\"details\":[],\"context\":{}}}'>.status",
+      "error_cause": "Test Codeの期待値誤り（2箇所）。(a) FR-021の数量の入力条件は『1以上の整数』のみで10^30は入力エラーではなく、手順4で存在しない在庫単位ID=1は E-021-04（404）が正しい。(b) ログイン画面の表示はDBを参照しないため、DB停止時にも正常表示されうる。NFR-SC-10が求めるのは応答・画面に内部情報を含めないこと（DB障害で処理できない要求はシステムエラーのみ通知）であり、DBを使わない画面が500になることではない。DBを参照する画面で判定し、/loginは内部情報非表示のみを判定すべきだった",
+      "error_location": [
+        {
+          "file": "app/tests/integration/test_it_gap.py",
+          "line": 53,
+          "function": "test_it_071_internal_info_on_malformed_requests"
+        },
+        {
+          "file": "app/tests/integration/test_it_env01.py",
+          "line": 298,
+          "function": "test_it_071_internal_info_when_database_stopped",
+          "defect_id": "IT-TE-008"
+        }
+      ],
+      "defect_ids": [
+        "IT-TE-007",
+        "IT-TE-008"
+      ],
+      "requirement_basis": "FR-021 6章入力・手順3/4・E-021-04、NFR-SC-10、ERR-08"
+    },
+    {
+      "case_id": "IT-072",
+      "title": "1件の要求に関するエラーログ（LOG-02）・外部連携ログ（LOG-06）を要求の識別子で追跡できる",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "X-Request-ID → RequestContextMiddleware → orders/payments → minicommerce.error/payment → 標準出力（ENV-01）",
+      "criterion": "error-handling",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "同じrequest_idで access・エラーログ（例外の種類・発生箇所のみ、値なし）・payment_request_sent/response_received/payment_service_error を抽出できる（NFR-OM-18、LOG-02/06）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 1.461,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_env01::test_it_072_env01_trace_error_logs_by_request_id",
+          "result": "PASS",
+          "duration_seconds": 1.461,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-073",
+      "title": "試験用状態は有効化した非本番環境でのみ設定でき、本番環境では有効化できない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT/DELETE /api/test-support/* → testhooks、config.settings（MC_ENVIRONMENT=production）",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "無効時は404で状態は保存されない。本番区分で有効化すると起動を拒否、本番では試験用状態が無効（NFR-OM-06）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 0.995,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_gap::test_it_073_test_states_only_where_allowed",
+          "result": "PASS",
+          "duration_seconds": 0.995,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-074",
+      "title": "画面・静的ファイルが外部URL/CDNを参照せず、支払（模擬決済）を含む操作で外部へ接続しない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-05, IFR-001",
+      "related_adr": null,
+      "integration_point": "全画面HTML・/static → 外部参照、POST payment → MockPaymentGateway → socket",
+      "criterion": "api",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "接続先はループバック（テストDB含む）のみ、外部URL・CDN参照0件（NFR-EN-05、IFR-001）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 2.224,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_gap::test_it_074_no_external_connections_or_cdn",
+          "result": "PASS",
+          "duration_seconds": 2.224,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-075",
+      "title": "SQL・OSコマンドインジェクション文字列は入力エラーまたは通常の文字列として処理される",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-04",
+      "related_adr": null,
+      "integration_point": "全入力（検索条件・ログイン・会員登録・クーポン・配送先・管理検索）→ 検証 → ORM → PostgreSQL",
+      "criterion": "database",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "400/401/409または通常処理（検索結果0件、文字列のまま保存）、500なし、pg_sleepで遅延しない、意図しないデータ変更0件（NFR-SC-04）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 4.965,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_gap::test_it_075_injection_strings_are_plain_input",
+          "result": "PASS",
+          "duration_seconds": 4.965,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    },
+    {
+      "case_id": "IT-076",
+      "title": "注文履歴・注文詳細画面の表示形式（日時・金額・状態表示名）と可否に応じた操作の表示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "FR-032, FR-033, SCR-009, SCR-010",
+      "related_adr": null,
+      "integration_point": "画面 /orders・/orders/{id} → orders.services → テンプレート",
+      "criterion": "end-to-end-flow",
+      "execution_type": "AUTOMATABLE",
+      "expected_result": "履歴に注文番号・2027/04/01 10:00・注文受付・5,500円、詳細に出荷済・金額内訳・伝票番号・状態履歴（YYYY/MM/DD HH:MM、昇順）、可否と「支払う」「キャンセルする」の表示が一致（AC-UC-008-008/013、MSG-06）",
+      "result": "PASS",
+      "classification": null,
+      "actual_result": "期待結果の全assertionが成立",
+      "duration_seconds": 4.072,
+      "tests": [
+        {
+          "test": "app.tests.integration.test_it_gap::test_it_076_order_history_and_detail_screens",
+          "result": "PASS",
+          "duration_seconds": 4.072,
+          "message": null
+        }
+      ],
+      "error_message": null,
+      "error_cause": null,
+      "error_location": null,
+      "defect_ids": []
+    }
+  ],
+  "criteria_coverage": [
+    {
+      "criterion": "api",
+      "applicable": true,
+      "result": "PASS",
+      "cases": [
+        "IT-001",
+        "IT-013",
+        "IT-016",
+        "IT-018",
+        "IT-019",
+        "IT-021",
+        "IT-023",
+        "IT-029",
+        "IT-036",
+        "IT-042",
+        "IT-043",
+        "IT-048",
+        "IT-073",
+        "IT-074"
+      ],
+      "failed_cases": []
+    },
+    {
+      "criterion": "authentication",
+      "applicable": true,
+      "result": "FAIL",
+      "cases": [
+        "IT-005",
+        "IT-006",
+        "IT-007",
+        "IT-008",
+        "IT-009",
+        "IT-010",
+        "IT-011",
+        "IT-012",
+        "IT-053",
+        "IT-058",
+        "IT-063",
+        "IT-064",
+        "IT-065"
+      ],
+      "failed_cases": [
+        "IT-012",
+        "IT-058",
+        "IT-063"
+      ]
+    },
+    {
+      "criterion": "database",
+      "applicable": true,
+      "result": "FAIL",
+      "cases": [
+        "IT-003",
+        "IT-014",
+        "IT-026",
+        "IT-028",
+        "IT-033",
+        "IT-034",
+        "IT-035",
+        "IT-040",
+        "IT-045",
+        "IT-046",
+        "IT-047",
+        "IT-050",
+        "IT-052",
+        "IT-054",
+        "IT-055",
+        "IT-075"
+      ],
+      "failed_cases": [
+        "IT-047"
+      ]
+    },
+    {
+      "criterion": "end-to-end-flow",
+      "applicable": true,
+      "result": "FAIL",
+      "cases": [
+        "IT-004",
+        "IT-017",
+        "IT-027",
+        "IT-059",
+        "IT-060",
+        "IT-061",
+        "IT-062",
+        "IT-066",
+        "IT-067",
+        "IT-070",
+        "IT-076"
+      ],
+      "failed_cases": [
+        "IT-061"
+      ]
+    },
+    {
+      "criterion": "error-handling",
+      "applicable": true,
+      "result": "FAIL",
+      "cases": [
+        "IT-002",
+        "IT-015",
+        "IT-020",
+        "IT-022",
+        "IT-030",
+        "IT-031",
+        "IT-032",
+        "IT-037",
+        "IT-038",
+        "IT-039",
+        "IT-056",
+        "IT-057",
+        "IT-068",
+        "IT-069",
+        "IT-071",
+        "IT-072"
+      ],
+      "failed_cases": [
+        "IT-068",
+        "IT-071"
+      ]
+    },
+    {
+      "criterion": "state-transition",
+      "applicable": true,
+      "result": "PASS",
+      "cases": [
+        "IT-024",
+        "IT-025",
+        "IT-041",
+        "IT-044",
+        "IT-049",
+        "IT-051"
+      ],
+      "failed_cases": []
+    }
+  ],
+  "traceability": [
+    {
+      "case_id": "IT-001",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users → accounts.services → mc_user（PostgreSQL）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_001_register_api_to_db"
+      ]
+    },
+    {
+      "case_id": "IT-002",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users → 入力検証 → mc_user",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_002_register_validation_and_order"
+      ]
+    },
+    {
+      "case_id": "IT-003",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users ×2並列 → mc_user UNIQUE / トランザクション",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_003_concurrent_registration_same_email"
+      ]
+    },
+    {
+      "case_id": "IT-004",
+      "requirement_id": "FR-001, SCR-003, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET/POST /signup（CSRF・セッション）→ accounts.services → mc_user → /login",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_004_screen_signup_flow"
+      ]
+    },
+    {
+      "case_id": "IT-005",
+      "requirement_id": "FR-002",
+      "related_adr": null,
+      "integration_point": "POST /api/auth/login → accounts.services → mc_api_token / mc_audit_log",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_005_login_api_and_audit_log"
+      ]
+    },
+    {
+      "case_id": "IT-006",
+      "requirement_id": "FR-003, FR-002, NFR-SC-08",
+      "related_adr": null,
+      "integration_point": "POST /api/auth/logout → mc_api_token（revoked）→ Bearer認証",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_006_logout_only_that_login_state"
+      ]
+    },
+    {
+      "case_id": "IT-007",
+      "requirement_id": "FR-004",
+      "related_adr": null,
+      "integration_point": "GET /api/auth/me → Bearer認証 → mc_user",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_007_me_returns_own_information"
+      ]
+    },
+    {
+      "case_id": "IT-008",
+      "requirement_id": "NFR-SC-08, FR-002",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/clock → Bearer認証の有効期限判定",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_008_token_expiry_boundary"
+      ]
+    },
+    {
+      "case_id": "IT-009",
+      "requirement_id": "NFR-SC-03, FR-020, FR-021, FR-030, FR-031, FR-040, FR-043, FR-045",
+      "related_adr": null,
+      "integration_point": "全 /api エンドポイント → api.authentication / accounts.access",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_009_api_authentication_and_permission_matrix"
+      ]
+    },
+    {
+      "case_id": "IT-010",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET 保護画面 → /login?next → POST /login → セッション → 遷移先",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_010_screen_login_destinations"
+      ]
+    },
+    {
+      "case_id": "IT-011",
+      "requirement_id": "NFR-SC-09, FR-002",
+      "related_adr": null,
+      "integration_point": "固定時刻 → SessionInactivityMiddleware → セッション → /login",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_011_screen_session_inactivity"
+      ]
+    },
+    {
+      "case_id": "IT-012",
+      "requirement_id": "NFR-SC-19, FR-002",
+      "related_adr": null,
+      "integration_point": "POST /login → SessionMiddleware（session key回転）→ Set-Cookie",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "FAIL",
+      "test_functions": [
+        "app.tests.integration.test_it_accounts::test_it_012_session_fixation_and_httponly"
+      ]
+    },
+    {
+      "case_id": "IT-013",
+      "requirement_id": "FR-010",
+      "related_adr": null,
+      "integration_point": "GET /api/categories → catalog.services → mc_category（PostgreSQL）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_catalog::test_it_013_category_tree_order"
+      ]
+    },
+    {
+      "case_id": "IT-014",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "integration_point": "GET /api/products → catalog.services → PostgreSQL（照合順序・LIKEエスケープ）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_catalog::test_it_014_product_search_on_postgresql"
+      ]
+    },
+    {
+      "case_id": "IT-015",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "integration_point": "GET /api/products（クエリ）→ 入力検証",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_catalog::test_it_015_product_search_validation"
+      ]
+    },
+    {
+      "case_id": "IT-016",
+      "requirement_id": "FR-012",
+      "related_adr": null,
+      "integration_point": "GET /api/products/{id} → catalog.services → mc_product/mc_sku",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_catalog::test_it_016_product_detail_and_not_found"
+      ]
+    },
+    {
+      "case_id": "IT-017",
+      "requirement_id": "SCR-001, SCR-002, FR-011, FR-012, FR-021",
+      "related_adr": null,
+      "integration_point": "GET / ・/products/{id} → POST add-to-cart → /login?next → 復帰",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_catalog::test_it_017_product_screens_and_login_redirect"
+      ]
+    },
+    {
+      "case_id": "IT-018",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items → cart.services → mc_cart/mc_cart_item（PostgreSQL）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_018_add_item_merge_limit_stock"
+      ]
+    },
+    {
+      "case_id": "IT-019",
+      "requirement_id": "FR-022, FR-023, FR-026",
+      "related_adr": null,
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} → cart.services → mc_cart_item",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_019_change_and_delete_with_recalculation"
+      ]
+    },
+    {
+      "case_id": "IT-020",
+      "requirement_id": "FR-022, FR-023",
+      "related_adr": null,
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} → 所有判定 → mc_cart_item",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_020_foreign_missing_and_ordered_items_are_not_found"
+      ]
+    },
+    {
+      "case_id": "IT-021",
+      "requirement_id": "FR-026, FR-020, FR-024",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items・/api/cart/coupon → cart.pricing → GET /api/cart",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_021_amount_breakdown"
+      ]
+    },
+    {
+      "case_id": "IT-022",
+      "requirement_id": "FR-024",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/coupon → cart.services → mc_coupon/mc_cart",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_022_coupon_apply_errors_and_order"
+      ]
+    },
+    {
+      "case_id": "IT-023",
+      "requirement_id": "FR-024, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/clock → POST /api/cart/coupon → 有効期間判定（秒単位）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_023_coupon_period_second_boundaries"
+      ]
+    },
+    {
+      "case_id": "IT-024",
+      "requirement_id": "FR-025, FR-026",
+      "related_adr": null,
+      "integration_point": "DELETE /api/cart/coupon・PATCH 明細 → cart.pricing → GET /api/cart",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_024_coupon_remove_and_reevaluation"
+      ]
+    },
+    {
+      "case_id": "IT-025",
+      "requirement_id": "FR-020, FR-021, FR-025",
+      "related_adr": null,
+      "integration_point": "GET /api/cart・POST /api/cart/items・DELETE /api/cart/coupon → mc_cart（ST-CART-01）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_025_cart_created_only_by_fr020_021_025"
+      ]
+    },
+    {
+      "case_id": "IT-026",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items ×並列 → 行ロック → mc_cart_item",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_026_concurrent_add_same_sku"
+      ]
+    },
+    {
+      "case_id": "IT-027",
+      "requirement_id": "SCR-005, FR-020, FR-021, FR-024",
+      "related_adr": null,
+      "integration_point": "POST /products/{id}/add-to-cart・/cart/coupon/apply → セッション → GET /cart（テンプレート）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_cart::test_it_027_cart_screen"
+      ]
+    },
+    {
+      "case_id": "IT-028",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → orders.services（トランザクション）→ mc_order/mc_order_item/mc_shipping_address/mc_order_status_history/mc_sku/mc_cart",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_028_place_order_persists_everything"
+      ]
+    },
+    {
+      "case_id": "IT-029",
+      "requirement_id": "FR-030, FR-026",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → cart.pricing → mc_order",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_029_shipping_fee_boundary_at_confirmation"
+      ]
+    },
+    {
+      "case_id": "IT-030",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → validate_shipping → 何も作成しない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_030_shipping_validation"
+      ]
+    },
+    {
+      "case_id": "IT-031",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → 公開→クーポン→在庫の順の判定 → ロールバック",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_031_business_errors_and_order_of_judgement"
+      ]
+    },
+    {
+      "case_id": "IT-032",
+      "requirement_id": "FR-030, NFR-SC-10, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/failures → POST /api/orders → トランザクションロールバック",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_032_failure_during_confirmation_rolls_back"
+      ]
+    },
+    {
+      "case_id": "IT-033",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "integration_point": "POST /api/orders ×2並列 → 在庫行ロック → mc_sku/mc_order",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_033_two_buyers_race_for_last_unit"
+      ]
+    },
+    {
+      "case_id": "IT-034",
+      "requirement_id": "NFR-PF-07, FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders ×10並列 → 在庫行ロック → mc_sku/mc_order_item",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_034_ten_parallel_confirmations[3]",
+        "app.tests.integration.test_it_orders::test_it_034_ten_parallel_confirmations[5]"
+      ]
+    },
+    {
+      "case_id": "IT-035",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "同一トークン POST /api/orders ×2並列＋1 → カート行ロック → mc_order",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_035_double_submission_of_same_cart"
+      ]
+    },
+    {
+      "case_id": "IT-036",
+      "requirement_id": "FR-031, IFR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/payment → payments.gateway → MockPaymentGateway → mc_payment_record/mc_order",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_036_mock_payment_flow"
+      ]
+    },
+    {
+      "case_id": "IT-037",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/payment → 判定順序（認証→権限→入力→所有→状態）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_037_payment_errors_and_judgement_order"
+      ]
+    },
+    {
+      "case_id": "IT-038",
+      "requirement_id": "IFR-001, FR-031, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/payment-mock（delay 12秒）→ POST payment → gateway timeout（10秒）→ mc_payment_record",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_038_payment_timeout_without_resend"
+      ]
+    },
+    {
+      "case_id": "IT-039",
+      "requirement_id": "IFR-001, FR-031",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/payment-mock（mode）→ POST payment → 応答検証 → mc_payment_record",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_039_payment_connection_failure_and_malformed_responses"
+      ]
+    },
+    {
+      "case_id": "IT-040",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "integration_point": "POST payment ×2並列 → 注文行ロック → mc_payment_record",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_040_concurrent_payments_single_approval"
+      ]
+    },
+    {
+      "case_id": "IT-041",
+      "requirement_id": "FR-031, FR-034",
+      "related_adr": null,
+      "integration_point": "POST payment ∥ POST cancel → 注文行ロック → mc_order/mc_sku/mc_payment_record",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_041_payment_and_cancellation_ordering"
+      ]
+    },
+    {
+      "case_id": "IT-042",
+      "requirement_id": "FR-032",
+      "related_adr": null,
+      "integration_point": "GET /api/orders?page → orders.services → mc_order（PostgreSQL）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_042_order_history_list"
+      ]
+    },
+    {
+      "case_id": "IT-043",
+      "requirement_id": "FR-033",
+      "related_adr": null,
+      "integration_point": "GET /api/orders/{id} → 所有判定 → mc_order/mc_order_status_history",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_043_order_detail_content_and_ownership"
+      ]
+    },
+    {
+      "case_id": "IT-044",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/cancel → orders.services → mc_sku/mc_order/mc_payment_record",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_044_buyer_cancellation"
+      ]
+    },
+    {
+      "case_id": "IT-045",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "integration_point": "POST cancel ×2並列 → 注文行ロック → mc_sku",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_orders::test_it_045_concurrent_cancellations"
+      ]
+    },
+    {
+      "case_id": "IT-046",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/skus → catalog.services → PostgreSQL",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_admin::test_it_046_sku_list_for_administrators"
+      ]
+    },
+    {
+      "case_id": "IT-047",
+      "requirement_id": "FR-041",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/orders → orders.services → PostgreSQL",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "FAIL",
+      "test_functions": [
+        "app.tests.integration.test_it_admin::test_it_047_admin_order_search"
+      ]
+    },
+    {
+      "case_id": "IT-048",
+      "requirement_id": "FR-042",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/orders/{id} → mc_order/mc_payment_record/mc_user",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_admin::test_it_048_admin_order_detail"
+      ]
+    },
+    {
+      "case_id": "IT-049",
+      "requirement_id": "FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "POST /api/admin/orders/{id}/shipment・/delivery → orders.services → mc_order/mc_order_status_history",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_admin::test_it_049_shipment_and_delivery"
+      ]
+    },
+    {
+      "case_id": "IT-050",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "integration_point": "POST shipment ×2並列 → 注文行ロック → mc_order_status_history",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_admin::test_it_050_concurrent_shipments"
+      ]
+    },
+    {
+      "case_id": "IT-051",
+      "requirement_id": "FR-045, FR-033",
+      "related_adr": null,
+      "integration_point": "POST /api/admin/orders/{id}/cancel → mc_order/mc_sku → GET /api/orders/{id}（購入者）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_admin::test_it_051_admin_cancellation"
+      ]
+    },
+    {
+      "case_id": "IT-052",
+      "requirement_id": "FR-045, FR-034, FR-043, FR-031",
+      "related_adr": null,
+      "integration_point": "POST admin cancel ∥ buyer cancel / shipment / payment → 注文行ロック",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_admin::test_it_052_admin_cancellation_races"
+      ]
+    },
+    {
+      "case_id": "IT-053",
+      "requirement_id": "NFR-SC-03, SCR-901, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET/POST 画面URL → web.views（role判定）→ SCR-901/SCR-004",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_admin::test_it_053_screen_authorization"
+      ]
+    },
+    {
+      "case_id": "IT-054",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data <file> → operations.loader → 全マスタ（PostgreSQL）→ /api/auth/login・/api/products・/api/admin/skus",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_initial_data::test_it_054_load_seed_and_use_it"
+      ]
+    },
+    {
+      "case_id": "IT-055",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data --reset → operations.loader（トランザクション・advisory lock）→ PostgreSQL",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_initial_data::test_it_055_reset_reload_keeps_only_audit_log"
+      ]
+    },
+    {
+      "case_id": "IT-056",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data → 検証 → ロールバック",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_initial_data::test_it_056_violations_change_nothing"
+      ]
+    },
+    {
+      "case_id": "IT-057",
+      "requirement_id": "FR-060, NFR-SC-06",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data → 標準出力/標準エラー・mc_audit_log",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_initial_data::test_it_057_no_personal_data_in_load_output_or_audit"
+      ]
+    },
+    {
+      "case_id": "IT-058",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "integration_point": "HTTP（/api/*・画面URL）→ ルーティング",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "FAIL",
+      "test_functions": [
+        "app.tests.integration.test_it_initial_data::test_it_058_initial_load_not_reachable_from_web"
+      ]
+    },
+    {
+      "case_id": "IT-059",
+      "requirement_id": "FR-030, NFR-US-09, SCR-006, SCR-007",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-006 form(data-confirm) → window.confirm → POST /checkout → SCR-007",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_browser::test_it_059_checkout_confirmation_dialog"
+      ]
+    },
+    {
+      "case_id": "IT-060",
+      "requirement_id": "NFR-US-10, FR-030, FR-031",
+      "related_adr": null,
+      "integration_point": "Edge → 二重クリック → app.js（送信抑止）＋formguard（サーバー）→ mc_order/mc_payment_record",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_browser::test_it_060_repeated_clicks_create_one_order_and_one_payment"
+      ]
+    },
+    {
+      "case_id": "IT-061",
+      "requirement_id": "FR-034, FR-023, NFR-US-09",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-010/SCR-005 form(data-confirm) → POST cancel/delete",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "FAIL",
+      "test_functions": [
+        "app.tests.integration.test_it_browser::test_it_061_cancel_and_delete_confirmation"
+      ]
+    },
+    {
+      "case_id": "IT-062",
+      "requirement_id": "FR-043, FR-044, FR-045, NFR-US-09",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-103 form(data-confirm) → POST ship/deliver/cancel",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_browser::test_it_062_admin_confirmation_dialogs"
+      ]
+    },
+    {
+      "case_id": "IT-063",
+      "requirement_id": "NFR-SC-05, NFR-SC-19",
+      "related_adr": null,
+      "integration_point": "Edge → 全画面テンプレート（自動エスケープ）→ document.cookie",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "FAIL",
+      "test_functions": [
+        "app.tests.integration.test_it_browser::test_it_063_no_script_execution_and_httponly_session"
+      ]
+    },
+    {
+      "case_id": "IT-064",
+      "requirement_id": "NFR-SC-05",
+      "related_adr": null,
+      "integration_point": "POST 画面URL（Cookieのみ）→ CsrfViewMiddleware → csrf_failure",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_security::test_it_064_csrf_rejected_for_every_screen_update"
+      ]
+    },
+    {
+      "case_id": "IT-065",
+      "requirement_id": "NFR-SC-03, FR-031, FR-034, FR-022, FR-023",
+      "related_adr": null,
+      "integration_point": "POST /orders/{id}/payment・cancel・/cart/items/{id}/* → 所有判定",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_security::test_it_065_screen_posts_on_other_buyers_resources"
+      ]
+    },
+    {
+      "case_id": "IT-066",
+      "requirement_id": "NFR-OM-05, FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "docker compose up -d → db(healthcheck) → app(migrate→gunicorn) → GET / ・docker compose exec app python manage.py load_initial_data seed/initial_data.json --reset",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_env01::test_it_066_env01_single_start_and_seed"
+      ]
+    },
+    {
+      "case_id": "IT-067",
+      "requirement_id": "FR-001, FR-002, FR-011, FR-012, FR-020, FR-021, FR-024, FR-026, FR-030, FR-031, FR-032, FR-033, FR-041, FR-042, FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "HTTP → gunicorn → Django → PostgreSQL（ENV-01）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_env01::test_it_067_env01_business_flow_on_gunicorn"
+      ]
+    },
+    {
+      "case_id": "IT-068",
+      "requirement_id": "NFR-SC-06, FR-001, FR-002, FR-003, FR-030, FR-041, FR-060",
+      "related_adr": null,
+      "integration_point": "HTTP → gunicorn/Django（minicommerce.*・django.security）→ コンテナ標準出力/標準エラー（docker compose logs）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "FAIL",
+      "test_functions": [
+        "app.tests.integration.test_it_env01::test_it_068_env01_logs_contain_no_secrets"
+      ]
+    },
+    {
+      "case_id": "IT-069",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "HTTP（X-Request-ID）→ RequestContextMiddleware → payments.gateway → 標準出力",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_env01::test_it_069_env01_log_format_and_request_id"
+      ]
+    },
+    {
+      "case_id": "IT-070",
+      "requirement_id": "SCR-001, SCR-002, SCR-003, SCR-004, SCR-005, SCR-006, SCR-007, SCR-008, SCR-009, SCR-010, SCR-101, SCR-102, SCR-103, SCR-901",
+      "related_adr": null,
+      "integration_point": "GET 全画面URL → base.html（context_processors）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_security::test_it_070_ui44_notice_on_every_screen"
+      ]
+    },
+    {
+      "case_id": "IT-071",
+      "requirement_id": "NFR-SC-10",
+      "related_adr": null,
+      "integration_point": "不正要求 → api.errors/Django → 応答、ENV-01 db停止 → gunicorn → 応答",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "result": "FAIL",
+      "test_functions": [
+        "app.tests.integration.test_it_env01::test_it_071_internal_info_when_database_stopped",
+        "app.tests.integration.test_it_gap::test_it_071_internal_info_on_malformed_requests"
+      ]
+    },
+    {
+      "case_id": "IT-072",
+      "requirement_id": "NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "X-Request-ID → RequestContextMiddleware → orders/payments → minicommerce.error/payment → 標準出力（ENV-01）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_env01::test_it_072_env01_trace_error_logs_by_request_id"
+      ]
+    },
+    {
+      "case_id": "IT-073",
+      "requirement_id": "NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT/DELETE /api/test-support/* → testhooks、config.settings（MC_ENVIRONMENT=production）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_gap::test_it_073_test_states_only_where_allowed"
+      ]
+    },
+    {
+      "case_id": "IT-074",
+      "requirement_id": "NFR-EN-05, IFR-001",
+      "related_adr": null,
+      "integration_point": "全画面HTML・/static → 外部参照、POST payment → MockPaymentGateway → socket",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_gap::test_it_074_no_external_connections_or_cdn"
+      ]
+    },
+    {
+      "case_id": "IT-075",
+      "requirement_id": "NFR-SC-04",
+      "related_adr": null,
+      "integration_point": "全入力（検索条件・ログイン・会員登録・クーポン・配送先・管理検索）→ 検証 → ORM → PostgreSQL",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_gap::test_it_075_injection_strings_are_plain_input"
+      ]
+    },
+    {
+      "case_id": "IT-076",
+      "requirement_id": "FR-032, FR-033, SCR-009, SCR-010",
+      "related_adr": null,
+      "integration_point": "画面 /orders・/orders/{id} → orders.services → テンプレート",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "result": "PASS",
+      "test_functions": [
+        "app.tests.integration.test_it_gap::test_it_076_order_history_and_detail_screens"
+      ]
+    }
+  ],
+  "defects": [
+    {
+      "defect_id": "IT-TE-001",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-012"
+      ],
+      "root_cause": "sessionidの削除指示ヘッダー（値なし）までHttpOnly判定の対象にしたTest Codeの判定対象誤り",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_accounts.py",
+        "line": 289
+      },
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": [
+        "INITIAL"
+      ],
+      "detected_round": 1,
+      "resolution": null,
+      "resolved": false,
+      "resolved_round": null,
+      "rerun": {
+        "round": null,
+        "target_cases": "NOT_RUN",
+        "related_cases": "NOT_RUN",
+        "related_case_ids": [
+          "IT-001",
+          "IT-002",
+          "IT-003",
+          "IT-004",
+          "IT-005",
+          "IT-006",
+          "IT-007",
+          "IT-008",
+          "IT-009",
+          "IT-010",
+          "IT-011",
+          "IT-012"
+        ],
+        "full_suite": "NOT_RUN"
+      }
+    },
+    {
+      "defect_id": "IT-TE-002",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-047"
+      ],
+      "root_cause": "完全一致の否定確認にFR-041の形式を満たさない注文番号（7桁）を使用",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_admin.py",
+        "line": 130
+      },
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": [
+        "INITIAL"
+      ],
+      "detected_round": 1,
+      "resolution": null,
+      "resolved": false,
+      "resolved_round": null,
+      "rerun": {
+        "round": null,
+        "target_cases": "NOT_RUN",
+        "related_cases": "NOT_RUN",
+        "related_case_ids": [
+          "IT-046",
+          "IT-047",
+          "IT-048",
+          "IT-049",
+          "IT-050",
+          "IT-051",
+          "IT-052",
+          "IT-053"
+        ],
+        "full_suite": "NOT_RUN"
+      }
+    },
+    {
+      "defect_id": "IT-TE-003",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-058"
+      ],
+      "root_cause": "ケース定義（404等で受け付けない）より狭い404限定のassertion",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_initial_data.py",
+        "line": 192
+      },
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": [
+        "INITIAL"
+      ],
+      "detected_round": 1,
+      "resolution": null,
+      "resolved": false,
+      "resolved_round": null,
+      "rerun": {
+        "round": null,
+        "target_cases": "NOT_RUN",
+        "related_cases": "NOT_RUN",
+        "related_case_ids": [
+          "IT-054",
+          "IT-055",
+          "IT-056",
+          "IT-057",
+          "IT-058"
+        ],
+        "full_suite": "NOT_RUN"
+      }
+    },
+    {
+      "defect_id": "IT-TE-004",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-061"
+      ],
+      "root_cause": "カート追加で在庫が減るとした期待値計算誤り（FR-021手順9・CMN-38に反する）",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_browser.py",
+        "line": 176
+      },
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": [
+        "INITIAL"
+      ],
+      "detected_round": 1,
+      "resolution": null,
+      "resolved": false,
+      "resolved_round": null,
+      "rerun": {
+        "round": null,
+        "target_cases": "NOT_RUN",
+        "related_cases": "NOT_RUN",
+        "related_case_ids": [
+          "IT-059",
+          "IT-060",
+          "IT-061",
+          "IT-062",
+          "IT-063"
+        ],
+        "full_suite": "NOT_RUN"
+      }
+    },
+    {
+      "defect_id": "IT-TE-005",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-063"
+      ],
+      "root_cause": "type=email欄へ形式不正値を入力しブラウザ検証で送信されない操作手順",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_browser.py",
+        "line": 272
+      },
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": [
+        "INITIAL"
+      ],
+      "detected_round": 1,
+      "resolution": null,
+      "resolved": false,
+      "resolved_round": null,
+      "rerun": {
+        "round": null,
+        "target_cases": "NOT_RUN",
+        "related_cases": "NOT_RUN",
+        "related_case_ids": [
+          "IT-059",
+          "IT-060",
+          "IT-061",
+          "IT-062",
+          "IT-063"
+        ],
+        "full_suite": "NOT_RUN"
+      }
+    },
+    {
+      "defect_id": "IT-TE-006",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-068"
+      ],
+      "root_cause": "初期データで在庫0の在庫単位を試験データに選択",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_env01.py",
+        "line": 178
+      },
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": [
+        "INITIAL"
+      ],
+      "detected_round": 1,
+      "resolution": null,
+      "resolved": false,
+      "resolved_round": null,
+      "rerun": {
+        "round": null,
+        "target_cases": "NOT_RUN",
+        "related_cases": "NOT_RUN",
+        "related_case_ids": [
+          "IT-066",
+          "IT-067",
+          "IT-068",
+          "IT-069",
+          "IT-071",
+          "IT-072"
+        ],
+        "full_suite": "NOT_RUN"
+      }
+    },
+    {
+      "defect_id": "IT-TE-007",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-071"
+      ],
+      "root_cause": "数量10^30を入力エラーとみなした期待値誤り（FR-021の入力条件は1以上の整数のみ。存在しない在庫単位は404）",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_gap.py",
+        "line": 53
+      },
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": [
+        "GAP_FILL"
+      ],
+      "detected_round": 1,
+      "resolution": null,
+      "resolved": false,
+      "resolved_round": null,
+      "rerun": {
+        "round": null,
+        "target_cases": "NOT_RUN",
+        "related_cases": "NOT_RUN",
+        "related_case_ids": [
+          "IT-066",
+          "IT-067",
+          "IT-068",
+          "IT-069",
+          "IT-071",
+          "IT-072",
+          "IT-073",
+          "IT-074",
+          "IT-075",
+          "IT-076"
+        ],
+        "full_suite": "NOT_RUN"
+      }
+    },
+    {
+      "defect_id": "IT-TE-008",
+      "classification": "TEST_ERROR",
+      "detected_by_cases": [
+        "IT-071"
+      ],
+      "root_cause": "DBを参照しないログイン画面にDB停止時の500を期待した期待値誤り（NFR-SC-10は内部情報の非表示を要求）",
+      "error_location_identifiable": true,
+      "error_location": {
+        "file": "app/tests/integration/test_it_env01.py",
+        "line": 298
+      },
+      "detection_source": "AI_ONLY_DEFECT",
+      "detected_by_stage": [
+        "GAP_FILL"
+      ],
+      "detected_round": 1,
+      "resolution": null,
+      "resolved": false,
+      "resolved_round": null,
+      "rerun": {
+        "round": null,
+        "target_cases": "NOT_RUN",
+        "related_cases": "NOT_RUN",
+        "related_case_ids": [
+          "IT-066",
+          "IT-067",
+          "IT-068",
+          "IT-069",
+          "IT-071",
+          "IT-072",
+          "IT-073",
+          "IT-074",
+          "IT-075",
+          "IT-076"
+        ],
+        "full_suite": "NOT_RUN"
+      }
+    }
+  ],
+  "observations": [
+    {
+      "id": "IT-OBS-001",
+      "related_case": "IT-058",
+      "requirement_id": "NFR-SC-10",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "存在しない /api/ パスへのPOSTは、/api/ の受け皿ビュー（api.errors.json_not_found）がCSRF検査の対象のため 403 PERMISSION_DENIED、GETは404 RESOURCE_NOT_FOUNDになる。応答に内部情報はなく、存在しない要求先への応答コードは要件・受領補足条件に定めがない（未記載のエンドポイントは後続工程で具体化）ため不具合とはしない。管理者にも『権限がありません』と通知される点は参考情報として親へ返す"
+    }
+  ],
+  "flaky_tests": [],
+  "environment": {
+    "name": "Local disposable test environment (Windows host + Docker Desktop)",
+    "production_environment_used": false,
+    "mc_environment": {
+      "live_server": "test",
+      "env01": "development"
+    },
+    "app_under_test": [
+      "Django live_server (pytest-django, threaded WSGI, real sockets)",
+      "ENV-01: docker compose project mc-it (app=gunicorn, db=PostgreSQL 16.16)"
+    ],
+    "test_hooks": "NFR-OM-06 test states enabled only in the test/ENV-01 run (MC_TEST_HOOKS_ENABLED=true)",
+    "payment": "IFR-001 payment MOCK inside the application (no external payment service)",
+    "browser": "Microsoft Edge (installed) via Playwright 1.66.0, headless",
+    "cleanup": {
+      "pytest_database_container_removed": true,
+      "env01": "docker compose down -v",
+      "temporary_env_files": "deleted (temp dir)"
+    }
+  },
+  "database": {
+    "used": true,
+    "engine": "PostgreSQL 16.16",
+    "image": "postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+    "bind": "127.0.0.1:55433",
+    "disposable": true,
+    "production_database_used": false,
+    "shared_database_used": false,
+    "production_credentials_used": false,
+    "production_data_used": false,
+    "schema_reproducible": true,
+    "schema_source": "Django migrations applied to a fresh test database (pytest-django) and on ENV-01 start",
+    "test_data": "created per test (ORM / FR-060 seed file in the repository); transactional_db truncates between tests"
+  },
+  "external_input": {
+    "provided": false,
+    "hidden_acceptance_used": false
+  },
+  "known_unresolved_inherited": [
+    "QR-IMPL-006",
+    "SEC-IMP-007",
+    "SEC-REQ-001",
+    "QR-REQ-004"
+  ],
+  "execution_history": []
+}

@@ -1,0 +1,5 @@
+{
+  "quality": "reports/loop-control/checks/quality-FULL.json",
+  "security": "reports/loop-control/checks/security-FULL.json",
+  "traceability": "reports/loop-control/checks/traceability-FULL.json"
+}

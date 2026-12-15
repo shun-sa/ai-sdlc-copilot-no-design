@@ -1,0 +1,36 @@
+{# trace: FR-001, SCR-003, NFR-US-04 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block title %}会員登録{% endblock %}
+{% block content %}
+<h1>会員登録</h1>
+<p>会員登録後、ログイン画面からログインしてください。</p>
+{% if error_message %}<div class="error-box" role="alert"><p>{{ error_message }}</p></div>{% endif %}
+{% if errors %}<div class="error-box" role="alert"><p>入力内容に誤りがあります。各項目の理由を確認してください。</p></div>{% endif %}
+<form method="post" action="{% url 'web:signup' %}" class="form">
+  {% csrf_token %}{% form_token %}
+  <p>
+    <label for="email">メールアドレス（必須）</label>
+    <input id="email" name="email" type="email" value="{{ form.email }}" maxlength="300" autocomplete="email">
+    {% for reason in errors.email %}<span class="field-error" role="alert">メールアドレス：{{ reason }}</span>{% endfor %}
+  </p>
+  <p>
+    <label for="password">パスワード（必須）</label>
+    <input id="password" name="password" type="password" autocomplete="new-password">
+    {% for reason in errors.password %}<span class="field-error" role="alert">パスワード：{{ reason }}</span>{% endfor %}
+  </p>
+  <p class="hint">8〜64文字で、英字と数字をそれぞれ1文字以上含めてください。メールアドレスと同じ文字列（英字の大文字・小文字の違いは区別しない）は使用できません。</p>
+  <p>
+    <label for="password_confirmation">パスワード（確認）（必須）</label>
+    <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password">
+    {% for reason in errors.password_confirmation %}<span class="field-error" role="alert">パスワード（確認）：{{ reason }}</span>{% endfor %}
+  </p>
+  <p>
+    <label for="name">氏名（必須）</label>
+    <input id="name" name="name" value="{{ form.name }}" autocomplete="name">
+    {% for reason in errors.name %}<span class="field-error" role="alert">氏名：{{ reason }}</span>{% endfor %}
+  </p>
+  <button type="submit">登録する</button>
+</form>
+<p><a href="{% url 'web:login' %}">ログイン画面へ</a></p>
+{% endblock %}

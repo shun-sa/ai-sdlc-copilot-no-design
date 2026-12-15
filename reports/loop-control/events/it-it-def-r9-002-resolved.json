@@ -1,0 +1,18 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/web/templates/web/products.html",
+    "requirement_reference": "NFR-US-05",
+    "test_case": "IT-155",
+    "stable_error_type": "wcag_1_3_1_category_hierarchy_flat"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-10",
+  "validation_result": "reports/loop-control/checks/it-round10-junit.json",
+  "errors": [],
+  "repair": "Implementation cycle 1 (implementation-result.md ch.13); unit-exec-8 831/831 PASS; integration round 10 IT-155 PASS (350 judgements, 0 non-conformities), JUnit 126/126 PASS.",
+  "impact": "Resolved.",
+  "recommended_route": "IMPLEMENTATION"
+}

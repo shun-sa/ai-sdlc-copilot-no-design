@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "ENVIRONMENT_ERROR",
+    "artifact": "ENV-01 measurement terminal (developer PC)",
+    "requirement_reference": "NFR-PF-15",
+    "test_case": "IT-117 (IT-ENV-R6-001)",
+    "stable_error_type": "endurance_measurement_external_host_load"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-6",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [
+    "IT-117: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "NFR-PF-15 の2時間連続測定の途中（t≈3300s）に端末の外部負荷で全区分の応答時間が段差状に上昇（app/db の CPU・メモリは一定）。round 5 は同じコードで PASS。測定中に他の処理が動かない ENV-01 端末で IT-117（全Suite）の再実行が必要",
+  "recommended_route": "ENVIRONMENT"
+}

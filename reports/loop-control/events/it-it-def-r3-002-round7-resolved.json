@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/README.md",
+    "requirement_reference": "NFR-OM-15",
+    "test_case": "IT-080",
+    "stable_error_type": "update_rollback_procedure_missing"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+  "errors": [],
+  "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：app/README.md 9章に ENV-01 の更新（データ構造の変更の適用を含む）・切戻し手順を記載。round 7：IT-080 PASS（手順書の記載確認に加え ENV-01・3年後データ量で9.1/9.2を1回実施：更新 13.0秒、切戻し 17.4秒、合計 30.3秒 ≤ 7,200秒、切戻し後の注文・カート・利用者・ログイン状態・監査ログ・在庫が更新直前と一致し、追加した列・表と更新後の注文・ログイン状態が残らない）",
+  "impact": "IT-DEF-R3-002: IT-080 PASS in execution_round=7 (target/related PASS)",
+  "recommended_route": "IMPLEMENTATION"
+}

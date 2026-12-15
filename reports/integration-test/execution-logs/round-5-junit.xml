@@ -1,0 +1,344 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="7" skipped="0" tests="122" time="9168.074" timestamp="2026-12-14T16:40:38.914438+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="app.tests.integration.test_it_accounts" name="test_it_001_register_api_to_db" time="5.776" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_002_register_validation_and_order" time="0.814" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_003_concurrent_registration_same_email" time="5.579" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_004_screen_signup_flow" time="0.619" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_005_login_api_and_audit_log" time="8.488" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_006_logout_only_that_login_state" time="1.621" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_007_me_returns_own_information" time="2.584" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_008_token_expiry_boundary" time="1.504" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_009_api_authentication_and_permission_matrix" time="3.018" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_010_screen_login_destinations" time="4.076" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_011_screen_session_inactivity" time="1.542" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_012_session_fixation_and_httponly" time="1.941" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_046_sku_list_for_administrators" time="2.688" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_047_admin_order_search" time="15.397" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_048_admin_order_detail" time="2.460" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_049_shipment_and_delivery" time="3.661" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_050_concurrent_shipments" time="4.871" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_051_admin_cancellation" time="2.864" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_052_admin_cancellation_races" time="7.047" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_053_screen_authorization" time="3.415" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_059_checkout_confirmation_dialog" time="5.071" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_060_repeated_clicks_create_one_order_and_one_payment" time="9.791" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_061_cancel_and_delete_confirmation" time="4.743" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_062_admin_confirmation_dialogs" time="5.950" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_063_no_script_execution_and_httponly_session" time="8.852" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_018_add_item_merge_limit_stock" time="2.703" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_019_change_and_delete_with_recalculation" time="1.705" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_020_foreign_missing_and_ordered_items_are_not_found" time="2.778" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_021_amount_breakdown" time="6.251" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_022_coupon_apply_errors_and_order" time="1.930" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_023_coupon_period_second_boundaries" time="3.350" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_024_coupon_remove_and_reevaluation" time="1.693" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_025_cart_created_only_by_fr020_021_025" time="4.070" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_026_concurrent_add_same_sku" time="1.904" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_027_cart_screen" time="1.657" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_013_category_tree_order" time="0.242" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_014_product_search_on_postgresql" time="0.719" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_015_product_search_validation" time="0.217" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_016_product_detail_and_not_found" time="2.461" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_017_product_screens_and_login_redirect" time="2.276" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_071_internal_info_on_malformed_requests" time="1.270" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_073_test_states_only_where_allowed" time="1.218" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_074_no_external_connections_or_cdn" time="3.627" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_075_injection_strings_are_plain_input" time="7.737" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_076_order_history_and_detail_screens" time="6.563" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_054_load_seed_and_use_it" time="5.983" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_055_reset_reload_keeps_only_audit_log" time="6.661" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_056_violations_change_nothing" time="7.757" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_057_no_personal_data_in_load_output_or_audit" time="2.750" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_058_initial_load_not_reachable_from_web" time="1.939" /><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_104_all_screens_and_operations_in_chrome_and_edge" time="20.092" /><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_105_no_horizontal_scroll_at_1280x720" time="11.084" /><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_106_level_a_machine_checkable_criteria" time="7.713" /><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_107_keyboard_only_operation" time="5.974" /><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_108_purchase_within_seven_screens" time="3.529" /><testcase classname="app.tests.integration.test_it_nfr_rules" name="test_it_091_business_rules_are_the_same_from_screen_and_api" time="5.065" /><testcase classname="app.tests.integration.test_it_nfr_rules" name="test_it_092_prefectures_follow_jis_x_0401" time="7.961" /><testcase classname="app.tests.integration.test_it_nfr_rules" name="test_it_093_jis_level3_and_level4_kanji_round_trip" time="2.721" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_078_initial_data_contains_no_transaction_data" time="3.082" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_028_place_order_persists_everything" time="1.509" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_029_shipping_fee_boundary_at_confirmation" time="2.561" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_030_shipping_validation" time="2.754" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_031_business_errors_and_order_of_judgement" time="6.003" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_032_failure_during_confirmation_rolls_back" time="1.556" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_033_two_buyers_race_for_last_unit" time="3.249" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_034_ten_parallel_confirmations[3]" time="11.591"><failure message="AssertionError: trial 1: send spread 10.9ms&#10;assert 0.010912899997492786 &lt;= 0.01">base = 'http://localhost:49737'
+hooks = &lt;tests.integration._helpers.Hooks object at 0x0000017A1A3FE030&gt;
+catalog = &lt;tests.integration._helpers.Catalog object at 0x0000017A1A3FEDE0&gt;
+initial_stock = 3
+
+    @pytest.mark.parametrize("initial_stock", [3, 5])
+    def test_it_034_ten_parallel_confirmations(base, hooks, catalog, initial_stock):
+        from cart.models import CartItem
+        from catalog.models import Sku
+        from orders.models import Order, OrderItem
+    
+        hooks.clock(BASE_TIME)
+        sku = catalog.sku(catalog.product("竹製トレー"), price=1000, stock=initial_stock, code="TRV-009-NA")
+        clients = [_buyer(base, f"p{n}.{initial_stock}@example.com") for n in range(10)]
+        for trial in range(10):
+            Sku.objects.filter(pk=sku.pk).update(stock_quantity=initial_stock)
+            CartItem.objects.filter(cart__status="active").delete()
+            for client in clients:
+                assert add_to_cart(client, sku, 1).status == 200
+            existing = set(Order.objects.values_list("pk", flat=True))
+            results, spread = concurrently([lambda c=c: place_order(c) for c in clients])
+&gt;           assert spread &lt;= 0.010, f"trial {trial}: send spread {spread * 1000:.1f}ms"
+E           AssertionError: trial 1: send spread 10.9ms
+E           assert 0.010912899997492786 &lt;= 0.01
+
+app\tests\integration\test_it_orders.py:288: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_orders" name="test_it_034_ten_parallel_confirmations[5]" time="15.215" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_035_double_submission_of_same_cart" time="2.361" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_036_mock_payment_flow" time="1.680" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_037_payment_errors_and_judgement_order" time="4.292" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_038_payment_timeout_without_resend" time="22.396" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_039_payment_connection_failure_and_malformed_responses" time="1.728" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_040_concurrent_payments_single_approval" time="2.078" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_041_payment_and_cancellation_ordering" time="2.996" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_042_order_history_list" time="5.567" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_043_order_detail_content_and_ownership" time="4.003" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_044_buyer_cancellation" time="4.128" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_045_concurrent_cancellations" time="2.521" /><testcase classname="app.tests.integration.test_it_security" name="test_it_064_csrf_rejected_for_every_screen_update" time="3.913" /><testcase classname="app.tests.integration.test_it_security" name="test_it_065_screen_posts_on_other_buyers_resources" time="2.639" /><testcase classname="app.tests.integration.test_it_security" name="test_it_070_ui44_notice_on_every_screen" time="3.279" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_066_env01_single_start_and_seed" time="13.928" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_067_env01_business_flow_on_gunicorn" time="0.878" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_068_env01_logs_contain_no_secrets" time="4.637" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_069_env01_log_format_and_request_id" time="1.640" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_072_env01_trace_error_logs_by_request_id" time="1.566" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_071_internal_info_when_database_stopped" time="19.197" /><testcase classname="app.tests.integration.test_it_nfr_dast" name="test_it_119_dynamic_diagnosis_no_high_findings" time="346.372" /><testcase classname="app.tests.integration.test_it_nfr_dast" name="test_it_120_vulnerability_counter_measures" time="5.403"><failure message="AssertionError: {'dast_medium_or_higher': {'Medium | Content Security Policy (CSP) Header Not Set | 693 | 10038': ['http://app:8000/',...:8000/admin/orders?status=paid&amp;buyer_email=buyer', ...]}, 'VUL-08 internal service reachable (NFR-SC-26)': '5432:5432'}&#10;assert {'dast_medium...: '5432:5432'} == {}&#10;  &#10;  Left contains 2 more items:&#10;  {'VUL-08 internal service reachable (NFR-SC-26)': '5432:5432',&#10;   'dast_medium_or_higher': {'Medium | Content Security Policy (CSP) Header Not Set | 693 | 10038': ['http://app:8000/',&#10;                                                                                                     'http://app:8000/?keyword=%E3%83%9E%E3%82%B0&amp;sort=price_asc',&#10;                                                                                                     'http://app:8000/admin/orders',&#10;                                                                                                     'http://app:8000/admin/orders/4',...&#10;  &#10;  ...Full output truncated (7 lines hidden), use '-vv' to show">dast = {'summary': {'zap_version': '2.17.1', 'image': 'zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbae...82%B0&amp;sort=price_asc', 'http://app:8000/admin', 'http://app:8000/admin/orders', 'http://app:8000/admin/orders/4', ...]}
+
+    def test_it_120_vulnerability_counter_measures(dast):
+        findings = {"dast_medium_or_higher": _grouped(_triage(dast["alerts"])[0], {"High", "Medium"})}
+        # VUL-08: production refuses debug output and the test states; the production server is gunicorn.
+        refused = {}
+        for name, extra in (("DJANGO_DEBUG=true", {"DJANGO_DEBUG": "true"}), ("MC_TEST_HOOKS_ENABLED=true", {"MC_TEST_HOOKS_ENABLED": "true"}),
+                            ("no secret key", {"DJANGO_SECRET_KEY": ""})):
+            env = {k: v for k, v in os.environ.items() if not k.startswith(("MC_", "DJANGO_"))}
+            env.update({"MC_ENVIRONMENT": "production", "DJANGO_SECRET_KEY": "x" * 50, "DJANGO_ALLOWED_HOSTS": "example.com",
+                        "DJANGO_SETTINGS_MODULE": "config.settings", **extra})
+            result = subprocess.run([sys.executable, "-c", "import django; django.setup()"], cwd=REPO / "app", env=env,
+                                    capture_output=True, text=True, timeout=120)
+            refused[name] = result.returncode != 0 and "ImproperlyConfigured" in result.stderr
+        if not all(refused.values()):
+            findings["VUL-08 production guards"] = refused
+        dockerfile = (REPO / "app" / "Dockerfile").read_text(encoding="utf-8")
+        compose = (REPO / "compose.yaml").read_text(encoding="utf-8")
+        if "runserver" in dockerfile + compose or "gunicorn" not in dockerfile:
+            findings["VUL-08 development server"] = "runserver used / gunicorn missing"
+        db_ports = re.search(r"db:.*?ports:\s*\n\s*-\s*\"?([^\n\"]+)", compose, re.S)
+        if db_ports and not db_ports.group(1).startswith("127.0.0.1:"):
+            findings["VUL-08 internal service reachable (NFR-SC-26)"] = db_ports.group(1)
+        from accounts.validators import password_error
+    
+        seed = json.loads((REPO / "app" / "seed" / "initial_data.json").read_text(encoding="utf-8"))
+        admins = [u for u in seed["users"] if u["role"] == "admin"]
+        if len({u["password"] for u in admins}) != len(admins) or any(password_error(u["password"], u["email"]) for u in admins):
+            findings["VUL-08 administrator initial passwords"] = "shared or not satisfying NFR-SC-16"
+        # VUL-10: versions and sources fixed and reproducible; no external CDN.
+        unpinned = [line for line in (REPO / "app" / "requirements.txt").read_text(encoding="utf-8").splitlines()
+                    if line.strip() and not line.lstrip().startswith("#") and "==" not in line]
+        if unpinned or "@sha256:" not in dockerfile or "@sha256:" not in compose or "pip check" not in dockerfile:
+            findings["VUL-10 reproducibility"] = {"unpinned": unpinned}
+        external = [f"{p.name}: {m}" for p in (REPO / "app" / "web").rglob("*.*") if p.suffix in (".html", ".css", ".js")
+                    for m in re.findall(r"(?:src|href|url)\s*[=(]\s*[\"']?(https?://[^\"' )]+)", p.read_text(encoding="utf-8"))]
+        if external:
+            findings["VUL-10 external CDN"] = external
+        # VUL-12: no request to user-supplied URLs / hosts (no outbound HTTP client in the Production Code).
+        outbound = re.compile(r"^\s*(import|from)\s+(urllib\.request|http\.client|requests|httpx|aiohttp|urllib3|socket)\b", re.M)
+        clients = [str(p.relative_to(REPO)) for p in (REPO / "app").rglob("*.py")
+                   if "tests" not in p.parts and "migrations" not in p.parts and outbound.search(p.read_text(encoding="utf-8"))]
+        from django.conf import settings
+    
+        if clients or settings.MC_PAYMENT_GATEWAY != "payments.mock.MockPaymentGateway":
+            findings["VUL-12 outbound requests"] = clients
+        write_artifact("dast", "it-120-vul-review.json", findings)
+        remaining = {k: v for k, v in findings.items() if v}
+&gt;       assert remaining == {}, remaining
+E       AssertionError: {'dast_medium_or_higher': {'Medium | Content Security Policy (CSP) Header Not Set | 693 | 10038': ['http://app:8000/',...:8000/admin/orders?status=paid&amp;buyer_email=buyer', ...]}, 'VUL-08 internal service reachable (NFR-SC-26)': '5432:5432'}
+E       assert {'dast_medium...: '5432:5432'} == {}
+E         
+E         Left contains 2 more items:
+E         {'VUL-08 internal service reachable (NFR-SC-26)': '5432:5432',
+E          'dast_medium_or_higher': {'Medium | Content Security Policy (CSP) Header Not Set | 693 | 10038': ['http://app:8000/',
+E                                                                                                            'http://app:8000/?keyword=%E3%83%9E%E3%82%B0&amp;sort=price_asc',
+E                                                                                                            'http://app:8000/admin/orders',
+E                                                                                                            'http://app:8000/admin/orders/4',...
+E         
+E         ...Full output truncated (7 lines hidden), use '-vv' to show
+
+app\tests\integration\test_it_nfr_dast.py:334: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_094_python_312" time="11.748" /><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_095_postgresql_16" time="1.188" /><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_097_logs_01_to_07_after_all_functions" time="14.809"><failure message="AssertionError: {'LOG-01': [&quot;FR-001: start/end entries ['member_registration']&quot;, &quot;FR-002: start/end entries ['login']&quot;, 'FR-004: start/end entries []', 'FR-010: start/end entries []', 'FR-011: start/end entries []', 'FR-012: start/end entries []', ...]}&#10;assert {'LOG-01': [&quot;...ies []', ...]} == {}&#10;  &#10;  Left contains 1 more item:&#10;  {'LOG-01': [&quot;FR-001: start/end entries ['member_registration']&quot;,&#10;              &quot;FR-002: start/end entries ['login']&quot;,&#10;              'FR-004: start/end entries []',&#10;              'FR-010: start/end entries []',&#10;              'FR-011: start/end entries []',...&#10;  &#10;  ...Full output truncated (20 lines hidden), use '-vv' to show">nfr_env = &lt;tests.integration._env01.Env01 object at 0x0000017A1A37ED20&gt;
+
+    def test_it_097_logs_01_to_07_after_all_functions(nfr_env):
+        tag = secrets.token_hex(3)
+        seed = nfr_env.exec_app("python", "manage.py", "load_initial_data", "seed/initial_data.json", "--reset")
+        assert seed.returncode == 0, seed.stderr
+        ops = Ops(tag)
+        anon = Http(URL)
+        # the seed coupon welcome10 is valid in 2027: fix the system time (NFR-OM-06 (1)) as test_it_env01 does
+        assert anon.request("PUT", "/api/test-support/clock", json={"now": "2027-04-10T10:00:00+09:00"}).status == 200
+        email, password = f"om11.{tag}@example.test", f"Om11{tag}pw"
+        register = {"email": email, "password": password, "password_confirmation": password, "name": f"運用{tag}"}
+        ops("FR-001", anon, "POST", "/api/users", 201, json=register)
+        ops("FR-001-input-error", anon, "POST", "/api/users", 400, json={**register, "email": "bad"})
+        ops("FR-002-failure", anon, "POST", "/api/auth/login", 401, json={"email": email, "password": password + "x"})
+        login = ops("FR-002", anon, "POST", "/api/auth/login", 200, json={"email": email, "password": password})
+        buyer = Http(URL, token=login.json()["token"])
+        ops("FR-004", buyer, "GET", "/api/auth/me", 200)
+        ops("FR-010", anon, "GET", "/api/categories", 200)
+        found = ops("FR-011", anon, "GET", "/api/products", 200, query={"keyword": "ふきん"}).json()["results"]
+        detail = ops("FR-012", anon, "GET", f"/api/products/{found[0]['product_id']}", 200).json()
+        sku_id = detail["skus"][0]["sku_id"]
+        ops("FR-020", buyer, "GET", "/api/cart", 200)
+        cart = ops("FR-021", buyer, "POST", "/api/cart/items", 200, json={"sku_id": sku_id, "quantity": 2}).json()
+        ops("FR-021-business-error", buyer, "POST", "/api/cart/items", 409, json={"sku_id": sku_id, "quantity": 9})
+        item_id = cart["items"][0]["cart_item_id"]
+        ops("FR-022", buyer, "PATCH", f"/api/cart/items/{item_id}", 200, json={"quantity": 1})
+        mug = Http(URL).get("/api/products", query={"keyword": "マグ"}).json()["results"][0]
+        mug_sku = Http(URL).get(f"/api/products/{mug['product_id']}").json()["skus"][0]["sku_id"]
+        extra = buyer.post("/api/cart/items", json={"sku_id": mug_sku, "quantity": 1}).json()
+        extra_id = [i for i in extra["items"] if i["sku_id"] == mug_sku][0]["cart_item_id"]
+        ops("FR-023", buyer, "DELETE", f"/api/cart/items/{extra_id}", 200)
+        ops("FR-024", buyer, "POST", "/api/cart/coupon", 200, json={"coupon_code": "welcome10"})
+        ops("FR-025", buyer, "DELETE", "/api/cart/coupon", 200)
+        shipping = {"recipient_name": f"運用{tag}", "postal_code": "1000001", "prefecture_code": "13", "address1": "住所",
+                    "address2": "", "phone": "0300000000"}
+        order = ops("FR-030", buyer, "POST", "/api/orders", 201, json=shipping).json()
+        oid = order["order_id"]
+        ops("FR-031-declined", buyer, "POST", f"/api/orders/{oid}/payment", 409, json={"instruction": "decline"})
+        assert Http(URL).request("PUT", "/api/test-support/payment-mock", json={"mode": "unreachable"}).status == 200
+        ops("FR-031-service-error", buyer, "POST", f"/api/orders/{oid}/payment", 502, json={})
+        assert Http(URL).request("PUT", "/api/test-support/payment-mock", json={"mode": "normal"}).status == 200
+        ops("FR-031", buyer, "POST", f"/api/orders/{oid}/payment", 200, json={"instruction": "approve"})
+        ops("FR-032", buyer, "GET", "/api/orders", 200)
+        ops("FR-033", buyer, "GET", f"/api/orders/{oid}", 200)
+        admin = _login(*SEED_ADMIN)
+        ops("auth-error", anon, "GET", "/api/cart", 401)
+        ops("permission-error", buyer, "GET", "/api/admin/skus", 403)
+        ops("not-found", buyer, "GET", "/api/orders/999999999", 404)
+        ops("FR-040", admin, "GET", "/api/admin/skus", 200)
+        ops("FR-041", admin, "GET", "/api/admin/orders", 200, query={"buyer_email": email})
+        ops("FR-042", admin, "GET", f"/api/admin/orders/{oid}", 200)
+        ops("FR-043", admin, "POST", f"/api/admin/orders/{oid}/shipment", 200, json={"tracking_number": "TRK-OM11"})
+        ops("FR-044", admin, "POST", f"/api/admin/orders/{oid}/delivery", 200)
+        buyer.post("/api/cart/items", json={"sku_id": sku_id, "quantity": 1})
+        second = buyer.post("/api/orders", json=shipping).json()["order_id"]
+        ops("FR-034", buyer, "POST", f"/api/orders/{second}/cancel", 200)
+        buyer.post("/api/cart/items", json={"sku_id": sku_id, "quantity": 1})
+        third = buyer.post("/api/orders", json=shipping).json()["order_id"]
+        ops("FR-045", admin, "POST", f"/api/admin/orders/{third}/cancel", 200)
+        buyer.post("/api/cart/items", json={"sku_id": sku_id, "quantity": 1})
+        assert Http(URL).request("PUT", "/api/test-support/failures", json={"order_placement": True}).status == 200
+        ops("system-error", buyer, "POST", "/api/orders", 500, json=shipping)
+        assert Http(URL).request("PUT", "/api/test-support/failures", json={"order_placement": False}).status == 200
+        assert nfr_env("stop", "db", timeout=180).returncode == 0
+        try:
+            ops("db-connection-lost", anon, "GET", "/api/categories", 500)
+        finally:
+            assert nfr_env("start", "db", timeout=180).returncode == 0
+            nfr_env.wait_ready()
+        for _ in range(30):
+            if Http(URL).get("/api/categories").status == 200:
+                break
+            time.sleep(2)
+        ops("FR-003", buyer, "POST", "/api/auth/logout", 204)
+        assert Http(URL).request("DELETE", "/api/test-support/state").status == 200
+        good, good_seconds = nfr_env.load_definition({"suppliers": [{"code": f"OM11-{tag}".upper(), "name": "運用仕入先"}]},
+                                                     reset=False)
+        bad, _ = nfr_env.load_definition({"users": [{"email": f"om11.bad.{tag}@example.test", "password": "x",
+                                                     "name": f"違反{tag}", "role": "buyer"}]}, reset=False)
+        assert good.returncode == 0 and bad.returncode == 1
+        time.sleep(1)
+        entries = []
+        for line in nfr_env.logs():
+            try:
+                value = json.loads(line)
+            except ValueError:
+                continue
+            if isinstance(value, dict):
+                entries.append(value)
+        by_id = {name: [e for e in entries if e.get("request_id") == rid] for name, rid in ops.ids.items()}
+        problems: dict[str, list] = {}
+    
+        def problem(log_id, text):
+            problems.setdefault(log_id, []).append(text)
+    
+        for name, rows in by_id.items():
+            access = [e for e in rows if e.get("event") == "access"]
+            if len(access) != 1:
+                problem("LOG-03", f"{name}: access entries {len(access)}")
+                continue
+            a = access[0]
+            missing = [k for k in ("timestamp", "level", "request_id", "method", "path", "status", "duration_ms") if k not in a]
+            if missing or not str(a.get("timestamp", "")).endswith("+09:00") or "?" in a.get("path", ""):
+                problem("LOG-03", f"{name}: {missing or a}")
+            if name not in ("FR-001", "FR-001-input-error", "FR-002-failure", "FR-002", "FR-010", "FR-011", "FR-012",
+                            "auth-error", "db-connection-lost") and not a.get("user_id"):
+                problem("LOG-03", f"{name}: user_id missing for a logged-in request")
+            app = [e for e in rows if e.get("logger") == "minicommerce.app"]
+            if name.startswith("FR-") and "error" not in name and name not in ("FR-002-failure", "FR-031-declined"):
+                # LOG-01 出力契機: 処理の開始・終了時（処理名と結果）
+                if len(app) &lt; 2:
+                    problem("LOG-01", f"{name}: start/end entries {[e.get('event') for e in app]}")
+            if name in ("FR-001-input-error", "FR-021-business-error", "FR-002-failure", "FR-031-declined", "auth-error",
+                        "permission-error", "not-found"):
+                if not [e for e in app if e.get("error_kind") or e.get("result") == "failure" or e.get("error_code")]:
+                    problem("LOG-01", f"{name}: no entry with the error kind")
+        for name in ("system-error", "db-connection-lost", "FR-031-service-error"):
+            errors = [e for e in by_id[name] if e.get("level") == "ERROR"]
+            if not errors or not all(e.get("error_kind") and e.get("request_id") for e in errors):
+                problem("LOG-02", f"{name}: {errors}")
+            if name != "FR-031-service-error" and not all(e.get("exception_type") and e.get("location") for e in errors):
+                problem("LOG-02", f"{name}: exception type / location missing {errors}")
+        for name in ("FR-031", "FR-031-service-error"):
+            sent = [e for e in by_id[name] if e.get("event") == "payment_request_sent"]
+            received = [e for e in by_id[name] if e.get("event") == "payment_response_received"]
+            need = ("timestamp", "request_id", "order_number", "amount", "currency")
+            if len(sent) != 1 or len(received) != 1 or not all(k in sent[0] for k in need) or not all(
+                    k in received[0] for k in (*need, "result", "duration_ms")):
+                problem("LOG-06", f"{name}: sent={sent} received={received}")
+            elif name == "FR-031" and not received[0].get("transaction_reference"):
+                problem("LOG-06", f"{name}: transaction_reference missing on approval")
+        audit = nfr_env.psql("""select event_type, coalesce(user_id::text, ''), result, occurred_at::text, coalesce(detail, '')
+                                from mc_audit_log order by id;""")
+        events = [row[0] for row in audit]
+        for needed in ("login_success", "login_failure", "logout", "initial_data_load"):
+            if needed not in events:
+                problem("LOG-04", f"{needed} not recorded")
+        loads = [row for row in audit if row[0] == "initial_data_load"]
+        if not ({"success", "failure"} &lt;= {row[2] for row in loads}) or any(row[1] for row in loads):
+            problem("LOG-04", f"initial_data_load rows {loads}")
+        if not all(row[4] for row in loads):
+            problem("LOG-04", "initial_data_load detail (counts) missing")
+        job_lines = [json.loads(line) for line in (good.stdout + good.stderr + bad.stdout + bad.stderr).splitlines()
+                     if line.startswith("{") and '"minicommerce.job"' in line]
+        success = [e for e in job_lines if e.get("result") == "success" and isinstance(e.get("counts"), dict)]
+        failure = [e for e in job_lines if e.get("result") == "failure" and e.get("violations")]
+        if not success or not failure:
+            problem("LOG-05", f"job log entries {job_lines}")
+        elif any(f"om11.bad.{tag}" in json.dumps(e, ensure_ascii=False) or f"違反{tag}" in json.dumps(e, ensure_ascii=False)
+                 for e in failure):
+            problem("LOG-05", "violation entry contains a value")
+        history = nfr_env.psql(f"""select h.from_status, h.to_status, h.changed_at::text, h.actor_role
+                                   from mc_order_status_history h where h.order_id = {oid} order by h.id;""")
+        transitions = [(row[0], row[1]) for row in history]
+        if transitions != [("", "created"), ("created", "paid"), ("paid", "shipped"), ("shipped", "delivered")] or not all(
+                row[2] and row[3] for row in history):
+            problem("LOG-07", f"order {oid}: {history}")
+        write_artifact("om11", "it-097-log-check.json", {"request_ids": ops.ids, "problems": problems,
+                                                         "app_events_by_operation": {k: [e.get("event") for e in v if
+                                                                                         e.get("logger") == "minicommerce.app"]
+                                                                                     for k, v in by_id.items()}})
+&gt;       assert problems == {}, problems
+E       AssertionError: {'LOG-01': ["FR-001: start/end entries ['member_registration']", "FR-002: start/end entries ['login']", 'FR-004: start/end entries []', 'FR-010: start/end entries []', 'FR-011: start/end entries []', 'FR-012: start/end entries []', ...]}
+E       assert {'LOG-01': ["...ies []', ...]} == {}
+E         
+E         Left contains 1 more item:
+E         {'LOG-01': ["FR-001: start/end entries ['member_registration']",
+E                     "FR-002: start/end entries ['login']",
+E                     'FR-004: start/end entries []',
+E                     'FR-010: start/end entries []',
+E                     'FR-011: start/end entries []',...
+E         
+E         ...Full output truncated (20 lines hidden), use '-vv' to show
+
+app\tests\integration\test_it_nfr_env01.py:278: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_098_vdc04_load_within_60_seconds" time="5.339" /><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_099_rehearsal_count_and_content_match" time="4.370" /><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_100_all_seven_administrators_can_log_in" time="4.737" /><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_101_one_shot_load_with_reset" time="5.656" /><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_102_failed_load_changes_nothing_and_fixed_rerun_succeeds" time="6.919" /><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_103_dependency_licenses" time="0.483" /><testcase classname="app.tests.integration.test_it_nfr_env01" name="test_it_096_dev_runbook_items_and_procedure" time="17.316" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_109_reference_api_p95_within_1s" time="8325.347" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_110_update_api_p95_within_2s" time="0.014" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_111_auth_api_p95_within_2s" time="0.012" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_112_155_concurrent_users" time="0.066" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_113_three_year_data_volume" time="0.035" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_114_screen_display_p95_within_2s" time="0.007" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_115_order_confirmation_throughput" time="0.004" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_116_resource_usage_recorded_as_reference" time="0.003" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_117_two_hour_endurance" time="0.513" /><testcase classname="app.tests.integration.test_it_nfr_perf" name="test_it_118_overload_keeps_integrity" time="2.500" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_077_no_periodic_processing_that_stops_the_service" time="0.115" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_079_capacity_increase_without_program_change_and_shared_state" time="0.113"><failure message="AssertionError: {'documented_procedure': 'none (README・docs に処理能力の増強の手順が無い)', 'gunicorn_workers': '--workers 3（Dockerfile CMDに固定。環境変数で...にはイメージ定義の変更が必要）', 'app_published_ports': [{'mode': 'ingress', 'target': 8000, 'published': '8000', 'protocol': 'tcp'}]}&#10;assert ({})">def test_it_079_capacity_increase_without_program_change_and_shared_state():
+        from django.conf import settings
+    
+        # (2) user state lives in the shared database, not in a process.
+        assert settings.SESSION_ENGINE == "django.contrib.sessions.backends.db", settings.SESSION_ENGINE
+        from accounts.models import ApiToken
+        from cart.models import Cart, CartItem
+    
+        assert all(model._meta.db_table for model in (ApiToken, Cart, CartItem))
+        # (1) a documented procedure that increases the processing capacity by configuration only.
+        words = re.compile(r"ワーカー数|worker 数|workers? count|WEB_CONCURRENCY|GUNICORN_CMD_ARGS|--scale|スケール|台数|処理能力|増強", re.I)
+        documented = {name: [m.group(0) for m in words.finditer(text)] for name, text in _manuals().items()}
+        documented = {k: v for k, v in documented.items() if v}
+        dockerfile = (APP / "Dockerfile").read_text(encoding="utf-8")
+        cmd = next(line for line in dockerfile.splitlines() if line.startswith("CMD"))
+        fixed_workers = re.search(r"--workers\s+\d+", cmd)
+        config = _compose_config()
+        fixed_host_port = [p for p in config["services"]["app"].get("ports", []) if p.get("published")]
+        findings = {
+            "documented_procedure": documented or "none (README・docs に処理能力の増強の手順が無い)",
+            "gunicorn_workers": fixed_workers.group(0) + "（Dockerfile CMDに固定。環境変数では変更できず、変更にはイメージ定義の変更が必要）"
+            if fixed_workers else "configurable",
+            "app_published_ports": fixed_host_port,
+        }
+&gt;       assert documented and not fixed_workers, findings
+E       AssertionError: {'documented_procedure': 'none (README・docs に処理能力の増強の手順が無い)', 'gunicorn_workers': '--workers 3（Dockerfile CMDに固定。環境変数で...にはイメージ定義の変更が必要）', 'app_published_ports': [{'mode': 'ingress', 'target': 8000, 'published': '8000', 'protocol': 'tcp'}]}
+E       assert ({})
+
+app\tests\integration\test_it_nfr_static.py:139: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_080_update_and_rollback_procedure_exists" time="0.004"><failure message="AssertionError: {'manuals': {'README.md': {'update': False, 'rollback': False, 'data_restore': False}, 'app\\README.md': {'update': Fa... 'rollback': False, 'data_restore': False}}, 'expected': '更新（データ構造の変更の適用を含む）と、更新前のプログラム・更新直前のデータ状態への切戻しの手順（NFR-OM-15）'}&#10;assert []">def test_it_080_update_and_rollback_procedure_exists():
+        manuals = _manuals()
+        update = re.compile(r"(プログラム|アプリケーション|リリース).{0,20}(更新|アップデート)|update procedure|upgrade", re.I)
+        rollback = re.compile(r"切戻し|切り戻し|ロールバック|rollback|更新前の(状態|版|プログラム)", re.I)
+        restore = re.compile(r"pg_dump|pg_restore|バックアップ|リストア|backup|restore", re.I)
+        found = {name: {"update": bool(update.search(text)), "rollback": bool(rollback.search(text)),
+                        "data_restore": bool(restore.search(text))} for name, text in manuals.items()}
+        complete = [name for name, flags in found.items() if all(flags.values())]
+&gt;       assert complete, {"manuals": found, "expected": "更新（データ構造の変更の適用を含む）と、更新前のプログラム・更新直前の"
+                                                        "データ状態への切戻しの手順（NFR-OM-15）"}
+E       AssertionError: {'manuals': {'README.md': {'update': False, 'rollback': False, 'data_restore': False}, 'app\\README.md': {'update': Fa... 'rollback': False, 'data_restore': False}}, 'expected': '更新（データ構造の変更の適用を含む）と、更新前のプログラム・更新直前のデータ状態への切戻しの手順（NFR-OM-15）'}
+E       assert []
+
+app\tests\integration\test_it_nfr_static.py:151: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_081_audit_log_and_status_history_are_append_only" time="0.063" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_082_verification_data_is_fictitious" time="0.985" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_083_database_is_not_published_to_external_interfaces" time="0.109"><failure message="AssertionError: {'db': ['0.0.0.0:5432-&gt;5432'], 'all_published_ports': {'app': ['0.0.0.0:8000-&gt;8000'], 'db': ['0.0.0.0:5432-&gt;5432']}, 'expected': '内部サービス（db）はループバック以外へ公開しない（NFR-SC-26、DIF-07）'}&#10;assert ['0.0.0.0:5432-&gt;5432'] == []&#10;  &#10;  Left contains one more item: '0.0.0.0:5432-&gt;5432'&#10;  Use -v to get more diff">def test_it_083_database_is_not_published_to_external_interfaces():
+        config = _compose_config()
+        exposures = {}
+        for name, service in config["services"].items():
+            for port in service.get("ports", []) or []:
+                if port.get("published"):
+                    exposures.setdefault(name, []).append(f"{port.get('host_ip') or '0.0.0.0'}:{port['published']}-&gt;{port['target']}")
+        db_external = [p for p in exposures.get("db", []) if not p.startswith("127.0.0.1:")]
+&gt;       assert db_external == [], {"db": db_external, "all_published_ports": exposures,
+                                   "expected": "内部サービス（db）はループバック以外へ公開しない（NFR-SC-26、DIF-07）"}
+E       AssertionError: {'db': ['0.0.0.0:5432-&gt;5432'], 'all_published_ports': {'app': ['0.0.0.0:8000-&gt;8000'], 'db': ['0.0.0.0:5432-&gt;5432']}, 'expected': '内部サービス（db）はループバック以外へ公開しない（NFR-SC-26、DIF-07）'}
+E       assert ['0.0.0.0:5432-&gt;5432'] == []
+E         
+E         Left contains one more item: '0.0.0.0:5432-&gt;5432'
+E         Use -v to get more diff
+
+app\tests\integration\test_it_nfr_static.py:221: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_084_runs_on_docker_compose_without_platform_specific_features" time="0.131" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_085_no_os_specific_dependency" time="0.056" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_086_production_code_follows_pep8" time="0.119"><failure message="AssertionError: {'violations': 540, 'by_rule': {'W505': 245, 'E501': 295}, 'lines_over_120_even_for_project_setting': 35, 'files': 48, ...}&#10;assert [{'cell': Non...y', ...}, ...] == []&#10;  &#10;  Left contains 540 more items, first extra item: {'cell': None, 'code': 'W505', 'end_location': {'column': 88, 'row': 2}, 'filename': 'C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-no-design\\app\\accounts\\access.py', ...}&#10;  Use -v to get more diff">def test_it_086_production_code_follows_pep8():
+        command = [sys.executable, "-m", "ruff", "check", str(APP), "--isolated", "--preview", "--select", "E,W",
+                   "--line-length", "99", "--config", "lint.pycodestyle.max-doc-length=72",
+                   "--exclude", "app/tests,app/**/migrations", "--output-format", "json", "--no-cache"]
+        result = subprocess.run(command, capture_output=True, text=True, encoding="utf-8", errors="replace", cwd=REPO,
+                                timeout=300)
+        assert result.returncode in (0, 1), result.stderr
+        violations = json.loads(result.stdout or "[]")
+        by_rule: dict[str, int] = {}
+        for item in violations:
+            by_rule[item["code"]] = by_rule.get(item["code"], 0) + 1
+        over_project_limit = [v for v in violations if v["code"] == "E501" and
+                              int(re.search(r"\((\d+) &gt;", v["message"]).group(1)) &gt; 120]
+        files = sorted({Path(v["filename"]).relative_to(REPO).as_posix() for v in violations})
+&gt;       assert violations == [], {"violations": len(violations), "by_rule": by_rule,
+                                  "lines_over_120_even_for_project_setting": len(over_project_limit),
+                                  "files": len(files), "examples": [f"{Path(v['filename']).relative_to(REPO).as_posix()}:"
+                                                                    f"{v['location']['row']} {v['code']} {v['message']}"
+                                                                    for v in violations[:5]]}
+E       AssertionError: {'violations': 540, 'by_rule': {'W505': 245, 'E501': 295}, 'lines_over_120_even_for_project_setting': 35, 'files': 48, ...}
+E       assert [{'cell': Non...y', ...}, ...] == []
+E         
+E         Left contains 540 more items, first extra item: {'cell': None, 'code': 'W505', 'end_location': {'column': 88, 'row': 2}, 'filename': 'C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-no-design\\app\\accounts\\access.py', ...}
+E         Use -v to get more diff
+
+app\tests\integration\test_it_nfr_static.py:279: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_087_no_card_data_items" time="0.004" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_088_adopted_versions_are_supported_until_2028_04_or_later" time="0.001" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_089_production_settings_force_https_and_secure_cookies" time="1.675" /><testcase classname="app.tests.integration.test_it_nfr_static" name="test_it_090_no_file_output_and_payment_request_without_personal_data" time="0.566" /></testsuite></testsuites>

@@ -1,0 +1,205 @@
+{
+  "network_internal": "true",
+  "default_routes": [],
+  "flow": {
+    "clock": 200,
+    "order": 201,
+    "decline": [
+      409,
+      {
+        "error": {
+          "code": "PAYMENT_DECLINED",
+          "message": "決済が承認されませんでした。お支払いは完了していません。注文は注文受付のままです。再度お支払いいただけます。",
+          "details": [],
+          "context": {}
+        }
+      }
+    ],
+    "approve": [
+      200,
+      {
+        "order_id": 1,
+        "order_number": "PO-00000001",
+        "status": "paid",
+        "ordered_at": "2027-04-10T10:00:00+09:00",
+        "paid_at": "2027-04-10T10:00:00+09:00",
+        "shipped_at": null,
+        "delivered_at": null,
+        "cancelled_at": null,
+        "tracking_number": null,
+        "items": [
+          {
+            "sku_id": 5,
+            "sku": "CLO-002-WH",
+            "product_name": "綿ふきん",
+            "spec_name": "ホワイト",
+            "unit_price": 400,
+            "unit_price_incl_tax": 440,
+            "quantity": 1,
+            "line_total": 400
+          }
+        ],
+        "coupon": null,
+        "amounts": {
+          "subtotal": 400,
+          "discount_amount": 0,
+          "discounted_subtotal": 400,
+          "shipping_fee": 500,
+          "tax": 90,
+          "total": 990
+        },
+        "shipping_address": {
+          "recipient_name": "遮断 確認",
+          "postal_code": "1000001",
+          "prefecture_code": "13",
+          "prefecture_name": "東京都",
+          "address1": "住所",
+          "address2": null,
+          "phone": "0300000000"
+        },
+        "status_history": [
+          {
+            "from_status": null,
+            "to_status": "created",
+            "changed_at": "2027-04-10T10:00:00+09:00",
+            "actor_role": "buyer"
+          },
+          {
+            "from_status": "created",
+            "to_status": "paid",
+            "changed_at": "2027-04-10T10:00:00+09:00",
+            "actor_role": "buyer"
+          }
+        ],
+        "can_pay": false,
+        "can_cancel": true
+      }
+    ],
+    "detail": [
+      200,
+      {
+        "order_id": 1,
+        "order_number": "PO-00000001",
+        "status": "paid",
+        "ordered_at": "2027-04-10T10:00:00+09:00",
+        "paid_at": "2027-04-10T10:00:00+09:00",
+        "shipped_at": null,
+        "delivered_at": null,
+        "cancelled_at": null,
+        "tracking_number": null,
+        "items": [
+          {
+            "sku_id": 5,
+            "sku": "CLO-002-WH",
+            "product_name": "綿ふきん",
+            "spec_name": "ホワイト",
+            "unit_price": 400,
+            "unit_price_incl_tax": 440,
+            "quantity": 1,
+            "line_total": 400
+          }
+        ],
+        "coupon": null,
+        "amounts": {
+          "subtotal": 400,
+          "discount_amount": 0,
+          "discounted_subtotal": 400,
+          "shipping_fee": 500,
+          "tax": 90,
+          "total": 990
+        },
+        "shipping_address": {
+          "recipient_name": "遮断 確認",
+          "postal_code": "1000001",
+          "prefecture_code": "13",
+          "prefecture_name": "東京都",
+          "address1": "住所",
+          "address2": null,
+          "phone": "0300000000"
+        },
+        "status_history": [
+          {
+            "from_status": null,
+            "to_status": "created",
+            "changed_at": "2027-04-10T10:00:00+09:00",
+            "actor_role": "buyer"
+          },
+          {
+            "from_status": "created",
+            "to_status": "paid",
+            "changed_at": "2027-04-10T10:00:00+09:00",
+            "actor_role": "buyer"
+          }
+        ],
+        "can_pay": false,
+        "can_cancel": true
+      }
+    ],
+    "order_id": 1
+  },
+  "payment_records": [
+    [
+      "declined",
+      ""
+    ],
+    [
+      "approved",
+      "MOCK-2TJ5SPITLTEFEK9Q"
+    ]
+  ],
+  "payment_log": [
+    {
+      "timestamp": "2026-12-15T10:58:19.193+09:00",
+      "level": "INFO",
+      "logger": "minicommerce.payment",
+      "request_id": "dd0f75d6abca408eb88cd3ec484e0eb3",
+      "user_id": 4,
+      "event": "payment_request_sent",
+      "order_number": "PO-00000001",
+      "amount": 990,
+      "currency": "JPY"
+    },
+    {
+      "timestamp": "2026-12-15T10:58:19.194+09:00",
+      "level": "INFO",
+      "logger": "minicommerce.payment",
+      "request_id": "dd0f75d6abca408eb88cd3ec484e0eb3",
+      "user_id": 4,
+      "event": "payment_response_received",
+      "order_number": "PO-00000001",
+      "amount": 990,
+      "currency": "JPY",
+      "result": "declined",
+      "transaction_reference": null,
+      "failure_kind": null,
+      "duration_ms": 0.6
+    },
+    {
+      "timestamp": "2026-12-15T10:58:19.208+09:00",
+      "level": "INFO",
+      "logger": "minicommerce.payment",
+      "request_id": "c38c790e8cb044c4935125db836e601e",
+      "user_id": 4,
+      "event": "payment_request_sent",
+      "order_number": "PO-00000001",
+      "amount": 990,
+      "currency": "JPY"
+    },
+    {
+      "timestamp": "2026-12-15T10:58:19.208+09:00",
+      "level": "INFO",
+      "logger": "minicommerce.payment",
+      "request_id": "c38c790e8cb044c4935125db836e601e",
+      "user_id": 4,
+      "event": "payment_response_received",
+      "order_number": "PO-00000001",
+      "amount": 990,
+      "currency": "JPY",
+      "result": "approved",
+      "transaction_reference": "MOCK-2TJ5SPITLTEFEK9Q",
+      "failure_kind": null,
+      "duration_ms": 0.4
+    }
+  ],
+  "gateway": "payments.mock.MockPaymentGateway"
+}

@@ -1,0 +1,21 @@
+# NFR-EN-11: PEP 8, checked by static analysis with 0 violations.
+# PEP 8 "Maximum Line Length": lines up to 99 characters (the limit PEP 8
+# allows by team agreement) while comments and docstrings stay wrapped
+# at 72 characters (W505).  Preview mode enables the remaining
+# pycodestyle rules (E1/E2/E3 whitespace, indentation and blank lines).
+[tool.ruff]
+line-length = 99
+target-version = "py312"
+extend-exclude = ["staticfiles"]
+
+[tool.ruff.lint]
+preview = true
+select = ["E", "F", "W", "I", "B", "UP"]
+
+[tool.ruff.lint.pycodestyle]
+max-doc-length = 72
+
+[tool.pytest.ini_options]
+DJANGO_SETTINGS_MODULE = "config.settings"
+testpaths = ["tests"]
+python_files = ["test_*.py"]

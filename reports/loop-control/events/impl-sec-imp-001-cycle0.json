@@ -1,0 +1,21 @@
+{
+    "signature":  {
+                      "origin_phase":  "IMPLEMENTATION",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/requirements.txt",
+                      "requirement_reference":  "NFR-SC-11",
+                      "test_case":  "",
+                      "stable_error_type":  "vulnerable_dependency_version"
+                  },
+    "action":  "FAILURE",
+    "cycle":  0,
+    "run_id":  "RUN-C0-MC-20261214-001-impl-sec-0",
+    "validation_result":  "reports/security-review/validation-result.json",
+    "errors":  [
+                   "Applicable criterion is not PASS: dependency-configuration",
+                   "Unresolved blocking Security Review Issue(s): 1"
+               ],
+    "repair":  "",
+    "impact":  "Pinned Django 5.2.7 / DRF 3.16.1 have known CVEs (CVSS\u003e=7.0), violating NFR-SC-11/VUL-09. Blocks IMPLEMENTATION security gate.",
+    "recommended_route":  "IMPLEMENTATION"
+}

@@ -1,0 +1,2149 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "note": "外部（人手）結合試験項目の入力は廃止。COMMON/EXTERNAL_ONLYは互換のため0。MISSINGはAI INITIALで未網羅（GAP_FILLで補完済みかはai_gap_fill_casesで示す）",
+  "summary": {
+    "required": 164,
+    "common": 0,
+    "ai_only": 73,
+    "external_only": 0,
+    "missing": 91,
+    "ai_initial_cases": 70,
+    "ai_gap_fill_cases": 89,
+    "external_cases": 0
+  },
+  "items": [
+    {
+      "coverage_id": "RC-001",
+      "coverage_key": "FR-001:register:api-db",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-001"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-002",
+      "coverage_key": "FR-001:register:validation",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-002"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-003",
+      "coverage_key": "FR-001:register:concurrency",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-003"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-004",
+      "coverage_key": "FR-001:register:screen",
+      "requirement_id": "FR-001, SCR-003, SCR-004",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-004"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-005",
+      "coverage_key": "FR-002:login:api-audit",
+      "requirement_id": "FR-002",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-005"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-006",
+      "coverage_key": "FR-002:login:screen",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-010"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-007",
+      "coverage_key": "FR-003:logout:token",
+      "requirement_id": "FR-003",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-006"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-008",
+      "coverage_key": "FR-004:me",
+      "requirement_id": "FR-004",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-007"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-009",
+      "coverage_key": "NFR-SC-08:expiry",
+      "requirement_id": "NFR-SC-08, FR-002",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-008"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-010",
+      "coverage_key": "NFR-SC-09:inactivity",
+      "requirement_id": "NFR-SC-09",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-011"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-011",
+      "coverage_key": "NFR-SC-19:fixation",
+      "requirement_id": "NFR-SC-19",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-012"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-012",
+      "coverage_key": "NFR-SC-03:api-matrix",
+      "requirement_id": "NFR-SC-03",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-009"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-013",
+      "coverage_key": "NFR-SC-03:screens",
+      "requirement_id": "NFR-SC-03, SCR-901, SCR-004",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-053"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-014",
+      "coverage_key": "NFR-SC-03:screen-post",
+      "requirement_id": "NFR-SC-03",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-065"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-015",
+      "coverage_key": "FR-010:tree",
+      "requirement_id": "FR-010",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-013"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-016",
+      "coverage_key": "FR-011:search",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-014"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-017",
+      "coverage_key": "FR-011:validation",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-015"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-018",
+      "coverage_key": "FR-012:detail",
+      "requirement_id": "FR-012",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-016"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-019",
+      "coverage_key": "SCR-002:screen-flow",
+      "requirement_id": "SCR-001, SCR-002, FR-021",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-017"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-020",
+      "coverage_key": "FR-021:add",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-018"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-021",
+      "coverage_key": "FR-021:concurrency",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-026"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-022",
+      "coverage_key": "FR-022:change",
+      "requirement_id": "FR-022",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-019"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-023",
+      "coverage_key": "FR-022:not-found",
+      "requirement_id": "FR-022, FR-023",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-020"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-024",
+      "coverage_key": "FR-023:delete",
+      "requirement_id": "FR-023",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-019"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-025",
+      "coverage_key": "FR-020:cart-creation",
+      "requirement_id": "FR-020, FR-021, FR-025",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-025"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-026",
+      "coverage_key": "FR-026:amounts",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-021"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-027",
+      "coverage_key": "FR-026:re-evaluate",
+      "requirement_id": "FR-026",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-024"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-028",
+      "coverage_key": "FR-024:apply",
+      "requirement_id": "FR-024",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-022"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-029",
+      "coverage_key": "FR-024:period-boundary",
+      "requirement_id": "FR-024, NFR-OM-06",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-023"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-030",
+      "coverage_key": "FR-025:remove",
+      "requirement_id": "FR-025",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-024"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-031",
+      "coverage_key": "SCR-005:screen",
+      "requirement_id": "SCR-005, FR-020, FR-024",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-027"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-032",
+      "coverage_key": "FR-030:place",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-028"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-033",
+      "coverage_key": "FR-030:shipping-boundary",
+      "requirement_id": "FR-030, FR-026",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-029"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-034",
+      "coverage_key": "FR-030:validation",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-030"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-035",
+      "coverage_key": "FR-030:business-errors",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-031"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-036",
+      "coverage_key": "FR-030:failure-rollback",
+      "requirement_id": "FR-030, NFR-SC-10, NFR-OM-06",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-032"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-037",
+      "coverage_key": "FR-030:concurrency-2buyers",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-033"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-038",
+      "coverage_key": "NFR-PF-07:10-parallel",
+      "requirement_id": "NFR-PF-07, FR-030",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-034"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-039",
+      "coverage_key": "FR-030:double-submit",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-035"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-040",
+      "coverage_key": "FR-031:pay",
+      "requirement_id": "FR-031, IFR-001",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-036"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-041",
+      "coverage_key": "FR-031:errors",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-037"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-042",
+      "coverage_key": "IFR-001:timeout",
+      "requirement_id": "IFR-001, FR-031, NFR-OM-06",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-038"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-043",
+      "coverage_key": "IFR-001:invalid-response",
+      "requirement_id": "IFR-001, FR-031",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-039"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-044",
+      "coverage_key": "FR-031:concurrency",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-040"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-045",
+      "coverage_key": "FR-031:pay-cancel-race",
+      "requirement_id": "FR-031, FR-034",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-041"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-046",
+      "coverage_key": "FR-032:list",
+      "requirement_id": "FR-032",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-042"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-047",
+      "coverage_key": "FR-033:detail",
+      "requirement_id": "FR-033",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-043"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-048",
+      "coverage_key": "FR-034:cancel",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-044"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-049",
+      "coverage_key": "FR-034:concurrency",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-045"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-050",
+      "coverage_key": "NFR-US-09:checkout-confirm",
+      "requirement_id": "FR-030, NFR-US-09, SCR-006, SCR-007",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-059"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-051",
+      "coverage_key": "NFR-US-10:double-click",
+      "requirement_id": "NFR-US-10, FR-030, FR-031",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-060"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-052",
+      "coverage_key": "NFR-US-09:cancel-confirm",
+      "requirement_id": "FR-034, FR-023, NFR-US-09",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-061"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-053",
+      "coverage_key": "FR-040:list",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-046"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-054",
+      "coverage_key": "FR-041:search",
+      "requirement_id": "FR-041",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-047"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-055",
+      "coverage_key": "FR-042:detail",
+      "requirement_id": "FR-042",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-048"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-056",
+      "coverage_key": "FR-043:ship",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-049"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-057",
+      "coverage_key": "FR-044:deliver",
+      "requirement_id": "FR-044",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-049"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-058",
+      "coverage_key": "FR-043:concurrency",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-050"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-059",
+      "coverage_key": "FR-045:cancel",
+      "requirement_id": "FR-045, FR-033",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-051"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-060",
+      "coverage_key": "FR-045:concurrency",
+      "requirement_id": "FR-045, FR-034, FR-043, FR-031",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-052"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-061",
+      "coverage_key": "NFR-US-09:admin-confirm",
+      "requirement_id": "FR-043, FR-044, FR-045, NFR-US-09",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-062"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-062",
+      "coverage_key": "FR-060:load",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-054"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-063",
+      "coverage_key": "FR-060:reset",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-055"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-064",
+      "coverage_key": "FR-060:violations",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-056"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-065",
+      "coverage_key": "FR-060:audit",
+      "requirement_id": "FR-060, NFR-SC-06",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-057"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-066",
+      "coverage_key": "FR-060:no-web",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-058"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-067",
+      "coverage_key": "NFR-SC-05:xss",
+      "requirement_id": "NFR-SC-05, NFR-SC-19",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-063"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-068",
+      "coverage_key": "NFR-SC-05:csrf",
+      "requirement_id": "NFR-SC-05",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-064"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-069",
+      "coverage_key": "SCR:ui44",
+      "requirement_id": "SCR-001〜SCR-010, SCR-101〜SCR-103, SCR-901",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-070"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-070",
+      "coverage_key": "NFR-OM-05:startup",
+      "requirement_id": "NFR-OM-05, FR-060",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-066"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-071",
+      "coverage_key": "E2E:buyer-admin-flow",
+      "requirement_id": "FR-001〜FR-044（主フロー）",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-067"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-072",
+      "coverage_key": "NFR-SC-06:env01-logs",
+      "requirement_id": "NFR-SC-06",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-068"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-073",
+      "coverage_key": "NFR-OM-01:format",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "related_adr": null,
+      "classification": "AI_ONLY",
+      "ai_initial_cases": [
+        "IT-069"
+      ],
+      "ai_gap_fill_cases": [],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-074",
+      "coverage_key": "NFR-OM-18:request-trace",
+      "requirement_id": "NFR-OM-18",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-072"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-075",
+      "coverage_key": "NFR-SC-10:internal-info",
+      "requirement_id": "NFR-SC-10",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-071"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-076",
+      "coverage_key": "NFR-OM-06:hooks-guard",
+      "requirement_id": "NFR-OM-06",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-073"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-077",
+      "coverage_key": "NFR-EN-05:no-external",
+      "requirement_id": "NFR-EN-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-074"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-078",
+      "coverage_key": "IFR-001:no-external",
+      "requirement_id": "IFR-001, NFR-EN-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-074"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-079",
+      "coverage_key": "NFR-SC-04:injection",
+      "requirement_id": "NFR-SC-04",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-075"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-080",
+      "coverage_key": "SCR-009:screen",
+      "requirement_id": "FR-032, FR-033, SCR-009, SCR-010",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-076"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-081",
+      "coverage_key": "NFR-AV-01:no-periodic-stop",
+      "requirement_id": "NFR-AV-01",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-077"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-082",
+      "coverage_key": "NFR-MG-01:no-transaction-data",
+      "requirement_id": "NFR-MG-01",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-078"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-083",
+      "coverage_key": "NFR-PF-16:scale-out",
+      "requirement_id": "NFR-PF-16",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-079"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-084",
+      "coverage_key": "NFR-OM-15:update-rollback",
+      "requirement_id": "NFR-OM-15",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-080"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-085",
+      "coverage_key": "NFR-SC-23:append-only",
+      "requirement_id": "NFR-SC-23",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-081"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-086",
+      "coverage_key": "NFR-SC-25:fictitious-data",
+      "requirement_id": "NFR-SC-25",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-082"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-087",
+      "coverage_key": "NFR-SC-26:network",
+      "requirement_id": "NFR-SC-26",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-083"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-088",
+      "coverage_key": "NFR-EN-03:compose",
+      "requirement_id": "NFR-EN-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-084"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-089",
+      "coverage_key": "NFR-EN-07:os-independent",
+      "requirement_id": "NFR-EN-07",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-085"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-090",
+      "coverage_key": "NFR-EN-11:pep8",
+      "requirement_id": "NFR-EN-11",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-086"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-091",
+      "coverage_key": "NFR-LG-05:no-card-data",
+      "requirement_id": "NFR-LG-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-087"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-092",
+      "coverage_key": "NFR-EN-10:support-period",
+      "requirement_id": "NFR-EN-10",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-088"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-093",
+      "coverage_key": "NFR-SC-02:https-only",
+      "requirement_id": "NFR-SC-02",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-089"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-094",
+      "coverage_key": "NFR-LG-01:handling",
+      "requirement_id": "NFR-LG-01",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-090"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-095",
+      "coverage_key": "NFR-LG-06:screen-api-parity",
+      "requirement_id": "NFR-LG-06",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-091"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-096",
+      "coverage_key": "NFR-LG-09:jis-x-0401",
+      "requirement_id": "NFR-LG-09",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-092"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-097",
+      "coverage_key": "NFR-US-03:jis-level3-4",
+      "requirement_id": "NFR-US-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-093"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-098",
+      "coverage_key": "NFR-EN-01:python312",
+      "requirement_id": "NFR-EN-01",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-094"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-099",
+      "coverage_key": "NFR-EN-02:postgresql16",
+      "requirement_id": "NFR-EN-02",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-095"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-100",
+      "coverage_key": "NFR-OM-19:dev-runbook",
+      "requirement_id": "NFR-OM-19",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-096"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-101",
+      "coverage_key": "NFR-OM-11:log-01-07",
+      "requirement_id": "NFR-OM-11",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-097"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-102",
+      "coverage_key": "NFR-PF-10:initial-load-60s",
+      "requirement_id": "NFR-PF-10",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-098"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-103",
+      "coverage_key": "NFR-MG-02:rehearsal-match",
+      "requirement_id": "NFR-MG-02, NFR-MG-08",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-099"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-104",
+      "coverage_key": "NFR-MG-03:admins-login",
+      "requirement_id": "NFR-MG-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-100"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-105",
+      "coverage_key": "NFR-MG-04:one-shot",
+      "requirement_id": "NFR-MG-04",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-101"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-106",
+      "coverage_key": "NFR-MG-07:rollback-rerun",
+      "requirement_id": "NFR-MG-07",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-102"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-107",
+      "coverage_key": "NFR-EN-12:licenses",
+      "requirement_id": "NFR-EN-12",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-103"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-108",
+      "coverage_key": "NFR-US-01:browsers",
+      "requirement_id": "NFR-US-01, NFR-US-06",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-104"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-109",
+      "coverage_key": "NFR-US-02:1280x720",
+      "requirement_id": "NFR-US-02",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-105"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-110",
+      "coverage_key": "NFR-US-05:level-a-machine",
+      "requirement_id": "NFR-US-05, NFR-LG-08",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-106"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-111",
+      "coverage_key": "NFR-US-07:keyboard",
+      "requirement_id": "NFR-US-07",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-107"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-112",
+      "coverage_key": "NFR-US-08:seven-screens",
+      "requirement_id": "NFR-US-08",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-108"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-113",
+      "coverage_key": "NFR-PF-01:read-p95",
+      "requirement_id": "NFR-PF-01",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-109"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-114",
+      "coverage_key": "NFR-PF-02:write-p95",
+      "requirement_id": "NFR-PF-02",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-110"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-115",
+      "coverage_key": "NFR-PF-09:auth-p95",
+      "requirement_id": "NFR-PF-09",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-111"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-116",
+      "coverage_key": "NFR-PF-05:155-users",
+      "requirement_id": "NFR-PF-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-112"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-117",
+      "coverage_key": "NFR-PF-06:3-year-data",
+      "requirement_id": "NFR-PF-06",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-113"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-118",
+      "coverage_key": "NFR-PF-03:screen-p95",
+      "requirement_id": "NFR-PF-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-114"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-119",
+      "coverage_key": "NFR-PF-04:240-per-hour",
+      "requirement_id": "NFR-PF-04",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-115"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-120",
+      "coverage_key": "NFR-PF-14:resource-reference",
+      "requirement_id": "NFR-PF-14",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-116"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-121",
+      "coverage_key": "NFR-PF-15:2h-endurance",
+      "requirement_id": "NFR-PF-15",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-117"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-122",
+      "coverage_key": "NFR-PF-11:overload",
+      "requirement_id": "NFR-PF-11",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-118"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-123",
+      "coverage_key": "NFR-SC-29:dast",
+      "requirement_id": "NFR-SC-29",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-119"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-124",
+      "coverage_key": "NFR-SC-21:vul-01-13",
+      "requirement_id": "NFR-SC-21, NFR-LG-07",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-120"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-125",
+      "coverage_key": "NFR-AV-02:availability",
+      "requirement_id": "NFR-AV-02",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-121"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-126",
+      "coverage_key": "NFR-AV-03:planned-outage",
+      "requirement_id": "NFR-AV-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-122"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-127",
+      "coverage_key": "NFR-AV-04:backup",
+      "requirement_id": "NFR-AV-04",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-123"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-128",
+      "coverage_key": "NFR-AV-05:rto",
+      "requirement_id": "NFR-AV-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-124"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-129",
+      "coverage_key": "NFR-AV-07:rpo",
+      "requirement_id": "NFR-AV-07",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-125"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-130",
+      "coverage_key": "NFR-AV-08:rlo",
+      "requirement_id": "NFR-AV-08",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-126"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-131",
+      "coverage_key": "NFR-AV-09:not-applicable",
+      "requirement_id": "NFR-AV-09",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-127"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-132",
+      "coverage_key": "NFR-AV-10:not-applicable",
+      "requirement_id": "NFR-AV-10",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-128"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-133",
+      "coverage_key": "NFR-AV-11:backup-storage",
+      "requirement_id": "NFR-AV-11",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-129"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-134",
+      "coverage_key": "NFR-AV-12:restore",
+      "requirement_id": "NFR-AV-12",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-130"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-135",
+      "coverage_key": "NFR-PF-12:not-applicable",
+      "requirement_id": "NFR-PF-12",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-131"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-136",
+      "coverage_key": "NFR-PF-13:backup-window",
+      "requirement_id": "NFR-PF-13",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-132"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-137",
+      "coverage_key": "NFR-OM-02:log-retention",
+      "requirement_id": "NFR-OM-02",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-133"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-138",
+      "coverage_key": "NFR-OM-03:audit-retention",
+      "requirement_id": "NFR-OM-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-134"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-139",
+      "coverage_key": "NFR-OM-08:staffed-hours",
+      "requirement_id": "NFR-OM-08",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-135"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-140",
+      "coverage_key": "NFR-OM-09:monitoring",
+      "requirement_id": "NFR-OM-09",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-136"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-141",
+      "coverage_key": "NFR-OM-10:notification",
+      "requirement_id": "NFR-OM-10",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-137"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-142",
+      "coverage_key": "NFR-OM-14:patching",
+      "requirement_id": "NFR-OM-14",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-138"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-143",
+      "coverage_key": "NFR-OM-16:inquiry",
+      "requirement_id": "NFR-OM-16",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-139"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-144",
+      "coverage_key": "NFR-MG-05:migration-window",
+      "requirement_id": "NFR-MG-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-140"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-145",
+      "coverage_key": "NFR-MG-06:not-applicable",
+      "requirement_id": "NFR-MG-06",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-141"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-146",
+      "coverage_key": "NFR-SC-02:tls-version",
+      "requirement_id": "NFR-SC-02",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-142"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-147",
+      "coverage_key": "NFR-SC-11:dependency-vulns",
+      "requirement_id": "NFR-SC-11",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-143"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-148",
+      "coverage_key": "NFR-SC-13:not-applicable",
+      "requirement_id": "NFR-SC-13",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-144"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-149",
+      "coverage_key": "NFR-SC-17:not-applicable",
+      "requirement_id": "NFR-SC-17",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-145"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-150",
+      "coverage_key": "NFR-SC-20:encryption-at-rest",
+      "requirement_id": "NFR-SC-20",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-146"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-151",
+      "coverage_key": "NFR-SC-27:not-applicable",
+      "requirement_id": "NFR-SC-27",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-147"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-152",
+      "coverage_key": "NFR-SC-28:not-applicable",
+      "requirement_id": "NFR-SC-28",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-148"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-153",
+      "coverage_key": "NFR-EN-06:location",
+      "requirement_id": "NFR-EN-06",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-149"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-154",
+      "coverage_key": "NFR-EN-10:update-plan",
+      "requirement_id": "NFR-EN-10",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-150"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-155",
+      "coverage_key": "NFR-EN-13:not-applicable",
+      "requirement_id": "NFR-EN-13",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-151"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-156",
+      "coverage_key": "NFR-LG-03:retention",
+      "requirement_id": "NFR-LG-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-152"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-157",
+      "coverage_key": "NFR-LG-04:out-of-scope",
+      "requirement_id": "NFR-LG-04",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-153"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-158",
+      "coverage_key": "NFR-LG-10:not-applicable",
+      "requirement_id": "NFR-LG-10",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-154"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-159",
+      "coverage_key": "NFR-US-05:level-a-human",
+      "requirement_id": "NFR-US-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-155"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-160",
+      "coverage_key": "NFR-US-05:level-a-operation",
+      "requirement_id": "NFR-US-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-156"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-161",
+      "coverage_key": "NFR-AV-08:env01-recovery",
+      "requirement_id": "NFR-AV-08",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-157"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-162",
+      "coverage_key": "NFR-MG-05:stock-reflection",
+      "requirement_id": "NFR-MG-05",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-158"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-163",
+      "coverage_key": "NFR-OM-03:env01-kept",
+      "requirement_id": "NFR-OM-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-159"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    },
+    {
+      "coverage_id": "RC-164",
+      "coverage_key": "NFR-LG-03:env01-kept",
+      "requirement_id": "NFR-LG-03",
+      "related_adr": null,
+      "classification": "MISSING",
+      "ai_initial_cases": [],
+      "ai_gap_fill_cases": [
+        "IT-159"
+      ],
+      "external_cases": [],
+      "final_covered": true
+    }
+  ]
+}

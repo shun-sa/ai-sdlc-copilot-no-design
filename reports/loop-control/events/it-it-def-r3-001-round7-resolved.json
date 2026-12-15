@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/Dockerfile",
+    "requirement_reference": "NFR-PF-16",
+    "test_case": "IT-079",
+    "stable_error_type": "scale_out_procedure_missing"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+  "errors": [],
+  "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：gunicorn のワーカー数を WEB_CONCURRENCY・GUNICORN_CMD_ARGS（compose.yaml・.env）で設定化しDockerfile CMD の --workers 固定を削除、app/README.md 8章に増強手順を記載。round 7：IT-079 PASS（手順書の記載、CMD にワーカー数の固定なし、WEB_CONCURRENCY=6・GUNICORN_CMD_ARGS='--threads 2' が設定だけで app へ渡ることをdocker compose config で確認、ログイン状態・カートは共有DB）",
+  "impact": "IT-DEF-R3-001: IT-079 PASS in execution_round=7 (target/related PASS)",
+  "recommended_route": "IMPLEMENTATION"
+}

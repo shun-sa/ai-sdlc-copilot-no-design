@@ -1,0 +1,29 @@
+{
+  "status": "FAIL",
+  "audit_scope": "INTEGRATION_TEST",
+  "source_baseline_sha256": "a4be50d6aa452c0bc7197b4adf1edfb85115526f0291755d0789df24644002b0",
+  "criteria": {
+    "discovered": [
+      "authentication-authorization",
+      "cross-phase-security-consistency",
+      "data-protection",
+      "dependency-configuration",
+      "error-logging",
+      "input-validation-injection",
+      "secret-credentials",
+      "security-test-coverage"
+    ],
+    "total": 8,
+    "pass": 8,
+    "not_applicable": 0,
+    "fail": 0
+  },
+  "issues": {
+    "total": 13,
+    "unresolved": 5,
+    "blocking": 0
+  },
+  "errors": [
+    "Integration Test validation-result status is not PASS: 'FAIL'"
+  ]
+}

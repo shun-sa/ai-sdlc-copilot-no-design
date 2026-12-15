@@ -1,0 +1,47 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8">
+<title>注文完了｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer=""></script>
+</head>
+<body>
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート（1点）</a>
+    <a href="/orders">注文履歴</a>
+    
+      <span class="user-name">閲覧 購入者ckさん</span>
+      <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="YPIRXSHH8GEpXWEx9c71OXipLxhBArDdhcQ0IewplyU4RbOyc77qoLaXPHkQ7WXk"><button type="submit">ログアウト</button></form>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>注文完了</h1>
+<p class="complete">ご注文を受け付けました。</p>
+<dl class="details">
+  <dt>注文番号</dt><dd>PO-00000001</dd>
+  <dt>合計（税込）</dt><dd>1,650円</dd>
+  <dt>注文状態</dt><dd>注文受付</dd>
+</dl>
+<p>お支払いの完了後に出荷します。</p>
+<p>
+  <a class="button" href="/orders/100/payment">支払へ進む</a>
+  <a href="/orders/100">注文詳細を見る</a>
+</p>
+
+</main>
+
+
+</body></html>

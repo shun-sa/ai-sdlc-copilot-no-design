@@ -1,0 +1,218 @@
+{
+  "status": "UNRESOLVED",
+  "issues": [
+    {
+      "issue_id": "UNRESOLVED-30c5d8b8ce483a25",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "AUTOMATION_BLOCKED",
+        "artifact": "reports/integration-test/nfr-c10-classification.json",
+        "requirement_reference": "NFR",
+        "test_case": "",
+        "stable_error_type": "nfr_not_executable_in_env01"
+      },
+      "impact": "35 NFR plan items BLOCKED/NOT_RUN: production-only operations, ENV-02 TLS, unapproved plans (NOQ-07), human judgement, or requirement verification '該当なし'. Counted in denominator.",
+      "recommended_route": "ORCHESTRATOR",
+      "cycle": 3,
+      "state": "UNRESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "AUTOMATION_BLOCKED count 35 > allowed 0."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "FAILURE",
+          "cycle": 1,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-7",
+          "repair": "Cycle 1: after implementation fixes (README ch.8/9, compose, CSP, LOG-01), IntegrationTest re-explored inputs for all 35 BLOCKED/NOT_RUN items (analysis/blocked-recheck-round-7.json) and re-ran full suite round 7; 0 became executable. Full-suite residual errors derive solely from these 35 items.",
+          "errors": [
+            "AUTOMATION_BLOCKED count 35 > allowed 0.",
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/7b584660ef6895ec0d76285de9dd6dfb22bd4d4d467716757b9e401f8545b204.json",
+            "sha256": "7b584660ef6895ec0d76285de9dd6dfb22bd4d4d467716757b9e401f8545b204"
+          }
+        },
+        {
+          "action": "FAILURE",
+          "cycle": 2,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-8",
+          "repair": "Cycle 2: IT-143 NFR-SC-11 executed via OSV online check (PASS); 7 NOT_RUN items converted to behavior tests from requirement text (PASS); ENV-01-verifiable parts of 4 BLOCKED items split into GAP_FILL IT-156..159 (PASS). Round 8 full run: JUnit 135/135 PASS. Remaining 27 (BLOCKED 22 / NOT_RUN 5) depend on ENV-02, production operations manual (NFR-OM-19), NOQ-01..07, human judgement, or have no observable behavior.",
+          "errors": [
+            "AUTOMATION_BLOCKED count 27 > allowed 0.",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/fdd3f773447120c1b265f542c742991f7903a899a570962d71bfdb09386483ca.json",
+            "sha256": "fdd3f773447120c1b265f542c742991f7903a899a570962d71bfdb09386483ca"
+          }
+        },
+        {
+          "action": "FAILURE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-9",
+          "repair": "Cycle 3: Requirements confirmed dependencies (reports/requirements/blocked-nfr-confirmation.md): 22 BLOCKED depend on production-side work outside the experiment scope (NFR-OM-19, NOQ-01..07, ENV-02, DIF-02..08); 4 NOT_RUN have no defined verification. IT-155 found executable and run in round 9; dependency records corrected. Round 9 re-check: 26 remain. User directed to skip unmeasurable NFR.",
+          "errors": [
+            "AUTOMATION_BLOCKED count 26 > allowed 0.",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/7552543bb97880ae6e50b83393b77dceeb7c9700ce84f98e52f6b40811f1eb22.json",
+            "sha256": "7552543bb97880ae6e50b83393b77dceeb7c9700ce84f98e52f6b40811f1eb22"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-10",
+          "repair": "No additional repair (4th loop not started; user directed to skip unmeasurable NFR). Observation of current state after round 10.",
+          "errors": [
+            "AUTOMATION_BLOCKED count 26 > allowed 0.",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-DEF-R9-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R9-002: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/3a12c6d4b4dcd44d54bcda40d88dc211c9be80c7aef517ffb782efc34ca12d8c.json",
+            "sha256": "3a12c6d4b4dcd44d54bcda40d88dc211c9be80c7aef517ffb782efc34ca12d8c"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-final-producer",
+          "repair": "No additional repair. Observation of dependent check result.",
+          "errors": [
+            "AUTOMATION_BLOCKED: 26 cases (BLOCKED 22 / NOT_RUN 4) — ユーザー判断と cycle 3 で未解決確定済み（再調査なし）",
+            "validator: exit 1, 16 errors（全て上記 BLOCKED/NOT_RUN 由来：criteria 3件、AUTOMATION_BLOCKED 1件、rerun.full_suite 12件）"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/producer-INTEGRATION_TEST.json",
+            "path": "reports/loop-control/evidence/baef1fac4b99e5467e8edd68fb0dcacd096473157e77e4991cfa19c594cfaa7a.json",
+            "sha256": "baef1fac4b99e5467e8edd68fb0dcacd096473157e77e4991cfa19c594cfaa7a"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-final-quality",
+          "repair": "No additional repair. Observation of dependent check result.",
+          "errors": [
+            "Integration Test validation-result status is not PASS: 'FAIL'"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/quality-INTEGRATION_TEST.json",
+            "path": "reports/loop-control/evidence/9b939e09fae68c90d167459e260e5726b3d8e6bf547185658efe36a288067afb.json",
+            "sha256": "9b939e09fae68c90d167459e260e5726b3d8e6bf547185658efe36a288067afb"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-final-security",
+          "repair": "No additional repair. Observation of dependent check result.",
+          "errors": [
+            "Integration Test validation-result status is not PASS: 'FAIL'"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/security-INTEGRATION_TEST.json",
+            "path": "reports/loop-control/evidence/7c0effe46d9d00a66a9892e2b6295d4c0df7c9387cb64788b713750c94e28565.json",
+            "sha256": "7c0effe46d9d00a66a9892e2b6295d4c0df7c9387cb64788b713750c94e28565"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-full-quality",
+          "repair": "No additional repair. Observation of FULL-scope dependent check.",
+          "errors": [
+            "Integration Test validation-result status is not PASS: 'FAIL'"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/quality-FULL.json",
+            "path": "reports/loop-control/evidence/ce60c3a1b24a480f09c2dc3ed7aeb176bd63b32e18cef44c5c0aac51c7019e36.json",
+            "sha256": "ce60c3a1b24a480f09c2dc3ed7aeb176bd63b32e18cef44c5c0aac51c7019e36"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-full-security",
+          "repair": "No additional repair. Observation of FULL-scope dependent check.",
+          "errors": [
+            "Integration Test validation-result status is not PASS: 'FAIL'"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/security-FULL.json",
+            "path": "reports/loop-control/evidence/e239f9f046b72d551c01626422a59090a7e74cb2ac834c44b3f6a16d98efda24.json",
+            "sha256": "e239f9f046b72d551c01626422a59090a7e74cb2ac834c44b3f6a16d98efda24"
+          }
+        }
+      ]
+    }
+  ]
+}

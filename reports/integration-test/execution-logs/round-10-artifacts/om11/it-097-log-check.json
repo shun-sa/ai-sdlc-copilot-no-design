@@ -1,0 +1,201 @@
+{
+  "request_ids": {
+    "FR-001": "om11-7fc025-FR-001",
+    "FR-001-input-error": "om11-7fc025-FR-001-input-error",
+    "FR-002-failure": "om11-7fc025-FR-002-failure",
+    "FR-002": "om11-7fc025-FR-002",
+    "FR-004": "om11-7fc025-FR-004",
+    "FR-010": "om11-7fc025-FR-010",
+    "FR-011": "om11-7fc025-FR-011",
+    "FR-012": "om11-7fc025-FR-012",
+    "FR-020": "om11-7fc025-FR-020",
+    "FR-021": "om11-7fc025-FR-021",
+    "FR-021-business-error": "om11-7fc025-FR-021-business-error",
+    "FR-022": "om11-7fc025-FR-022",
+    "FR-023": "om11-7fc025-FR-023",
+    "FR-024": "om11-7fc025-FR-024",
+    "FR-025": "om11-7fc025-FR-025",
+    "FR-030": "om11-7fc025-FR-030",
+    "FR-031-declined": "om11-7fc025-FR-031-declined",
+    "FR-031-service-error": "om11-7fc025-FR-031-service-error",
+    "FR-031": "om11-7fc025-FR-031",
+    "FR-032": "om11-7fc025-FR-032",
+    "FR-033": "om11-7fc025-FR-033",
+    "auth-error": "om11-7fc025-auth-error",
+    "permission-error": "om11-7fc025-permission-error",
+    "not-found": "om11-7fc025-not-found",
+    "FR-040": "om11-7fc025-FR-040",
+    "FR-041": "om11-7fc025-FR-041",
+    "FR-042": "om11-7fc025-FR-042",
+    "FR-043": "om11-7fc025-FR-043",
+    "FR-044": "om11-7fc025-FR-044",
+    "FR-034": "om11-7fc025-FR-034",
+    "FR-045": "om11-7fc025-FR-045",
+    "system-error": "om11-7fc025-system-error",
+    "db-connection-lost": "om11-7fc025-db-connection-lost",
+    "FR-003": "om11-7fc025-FR-003"
+  },
+  "problems": {},
+  "app_events_by_operation": {
+    "FR-001": [
+      "process_start",
+      "member_registration",
+      "process_end"
+    ],
+    "FR-001-input-error": [
+      "process_start",
+      "request_rejected",
+      "process_end"
+    ],
+    "FR-002-failure": [
+      "process_start",
+      "login",
+      "request_rejected",
+      "process_end"
+    ],
+    "FR-002": [
+      "process_start",
+      "login",
+      "process_end"
+    ],
+    "FR-004": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-010": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-011": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-012": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-020": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-021": [
+      "process_start",
+      "cart_item_add",
+      "process_end"
+    ],
+    "FR-021-business-error": [
+      "process_start",
+      "request_rejected",
+      "process_end"
+    ],
+    "FR-022": [
+      "process_start",
+      "cart_item_quantity_change",
+      "process_end"
+    ],
+    "FR-023": [
+      "process_start",
+      "cart_item_remove",
+      "process_end"
+    ],
+    "FR-024": [
+      "process_start",
+      "coupon_apply",
+      "process_end"
+    ],
+    "FR-025": [
+      "process_start",
+      "coupon_remove",
+      "process_end"
+    ],
+    "FR-030": [
+      "process_start",
+      "order_confirm",
+      "process_end"
+    ],
+    "FR-031-declined": [
+      "process_start",
+      "payment",
+      "request_rejected",
+      "process_end"
+    ],
+    "FR-031-service-error": [
+      "process_start",
+      "payment",
+      "process_end"
+    ],
+    "FR-031": [
+      "process_start",
+      "payment",
+      "process_end"
+    ],
+    "FR-032": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-033": [
+      "process_start",
+      "process_end"
+    ],
+    "auth-error": [
+      "process_start",
+      "request_rejected",
+      "process_end"
+    ],
+    "permission-error": [
+      "process_start",
+      "request_rejected",
+      "process_end"
+    ],
+    "not-found": [
+      "process_start",
+      "request_rejected",
+      "process_end"
+    ],
+    "FR-040": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-041": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-042": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-043": [
+      "process_start",
+      "order_ship",
+      "process_end"
+    ],
+    "FR-044": [
+      "process_start",
+      "order_deliver",
+      "process_end"
+    ],
+    "FR-034": [
+      "process_start",
+      "order_cancel",
+      "process_end"
+    ],
+    "FR-045": [
+      "process_start",
+      "order_cancel",
+      "process_end"
+    ],
+    "system-error": [
+      "process_start",
+      "process_end"
+    ],
+    "db-connection-lost": [
+      "process_start",
+      "process_end"
+    ],
+    "FR-003": [
+      "process_start",
+      "logout",
+      "process_end"
+    ]
+  }
+}

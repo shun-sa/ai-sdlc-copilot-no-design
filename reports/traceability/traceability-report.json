@@ -1,0 +1,113 @@
+{
+  "version": 3,
+  "status": "PASS",
+  "audit_scope": "FULL",
+  "method": "inline-annotation",
+  "source_baseline_sha256": null,
+  "trace_map": {
+    "path": "reports/traceability/trace-map.json",
+    "version": 3
+  },
+  "coverage": {
+    "expected_fr_to_implementation": {
+      "covered": 26,
+      "total": 26,
+      "rate": 100.0,
+      "unreachable": []
+    },
+    "requirement_to_addr": {
+      "covered": 0,
+      "total": 184,
+      "rate": 0.0
+    },
+    "requirement_to_implementation": {
+      "covered": 94,
+      "total": 184,
+      "rate": 51.1
+    },
+    "requirement_to_unit_test": {
+      "covered": 83,
+      "total": 184,
+      "rate": 45.1
+    },
+    "requirement_to_integration_test": {
+      "covered": 138,
+      "total": 184,
+      "rate": 75.0
+    }
+  },
+  "expected_fr": [
+    "FR-001",
+    "FR-002",
+    "FR-003",
+    "FR-004",
+    "FR-010",
+    "FR-011",
+    "FR-012",
+    "FR-020",
+    "FR-021",
+    "FR-022",
+    "FR-023",
+    "FR-024",
+    "FR-025",
+    "FR-026",
+    "FR-030",
+    "FR-031",
+    "FR-032",
+    "FR-033",
+    "FR-034",
+    "FR-040",
+    "FR-041",
+    "FR-042",
+    "FR-043",
+    "FR-044",
+    "FR-045",
+    "FR-060"
+  ],
+  "excluded_fr": {},
+  "annotation_stats": {
+    "code": {
+      "files": 91,
+      "annotated_files": 91,
+      "trace_lines": 362,
+      "symbol_annotations": 244
+    },
+    "unit_test": {
+      "files": 18,
+      "annotated_files": 18,
+      "trace_lines": 237,
+      "symbol_annotations": 142
+    },
+    "integration_test": {
+      "files": 23,
+      "annotated_files": 23,
+      "trace_lines": 317,
+      "symbol_annotations": 271
+    }
+  },
+  "issues": [],
+  "workflow_unresolved": [
+    {
+      "issue_id": "UNRESOLVED-30c5d8b8ce483a25",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "AUTOMATION_BLOCKED",
+        "artifact": "reports/integration-test/nfr-c10-classification.json",
+        "requirement_reference": "NFR",
+        "test_case": "",
+        "stable_error_type": "nfr_not_executable_in_env01"
+      },
+      "impact": "35 NFR plan items BLOCKED/NOT_RUN: production-only operations, ENV-02 TLS, unapproved plans (NOQ-07), human judgement, or requirement verification '該当なし'. Counted in denominator.",
+      "recommended_route": "ORCHESTRATOR",
+      "status": "UNRESOLVED",
+      "repair_cycles": 3
+    }
+  ],
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C03": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C04": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C09": "EXCLUDED_BY_PROFILE: no design/ADDR stage"
+  }
+}

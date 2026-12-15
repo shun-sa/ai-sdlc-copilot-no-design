@@ -1,0 +1,10 @@
+{
+    "timeout_seconds": 60,
+    "command": [
+        "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-no-design\\.venv\\Scripts\\python.exe",
+        "-c",
+        "import json,sys;d=json.load(open('reports/integration-test/execution-logs/round-10-evidence.json',encoding='utf-8'));n=[c['case_id'] for c in d['case_results'] if c['result'] in ('BLOCKED','NOT_RUN','SKIPPED')];print(len(n),' '.join(n));sys.exit(0 if not n else 1)"
+    ],
+    "result_path": "reports/loop-control/checks/it-automation-blocked-round10.json",
+    "check_id": "it-automation-blocked-round10"
+}

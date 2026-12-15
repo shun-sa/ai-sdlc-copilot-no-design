@@ -1,0 +1,18 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/_helpers.py",
+    "requirement_reference": "NFR-PF-07",
+    "test_case": "IT-034 (IT-TE-R5-001)",
+    "stable_error_type": "concurrent_send_harness_spread"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-6",
+  "validation_result": "reports/loop-control/checks/it-034-round6-junit.json",
+  "errors": [],
+  "repair": "Test code only: concurrently() waits for one common start instant and shortens the switch interval while waiting (10-ms send-spread check kept). Full suite execution_round=6: IT-034[3]/[5] and all other concurrency cases PASS.",
+  "impact": "IT-034 PASS in execution_round=6",
+  "recommended_route": "INTEGRATION_TEST"
+}

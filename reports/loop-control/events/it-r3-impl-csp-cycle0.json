@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/config/settings.py",
+    "requirement_reference": "NFR-SC-21, NFR-LG-07",
+    "test_case": "IT-120 (IT-DEF-R3-006)",
+    "stable_error_type": "dast_medium_csp_header_missing"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+  "validation_result": "reports/integration-test/execution-logs/round-3-validation-result.json",
+  "errors": [
+    "IT-120: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "NFR-SC-21／NFR-LG-07 未達：動的診断でA05該当（CSPヘッダーなし、重大度 中）を全画面で検出",
+  "recommended_route": "IMPLEMENTATION"
+}

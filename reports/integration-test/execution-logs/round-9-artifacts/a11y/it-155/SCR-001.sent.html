@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>商品一覧｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer></script>
+</head>
+<body>
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート</a>
+    <a href="/orders">注文履歴</a>
+    
+      <a href="/login">ログイン</a>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>商品一覧</h1>
+<div class="two-column">
+  <aside class="category-panel">
+    <h2>商品分類</h2>
+    <ul class="category-tree">
+      <li><a href="">すべての商品</a>（選択中）</li>
+      
+      <li class="depth-1"><a href="?category_id=55">ブラウザ分類ck</a></li>
+      
+      <li class="depth-2"><a href="?category_id=56">ブラウザ子分類ck</a></li>
+      
+    </ul>
+  </aside>
+  <section class="results">
+    
+    
+      
+      <form method="get" action="/" class="sort-form">
+        
+        
+        <label for="sort">並び順</label>
+        <select id="sort" name="sort">
+          <option value="newest" selected>新着順</option><option value="price_asc">価格の安い順</option><option value="price_desc">価格の高い順</option><option value="name">商品名順</option>
+        </select>
+        <button type="submit">並べ替え</button>
+      </form>
+      
+        <p>全25件（1〜20件目を表示）</p>
+        <table class="list">
+          <thead><tr><th scope="col">商品名</th><th scope="col">商品コード</th><th scope="col">最低価格</th><th scope="col">在庫状況</th><th scope="col">所属分類</th></tr></thead>
+          <tbody>
+          
+            <tr>
+              <td><a href="/products/298">ブラウザ商品ck24</a></td>
+              <td>P-00556</td>
+              <td>1,364円（税込）／1,240円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/297">ブラウザ商品ck23</a></td>
+              <td>P-00555</td>
+              <td>1,353円（税込）／1,230円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/296">ブラウザ商品ck22</a></td>
+              <td>P-00554</td>
+              <td>1,342円（税込）／1,220円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/295">ブラウザ商品ck21</a></td>
+              <td>P-00553</td>
+              <td>1,331円（税込）／1,210円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/294">ブラウザ商品ck20</a></td>
+              <td>P-00552</td>
+              <td>1,320円（税込）／1,200円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/293">ブラウザ商品ck19</a></td>
+              <td>P-00551</td>
+              <td>1,309円（税込）／1,190円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/292">ブラウザ商品ck18</a></td>
+              <td>P-00550</td>
+              <td>1,298円（税込）／1,180円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/291">ブラウザ商品ck17</a></td>
+              <td>P-00549</td>
+              <td>1,287円（税込）／1,170円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/290">ブラウザ商品ck16</a></td>
+              <td>P-00548</td>
+              <td>1,276円（税込）／1,160円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/289">ブラウザ商品ck15</a></td>
+              <td>P-00547</td>
+              <td>1,265円（税込）／1,150円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/288">ブラウザ商品ck14</a></td>
+              <td>P-00546</td>
+              <td>1,254円（税込）／1,140円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/287">ブラウザ商品ck13</a></td>
+              <td>P-00545</td>
+              <td>1,243円（税込）／1,130円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/286">ブラウザ商品ck12</a></td>
+              <td>P-00544</td>
+              <td>1,232円（税込）／1,120円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/285">ブラウザ商品ck11</a></td>
+              <td>P-00543</td>
+              <td>1,221円（税込）／1,110円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/284">ブラウザ商品ck10</a></td>
+              <td>P-00542</td>
+              <td>1,210円（税込）／1,100円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/283">ブラウザ商品ck09</a></td>
+              <td>P-00541</td>
+              <td>1,199円（税込）／1,090円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/282">ブラウザ商品ck08</a></td>
+              <td>P-00540</td>
+              <td>1,188円（税込）／1,080円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/281">ブラウザ商品ck07</a></td>
+              <td>P-00539</td>
+              <td>1,177円（税込）／1,070円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/280">ブラウザ商品ck06</a></td>
+              <td>P-00538</td>
+              <td>1,166円（税込）／1,060円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+            <tr>
+              <td><a href="/products/279">ブラウザ商品ck05</a></td>
+              <td>P-00537</td>
+              <td>1,155円（税込）／1,050円（税抜）</td>
+              <td>在庫あり</td>
+              <td>ブラウザ子分類ck</td>
+            </tr>
+          
+          </tbody>
+        </table>
+        
+
+<nav class="pagination" aria-label="ページ移動">
+  <span class="page-position">1 / 2 ページ</span>
+  <a href="?sort=newest&amp;page=1">先頭</a>
+  
+  <span aria-current="page">1（表示中）</span><a href="?sort=newest&amp;page=2">2</a>
+  <a href="?sort=newest&amp;page=2">次へ</a>
+  <a href="?sort=newest&amp;page=2">最終</a>
+</nav>
+
+
+      
+    
+  </section>
+</div>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,31 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "event_id": "unit-exec-9",
+  "tool": "coverage.py 7.18.0 (branch=True) via pytest-cov 7.1.0",
+  "source": "reports/unit-test/coverage.json",
+  "source_sha256": "091a5aceb76c9d569731180deb5b732a5e0f18d01097829a54e3d6b3dac9505f",
+  "scope": "app/** production Python (app/tests/unit/.coveragerc: omit app/tests/*, app/*/migrations/*); 67 files",
+  "note": "statements/lines = coverage.py statements; branches = covered_branches/num_branches (raw counts); functions = functions with >=1 executed line / functions with statements (module-level excluded). Combined percent_covered is not used.",
+  "total": {
+    "statements": {
+      "covered": 3188,
+      "total": 3205,
+      "pct": 99.47
+    },
+    "branches": {
+      "covered": 807,
+      "total": 826,
+      "pct": 97.7
+    },
+    "functions": {
+      "covered": 264,
+      "total": 266,
+      "pct": 99.25
+    },
+    "lines": {
+      "covered": 3188,
+      "total": 3205,
+      "pct": 99.47
+    }
+  }
+}

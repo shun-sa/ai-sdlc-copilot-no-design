@@ -1,0 +1,119 @@
+{
+  "deployment_copy": "temporary directory outside the repository",
+  "data": {
+    "orders": "110850",
+    "order_items": "332550",
+    "payments": "120637",
+    "status_history": "326776"
+  },
+  "before_version": "8c8b7900030757d5260f26f9baccd2ee8b96a1b3",
+  "updated_version": "223707c795a5f6b93731d9ea95ccd879f59398b4",
+  "state_before_update": {
+    "stock": "159555190",
+    "audit_log": "10008",
+    "api_tokens": "10007",
+    "users": "10007",
+    "payments": "120637",
+    "carts": "110854:07b332422592db9ac5e8f70bb14d6dd7",
+    "order_items": "332550",
+    "status_history": "326776",
+    "orders": "110850:110850:a76ad72deb5c44545cb64b17f07067b0",
+    "cart_items": "332559:f3fe1996b51819055825bf7045b1866c"
+  },
+  "update_started_at": "2026-12-14T15:48:03.520746+00:00",
+  "update_seconds": 13.0,
+  "update_service_stop_seconds": 9.4,
+  "structure_after_update": [
+    "1",
+    "1",
+    "1"
+  ],
+  "dump_bytes": 103828687,
+  "post_update_order_id": 110851,
+  "rollback_started_at": "2026-12-14T15:48:17.858674+00:00",
+  "rollback_seconds": 17.4,
+  "rollback_service_stop_seconds": 13.8,
+  "total_seconds": 30.3,
+  "limit_seconds": 7200,
+  "state_after_rollback": {
+    "stock": "159555190",
+    "audit_log": "10008",
+    "api_tokens": "10007",
+    "users": "10007",
+    "payments": "120637",
+    "status_history": "326776",
+    "carts": "110854:07b332422592db9ac5e8f70bb14d6dd7",
+    "orders": "110850:110850:a76ad72deb5c44545cb64b17f07067b0",
+    "order_items": "332550",
+    "cart_items": "332559:f3fe1996b51819055825bf7045b1866c"
+  },
+  "structure_after_rollback": [
+    "0",
+    "0",
+    "0"
+  ],
+  "post_update_order_left": "0",
+  "post_update_login_state_status": 401,
+  "steps": [
+    {
+      "step": "9.1(3) stop app",
+      "exit_code": 0,
+      "stderr_tail": " Container mc-it-ops-app-1  Stopping\n Container mc-it-ops-app-1  Stopped\n"
+    },
+    {
+      "step": "9.1(4) pg_dump",
+      "exit_code": 0,
+      "stderr_tail": ""
+    },
+    {
+      "step": "9.1(4) cp to save dir",
+      "exit_code": 0,
+      "stderr_tail": "-it-ops-db-1 copy mc-it-ops-db-1:/tmp/mc-before-update.sql to C:\\Users\\shuns\\AppData\\Local\\Temp\\mc-it-ops-save-b4pvf1xd\\mc-before-update.sql Copying\n mc-it-ops-db-1 copy mc-it-ops-db-1:/tmp/mc-before-update.sql to C:\\Users\\shuns\\AppData\\Local\\Temp\\mc-it-ops-save-b4pvf1xd\\mc-before-update.sql Copied\n"
+    },
+    {
+      "step": "9.1(5) build app",
+      "exit_code": 0,
+      "stderr_tail": " app  Built\n"
+    },
+    {
+      "step": "9.1(6) up -d",
+      "exit_code": 0,
+      "stderr_tail": " Container mc-it-ops-db-1  Running\n Container mc-it-ops-app-1  Recreate\n Container mc-it-ops-app-1  Recreated\n Container mc-it-ops-db-1  Waiting\n Container mc-it-ops-db-1  Healthy\n Container mc-it-ops-app-1  Starting\n Container mc-it-ops-app-1  Started\n"
+    },
+    {
+      "step": "9.1(7) migrate --check",
+      "exit_code": 0,
+      "stderr_tail": ""
+    },
+    {
+      "step": "9.2(2) stop app",
+      "exit_code": 0,
+      "stderr_tail": " Container mc-it-ops-app-1  Stopping\n Container mc-it-ops-app-1  Stopped\n"
+    },
+    {
+      "step": "9.2(3) cp save file to db",
+      "exit_code": 0,
+      "stderr_tail": "-it-ops-db-1 copy C:\\Users\\shuns\\AppData\\Local\\Temp\\mc-it-ops-save-b4pvf1xd\\mc-before-update.sql to mc-it-ops-db-1:/tmp/mc-before-update.sql Copying\n mc-it-ops-db-1 copy C:\\Users\\shuns\\AppData\\Local\\Temp\\mc-it-ops-save-b4pvf1xd\\mc-before-update.sql to mc-it-ops-db-1:/tmp/mc-before-update.sql Copied\n"
+    },
+    {
+      "step": "9.2(3) recreate db and load",
+      "exit_code": 0,
+      "stderr_tail": ""
+    },
+    {
+      "step": "9.2(4) build app",
+      "exit_code": 0,
+      "stderr_tail": " app  Built\n"
+    },
+    {
+      "step": "9.2(5) up -d",
+      "exit_code": 0,
+      "stderr_tail": " Container mc-it-ops-db-1  Running\n Container mc-it-ops-app-1  Recreate\n Container mc-it-ops-app-1  Recreated\n Container mc-it-ops-db-1  Waiting\n Container mc-it-ops-db-1  Healthy\n Container mc-it-ops-app-1  Starting\n Container mc-it-ops-app-1  Started\n"
+    },
+    {
+      "step": "9.2(6) migrate --check",
+      "exit_code": 0,
+      "stderr_tail": ""
+    }
+  ]
+}

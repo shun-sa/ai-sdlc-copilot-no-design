@@ -1,0 +1,17 @@
+{
+  "note": "参考値（判定はENV-02の運用時測定：DIF-01）",
+  "app": {
+    "samples": 360,
+    "coverage": 1.0,
+    "cpu_avg_percent": 4.67,
+    "mem_avg_percent": 4.08,
+    "reference_within_80_percent": true
+  },
+  "db": {
+    "samples": 360,
+    "coverage": 1.0,
+    "cpu_avg_percent": 3.39,
+    "mem_avg_percent": 4.78,
+    "reference_within_80_percent": true
+  }
+}

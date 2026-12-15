@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/config/settings.py",
+    "requirement_reference": "NFR-SC-21",
+    "test_case": "IT-120",
+    "stable_error_type": "csp_header_missing"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+  "errors": [],
+  "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：SecurityHeadersMiddleware で全応答に Content-Security-Policy を付与。round 7：IT-119/IT-120 PASS（OWASP ZAP 2.17.1、記録URL 66、能動スキャン 21254 要求で 重大度 中 以上の該当0件。『CSP Header Not Set』は検出されず、CSP の設定不備を示す指摘もなし。High の Path Traversal 1件は再送検証で誤検知（IT-119 の診断レビュー）、Medium の HTTP Only Site は DIF-08）",
+  "impact": "IT-DEF-R3-006: IT-120 PASS in execution_round=7 (target/related PASS)",
+  "recommended_route": "IMPLEMENTATION"
+}

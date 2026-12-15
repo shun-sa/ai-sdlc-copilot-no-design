@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/_helpers.py",
+    "requirement_reference": "NFR-PF-07",
+    "test_case": "IT-034 (IT-TE-R5-001)",
+    "stable_error_type": "concurrent_send_harness_spread"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-5",
+  "validation_result": "reports/integration-test/execution-logs/round-5-validation-result.json",
+  "errors": [
+    "IT-034: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "IT-034[3] の試行で送信開始の差10.9ms（実施条件10ms超）。ハーネス修正と全Suite再実行が必要",
+  "recommended_route": "INTEGRATION_TEST"
+}

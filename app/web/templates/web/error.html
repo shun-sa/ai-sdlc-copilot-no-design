@@ -1,0 +1,8 @@
+{# trace: SCR-901 #}
+{% extends "web/base.html" %}
+{% block title %}エラー{% endblock %}
+{% block content %}
+<h1>{{ error_title }}</h1>
+<p>{{ error_message }}</p>
+<p><a href="{% if mc_is_admin %}{% url 'web:admin-orders' %}{% else %}{% url 'web:product-list' %}{% endif %}">トップへ戻る</a></p>
+{% endblock %}

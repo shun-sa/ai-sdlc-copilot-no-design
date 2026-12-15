@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "AUTOMATION_BLOCKED",
+    "artifact": "reports/integration-test/nfr-c10-classification.json",
+    "requirement_reference": "NFR",
+    "test_case": "",
+    "stable_error_type": "nfr_not_executable_in_env01"
+  },
+  "action": "OBSERVE",
+  "cycle": 3,
+  "run_id": "RUN-C0-MC-20261214-001-full-quality",
+  "validation_result": "reports/loop-control/checks/quality-FULL.json",
+  "errors": [
+    "Integration Test validation-result status is not PASS: 'FAIL'"
+  ],
+  "repair": "No additional repair. Observation of FULL-scope dependent check.",
+  "impact": "Current: 26 NFR plan items (BLOCKED 22 / NOT_RUN 4; earlier count 35 superseded) unexecuted in ENV-01; production-side dependencies (NFR-OM-19, NOQ-01..07, ENV-02) or no defined verification. FULL quality has no own blocking defects.",
+  "recommended_route": "REQUIREMENTS"
+}

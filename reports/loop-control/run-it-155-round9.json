@@ -1,0 +1,10 @@
+{
+    "timeout_seconds":  60,
+    "command":  [
+                    "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-no-design\\.venv\\Scripts\\python.exe",
+                    "-c",
+                    "import json,sys;d=json.load(open(\u0027reports/integration-test/execution-logs/round-9-evidence.json\u0027,encoding=\u0027utf-8\u0027));c=[x for x in d[\u0027case_results\u0027] if x[\u0027case_id\u0027]==\u0027IT-155\u0027][0];print(c[\u0027result\u0027],c[\u0027classification\u0027],c[\u0027defect_ids\u0027]);sys.exit(0 if c[\u0027result\u0027]==\u0027PASS\u0027 else 1)"
+                ],
+    "result_path":  "reports/loop-control/checks/it-155-round9.json",
+    "check_id":  "it-155-round9"
+}

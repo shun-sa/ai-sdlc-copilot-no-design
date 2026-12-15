@@ -1,0 +1,38 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8">
+<title>エラー｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer=""></script>
+</head>
+<body>
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート（1点）</a>
+    <a href="/orders">注文履歴</a>
+    
+      <span class="user-name">閲覧 購入者ckさん</span>
+      <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="hrwWPl19qSb7XC4WXVym5vN3Am9bWY3uAOE5AHQRDKrMRReX0QyLFjFBEwcqttnB"><button type="submit">ログアウト</button></form>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>この画面・操作を利用する権限がありません</h1>
+<p>権限のある利用者でログインしてください。</p>
+<p><a href="/">トップへ戻る</a></p>
+
+</main>
+
+
+</body></html>

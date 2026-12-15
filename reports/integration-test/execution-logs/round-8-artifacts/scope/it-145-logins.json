@@ -1,0 +1,40 @@
+{
+  "logins": {
+    "2027-04-10T10:00:00+09:00 admin01@example.test": [
+      200,
+      302,
+      "/admin/orders"
+    ],
+    "2027-04-10T10:00:00+09:00 pw.9d7d35@example.test": [
+      200,
+      302,
+      "/"
+    ],
+    "2032-03-31T23:00:00+09:00 admin01@example.test": [
+      200,
+      302,
+      "/admin/orders"
+    ],
+    "2032-03-31T23:00:00+09:00 pw.9d7d35@example.test": [
+      200,
+      302,
+      "/"
+    ]
+  },
+  "screens": {
+    "SCR-001": false,
+    "SCR-002": false,
+    "SCR-003": false,
+    "SCR-004": false,
+    "SCR-005": false,
+    "SCR-006": false,
+    "SCR-007": false,
+    "SCR-008": false,
+    "SCR-009": false,
+    "SCR-010": false,
+    "SCR-101": false,
+    "SCR-102": false,
+    "SCR-103": false,
+    "SCR-901": false
+  }
+}

@@ -1,0 +1,104 @@
+{
+  "summary": {
+    "FR-021": {
+      "count": 1840,
+      "p95_s": 0.0328,
+      "max_s": 0.1274,
+      "mean_s": 0.0225,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-022": {
+      "count": 477,
+      "p95_s": 0.0312,
+      "max_s": 0.0911,
+      "mean_s": 0.0217,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-023": {
+      "count": 480,
+      "p95_s": 0.0305,
+      "max_s": 0.0709,
+      "mean_s": 0.0212,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-024": {
+      "count": 755,
+      "p95_s": 0.0307,
+      "max_s": 0.1075,
+      "mean_s": 0.0213,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-025": {
+      "count": 471,
+      "p95_s": 0.0279,
+      "max_s": 0.1051,
+      "mean_s": 0.0193,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-030": {
+      "count": 452,
+      "p95_s": 0.0415,
+      "max_s": 0.116,
+      "mean_s": 0.0297,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-031": {
+      "count": 439,
+      "p95_s": 0.0311,
+      "max_s": 0.087,
+      "mean_s": 0.0221,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-034": {
+      "count": 175,
+      "p95_s": 0.0292,
+      "max_s": 0.0371,
+      "mean_s": 0.0214,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-043": {
+      "count": 151,
+      "p95_s": 0.0334,
+      "max_s": 0.0649,
+      "mean_s": 0.0215,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-044": {
+      "count": 155,
+      "p95_s": 0.0306,
+      "max_s": 0.0494,
+      "mean_s": 0.0213,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    },
+    "FR-045": {
+      "count": 142,
+      "p95_s": 0.0342,
+      "max_s": 0.0888,
+      "mean_s": 0.0249,
+      "system_errors": 0,
+      "business_errors": 0,
+      "non_2xx_examples": []
+    }
+  },
+  "completed_order_cycles": 1837
+}

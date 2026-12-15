@@ -1,0 +1,18 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration",
+    "requirement_reference": "NFR-SC-19, FR-041, FR-060, FR-021, NFR-SC-05, NFR-SC-06, NFR-SC-10",
+    "test_case": "IT-012, IT-047, IT-058, IT-061, IT-063, IT-068, IT-071 (IT-TE-001..IT-TE-008)",
+    "stable_error_type": "integration_test_code_expectation_or_data_error"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-2",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [],
+  "repair": "Test code only (plan definitions and Production Code unchanged): IT-TE-001..008 corrected per requirements (see reports/integration-test/analysis/round-2.json). Full suite execution_round=2: 76/76 cases, 78/78 JUnit testcases PASS. Integration Test Validator PASS.",
+  "impact": "Integration Test Validator PASS",
+  "recommended_route": "INTEGRATION_TEST"
+}

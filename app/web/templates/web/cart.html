@@ -1,0 +1,78 @@
+{# trace: FR-020, FR-022, FR-023, FR-024, FR-025, FR-026, SCR-005 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block title %}カート{% endblock %}
+{% block content %}
+<h1>カート</h1>
+{% if error_message %}<div class="error-box" role="alert"><p>{{ error_message }}</p></div>{% endif %}
+{% if cart.items %}
+  <table class="list">
+    <thead><tr><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">SKU</th><th scope="col">単価</th><th scope="col">数量</th><th scope="col">明細金額</th><th scope="col">在庫数量</th><th scope="col">操作</th></tr></thead>
+    <tbody>
+    {% for item in cart.items %}
+      <tr>
+        <td><a href="{% url 'web:product-detail' item.product_id %}">{{ item.product_name }}</a></td>
+        <td>{{ item.spec_name }}</td>
+        <td>{{ item.sku }}</td>
+        <td>{{ item.unit_price|price_pair }}</td>
+        <td>
+          <form method="post" action="{% url 'web:cart-item-quantity' item.cart_item_id %}" class="inline-form">
+            {% csrf_token %}{% form_token %}<input type="hidden" name="return_to" value="{% url 'web:cart' %}">
+            <label for="qty-{{ item.cart_item_id }}">数量（必須）</label>
+            <input id="qty-{{ item.cart_item_id }}" name="quantity" size="3" inputmode="numeric" value="{{ item.input_quantity }}">
+            <button type="submit">数量を変更</button>
+          </form>
+          {% if item.error %}<span class="field-error" role="alert">数量：{{ item.error }}</span>{% endif %}
+        </td>
+        <td>{{ item.line_total|yen }}（税抜）</td>
+        <td>{{ item.stock_quantity }}個{% if item.quantity > item.stock_quantity %}<br><span class="warning">在庫が不足しています（現在の在庫数量：{{ item.stock_quantity }}個）。数量を変更してください。</span>{% endif %}</td>
+        <td>
+          <form method="post" action="{% url 'web:cart-item-delete' item.cart_item_id %}" class="inline-form"
+                data-confirm="{{ item.product_name }}（{{ item.spec_name }}）をカートから削除します。よろしいですか？">
+            {% csrf_token %}{% form_token %}<input type="hidden" name="return_to" value="{% url 'web:cart' %}">
+            <button type="submit">削除</button>
+          </form>
+        </td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+{% else %}
+  <p class="empty">カートに商品がありません。</p>
+{% endif %}
+<p>合計点数：{{ cart.total_quantity }}点</p>
+
+<section class="coupon">
+  <h2>クーポン</h2>
+  {% if cart.coupon %}
+    <dl class="details">
+      <dt>クーポンコード</dt><dd>{{ cart.coupon.code }}</dd>
+      <dt>クーポン名</dt><dd>{{ cart.coupon.name }}</dd>
+      <dt>割引内容</dt><dd>{% discount_text cart.coupon.discount_type cart.coupon.discount_value %}</dd>
+      <dt>最低購入金額</dt><dd>{% if cart.coupon.min_purchase_amount %}小計{{ cart.coupon.min_purchase_amount|yen }}以上で利用可{% else %}条件なし{% endif %}</dd>
+      <dt>有効期間</dt><dd>{{ cart.coupon.valid_from|jst }} 〜 {{ cart.coupon.valid_to|jst }}</dd>
+      <dt>適用状況</dt><dd>{% if cart.coupon.applicable %}適用中{% else %}<span class="warning">適用条件を満たしていません（{{ cart.coupon.unavailable_reason|coupon_reason }}）。このままでは注文を確定できません。クーポンを解除するか、条件を満たしてください。</span>{% endif %}</dd>
+    </dl>
+    <form method="post" action="{% url 'web:coupon-remove' %}" class="inline-form">
+      {% csrf_token %}{% form_token %}<input type="hidden" name="return_to" value="{% url 'web:cart' %}">
+      <button type="submit">解除する</button>
+    </form>
+  {% else %}
+    <form method="post" action="{% url 'web:coupon-apply' %}" class="inline-form">
+      {% csrf_token %}{% form_token %}<input type="hidden" name="return_to" value="{% url 'web:cart' %}">
+      <label for="coupon_code">クーポンコード</label>
+      <input id="coupon_code" name="coupon_code" value="{{ coupon_input }}" maxlength="40">
+      <button type="submit">適用する</button>
+      {% if coupon_error %}<span class="field-error" role="alert">クーポンコード：{{ coupon_error }}</span>{% endif %}
+    </form>
+  {% endif %}
+</section>
+
+{% include "web/_amounts.html" with amounts=cart.amounts %}
+<p>割引後小計が5,000円以上の場合、送料は無料です（5,000円未満は送料500円）。</p>
+{% if cart.items %}<p>在庫は注文確定時に確保します。価格は注文確定時点の価格で確定します。</p>{% endif %}
+<p>
+  {% if cart.items %}<a class="button" href="{% url 'web:checkout' %}">注文手続きへ進む</a>{% endif %}
+  <a href="{% url 'web:product-list' %}">買い物を続ける</a>
+</p>
+{% endblock %}

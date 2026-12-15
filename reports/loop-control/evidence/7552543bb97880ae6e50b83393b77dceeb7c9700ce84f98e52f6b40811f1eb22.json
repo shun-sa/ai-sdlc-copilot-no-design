@@ -1,0 +1,66 @@
+{
+  "status": "FAIL",
+  "junit": {
+    "total": 126,
+    "passed": 125,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0
+  },
+  "criteria": [
+    "api",
+    "authentication",
+    "database",
+    "end-to-end-flow",
+    "error-handling",
+    "state-transition"
+  ],
+  "coverage": {
+    "required": 164,
+    "common": 0,
+    "ai_only": 73,
+    "external_only": 0,
+    "missing": 91,
+    "ai_initial_coverage_rate": 44.51,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 44.51,
+    "final_covered": 164,
+    "final_missing": 0,
+    "final_coverage_rate": 100.0
+  },
+  "case_counts": {
+    "total": 159,
+    "ai_initial": 70,
+    "ai_gap_fill": 89,
+    "external": 0
+  },
+  "errors": [
+    "Applicable criterion is not PASS: authentication",
+    "Applicable criterion is not PASS: database",
+    "Applicable criterion is not PASS: end-to-end-flow",
+    "IT-155: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+    "AUTOMATION_BLOCKED count 26 > allowed 0.",
+    "IT-TE-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+    "IT-TE-R4-001: rerun.full_suite must be PASS.",
+    "IT-TE-R5-001: rerun.full_suite must be PASS.",
+    "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R9-001: defect is unresolved.",
+    "IT-DEF-R9-001: rerun.target_cases must be PASS.",
+    "IT-DEF-R9-001: rerun.related_cases must be PASS.",
+    "IT-DEF-R9-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R9-002: defect is unresolved.",
+    "IT-DEF-R9-002: rerun.target_cases must be PASS.",
+    "IT-DEF-R9-002: rerun.related_cases must be PASS.",
+    "IT-DEF-R9-002: rerun.full_suite must be PASS.",
+    "IT-155: error-report contains unresolved error.",
+    "JUnit pass rate 99.21% < required 100.00%.",
+    "JUnit failed tests 1 > allowed 0."
+  ],
+  "workflow_profile": "NO_DESIGN_ADDR"
+}

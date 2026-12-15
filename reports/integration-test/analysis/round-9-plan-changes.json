@@ -1,0 +1,627 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 9,
+  "source": "reports/requirements/blocked-nfr-confirmation.md",
+  "converted_to_automatable": [
+    "IT-155"
+  ],
+  "notes_corrected": [
+    "IT-121",
+    "IT-122",
+    "IT-139",
+    "IT-140"
+  ],
+  "notes_with_confirmation": [
+    "IT-121",
+    "IT-122",
+    "IT-123",
+    "IT-124",
+    "IT-125",
+    "IT-126",
+    "IT-127",
+    "IT-128",
+    "IT-129",
+    "IT-130",
+    "IT-132",
+    "IT-133",
+    "IT-134",
+    "IT-135",
+    "IT-136",
+    "IT-137",
+    "IT-138",
+    "IT-139",
+    "IT-140",
+    "IT-141",
+    "IT-142",
+    "IT-146",
+    "IT-149",
+    "IT-150",
+    "IT-151",
+    "IT-152"
+  ],
+  "definitions_before": {
+    "IT-155": {
+      "case_id": "IT-155",
+      "title": "JIS X 8341-3:2016 適合レベルAのうち人による判定が必要な達成基準のチェックリスト確認",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-05",
+      "related_adr": null,
+      "integration_point": "全画面 → 人による適合確認",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-05:level-a-human"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "適合レベルAの達成基準のチェックリストで全画面を人が確認する（代替テキストの適切さ、情報・関係性の意味、意味のある順序、感覚的な特徴に依存しない説明、色だけに依存しない、リンクの目的、見出し・ラベルの適切さ等）",
+      "expected_result": "全画面で適合レベルAの全達成基準を満たす",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: 適合レベルA のうち人による判定が必要な達成基準（代替テキストの適切さ、情報・関係性の意味、意味のある順序、感覚的な特徴に依存しない説明、色だけに依存しない、リンクの目的、見出し・ラベルの適切さ、入力エラーの説明の適切さ等）。機械では適否を判定できず、結合試験Agentは人による評価を代替できない。機械的に判定できる部分は IT-106（axe-core）と round 8 で分割した GAP_FILL IT-156（ブラウザ操作：2.1.2・3.2.1・3.2.2・2.2.2/2.3.1・2.4.3）で実施。依存：人による互換性・操作性テスト（チェックリスト確認）、工程：受入前の人の評価"
+    },
+    "IT-121": {
+      "case_id": "IT-121",
+      "title": "サービス稼働率99.0%以上（運用時に測定／代替確認：復旧手順の整備）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（MON-01の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-02:availability"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "月次でMON-01の記録から稼働率を算出する。代替確認はNFR-AV-04・NFR-AV-05の復旧手順書の整備の確認",
+      "expected_result": "稼働率99.0%以上（ENV-02）。復旧手順が整備されている",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 稼働率は ENV-02 の運用時に MON-01 の記録で測定（DIF-02）。代替確認の対象（NFR-AV-04・NFR-AV-05 の復旧手順）は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（稼働率は連続稼働の記録が前提。ENV-01 での復旧後の全機能再開は IT-157 で確認するが稼働率の判定ではない）。依存：NOQ-01（本番基盤の選定）→ NFR-OM-19 の本番運用手順書、NOQ-02（監視ツール：MON-01）、工程：本番環境の構築・運用（ENV-02）"
+    },
+    "IT-122": {
+      "case_id": "IT-122",
+      "title": "計画停止は毎月第2水曜2:00〜4:00、7日前までに周知（運用時に測定／代替確認：運用手順書）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（計画停止の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-03:planned-outage"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "計画停止の実績時刻を記録する。代替確認は運用手順書に停止時間帯・周知手順が記載されていることの確認",
+      "expected_result": "月1回以内・1回2時間以内・7日前までに周知。運用手順書に停止時間帯・周知手順が記載",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 計画停止の実績は ENV-02 の運用時に記録（DIF-02）。代替確認の『運用手順書の停止時間帯・周知手順』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。周知は本システム外の静的ページ。ENV-01 で確認できる部分：なし（本システムに計画停止の機能・設定は無く、要件も求めていない）。依存：NOQ-01 → NFR-OM-19、工程：本番運用手順書の作成・運用（ENV-02）"
+    },
+    "IT-123": {
+      "case_id": "IT-123",
+      "title": "データベースの日次バックアップ（3:00開始、7世代、無停止）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-04",
+      "related_adr": null,
+      "integration_point": "ENV-02（バックアップ設定・MON-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-AV-04:backup"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "毎日の取得結果をMON-07で確認する。代替確認はバックアップの取得設定・保持世代の確認",
+      "expected_result": "日次（毎日3:00開始）・7世代",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: ENV-01 はバックアップの仕組みを設けない（DIF-03）。代替確認の『バックアップの取得設定・保持世代』は本番基盤の選定後に構築する本番設定で存在しない。ENV-01 で確認できる部分：なし（ENV-01 でバックアップ方式を選んで試すことは本番設定の先取りとなり、要件の確認方法ではない）。依存：NOQ-01（本番基盤・バックアップの保管先の選定）、DIF-03、工程：本番環境の構築（ENV-02）"
+    },
+    "IT-124": {
+      "case_id": "IT-124",
+      "title": "目標復旧時間6時間以内（運用時に測定／代替確認：復旧手順書と所要時間見積り）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-05",
+      "related_adr": null,
+      "integration_point": "ENV-02（障害発生時の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-05:rto"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "障害の検知時刻と再開時刻を記録する。代替確認は復旧手順書の手順と所要時間見積りの確認",
+      "expected_result": "業務再開まで6時間以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: RTO は ENV-02 の運用時に障害の検知時刻と再開時刻で測定（DIF-03）。代替確認の『復旧手順書の手順と所要時間見積り』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：ENV-01 のアプリケーション・データベース停止からの復旧と全機能の再開は IT-157 で確認（参考：復旧の所要時間は検知・切り分けを含まず RTO の判定には使わない）。依存：NOQ-01 → NFR-OM-19、NOQ-02（MON-01）、NOQ-03（時間外体制）、工程：本番運用手順書の作成・運用（ENV-02）"
+    },
+    "IT-125": {
+      "case_id": "IT-125",
+      "title": "目標復旧時点：障害発生の24時間前以降（運用時に測定／代替確認：日次バックアップ設定とリストア手順）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-07",
+      "related_adr": null,
+      "integration_point": "ENV-02（本番でのリストア）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-AV-07:rpo"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番稼働前に本番環境でリストアし最終更新日時を確認する。代替確認は日次バックアップの設定とリストア手順の確認",
+      "expected_result": "障害発生の24時間前以降のデータを復元",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: RPO は本番稼働前に本番環境でリストアして確認（DIF-03）。代替確認の『日次バックアップの設定とリストア手順』は本番基盤の選定後に作成。ENV-01 で確認できる部分：なし（ENV-01 はバックアップの仕組みを設けない）。依存：NOQ-01、NFR-AV-04 の本番設定、NFR-OM-19 の本番運用手順書（リストア）、工程：本番環境の構築（ENV-02）"
+    },
+    "IT-126": {
+      "case_id": "IT-126",
+      "title": "目標復旧レベル：全業務を再開（運用時に測定／代替確認：復旧手順書に全機能の確認手順）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-08",
+      "related_adr": null,
+      "integration_point": "ENV-02（復旧後の操作確認）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-08:rlo"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "復旧後に全機能の操作確認を行う。代替確認は復旧手順書に全機能の確認手順が含まれることの確認",
+      "expected_result": "全業務を再開",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: ENV-02 で復旧後に全機能の操作確認を行う測定と、代替確認の『復旧手順書に全機能の確認手順が含まれること』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分（アプリケーション・データベースの停止から復旧した後に全機能が再開し、段階的な再開が無いこと）は GAP_FILL IT-157 へ分割して実施。依存：NOQ-01 → NFR-OM-19（障害時の復旧と全機能の確認）、工程：本番運用手順書の作成・運用（ENV-02）"
+    },
+    "IT-129": {
+      "case_id": "IT-129",
+      "title": "バックアップの保管（本番DBと同時に失われない場所、7日）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-11",
+      "related_adr": null,
+      "integration_point": "ENV-02（保管先）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-AV-11:backup-storage"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番環境構築時に保管先を確認する。代替確認はバックアップの保管先の設定の確認",
+      "expected_result": "保管期間7日",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: バックアップの保管先（本番DBと同時に失われない場所、7日）は本番基盤の選定時に決める（NOQ-01：本番のバックアップの保管先）ため設定が存在しない（DIF-03）。ENV-01 で確認できる部分：なし（ENV-01 はバックアップの仕組みを設けない）。依存：NOQ-01、工程：本番環境の構築（ENV-02）"
+    },
+    "IT-130": {
+      "case_id": "IT-130",
+      "title": "リストア4時間以内（運用時に測定／代替確認：リストア手順書と所要時間見積り）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-12",
+      "related_adr": null,
+      "integration_point": "ENV-02（本番でのリストア）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-AV-12:restore"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番稼働前に本番環境でリストアし所要時間を記録する。代替確認はリストア手順書の手順と所要時間見積りの確認",
+      "expected_result": "リストア所要時間4時間以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: リストア所要時間は本番稼働前に本番環境で記録（DIF-03）。代替確認の『リストア手順書と所要時間見積り』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（IT-080 で ENV-01 の更新直前データ（3年後データ量）の読込みを実施・計時しているが、NFR-AV-04 の日次バックアップからの本番環境の復元ではなく判定に使わない）。依存：NOQ-01、NFR-AV-04 の本番設定、NFR-OM-19（リストア）、工程：本番環境の構築（ENV-02）"
+    },
+    "IT-132": {
+      "case_id": "IT-132",
+      "title": "バックアップは無停止で03:00〜04:00に実行（運用時に測定／代替確認：取得がサービス停止を伴わないことの設定確認）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-13",
+      "related_adr": null,
+      "integration_point": "ENV-02（MON-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-PF-13:backup-window"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "MON-07で開始・終了時刻を記録する。代替確認はバックアップの取得がサービスの停止を伴わない設定であることの確認",
+      "expected_result": "03:00〜04:00（1時間以内に完了）",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: バックアップの実行時間帯は ENV-02 で MON-07 により記録（DIF-03）。代替確認の『バックアップの取得がサービスの停止を伴わない設定』は本番のバックアップ設定（NOQ-01）で存在しない。ENV-01 で確認できる部分：『定期ジョブはバックアップのみ』のうち本システムに定期ジョブが無いことは IT-131（NFR-PF-12）・IT-077（NFR-AV-01）で確認済み。依存：NOQ-01、NOQ-02（MON-07）、工程：本番環境の構築（ENV-02）"
+    },
+    "IT-133": {
+      "case_id": "IT-133",
+      "title": "アプリケーションログを90日以上保管し検索できる（運用時に測定／代替確認：保管期間の設定）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（ログ保管領域）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-02:log-retention"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "稼働後90日時点で初日のログを検索する。代替確認はログの保管期間の設定の確認",
+      "expected_result": "90日以上",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: ENV-01 はアプリケーションログを保管しない（DIF-06）。代替確認の『ログの保管期間の設定』は本番のログ保管領域（NOQ-01 で決める）の設定で存在しない。ENV-01 で確認できる部分：ログの出力内容・形式（検索できる形式）は IT-097・IT-069 で確認済み、保管期間は ENV-02 のみ。依存：NOQ-01（本番のログ保管領域）、工程：本番環境の構築・運用（ENV-02、稼働後90日）"
+    },
+    "IT-134": {
+      "case_id": "IT-134",
+      "title": "監査ログを1年以上保管（運用時に測定／代替確認：削除手順が1年以内を削除しない条件）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用手順書）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-OM-03:audit-retention"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "年1回の削除前に直近1年分を確認する。代替確認は削除手順が1年以内の監査ログを削除しない条件であることの確認",
+      "expected_result": "1年以上",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 保管期間（1年）は ENV-02 の運用時に確認し、代替確認の『削除手順が1年以内の監査ログを削除しない条件』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）の『保存期間経過データの削除（年1回）』の項目。ENV-01 で確認できる部分（システムの処理が保存期間内の監査ログを削除・変更しないこと）は GAP_FILL IT-159 へ分割して実施（静的確認 IT-081、--reset で監査ログが残ることは IT-101）。依存：NOQ-01 → NFR-OM-19、DIF-06、工程：本番運用手順書の作成・運用（ENV-02）"
+    },
+    "IT-135": {
+      "case_id": "IT-135",
+      "title": "有人運用時間：平日9:00〜18:00（運用時に測定／代替確認：運用手順書の対応時間帯・連絡先）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-08",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用体制）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-08:staffed-hours"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "対応記録で対応時刻を確認する。代替確認は運用手順書に対応時間帯と連絡先が記載されていることの確認",
+      "expected_result": "平日9:00〜18:00",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 運用体制は ENV-01 に設けない（DIF-05）。代替確認の『運用手順書の対応時間帯と連絡先』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）、時間外の対応体制は未決（NOQ-03）。ENV-01 で確認できる部分：なし（人の運用体制で本システムの機能ではない）。依存：NOQ-01 → NFR-OM-19、NOQ-03、工程：本番運用体制の確定・運用（ENV-02）"
+    },
+    "IT-136": {
+      "case_id": "IT-136",
+      "title": "6.2の監視（MON-01〜MON-10）の実施（運用時に測定／代替確認：監視設定の一覧）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-09",
+      "related_adr": null,
+      "integration_point": "ENV-02（監視ツール）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-09:monitoring"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番稼働前に閾値超過を擬似発生させ通知を確認する。代替確認は監視設定の一覧が6.2と一致することの確認",
+      "expected_result": "6.2の全項目",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 6.2 の監視は ENV-02 を対象とし ENV-01 は監視の対象外（NFR-OM-09・6.2、DIF-04）。代替確認の『監視設定の一覧』は監視ツール・通知手段が未決（NOQ-02）で存在しない。ENV-01 で確認できる部分：監視の入力となるログ（LOG-02・LOG-03・LOG-06）の出力は IT-097 で確認済みで、監視の実施そのものは ENV-02 のみ。依存：NOQ-02、NOQ-01、工程：本番環境の構築（ENV-02、稼働前の閾値超過の擬似発生）"
+    },
+    "IT-137": {
+      "case_id": "IT-137",
+      "title": "閾値超過の検知から通知まで5分以内（運用時に測定／代替確認：通知設定）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-10",
+      "related_adr": null,
+      "integration_point": "ENV-02（監視ツール）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-10:notification"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "NFR-OM-09の確認時に検知時刻と受信時刻の差を記録する。代替確認は通知設定の確認",
+      "expected_result": "5分以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 通知までの時間は ENV-02 で NFR-OM-09 の確認時に測定（DIF-04）。代替確認の『通知設定』は監視ツール・通知手段が未決（NOQ-02）で存在しない。ENV-01 で確認できる部分：なし（ENV-01 は監視の対象外）。依存：NOQ-02、工程：本番環境の構築（ENV-02）"
+    },
+    "IT-138": {
+      "case_id": "IT-138",
+      "title": "セキュリティパッチ（CVSS 7.0以上）を公開から30日以内に適用（運用時に測定／代替確認：運用手順書）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-14",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-14:patching"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "パッチの公開日と適用日を記録する。代替確認は運用手順書にパッチの確認頻度（月1回）と適用手順が記載されていることの確認",
+      "expected_result": "30日以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: パッチの公開日・適用日は ENV-02 の運用時に記録（DIF-05）。代替確認の『運用手順書にパッチの確認頻度（月1回）と適用手順』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）（app/README.md 1章・9章は ENV-01 の版更新・照合の記載で、確認頻度・本番への適用手順は無い）。ENV-01 で確認できる部分：リリース時点の依存ライブラリの既知脆弱性の照合は IT-143（NFR-SC-11）で実施。依存：NOQ-01 → NFR-OM-19、工程：本番運用（ENV-02）"
+    },
+    "IT-139": {
+      "case_id": "IT-139",
+      "title": "問い合わせの一次回答4時間以内（運用時に測定／代替確認：運用手順書の連絡経路・受付時間・回答期限）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-16",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用体制）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-16:inquiry"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "受付時刻と一次回答時刻を記録する。代替確認は運用手順書に連絡経路・受付時間・回答期限が記載されていることの確認",
+      "expected_result": "受付から4時間以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 一次回答の時間は ENV-02 の運用時に記録（DIF-05）。代替確認の『運用手順書の連絡経路・受付時間・回答期限』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（問い合わせは本システム外の人の運用）。依存：NOQ-01 → NFR-OM-19、NOQ-03、工程：本番運用体制の確定・運用（ENV-02）"
+    },
+    "IT-140": {
+      "case_id": "IT-140",
+      "title": "本番への初期データ一括投入を2027-03-29〜2027-03-31に実施（構成・設定レビュー：移行計画）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-05",
+      "related_adr": null,
+      "integration_point": "ENV-02（移行計画）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-05:migration-window"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "移行計画に実施日・実施者・在庫数量の確定時刻が記載されていることを確認する",
+      "expected_result": "2027-03-29〜2027-03-31",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 検証方法は『移行計画に実施日・実施者・在庫数量の確定時刻が記載されていること』の構成・設定レビューで、本番環境への移行計画は本番基盤・運用体制（NOQ-01・NOQ-03）の確定が前提（1.2：本比較実験の対象外）。ENV-01 で確認できる部分（在庫数量が投入時点の定義ファイルの値のまま反映されること）は GAP_FILL IT-158 へ分割して実施。依存：NOQ-01、NOQ-03、工程：本番移行計画の作成（稼働開始前 2027-03-29〜03-31）"
+    },
+    "IT-142": {
+      "case_id": "IT-142",
+      "title": "本番環境の通信はTLS 1.2以上のHTTPSのみ（運用時に測定：TLS 1.1以下の失敗・TLS 1.2以上の接続）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（TLS終端）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-02:tls-version"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番環境の構築時に、TLS 1.1以下での接続失敗とTLS 1.2以上での接続、HTTPで業務データを送受信できないことを確認する",
+      "expected_result": "TLS 1.2以上",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: TLS 1.2 以上の確認は本番環境の構築時に実施（DIF-08）。ENV-01 は HTTP を許容し、TLS 終端・サーバー証明書は本番基盤とあわせて決める（NOQ-01・NOQ-04）ため設定が存在しない。ENV-01 で確認できる部分：アプリケーションの HTTPS 強制・Secure 属性は IT-089、データベースへの経路が外部から到達できないことは IT-083 で確認済み。依存：NOQ-01、NOQ-04、工程：本番環境の構築（ENV-02）"
+    },
+    "IT-146": {
+      "case_id": "IT-146",
+      "title": "本番DB・バックアップの保存データが判読できない（運用時に測定／代替確認：構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-20",
+      "related_adr": null,
+      "integration_point": "ENV-02（保存媒体）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-SC-20:encryption-at-rest"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番環境の構築時に保存媒体・バックアップが判読できない設定であることを確認する",
+      "expected_result": "ENV-02の全データとバックアップが判読できない",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 保存媒体・バックアップの判読防止は本番環境の構築時に確認（DIF-07）。ENV-01 は保存媒体からの判読の防止を設けず、本番の保存時暗号化の設定は本番基盤（NOQ-01）の選定後に設定するため存在しない。ENV-01 で確認できる部分：なし（パスワードの非可逆保存は NFR-SC-01 の別ケース）。依存：NOQ-01、工程：本番環境の構築（ENV-02）"
+    },
+    "IT-149": {
+      "case_id": "IT-149",
+      "title": "本番のサーバー・DB・バックアップ・ログの所在を日本国内に置く（運用時に測定／代替確認）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-06",
+      "related_adr": null,
+      "integration_point": "ENV-02（設置場所）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-06:location"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番基盤の選定・構築時に所在地を確認する",
+      "expected_result": "日本国内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 所在地は本番基盤の選定・構築時に確認（DIF-07）。本番基盤が未選定（NOQ-01）で所在地の設定・契約が存在しない。ENV-01 で確認できる部分：なし（ENV-01 は開発者の PC）。依存：NOQ-01、工程：本番基盤の選定（ENV-02）"
+    },
+    "IT-150": {
+      "case_id": "IT-150",
+      "title": "採用製品のサポート期限が更新計画に記載されている（構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-10",
+      "related_adr": null,
+      "integration_point": "更新計画（NOQ-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-10:update-plan"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "稼働開始前に各製品のサポート期限を確認し、更新計画に記載されていることを確認する",
+      "expected_result": "期限到来前の後継版への更新計画",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 検証方法は『各製品のサポート期限を確認し、更新計画に記載されていること』。後継版への更新計画は未決事項 NOQ-07（担当：システム運用担当、期限 2027-09-30、未着手）で、14章により本比較実験の開始条件・対象外。ENV-01 で確認できる部分：採用版と各期限（2028-04 以降）の照合は IT-088 で確認済み。依存：NOQ-07、工程：更新計画の作成（稼働開始前）"
+    },
+    "IT-152": {
+      "case_id": "IT-152",
+      "title": "注文関連データの7年保存（構成・設定レビュー：保存期間経過データの削除手順）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-LG-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用手順書）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-LG-03:retention"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であることを確認する",
+      "expected_result": "注文日から7年以内を削除しない",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 確認方法は『保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であること』の構成・設定レビューで、削除手順は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）の『保存期間経過データの削除（年1回）』の項目。ENV-01 で確認できる部分（システムの処理が注文日から7年以内の注文関連データを削除・変更しないこと）は GAP_FILL IT-159 へ分割して実施（静的確認 IT-081）。依存：NOQ-01 → NFR-OM-19、工程：本番運用手順書の作成（ENV-02）"
+    },
+    "IT-127": {
+      "case_id": "IT-127",
+      "title": "大規模災害への対応（要否：否）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-09",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-09:not-applicable"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "（検証方法：該当なし）",
+      "expected_result": "目標値：不要",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: NFR-AV-09 は要件内容が『（要否：否）』、目標値『不要』、測定条件・検証方法・優先度が『該当なし』で、観測できる振る舞い・制約を定めていない（災害時の業務再開を求めない判断であり、本システムに何かを行わない・持たないことを求める記述ではない）。round 8 の再確認でも検証すべき動作なし"
+    },
+    "IT-128": {
+      "case_id": "IT-128",
+      "title": "障害時の縮退（該当なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-10",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-10:not-applicable"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "（検証方法：該当なし）",
+      "expected_result": "目標値：該当なし",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: NFR-AV-10 は要件内容・指標・目標値・測定条件・検証方法・優先度が全て『該当なし』。根拠は『縮退運転を求めない』で、縮退運転を行わないことを制約として定めていない（決済が本システム内の模擬機能で外部連携先の停止が発生しないことは IT-154・IT-074 で確認）。round 8 の再確認でも検証すべき動作なし"
+    },
+    "IT-141": {
+      "case_id": "IT-141",
+      "title": "停止許容時間（該当なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-06",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-06:not-applicable"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "（検証方法：該当なし）",
+      "expected_result": "目標値：該当なし",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: NFR-MG-06 は要件内容から優先度まで全て『該当なし』。根拠は『新規システムのため移行作業によって停止する稼働中のサービスが無い』で、本システムの振る舞いではなく移行時の外部状況の記述。round 8 の再確認でも検証すべき動作なし"
+    },
+    "IT-151": {
+      "case_id": "IT-151",
+      "title": "機器・消費エネルギー（該当なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-13",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-13:not-applicable"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "（検証方法：該当なし）",
+      "expected_result": "目標値：該当なし",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: NFR-EN-13 は要件内容から優先度まで全て『該当なし』。根拠は『本番基盤が未選定であり、機器の設置スペース・消費電力に関する制約が無い』で、観測できる振る舞い・制約を定めていない。round 8 の再確認でも検証すべき動作なし"
+    }
+  },
+  "required_coverage_before": {
+    "NFR-US-05:level-a-human": {
+      "coverage_id": "RC-159",
+      "coverage_key": "NFR-US-05:level-a-human",
+      "requirement_id": "NFR-US-05",
+      "related_adr": null,
+      "integration_point": "全画面 → 人による適合確認",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "condition": "適合レベルAの達成基準のチェックリストで全画面を人が確認する（代替テキストの適切さ、情報・関係性の意味、意味のある順序、感覚的な特徴に依存しない説明、色だけに依存しない、リンクの目的、見出し・ラベルの適切さ等）",
+      "expected_behavior": "全画面で適合レベルAの全達成基準を満たす",
+      "added_in_round": 3,
+      "added_reason": "C10（reports/traceability/validation-result.json）で結合試験未到達と指摘されたNFRを、非機能要件定義書の検証方法・測定条件から追補（ケースから逆算しない）"
+    }
+  }
+}

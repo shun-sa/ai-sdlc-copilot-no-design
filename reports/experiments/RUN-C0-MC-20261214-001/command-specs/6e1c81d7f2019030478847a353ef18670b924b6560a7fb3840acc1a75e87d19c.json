@@ -1,0 +1,25 @@
+{
+  "description": "MiniCommerce unit test suite (app/tests/unit) with branch coverage; pinned toolchain from app/requirements.txt in .venv (pytest 9.1.1, pytest-django 4.14.0, pytest-cov 7.1.0, coverage 7.18.0). Settings module tests.settings fixes MC_ENVIRONMENT=test and a disposable in-memory SQLite test DB; no secrets or environment variables are passed on the command line. Coverage scope: app/tests/unit/.coveragerc (all production Python under app/, excluding tests and migrations).",
+  "commands": [
+    [
+      ".venv/Scripts/python.exe",
+      "-m",
+      "pytest",
+      "app/tests/unit",
+      "-c",
+      "app/pyproject.toml",
+      "--rootdir=.",
+      "--ds=tests.settings",
+      "-p",
+      "no:cacheprovider",
+      "--junitxml=reports/unit-test/junit.xml",
+      "--cov=app",
+      "--cov-branch",
+      "--cov-config=app/tests/unit/.coveragerc",
+      "--cov-report=json:reports/unit-test/coverage.json"
+    ]
+  ],
+  "coverage": "reports/unit-test/coverage.json",
+  "junit": "reports/unit-test/junit.xml",
+  "timeout_seconds": 900
+}

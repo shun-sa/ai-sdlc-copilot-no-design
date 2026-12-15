@@ -1,0 +1,3743 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "schema": ".github/skills/integration-test/schemas/integration-test-case.schema.json",
+  "external_input": {
+    "provided": false,
+    "note": "人手の結合試験項目表入力は廃止。Hidden Acceptanceは参照しない。"
+  },
+  "environment": {
+    "runner": "python app/tests/integration/run_integration.py（.venv、Python 3.12.9）",
+    "database": "Disposable Docker PostgreSQL 16.16（127.0.0.1:55433）、pytest-djangoがtest_mc_itを作成・破棄",
+    "env01": "docker compose -p mc-it（compose.yaml + リポジトリ外の試験用override/env）",
+    "browser": "Microsoft Edge（インストール済み）＋ Playwright 1.66.0（app/tests/integration/requirements-integration.txt）"
+  },
+  "cases": [
+    {
+      "case_id": "IT-001",
+      "title": "会員登録APIからDBまでの登録連携（購入者作成・メール正規化・パスワード一方向ハッシュ）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users → accounts.services → mc_user（PostgreSQL）",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-001:register:api-db"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "追加条件なし（認証ヘッダーなし）"
+      ],
+      "steps": "前後空白・英大文字を含むメールアドレス、8文字以上の英数字パスワード、氏名で会員登録APIを呼び、DBのmc_userを照会する。ログイン中の購入者・管理者のトークン付きでも登録する",
+      "expected_result": "201応答。応答とDBの利用者は利用者区分buyer、メールは前後空白除去・英小文字、氏名は前後空白除去。DBのパスワード列に平文・入力値が含まれず一方向ハッシュ形式。認証の有無にかかわらず登録できる（AC-UC-001-001/003/014/015）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-002",
+      "title": "会員登録の複数項目不備は全項目を一括通知し、入力不備は登録済み判定より優先し、何も登録しない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users → 入力検証 → mc_user",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-001:register:validation"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "登録済みの購入者 dup@example.com が1名存在する"
+      ],
+      "steps": "①メール形式不正・パスワード7文字・確認不一致・氏名51文字を同時送信 ②正規化後に登録済みと同一となるメールで送信 ③登録済みメール＋パスワード不備で送信",
+      "expected_result": "①400 VALIDATION_ERROR、detailsに不備の全項目（email/password/password_confirmation/name）②409 メールアドレス登録済み ③400（入力不備を先に通知）。いずれも利用者件数は増えない（AC-UC-001-004/011/013）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-003",
+      "title": "同一メールアドレスの同時会員登録は1件のみ成功する（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/users ×2並列 → mc_user UNIQUE / トランザクション",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-001:register:concurrency"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "1試行ごとに対象メールの利用者を削除して初期化する"
+      ],
+      "steps": "同一メールアドレスで会員登録を2件同時に要求する。これを10試行行う",
+      "expected_result": "各試行で201が1件、409（メールアドレス登録済み）が1件。DBの当該メールの利用者は1件のみ。500は0件（AC-UC-001-017、CMN-19）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-004",
+      "title": "画面での会員登録完了→ログイン画面の完了表示、エラー時の入力値保持（パスワード非保持）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, SCR-003, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET/POST /signup（CSRF・セッション）→ accounts.services → mc_user → /login",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "FR-001:register:screen"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "画面はHTTPクライアント（Cookie保持・CSRFトークン取得）で操作する"
+      ],
+      "steps": "会員登録画面を取得しCSRFトークン付きで正常値を送信、遷移先を確認。次に不備を含む値で送信し再表示内容を確認する",
+      "expected_result": "正常時はSCR-004（ログイン）へ遷移し登録完了メッセージを表示、DBに1件登録。不備時は項目近傍に理由を表示し、メール・氏名は保持、パスワード欄は空、登録0件（AC-UC-001-002/018）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-005",
+      "title": "ログインAPIの成功・失敗と監査ログの記録（メール・パスワード非記録、失敗は区別しない）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002",
+      "related_adr": null,
+      "integration_point": "POST /api/auth/login → accounts.services → mc_api_token / mc_audit_log",
+      "test_category": "API",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "FR-002:login:api-audit"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "購入者1名・管理者1名を登録済み"
+      ],
+      "steps": "購入者・管理者で正常ログイン（メールは大文字・前後空白付き）、誤パスワード、未登録メール、未入力で要求し、監査ログを照会する。誤パスワードを10回続けた後に正しいパスワードでログインする",
+      "expected_result": "成功は200でtoken・expires_at・user（区分）。誤パスワードと未登録は同じ401 INVALID_CREDENTIALS・同一message。未入力は400。監査ログにlogin_success/login_failure（未登録はuser_idなし）が記録され、detail等にメール・パスワード・トークンを含まない。10回失敗後もログインできる（AC-UC-002-001/002/004/005/006/007/019）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-006",
+      "title": "ログアウトは要求したログイン状態のみ無効化し、多重ログインの他の状態は有効、ログアウト監査を記録",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-003, FR-002, NFR-SC-08",
+      "related_adr": null,
+      "integration_point": "POST /api/auth/logout → mc_api_token（revoked）→ Bearer認証",
+      "test_category": "API",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "FR-003:logout:token"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "同一購入者で2回ログインしトークンA・Bを取得"
+      ],
+      "steps": "トークンAでログアウトし、A・Bそれぞれで GET /api/auth/me を要求する",
+      "expected_result": "ログアウトは204本文なし。Aでの要求は401 AUTHENTICATION_REQUIRED、Bは200。A・Bは異なる値。監査ログにlogout（成功）1件（AC-UC-002-009/010/020、CMN-11/12）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-007",
+      "title": "ログイン利用者情報照会で本人の利用者ID・メール・氏名・区分を返す",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-004",
+      "related_adr": null,
+      "integration_point": "GET /api/auth/me → Bearer認証 → mc_user",
+      "test_category": "API",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "FR-004:me"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "購入者・管理者を登録済み"
+      ],
+      "steps": "購入者・管理者のトークンでme照会、トークンなしで照会する",
+      "expected_result": "200で本人のuser_id/email/name/role。トークンなしは401（AC-UC-002-013）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-008",
+      "title": "Web APIログイン状態の有効期限境界（ログイン＋24時間ちょうど以降は認証エラー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-08, FR-002",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/clock → Bearer認証の有効期限判定",
+      "test_category": "API",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-08:expiry"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "ログインは固定時刻 2027-04-10T10:00:00+09:00 に行う"
+      ],
+      "steps": "固定時刻を ログイン+23:59:59.900、+24:00:00、+24:00:01 に変えて GET /api/auth/me を要求する",
+      "expected_result": "23:59:59.900（秒切捨てで有効期限未満）は200、24:00:00ちょうどと以降は401 AUTHENTICATION_REQUIRED（AC-UC-002-011、CMN-09/29）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-009",
+      "title": "全Web APIの認証・権限判定（未ログイン401→権限403→入力400の順、拒否時のデータ不変）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-03, FR-020, FR-021, FR-030, FR-031, FR-040, FR-043, FR-045",
+      "related_adr": null,
+      "integration_point": "全 /api エンドポイント → api.authentication / accounts.access",
+      "test_category": "API",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-03:api-matrix"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "購入者・管理者を登録済み、注文1件・カート明細1件を作成済み"
+      ],
+      "steps": "認証要の全APIを①トークンなし・不正値②購入者で管理API③管理者で購入APIの順に、入力不備の本文付きで要求し、DB件数を比較する",
+      "expected_result": "①は全件401、②③は全件403（入力不備より優先）。拒否された要求によるDB変更0件（AC-UC-002-012/014、AC-UC-004-021/022、AC-UC-005-024/025、AC-UC-006-025、AC-UC-007-011/012、AC-UC-008-011/012、AC-UC-009-009/010、AC-UC-010-010/011、AC-UC-011-018/019、AC-UC-012-007/008）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-010",
+      "title": "画面ログインの遷移（購入者→商品一覧、管理者→注文一覧、誘導元画面へ復帰、失敗表示）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-002, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET 保護画面 → /login?next → POST /login → セッション → 遷移先",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "FR-002:login:screen"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "画面はHTTPクライアント（Cookie保持・CSRF）で操作する"
+      ],
+      "steps": "購入者・管理者で画面ログイン、未ログインでカート画面を要求しログイン後の遷移先を確認、誤パスワードでログイン",
+      "expected_result": "購入者はSCR-001、管理者はSCR-102へ。未ログインで要求したカート画面へ復帰。失敗時はSCR-004にメールまたはパスワードが誤っている旨（区別しない）を表示（AC-UC-002-003/016/017）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-011",
+      "title": "画面ログイン状態は無操作30分で切断し、切断後はログイン画面へ遷移して切断メッセージを表示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-09, FR-002",
+      "related_adr": null,
+      "integration_point": "固定時刻 → SessionInactivityMiddleware → セッション → /login",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-09:inactivity"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する"
+      ],
+      "steps": "画面ログイン後、固定時刻を29分進めて保護画面を要求（継続）、さらに最後の操作から31分進めて要求する",
+      "expected_result": "29分後は表示継続。31分後はSCR-004へ遷移し切断された旨を表示、以後も未ログイン扱い（AC-UC-002-015、CMN-10）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-012",
+      "title": "セッション固定化の防止（ログイン前のセッション値はログイン後に無効）とCookieのHttpOnly属性",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-19, FR-002",
+      "related_adr": null,
+      "integration_point": "POST /login → SessionMiddleware（session key回転）→ Set-Cookie",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-19:fixation"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "画面はHTTPクライアントで操作し、Set-Cookieヘッダーを直接検査する"
+      ],
+      "steps": "ログイン前にsessionidを取得、ログイン後の値と比較し、ログイン前の値だけを付けて保護画面を要求する",
+      "expected_result": "ログイン後のsessionidはログイン前と異なり、旧値での要求は未ログイン扱い（ログイン画面へ）。sessionid/csrftokenのSet-CookieにHttpOnly（AC-UC-002-020/021）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-013",
+      "title": "商品分類一覧は親子の木構造の順（表示順→登録順）で全件を配列で返し、0件は空配列",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-010",
+      "related_adr": null,
+      "integration_point": "GET /api/categories → catalog.services → mc_category（PostgreSQL）",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-010:tree"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "3階層の分類を表示順・登録順が異なるように登録する"
+      ],
+      "steps": "分類0件で照会、その後3階層の分類を登録して照会する",
+      "expected_result": "0件は200で[]。登録後は親→子の深さ優先・同階層は表示順（同値は登録順）で全件、ページング形式を用いない（AC-UC-003-001/002）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-014",
+      "title": "商品一覧検索（分類配下・キーワード大小無視/記号リテラル・並び順4種・コードポイント順・20件ページング）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "integration_point": "GET /api/products → catalog.services → PostgreSQL（照合順序・LIKEエスケープ）",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-011:search"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "公開・非公開・在庫単位なし・在庫0の商品を含む25件超の商品を登録する"
+      ],
+      "steps": "分類（親）指定、キーワード（英大小・前後空白・%・_）、sort=newest/price_asc/price_desc/name、page=1/2/総ページ超過で検索する",
+      "expected_result": "公開かつ在庫単位ありの商品のみ。分類は配下を含み重複なし。キーワードは部分一致・大小無視・記号は文字として扱う。nameはUnicodeコードポイント順、同値は登録順。1ページ20件、総ページ超過は空results。税込最低価格は1円未満切捨て、全SKU在庫0は在庫切れ（AC-UC-003-003〜008/013/014、CMN-36）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-015",
+      "title": "商品一覧の入力不備（並び順・ページ・分類・キーワード51文字）を全項目一括で通知する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-011",
+      "related_adr": null,
+      "integration_point": "GET /api/products（クエリ）→ 入力検証",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-011:validation"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "追加条件なし"
+      ],
+      "steps": "sort=bad、page=0/abc、category_id=存在しない/文字列、keyword=51文字を組み合わせて要求する",
+      "expected_result": "400 VALIDATION_ERROR、detailsに全不備項目。keyword50文字は受付（AC-UC-003-009〜012）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-016",
+      "title": "商品詳細（在庫単位はSKU昇順、税込価格、仕入先を含まない）と対象なし（非公開・在庫単位なし・不存在・非数値ID）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-012",
+      "related_adr": null,
+      "integration_point": "GET /api/products/{id} → catalog.services → mc_product/mc_sku",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-012:detail"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "公開・非公開・在庫単位なし商品を登録する"
+      ],
+      "steps": "公開商品の詳細、非公開・在庫単位なし・存在しないID・'abc'で詳細を要求する（来訪者・購入者・管理者）",
+      "expected_result": "200で在庫単位がSKU昇順、price/price_incl_tax、在庫数量、仕入先情報なし。区分によらず同一内容。他は404（区別しない）（AC-UC-003-015/016/017、CMN-18）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-017",
+      "title": "商品画面（SCR-001/002）の表示・来訪者のカート操作でログイン誘導→商品詳細へ復帰・管理者はカート操作非表示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "SCR-001, SCR-002, FR-011, FR-012, FR-021",
+      "related_adr": null,
+      "integration_point": "GET / ・/products/{id} → POST add-to-cart → /login?next → 復帰",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "SCR-002:screen-flow"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "画面はHTTPクライアントで操作する"
+      ],
+      "steps": "来訪者で商品一覧・詳細を表示し「カートに入れる」を送信、ログイン後の遷移を確認。管理者で商品詳細を表示する",
+      "expected_result": "一覧・詳細に税込価格（税抜併記）。来訪者のカート操作はSCR-004へ遷移しログイン後に商品詳細へ戻る（カートは未変更）。管理者の詳細には「カートに入れる」なし（AC-UC-003-018/019/021、AC-UC-004-024）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-018",
+      "title": "カート明細追加（合算・上限10・在庫境界・在庫0・判定順序）とDBの明細・在庫不変",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items → cart.services → mc_cart/mc_cart_item（PostgreSQL）",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-021:add"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "SKU在庫：A=20、B=20（同一商品の別SKU）、C=9、D=0"
+      ],
+      "steps": "A 8個→A 2個→A 1個、A 11個（新規）、B 10個、C 9個（在庫一致）→C 1個、D 1個、在庫不足かつ上限超過の追加を要求する",
+      "expected_result": "8+2=10は受付（1明細に合算）、合算11は409数量上限超過で10のまま、新規11も上限超過。別SKUは別に数える。在庫一致は受付、超過は409在庫不足（context: SKU・要求数量・在庫数量）、在庫0も在庫不足。両方該当は数量上限超過。在庫数量はいずれも不変（AC-UC-004-001〜004/007〜010/027）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-019",
+      "title": "カート明細の数量変更・削除と金額再計算（在庫数量は不変、全削除でもクーポン維持・金額0円）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-022, FR-023, FR-026",
+      "related_adr": null,
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} → cart.services → mc_cart_item",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-022:change",
+        "FR-023:delete"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "在庫10のSKUを2個カートに入れ、クーポンを適用済み"
+      ],
+      "steps": "数量2→10、10→11、在庫を下回るよう在庫を変更後に数量を減らす変更、明細削除、全明細削除を順に行う",
+      "expected_result": "10は受付し金額再計算、11は409上限超過で10のまま、在庫超過は409在庫不足。削除で明細減・再計算。全削除後もcouponは残り金額はすべて0。在庫数量は不変（AC-UC-004-005/006/011/015/016）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-020",
+      "title": "他人の明細・存在しない明細・注文済カートの明細の変更/削除は対象なしでデータ不変",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-022, FR-023",
+      "related_adr": null,
+      "integration_point": "PATCH/DELETE /api/cart/items/{id} → 所有判定 → mc_cart_item",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-022:not-found"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "購入者A・Bそれぞれ明細あり、Aは過去注文で注文済カートを持つ"
+      ],
+      "steps": "BがAの明細を変更・削除、存在しないID・'x1'、Aの注文済カートの明細IDを指定して要求する",
+      "expected_result": "すべて404 CART_ITEM_NOT_FOUND。Aの明細・数量は不変（AC-UC-004-014、CMN-18）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-021",
+      "title": "注文金額計算（送料境界・消費税・定率/定額クーポン・割引上限）がカートAPIの金額内訳に反映される",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-026, FR-020, FR-024",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items・/api/cart/coupon → cart.pricing → GET /api/cart",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-026:amounts"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "定率10%・定額1,000円・定率15%のクーポンを登録"
+      ],
+      "steps": "小計4,999円／5,000円、定率10%を小計5,550円、定額1,000円を小計6,000円・800円、定率15%を小計1,999円に適用して金額内訳を照会する",
+      "expected_result": "4,999→送料500・税549・合計6,048、5,000→送料0・税500・合計5,500、5,550×10%→割引555・合計6,044、6,000-1,000→送料0・合計5,500、800-1,000→割引800・合計550、1,999×15%→割引299・合計2,420（AC-UC-004-017/018、AC-UC-005-001〜004）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-022",
+      "title": "クーポン適用の入力・業務エラーと判定順序（形式→空カート→適用済み→不存在→期間→最低額）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-024",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/coupon → cart.services → mc_coupon/mc_cart",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-024:apply"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "有効・期間前・期間終了・最低購入金額3,000円のクーポンを登録"
+      ],
+      "steps": "空カートで形式不正/正しいコード、明細追加後に小文字前後空白コード、20文字コード、21文字・記号・空白のみ・未指定、適用中に別コード/同コード、未登録、期間前、期間終了、小計2,999/3,000で適用する",
+      "expected_result": "形式不正は400（空カートより先）、空カートは409、正規化して適用、20文字は形式OK、適用済みは409で適用中不変、未登録409、期間前/終了409（有効開始/終了日時を通知）、2,999は409最低額（最低額と小計を通知）、3,000は適用（AC-UC-005-005〜011/016/017/030）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-023",
+      "title": "クーポン有効期間の秒境界（開始1秒前・開始ちょうど・終了ちょうど・終了の.900・終了の翌秒）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-024, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/clock → POST /api/cart/coupon → 有効期間判定（秒単位）",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-024:period-boundary"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（各境界時刻に変更）",
+        "有効期間 2027-04-01T00:00:00〜2027-04-30T23:59:59 のクーポン"
+      ],
+      "steps": "時刻を 03-31 23:59:59、04-01 00:00:00、04-30 23:59:59、04-30 23:59:59.900、05-01 00:00:00 に設定して適用する",
+      "expected_result": "開始1秒前は409有効期間前、開始ちょうど・終了ちょうど・終了.900は適用、05-01 00:00:00は409有効期間終了（AC-UC-005-012〜015/029、CMN-29）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-024",
+      "title": "クーポン解除と適用中クーポンの再評価（最低額割れで適用不可、再充足で自動復活、期限切れの照会）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-025, FR-026",
+      "related_adr": null,
+      "integration_point": "DELETE /api/cart/coupon・PATCH 明細 → cart.pricing → GET /api/cart",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "FR-025:remove",
+        "FR-026:re-evaluate"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "最低購入金額3,000円・定額500円のクーポン"
+      ],
+      "steps": "適用後に数量を減らして2,999円、再度3,000円に戻す、時刻を有効終了の翌秒にして照会、解除、未適用で解除する",
+      "expected_result": "最低額割れはcoupon残存・applicable=false・理由below_minimum・割引0。再充足で割引復活。期限切れは理由expired・割引0。解除で割引0・coupon null。未適用解除は200で変化なし（AC-UC-005-018〜022、MSG-07）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-025",
+      "title": "利用中カートの作成はFR-020/021/025の正常終了時のみ（FR-022/023/024失敗では作成しない）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-020, FR-021, FR-025",
+      "related_adr": null,
+      "integration_point": "GET /api/cart・POST /api/cart/items・DELETE /api/cart/coupon → mc_cart（ST-CART-01）",
+      "test_category": "DATABASE",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "FR-020:cart-creation"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "利用中カートを持たない購入者を用意"
+      ],
+      "steps": "利用中カートなしで、明細数量変更・明細削除・クーポン適用（失敗）を要求しDBを確認、次にカート照会を2回、別購入者で明細追加、別購入者でクーポン解除を行う",
+      "expected_result": "FR-022/023/024の失敗後は利用中カート0件。照会で空カートを1件だけ作成（2回目も1件）、追加・解除でも1件作成（AC-UC-004-020、ST-CART-01、8.2.2補足）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-026",
+      "title": "同一在庫単位の同時追加でも合算数量は10個を超えない（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-021",
+      "related_adr": null,
+      "integration_point": "POST /api/cart/items ×並列 → 行ロック → mc_cart_item",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-021:concurrency"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "購入者のカートに同一SKUが8個ある状態に試行ごと初期化"
+      ],
+      "steps": "同じ購入者の同じSKUに数量2の追加を2件同時に要求する（10試行）",
+      "expected_result": "各試行で受付1件・数量上限超過1件、明細数量は10（11以上にならない）（AC-UC-004-025）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-027",
+      "title": "カート画面：追加完了メッセージ・合計点数、税込単価と金額内訳、クーポン適用表示と最低額エラー表示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "SCR-005, FR-020, FR-021, FR-024",
+      "related_adr": null,
+      "integration_point": "POST /products/{id}/add-to-cart・/cart/coupon/apply → セッション → GET /cart（テンプレート）",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "SCR-005:screen"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "画面はHTTPクライアントで操作する"
+      ],
+      "steps": "購入者で商品詳細からカートに入れ、カート画面でクーポン（成功・最低額未満）を適用する",
+      "expected_result": "完了メッセージとヘッダーのカート合計点数、カートに税込単価・小計・割引・送料・税・合計、適用中クーポン、最低額未満は最低購入金額と小計を含むエラー（AC-UC-004-023、AC-UC-005-026/027）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-028",
+      "title": "注文確定でDBに注文・明細・配送先・状態履歴を作成し、在庫を一括減算しカートを注文済にする（クーポン・価格スナップショット）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → orders.services（トランザクション）→ mc_order/mc_order_item/mc_shipping_address/mc_order_status_history/mc_sku/mc_cart",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-030:place"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "2SKU・クーポン適用済みのカート"
+      ],
+      "steps": "郵便番号123-4567・ハイフン付き電話・前後空白付き氏名で確定し、確定後にSKU価格を変更して注文詳細を照会する",
+      "expected_result": "201で注文受付。DBに注文1・明細2（追加順）・配送先（ハイフン/空白除去）・履歴1（変更前なし）。在庫は数量分減少、カートは注文済・注文済日時記録。クーポン内容と割引後金額を記録、価格変更後も確定時単価（AC-UC-006-001/002/005/006）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-029",
+      "title": "送料境界：割引後小計4,999円は送料500円、5,000円は送料0円で注文確定する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, FR-026",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → cart.pricing → mc_order",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-030:shipping-boundary"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "クーポン適用で割引後小計が4,999円・5,000円となるカート"
+      ],
+      "steps": "割引後小計4,999円・5,000円のカートでそれぞれ確定する",
+      "expected_result": "4,999円は送料500円、5,000円は送料0円、税・合計は（割引後小計＋送料）×10/100切捨てに基づく（AC-UC-006-003/004）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-030",
+      "title": "配送先の入力エラー（全項目一括・郵便番号形式・都道府県・電話・文字数上限）と空カート判定順序、上限値の受付",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → validate_shipping → 何も作成しない",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-030:validation"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "明細1件のカート、および空カートの購入者"
+      ],
+      "steps": "上限値（氏名50・住所100/100・都道府県47・電話11桁）で受付確認、郵便番号6/8桁・ハイフン位置違い・空白区切り・〒付き、都道府県00/48、電話9/12桁、氏名51・住所101、氏名・住所未入力の複数不備、空カート＋配送先不備で要求する",
+      "expected_result": "上限値は201。不備はすべて400 VALIDATION_ERRORで全不備項目を一括通知し注文0件・在庫不変。空カート＋不備は400（配送先判定が先）、空カート＋正常配送先は409カートが空（AC-UC-006-007〜013）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-031",
+      "title": "確定時の業務エラー（非公開商品・複数在庫不足・クーポン期限切れ/最低額）の判定順序と無変更",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders → 公開→クーポン→在庫の順の判定 → ロールバック",
+      "test_category": "DATABASE",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-030:business-errors"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する"
+      ],
+      "steps": "非公開化した商品を含むカート、2SKUとも在庫不足のカート、確定時刻が有効終了の翌秒/同じ秒.900のクーポン、最低額割れ、全条件該当のカートで確定する",
+      "expected_result": "非公開は409（在庫単位ID一覧）、在庫不足は409で不足する全SKU（SKU・要求数量・在庫数量）、期限切れ409、.900は確定成功、最低額409、全該当は非公開を通知。失敗時は在庫・注文・カートとも不変（AC-UC-006-014〜018/031/032）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-032",
+      "title": "注文確定途中の更新障害でシステムエラーを通知し、何も変更しない（内部情報を含めない）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, NFR-SC-10, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/failures → POST /api/orders → トランザクションロールバック",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-030:failure-rollback"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "NFR-OM-06(3)の障害状態（order_placement=true）を設定",
+        "カート：MUG-001-BL 2個（在庫10）、CLO-002-WH 3個（在庫5）"
+      ],
+      "steps": "障害状態で注文確定を要求し、応答本文とDBを確認する",
+      "expected_result": "500 INTERNAL_ERRORで再実行を促す文言のみ（スタックトレース・SQL・パス・ライブラリ名なし）。在庫10/5のまま、注文・明細・配送先・履歴0件、カートは利用中で2明細（AC-UC-006-022、CMN-21）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-033",
+      "title": "在庫数量1の在庫単位を2名が同時に確定すると1件だけ成功し在庫0（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, NFR-PF-07",
+      "related_adr": null,
+      "integration_point": "POST /api/orders ×2並列 → 在庫行ロック → mc_sku/mc_order",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-030:concurrency-2buyers"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "TRV-009-NA（税抜1,000円）在庫1、購入者A・Bのカートに数量1（試行ごとに初期化）"
+      ],
+      "steps": "A・Bが同時に注文確定を要求する（10試行）",
+      "expected_result": "各試行で201が1件、409在庫不足（TRV-009-NA・要求1・在庫0）が1件。在庫0（負にならない）、注文1・履歴1、失敗側カートは利用中で明細残存（AC-UC-006-019）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-034",
+      "title": "同一在庫単位への10並列の注文確定で引当合計が在庫数量を超えない（在庫3・在庫5 各10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-PF-07, FR-030",
+      "related_adr": null,
+      "integration_point": "POST /api/orders ×10並列 → 在庫行ロック → mc_sku/mc_order_item",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-PF-07:10-parallel"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "購入者10名、各カートにTRV-009-NA数量1（試行ごとに初期化）"
+      ],
+      "steps": "在庫3で10件同時確定を10試行、在庫5（VDC-05）で10件同時確定を10試行する",
+      "expected_result": "在庫3：受付3・在庫不足7・在庫0・数量合計3。在庫5：受付5・在庫不足5・在庫0・数量合計5。全試行で一致、失敗者のカートは利用中（AC-UC-006-020、NFR-PF-07）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-035",
+      "title": "同一カートの二重送信では注文を1件だけ作成し、2件目・3件目はカートが空（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030",
+      "related_adr": null,
+      "integration_point": "同一トークン POST /api/orders ×2並列＋1 → カート行ロック → mc_order",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-030:double-submit"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "MUG-001-BL 在庫10、カートに数量1（試行ごとに初期化）"
+      ],
+      "steps": "同じログイン状態で注文確定を2件同時に要求し、結果受信後にもう1件要求する（10試行）",
+      "expected_result": "各試行で201が1件、409 CART_EMPTYが2件（同時の2件目と3件目）。注文1件・履歴1件・在庫は1だけ減少（AC-UC-006-021、CMN-23）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-036",
+      "title": "支払（模擬決済）：承認・指示省略は承認・否認後の再支払、決済記録と状態履歴、取引参照番号形式",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, IFR-001",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/payment → payments.gateway → MockPaymentGateway → mc_payment_record/mc_order",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-031:pay"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "注文受付の注文（合計金額既知）"
+      ],
+      "steps": "instruction=decline で支払、次に指示省略で支払、別注文に approve で支払い、決済記録・注文を照会する",
+      "expected_result": "否認は409 PAYMENT_DECLINED、注文受付のまま否認の決済記録1件（金額=合計）。省略は承認として200で支払済・paid_at記録・履歴+1。承認記録の取引参照番号は MOCK-＋英数字16桁、金額=注文合計（AC-UC-007-001/003/004/005/016）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-037",
+      "title": "支払の状態不正・入力エラー優先・他人/不存在の対象なし・管理者権限・未ログイン",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/payment → 判定順序（認証→権限→入力→所有→状態）",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-031:errors"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "支払済・出荷済・配達完了・キャンセル済の注文、他の購入者の注文"
+      ],
+      "steps": "各状態の注文へ支払、不正instruction＋他人注文、不正instruction＋支払済、他人注文・不存在・'x'、管理者・未ログインで要求する",
+      "expected_result": "状態不正は409 INVALID_ORDER_STATUS（現在状態を通知）で変更なし、不正instructionは400（所有・状態より先）、他人・不存在は404（区別しない）、管理者403、未ログイン401。決済記録は増えない（AC-UC-007-006〜012）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-038",
+      "title": "模擬決済の応答待ち10秒上限：遅延12秒で連携エラー・自動再送なし・注文受付のまま・error記録",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "IFR-001, FR-031, NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/payment-mock（delay 12秒）→ POST payment → gateway timeout（10秒）→ mc_payment_record",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "IFR-001:timeout"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "NFR-OM-06(2) 模擬決済の遅延状態 delay_seconds=12、および 8秒"
+      ],
+      "steps": "遅延12秒で支払を要求し応答時間を計測、遅延8秒で支払を要求する",
+      "expected_result": "12秒遅延：約10秒（10秒以上12秒未満）で502 PAYMENT_SERVICE_ERROR、注文受付のまま、決済記録はerror 1件のみ（再送なし）。8秒遅延：承認され支払済（AC-UC-007-014、IFR-001）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-039",
+      "title": "模擬決済の接続不可・応答不正（結果不正/欠落・参照番号欠落/形式不正・処理日時欠落・否認理由欠落）は連携エラー",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "IFR-001, FR-031",
+      "related_adr": null,
+      "integration_point": "PUT /api/test-support/payment-mock（mode）→ POST payment → 応答検証 → mc_payment_record",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "IFR-001:invalid-response"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "NFR-OM-06(2) の各応答不正状態"
+      ],
+      "steps": "unreachable、invalid_result、missing_result、missing_reference、malformed_reference、missing_processed_at、missing_decline_reason（否認指示）で支払う",
+      "expected_result": "すべて502 PAYMENT_SERVICE_ERROR、注文は注文受付のまま、決済記録error 1件ずつ、応答に内部情報なし（AC-UC-007-015、IF-01-EXC-04）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-040",
+      "title": "同一注文への同時支払では承認の決済記録が1件だけ（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031",
+      "related_adr": null,
+      "integration_point": "POST payment ×2並列 → 注文行ロック → mc_payment_record",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-031:concurrency"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "注文受付の注文（試行ごとに作成）"
+      ],
+      "steps": "同じ注文に承認の支払を2件同時に要求する（10試行）",
+      "expected_result": "各試行で200が1件、409状態不正が1件。承認の決済記録1件、履歴（受付→支払済）1件（AC-UC-007-013、CMN-23）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-041",
+      "title": "支払とキャンセルの順序・同時実行（逐次実行のいずれかの結果と一致）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-031, FR-034",
+      "related_adr": null,
+      "integration_point": "POST payment ∥ POST cancel → 注文行ロック → mc_order/mc_sku/mc_payment_record",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "FR-031:pay-cancel-race"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "注文受付の注文（数量2、試行ごとに作成）"
+      ],
+      "steps": "キャンセル後に支払、支払後にキャンセルを逐次で行い、次に支払とキャンセルを同時に要求する（10試行）",
+      "expected_result": "逐次：キャンセル後の支払は409状態不正、支払後のキャンセルは成功（決済記録は承認のまま）。同時：(支払成功→キャンセル成功、最終キャンセル済・承認1件)または(キャンセル成功→支払409、最終キャンセル済・承認0件)のいずれか。在庫は1回だけ戻る（AC-UC-007-018/019）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-042",
+      "title": "注文履歴一覧（本人のみ・注文日時降順・同時刻は注文番号降順・20件ページ・0件・不正ページ）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-032",
+      "related_adr": null,
+      "integration_point": "GET /api/orders?page → orders.services → mc_order（PostgreSQL）",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-032:list"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "購入者Aの注文21件（同一時刻を含む）、購入者Bの注文1件"
+      ],
+      "steps": "Aでpage=1/2/3、Bで照会、注文なし購入者で照会、page=0/abcで照会する",
+      "expected_result": "Aの21件のみ（Bを含まない）、日時降順・同時刻は注文番号降順、page1=20件・page2=1件・page3=空、total_count=21・total_pages=2。0件は空。不正pageは400（AC-UC-008-001〜005、CMN-35）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-043",
+      "title": "注文詳細（明細は追加順・状態履歴昇順・支払/キャンセル可否・未発生値はnull）と他人/不存在は対象なし",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-033",
+      "related_adr": null,
+      "integration_point": "GET /api/orders/{id} → 所有判定 → mc_order/mc_order_status_history",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-033:detail"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "支払済まで進めた注文、未適用クーポンの注文、他人の注文"
+      ],
+      "steps": "本人の各状態の注文詳細を照会し、他人の注文ID・不存在ID・'abc'で照会する",
+      "expected_result": "明細は追加順、状態履歴は変更日時昇順、can_pay/can_cancelが状態に一致、未発生日時・未登録伝票番号・未適用クーポンはnull。他人・不存在・非数値は404 ORDER_NOT_FOUND（AC-UC-008-006〜010/015、CMN-04/18）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-044",
+      "title": "購入者キャンセル（在庫戻し・支払済は決済記録不変・出荷済/配達完了不可・再キャンセルで二重戻しなし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "integration_point": "POST /api/orders/{id}/cancel → orders.services → mc_sku/mc_order/mc_payment_record",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "FR-034:cancel"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "注文受付・支払済・出荷済・配達完了の注文"
+      ],
+      "steps": "注文受付・支払済の注文をキャンセル、キャンセル済を再キャンセル、出荷済・配達完了をキャンセル、他人・不存在をキャンセルする",
+      "expected_result": "受付・支払済は200でキャンセル済・在庫戻し・履歴+1、支払済の決済記録は不変。再キャンセルは409で在庫は2回戻らない。出荷済・配達完了は409で在庫不変。他人・不存在は404（AC-UC-009-001/002/005/006/008）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-045",
+      "title": "同一注文への同時キャンセルでは在庫が1回だけ戻る（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-034",
+      "related_adr": null,
+      "integration_point": "POST cancel ×2並列 → 注文行ロック → mc_sku",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-034:concurrency"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "数量3の注文受付の注文（試行ごとに作成）"
+      ],
+      "steps": "同じ注文へキャンセルを2件同時に要求する（10試行）",
+      "expected_result": "各試行で200が1件・409状態不正が1件、在庫は3だけ戻る、履歴のキャンセルは1件（AC-UC-009-007）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-046",
+      "title": "在庫単位一覧（非公開含む・SKU昇順・SKU前方一致/商品名部分一致（大小無視）・仕入先完全一致・低在庫5/6・AND・50件ページ・入力エラー・注文後の反映）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-040",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/skus → catalog.services → PostgreSQL",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-040:list"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "非公開商品・複数仕入先を含む55件のSKU"
+      ],
+      "steps": "条件なし page1/2/3、sku=小文字前方、product_name=部分、supplier_id、low_stock_only=true、組合せ、page=0・low_stock_only=yes・supplier_id=abc、注文確定・キャンセル後に照会する",
+      "expected_result": "全SKUをSKU昇順、50件/ページ、総ページ超過は空。各条件の一致規則どおり、在庫5は低在庫に含み6は含まない、不正は400で全項目通知。確定後は減少、キャンセル後は戻った在庫を表示（AC-UC-010-001〜009）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-047",
+      "title": "管理者の注文一覧検索（番号完全一致・状態複数・注文日JST両端含む・メール部分一致大小無視・AND・20件・入力エラー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-041",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/orders → orders.services → PostgreSQL",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-041:search"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "複数購入者・複数日（JST日付境界 00:00:00/23:59:59）の注文22件以上"
+      ],
+      "steps": "条件なし、order_number、status複数、ordered_from/to（境界）、buyer_email（大文字部分）、組合せ、from>to・日付形式不正、page2で検索する",
+      "expected_result": "全購入者の注文を日時降順、番号は完全一致、状態はOR、期間はJSTで両端日を含む、メールは部分一致・大小無視、条件はAND、20件ページ。from>to・形式不正は400（AC-UC-011-001〜008）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-048",
+      "title": "管理者の注文詳細に購入者情報・決済記録・状態履歴・操作可否を含む",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-042",
+      "related_adr": null,
+      "integration_point": "GET /api/admin/orders/{id} → mc_order/mc_payment_record/mc_user",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "FR-042:detail"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "否認→承認と支払った注文"
+      ],
+      "steps": "管理者で注文詳細を照会、不存在IDで照会する",
+      "expected_result": "購入者（ID・メール・氏名）、決済記録2件（declined/approved、金額・参照番号・処理日時）、状態履歴、出荷可否等。不存在は404（AC-UC-011-009/017）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-049",
+      "title": "出荷登録・配達完了登録（伝票番号省略/30文字/31文字/不正文字、状態不正、対象なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "POST /api/admin/orders/{id}/shipment・/delivery → orders.services → mc_order/mc_order_status_history",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "FR-043:ship",
+        "FR-044:deliver"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "注文受付・支払済・出荷済の注文"
+      ],
+      "steps": "支払済へ30文字伝票で出荷、別の支払済へ省略で出荷、31文字・不正文字で出荷、注文受付へ出荷、出荷済へ配達完了、注文受付・配達完了へ配達完了、不存在で要求する",
+      "expected_result": "出荷は200で出荷済・shipped_at・伝票番号保存（省略はnull）。31文字・不正文字は400。支払済以外は409状態不正。配達完了は200でdelivered_at、出荷済以外409。不存在404。履歴は成功時のみ+1（AC-UC-011-010/012〜017）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-050",
+      "title": "同一注文への同時出荷登録は1件だけ成功する（10試行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043",
+      "related_adr": null,
+      "integration_point": "POST shipment ×2並列 → 注文行ロック → mc_order_status_history",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-043:concurrency"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "支払済の注文（試行ごとに作成）、管理者2名"
+      ],
+      "steps": "2名の管理者が同じ注文へ同時に出荷登録する（10試行）",
+      "expected_result": "各試行で200が1件・409状態不正が1件、出荷済の履歴は1件（AC-UC-011-020）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-051",
+      "title": "管理者キャンセル（在庫戻し・決済記録不変・購入者の注文詳細に反映・不可状態・対象なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-045, FR-033",
+      "related_adr": null,
+      "integration_point": "POST /api/admin/orders/{id}/cancel → mc_order/mc_sku → GET /api/orders/{id}（購入者）",
+      "test_category": "STATE",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "FR-045:cancel"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "注文受付・支払済・出荷済・配達完了・キャンセル済の注文"
+      ],
+      "steps": "管理者で各状態の注文をキャンセルし、購入者で注文詳細を照会、不存在IDでキャンセルする",
+      "expected_result": "受付・支払済は200でキャンセル済・在庫戻し（決済記録不変）、購入者の詳細にキャンセル済・履歴（実行者区分admin）。出荷済・配達完了・キャンセル済は409で在庫不変。不存在404（AC-UC-012-001/002/004/005/006）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-052",
+      "title": "管理者キャンセルと購入者キャンセル・出荷登録・支払の同時実行（逐次結果と一致、10試行ずつ）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-045, FR-034, FR-043, FR-031",
+      "related_adr": null,
+      "integration_point": "POST admin cancel ∥ buyer cancel / shipment / payment → 注文行ロック",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-045:concurrency"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "同時要求はthreading.Barrierで揃えて送信し、各要求の送信開始時刻（time.perf_counter）を記録して差が10ミリ秒以内であることを確認する",
+        "注文受付または支払済の注文（試行ごとに作成）"
+      ],
+      "steps": "①管理者キャンセル∥購入者キャンセル（受付）②管理者キャンセル∥出荷登録（支払済）③管理者キャンセル∥支払（受付）を各10試行",
+      "expected_result": "①成功1・409 1、在庫は1回だけ戻る ②どちらか一方のみ成功（最終状態がキャンセル済なら在庫戻し、出荷済なら在庫不変）③逐次のいずれかの結果（支払→キャンセル：キャンセル済・承認1件／キャンセル→支払409：承認0件）（AC-UC-012-009/010/011）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-053",
+      "title": "画面での権限エラー（SCR-901）・未ログインのログイン誘導（SCR-004）・存在しない対象（SCR-901）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-03, SCR-901, SCR-004",
+      "related_adr": null,
+      "integration_point": "GET/POST 画面URL → web.views（role判定）→ SCR-901/SCR-004",
+      "test_category": "SCREEN",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-03:screens"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "画面はHTTPクライアントで操作する"
+      ],
+      "steps": "未ログインでカート・注文履歴・管理画面を要求、購入者で管理画面、管理者でカート・注文手続き・注文履歴を要求、他人の注文詳細画面を要求する",
+      "expected_result": "未ログインはSCR-004へ遷移、権限なしはSCR-901（403相当の権限がない旨）、他人の注文は対象なし（SCR-901）でデータ不変（AC-UC-008-011/012、AC-UC-010-010/011、AC-UC-011-018/019、CMN-02/03）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-054",
+      "title": "初期データ一括投入（PostgreSQL）：件数一致・既定値・投入した利用者でログイン・公開状態が一覧に反映",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data <file> → operations.loader → 全マスタ（PostgreSQL）→ /api/auth/login・/api/products・/api/admin/skus",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-060:load"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "定義ファイル：app/seed/initial_data.json（検証環境専用）"
+      ],
+      "steps": "管理コマンドで定義ファイルを投入し、出力件数・DB件数を確認、投入した管理者・購入者でAPIログイン、商品一覧・在庫単位一覧を照会する",
+      "expected_result": "終了コード0、データ別投入件数が定義ファイルと一致、display_order等の省略値は既定値、ログイン成功、非公開商品は商品一覧に出ず在庫単位一覧には出る（AC-UC-013-001〜003/010）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-055",
+      "title": "--reset 指定で監査ログ以外（注文・カート・決済記録・履歴を含む）を削除してから投入し、監査ログは1件追記",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data --reset → operations.loader（トランザクション・advisory lock）→ PostgreSQL",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "FR-060:reset"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "投入後にAPIで注文・支払・カートを作成済み"
+      ],
+      "steps": "注文を作成した状態で --reset 付きで再投入する",
+      "expected_result": "終了コード0。注文・明細・カート・決済記録・履歴は0件、マスタ件数は定義どおり、実行前の監査ログは残り initial_data_load が1件増加（AC-UC-013-004、NFR-OM-04）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-056",
+      "title": "違反（値域・参照先不存在・重複・既存と業務キー重複・読込不可）が1件でもあれば全件不投入・既存不変・違反全件提示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data → 検証 → ロールバック",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-060:violations"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "初回投入済みの状態"
+      ],
+      "steps": "複数違反を含む定義、--reset付きの違反定義、resetなしで既存と重複する定義、存在しないファイル・不正JSONを指定する",
+      "expected_result": "終了コード0以外、違反を全件（データ名・行番号・項目名・理由、値なし）表示、DBは実行前と同一（--resetでも削除されない）、監査ログはfailure 1件追記（AC-UC-013-005/006/007/009）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-057",
+      "title": "初期データ投入の監査ログ・結果通知に個人情報・パスワードを出力しない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060, NFR-SC-06",
+      "related_adr": null,
+      "integration_point": "manage.py load_initial_data → 標準出力/標準エラー・mc_audit_log",
+      "test_category": "SECURITY",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "FR-060:audit"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "定義ファイルのメール・パスワード・氏名を既知の値にする"
+      ],
+      "steps": "成功・失敗（パスワード規則違反を含む）で投入し、出力と監査ログを検索する",
+      "expected_result": "監査ログ initial_data_load（user_idなし、結果、データ別件数）。出力・監査ログにメール・パスワード・氏名が含まれない（AC-UC-013-008、CMN-25）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-058",
+      "title": "初期データ一括投入はWeb画面・Web APIから実行できない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-060",
+      "related_adr": null,
+      "integration_point": "HTTP（/api/*・画面URL）→ ルーティング",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "FR-060:no-web"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "管理者でログイン済み"
+      ],
+      "steps": "管理者トークン・セッションで投入相当のURL（/api/admin/initial-data、/api/admin/load、/admin/initial-data等）へPOSTし、マスタ件数を確認する",
+      "expected_result": "いずれも404等で受け付けず、マスタ・監査ログ不変（AC-UC-013-011、CMN-37）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-059",
+      "title": "【ブラウザ】注文確定の確認ダイアログ：取り消すと注文なし・配送先保持、承諾で注文完了画面に注文番号と合計金額",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-030, NFR-US-09, SCR-006, SCR-007",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-006 form(data-confirm) → window.confirm → POST /checkout → SCR-007",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-09:checkout-confirm"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "購入者でブラウザログインし、カートに1明細"
+      ],
+      "steps": "配送先を入力して確定し確認ダイアログで「キャンセル」→注文件数と入力値を確認、再度確定し「OK」→完了画面を確認する。配送先不備で確定し項目別の理由と入力保持を確認する",
+      "expected_result": "ダイアログに合計金額を含む確認文言。取消時は注文0件・在庫不変・入力値保持。承諾時はSCR-007に注文番号・合計金額、注文1件。不備時は項目別理由と入力値保持（AC-UC-006-026/027/028）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-060",
+      "title": "【ブラウザ】注文確定・支払の処理中の連続操作でも注文・承認の決済記録は1件だけ",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-US-10, FR-030, FR-031",
+      "related_adr": null,
+      "integration_point": "Edge → 二重クリック → app.js（送信抑止）＋formguard（サーバー）→ mc_order/mc_payment_record",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-10:double-click"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "模擬決済に2秒の遅延（NFR-OM-06(2)）を設定し処理中を作る"
+      ],
+      "steps": "確定ボタンを処理中に3回クリック、支払画面で承認の「支払う」を処理中に3回クリックし、DBを確認する。さらにサーバー側の重複判定を確認するため同一フォームトークンでHTTP再送する",
+      "expected_result": "注文1件、承認の決済記録1件（決済要求1回）、支払完了はSCR-010に表示。同一フォームの再送は更新されない（AC-UC-006-026、AC-UC-007-002、CMN-22、NFR-US-10）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-061",
+      "title": "【ブラウザ】購入者キャンセル・カート明細削除の確認ダイアログ（不承諾は変更なし、承諾時のみ実行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-034, FR-023, NFR-US-09",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-010/SCR-005 form(data-confirm) → POST cancel/delete",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-09:cancel-confirm"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する"
+      ],
+      "steps": "注文詳細でキャンセルを押しダイアログで取消→状態確認、再度押して承諾。カートで明細削除を取消→承諾する",
+      "expected_result": "不承諾は注文状態・在庫・明細とも不変、承諾でキャンセル済・在庫戻し・明細削除（AC-UC-009-003/004、MSG-01）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-062",
+      "title": "【ブラウザ】管理者の出荷登録・配達完了登録・キャンセルの確認ダイアログ（承諾時のみ実行）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-043, FR-044, FR-045, NFR-US-09",
+      "related_adr": null,
+      "integration_point": "Edge → SCR-103 form(data-confirm) → POST ship/deliver/cancel",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-09:admin-confirm"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "支払済の注文2件"
+      ],
+      "steps": "管理者で注文詳細を開き、出荷登録・配達完了・キャンセルを不承諾→承諾の順に操作する",
+      "expected_result": "不承諾時は状態不変、承諾時のみ出荷済→配達完了／キャンセル済（AC-UC-011-011、AC-UC-012-003）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-063",
+      "title": "【ブラウザ】XSS：氏名・商品名・説明・規格名・配送先・クーポン名のスクリプトが全画面で実行されず、セッションCookieはスクリプトから参照不可",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-05, NFR-SC-19",
+      "related_adr": null,
+      "integration_point": "Edge → 全画面テンプレート（自動エスケープ）→ document.cookie",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-05:xss"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "スクリプト（<script>・onerror属性・javascript:）を含む値で購入者・商品・SKU・クーポン・配送先を登録"
+      ],
+      "steps": "購入者・管理者で全画面（商品一覧・詳細・カート・注文手続き・完了・支払・履歴・詳細・管理3画面）を表示し、ダイアログ発生とwindowフラグを監視、document.cookieを取得する",
+      "expected_result": "全画面でスクリプト実行0件（alert/フラグ発生なし、値は文字として表示）。document.cookieにsessionidを含まない（NFR-SC-05、AC-UC-002-021）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-064",
+      "title": "CSRF：ログイン状態の画面からの全更新操作で、CSRFトークンなし・他オリジンからの要求を拒否しデータ不変",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-05",
+      "related_adr": null,
+      "integration_point": "POST 画面URL（Cookieのみ）→ CsrfViewMiddleware → csrf_failure",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-05:csrf"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "購入者・管理者が画面ログイン済み、更新対象データを用意"
+      ],
+      "steps": "カート追加・数量変更・削除・クーポン適用/解除・注文確定・支払・キャンセル・ログアウト・出荷・配達・管理キャンセル・会員登録・ログインをCSRFトークンなし（Origin: 他サイト）で送信する",
+      "expected_result": "すべて403で拒否し、DB件数・状態・在庫・ログイン状態は不変（NFR-SC-05）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-065",
+      "title": "画面POSTで他の購入者の資源（注文の支払・キャンセル、カート明細）を指定した要求は対象なしで拒否しデータ不変",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-03, FR-031, FR-034, FR-022, FR-023",
+      "related_adr": null,
+      "integration_point": "POST /orders/{id}/payment・cancel・/cart/items/{id}/* → 所有判定",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-03:screen-post"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "購入者A・Bの注文・カート明細"
+      ],
+      "steps": "Bの画面セッション（正しいCSRF）でAの注文の支払・キャンセル、Aの明細の数量変更・削除を送信する",
+      "expected_result": "対象なし（SCR-901、存在有無を明かさない）。Aの注文状態・決済記録・在庫・明細は不変（NFR-SC-03、CMN-04）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-066",
+      "title": "ENV-01：docker compose up -d の1操作で全構成要素が起動し商品一覧画面を表示、seedコマンドで初期データ投入",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-OM-05, FR-060, NFR-OM-04",
+      "related_adr": null,
+      "integration_point": "docker compose up -d → db(healthcheck) → app(migrate→gunicorn) → GET / ・docker compose exec app python manage.py load_initial_data seed/initial_data.json --reset",
+      "test_category": "ENVIRONMENT",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-05:startup"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it、app=gunicorn・db=PostgreSQL 16.16）を `docker compose up -d` 1操作で起動済み。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない"
+      ],
+      "steps": "停止状態から1回の起動操作後にHTTP到達を待ち、商品一覧画面を取得。受領補足条件2.4のSeedコマンドを実行する",
+      "expected_result": "起動操作1回で200の商品一覧（UI-44表示）。Seedは終了コード0で件数を表示し、商品一覧APIに公開商品5件（NFR-OM-05、AC-UC-013-001）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-067",
+      "title": "ENV-01（gunicorn）での業務フロー：会員登録→ログイン→検索→カート→クーポン→確定→支払→出荷→配達完了→履歴/詳細",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "FR-001, FR-002, FR-011, FR-012, FR-020, FR-021, FR-024, FR-026, FR-030, FR-031, FR-032, FR-033, FR-041, FR-042, FR-043, FR-044",
+      "related_adr": null,
+      "integration_point": "HTTP → gunicorn → Django → PostgreSQL（ENV-01）",
+      "test_category": "E2E",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "E2E:buyer-admin-flow"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it、app=gunicorn・db=PostgreSQL 16.16）を `docker compose up -d` 1操作で起動済み。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない",
+        "初期データ（seed）投入済み"
+      ],
+      "steps": "新規購入者で登録しAPIで一連の購入操作を行い、seedの管理者で出荷・配達完了し、購入者で履歴・詳細を確認する",
+      "expected_result": "各段階が要件のステータスで成功し、在庫減算・状態遷移（受付→支払済→出荷済→配達完了）と履歴4件、金額は小計・割引・送料・税・合計の計算規則どおり（UC-001〜UC-011の主フロー）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-068",
+      "title": "ENV-01の全ログ（標準出力・django.securityロガー含む）にパスワード・トークン・メール・氏名・住所・電話番号・検索条件が出力されない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-SC-06, FR-001, FR-002, FR-003, FR-030, FR-041, FR-060",
+      "related_adr": null,
+      "integration_point": "HTTP → gunicorn/Django（minicommerce.*・django.security）→ コンテナ標準出力/標準エラー（docker compose logs）",
+      "test_category": "SECURITY",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "NFR-SC-06:env01-logs"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it、app=gunicorn・db=PostgreSQL 16.16）を `docker compose up -d` 1操作で起動済み。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない",
+        "試験固有の一意な値（メール・氏名・住所・電話・パスワード・キーワード）を使用"
+      ],
+      "steps": "会員登録・ログイン（成功/失敗）・me・ログアウト・検索（キーワード）・カート・注文確定・支払・管理者のメール検索・CSRF失敗（django.security）・不正Host・初期データ投入を実行後、docker compose logs（app・全期間）を検索する",
+      "expected_result": "全ログ行で試験値（パスワード・トークン・メール・氏名・住所・郵便番号・電話・キーワード）の出現0件。django.securityのログも出力され禁止項目なし（AC-UC-002-008、AC-UC-001-016、AC-UC-006-023、NFR-SC-06）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-069",
+      "title": "ENV-01のアプリケーションログはJSON Linesで必須項目を持ち、X-Request-IDで1要求の全ログを追跡できる",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "NFR-OM-01, NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "HTTP（X-Request-ID）→ RequestContextMiddleware → payments.gateway → 標準出力",
+      "test_category": "ENVIRONMENT",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "NFR-OM-01:format"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it、app=gunicorn・db=PostgreSQL 16.16）を `docker compose up -d` 1操作で起動済み。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない",
+        "注文受付の注文1件"
+      ],
+      "steps": "X-Request-ID指定で支払要求、指定なしで照会し、ログ全行を解析する",
+      "expected_result": "Django/アプリのログ行はすべてJSONとして解析可能。アクセスログに timestamp(+09:00)・level・request_id・method・path（クエリなし）・status・user_id（ログイン時）・duration_ms。応答X-Request-IDは指定値／生成値。指定IDで支払のaccess・payment_request_sent・payment_response_receivedを抽出できる（NFR-OM-01/18）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-070",
+      "title": "全画面にUI-44の検証用途表示（稼働確認用：決済・出荷は模擬です…）を常時表示する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "INITIAL",
+      "requirement_id": "SCR-001, SCR-002, SCR-003, SCR-004, SCR-005, SCR-006, SCR-007, SCR-008, SCR-009, SCR-010, SCR-101, SCR-102, SCR-103, SCR-901",
+      "related_adr": null,
+      "integration_point": "GET 全画面URL → base.html（context_processors）",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "SCR:ui44"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する"
+      ],
+      "steps": "来訪者・購入者・管理者で全画面（エラー画面・ログイン画面を含む）を表示する",
+      "expected_result": "全画面に「稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。」を表示（UI-44、BCN-02）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-071",
+      "title": "エラー応答・画面に内部情報を含めない（存在しない要求先・形式不正の要求・DB停止）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-10",
+      "related_adr": null,
+      "integration_point": "不正要求 → api.errors/Django → 応答、ENV-01 db停止 → gunicorn → 応答",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "NFR-SC-10:internal-info"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "ENV-01：docker compose（project mc-it、app=gunicorn・db=PostgreSQL 16.16）を `docker compose up -d` 1操作で起動済み。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない（DB停止はdocker compose stop dbで再現し、試験後に起動）"
+      ],
+      "steps": "不存在API/画面、壊れたJSON、配列本文、text/plain、許可外メソッド、巨大数値、%00を要求。ENV-01でdbを停止してAPI・画面を要求する",
+      "expected_result": "各エラーは要件のステータス（404/400/405/500等）で、本文にスタックトレース・SQL・ファイルパス・ライブラリ名と版を含まない。DB停止時はAPIはINTERNAL_ERROR、画面はシステムエラー（SCR-901）のみを通知（NFR-SC-10、ERR-08）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-072",
+      "title": "1件の要求に関するエラーログ（LOG-02）・外部連携ログ（LOG-06）を要求の識別子で追跡できる",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-18",
+      "related_adr": null,
+      "integration_point": "X-Request-ID → RequestContextMiddleware → orders/payments → minicommerce.error/payment → 標準出力（ENV-01）",
+      "test_category": "ERROR_HANDLING",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "NFR-OM-18:request-trace"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it、app=gunicorn・db=PostgreSQL 16.16）を `docker compose up -d` 1操作で起動済み。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない",
+        "NFR-OM-06の障害注入・模擬決済接続不可をENV-01で設定する"
+      ],
+      "steps": "注文確定途中障害（システムエラー）と模擬決済接続不可（連携エラー）をX-Request-ID指定で発生させ、ログ全行を解析する",
+      "expected_result": "同じrequest_idで access・エラーログ（例外の種類・発生箇所のみ、値なし）・payment_request_sent/response_received/payment_service_error を抽出できる（NFR-OM-18、LOG-02/06）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-073",
+      "title": "試験用状態は有効化した非本番環境でのみ設定でき、本番環境では有効化できない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-06",
+      "related_adr": null,
+      "integration_point": "PUT/DELETE /api/test-support/* → testhooks、config.settings（MC_ENVIRONMENT=production）",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-OM-06:hooks-guard"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）（本ケースではMC_TEST_HOOKS_ENABLEDをfalseに切替）",
+        "本番設定の検証は別プロセスでDjangoを起動して行う"
+      ],
+      "steps": "試験用状態を無効にして各試験用状態APIを要求、本番区分＋試験用状態有効でDjangoを起動、本番区分＋無効で状態判定する",
+      "expected_result": "無効時は404で状態は保存されない。本番区分で有効化すると起動を拒否、本番では試験用状態が無効（NFR-OM-06）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-074",
+      "title": "画面・静的ファイルが外部URL/CDNを参照せず、支払（模擬決済）を含む操作で外部へ接続しない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-05, IFR-001",
+      "related_adr": null,
+      "integration_point": "全画面HTML・/static → 外部参照、POST payment → MockPaymentGateway → socket",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-EN-05:no-external",
+        "IFR-001:no-external"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "サーバープロセス内のsocket.connectを記録する"
+      ],
+      "steps": "承認・否認の支払と全画面表示を行い、接続先と各HTMLの src/href/action、CSS/JSを検査する",
+      "expected_result": "接続先はループバック（テストDB含む）のみ、外部URL・CDN参照0件（NFR-EN-05、IFR-001）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-075",
+      "title": "SQL・OSコマンドインジェクション文字列は入力エラーまたは通常の文字列として処理される",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-04",
+      "related_adr": null,
+      "integration_point": "全入力（検索条件・ログイン・会員登録・クーポン・配送先・管理検索）→ 検証 → ORM → PostgreSQL",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-SC-04:injection"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する"
+      ],
+      "steps": "代表的な攻撃文字列を検索条件・分類・並び順・ページ・ログイン・管理検索・クーポン・会員氏名・配送先に送り、応答時間とDBを確認する",
+      "expected_result": "400/401/409または通常処理（検索結果0件、文字列のまま保存）、500なし、pg_sleepで遅延しない、意図しないデータ変更0件（NFR-SC-04）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-076",
+      "title": "注文履歴・注文詳細画面の表示形式（日時・金額・状態表示名）と可否に応じた操作の表示",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "FR-032, FR-033, SCR-009, SCR-010",
+      "related_adr": null,
+      "integration_point": "画面 /orders・/orders/{id} → orders.services → テンプレート",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "SCR-009:screen"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "時刻はNFR-OM-06(1)で 2027-04-01〜2027-04-02 の各時刻に固定する"
+      ],
+      "steps": "注文受付（5,500円）・出荷済（クーポン適用6,044円、伝票1234-5678-9012）・支払済の注文を作り、画面で履歴・詳細を表示する",
+      "expected_result": "履歴に注文番号・2027/04/01 10:00・注文受付・5,500円、詳細に出荷済・金額内訳・伝票番号・状態履歴（YYYY/MM/DD HH:MM、昇順）、可否と「支払う」「キャンセルする」の表示が一致（AC-UC-008-008/013、MSG-06）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-077",
+      "title": "計画停止以外にサービス停止を要する定期処理が構成に無い（代替確認：構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-01",
+      "related_adr": null,
+      "integration_point": "compose.yaml・Dockerfile・依存ライブラリ・INSTALLED_APPS・管理コマンド → 実行される処理",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-01:no-periodic-stop"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "compose.yamlの全サービス、DockerfileのCMD/ENTRYPOINT、requirements.txt、settingsのINSTALLED_APPS、管理コマンドを読み、定期実行（cron・スケジューラ・定期ジョブ）の仕組みとサービス停止を伴う処理を探す",
+      "expected_result": "定期実行の仕組み（cron/スケジューラ/定期ジョブのサービス・依存・設定）0件。サービスはapp・dbのみ、appの起動はmigrate→gunicornの常駐のみ、管理コマンドは運用者が手動実行する初期データ一括投入のみ（NFR-AV-01 代替確認）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-078",
+      "title": "稼働開始時に投入する初期データに注文・カート・決済記録・注文状態履歴が含まれない（構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-01",
+      "related_adr": null,
+      "integration_point": "初期データ定義（受け付けるデータ名）→ loader → DB（注文系テーブル）",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-01:no-transaction-data"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）"
+      ],
+      "steps": "loaderが受け付けるデータ名とapp/seed/initial_data.jsonを確認し、orders等の注文系データ名を含む定義を投入、--reset指定で定義を投入した後の注文系データ件数を確認する",
+      "expected_result": "定義で受け付けるデータは利用者・仕入先・商品分類・商品・在庫単位・クーポンのみ。注文系データ名を含む定義は違反として何も投入しない。seed定義に注文系データ0件。--reset投入後の注文・注文明細・配送先・決済記録・注文状態履歴・カートは0件（NFR-MG-01）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-079",
+      "title": "処理能力の増強がプログラム変更を伴わず、増強しても利用者の状態が失われない（構成・設定レビュー／コードレビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-16",
+      "related_adr": null,
+      "integration_point": "手順書・compose.yaml・Dockerfile（処理能力の増強手順）、settings・モデル（ログイン状態・カートの保存先）",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-PF-16:scale-out"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "(1) 手順書・設定に処理能力の増強（ワーカー数・アプリケーションの台数）の手順があり、ソースコード・イメージ定義を変更せず設定だけで行えるかを確認する (2) 画面のログイン状態・APIのログイン状態・カートの保存先がプロセス内メモリ・ローカルファイルでなく共有DBかを確認する",
+      "expected_result": "(1) 増強の手順が手順書に記載され、プログラム（ソースコード・イメージ定義）を変更せずに設定だけでワーカー数・アプリケーションの台数を増やせる (2) 画面セッション・APIトークン・カートは共有DBに保存され、プロセス内メモリ・ローカルファイルに依存しない（NFR-PF-16）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-080",
+      "title": "プログラム更新（データ構造の変更の適用を含む）と更新前への切戻しの手順を ENV-01 で実施できる",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-15",
+      "related_adr": null,
+      "integration_point": "手順書（app/README.md 等）→ ENV-01（イメージ再構築・データ構造変更の適用・起動・切戻し）",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-15:update-rollback"
+      ],
+      "execution_conditions": [
+        "手順書の確認：リポジトリの手順書（README.md・app/README.md・docs）を読み取る（ENV-01・DBを変更しない）",
+        "運用テスト：ENV-01（docker compose、project mc-it-ops、app=gunicorn・db=PostgreSQL 16.16）を、リポジトリ外の一時ディレクトリへ複製した配置（app/・compose.yaml、ローカルgitで更新前の版と更新後の版を管理）から起動する。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "3年後データ量：検証データ VDC-01〜VDC-03 のバックアップ（12.2）をリストアしてから実施する",
+        "更新後の版：更新前の版に、既存表への列追加と表の新設を行う移行（データ構造の変更）を1件加えたリハーサル用の版。app/README.md 9.1 の手順で更新・起動し、9.2 の手順で切戻す。更新直前のデータの保存先はリポジトリ外で、作業後に削除する"
+      ],
+      "steps": "リポジトリの手順書から、プログラム更新（データ構造の変更の適用を含む）と、更新前のプログラム・更新直前のデータ状態への切戻しの手順を取り出す（手順がある場合はENV-01で1回実施し所要時間を計測する）",
+      "expected_result": "更新手順（データ構造の変更の適用を含む）と切戻し手順（更新前のプログラムと更新直前のデータ状態へ戻す）が手順書に記載され、ENV-01で1回実施した更新・切戻しの所要時間が120分以内（NFR-OM-15）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 7：NFR-OM-15 の運用テスト（ENV-01 での更新・起動・切戻しの実施と所要時間の計測）を手順の記載確認に加えて実施するため、実施条件を追加（手順・期待結果は不変）"
+    },
+    {
+      "case_id": "IT-081",
+      "title": "監査ログ・注文状態履歴を変更する処理が無く、削除は --reset による注文状態履歴の削除だけ（コードレビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-23",
+      "related_adr": null,
+      "integration_point": "Production Code（ORM・SQL）、API/画面のURL定義 → 監査ログ・注文状態履歴",
+      "test_category": "SECURITY",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-SC-23:append-only"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "Production CodeからAuditLog・OrderStatusHistoryへのupdate・既存行のsave・delete・生SQLを列挙し、API・画面のURL定義に両者を変更・削除する要求先が無いことを確認する",
+      "expected_result": "監査ログを変更・削除する処理0件、注文状態履歴を変更する処理0件、注文状態履歴の削除は初期データ一括投入の--reset（監査ログ以外の全削除）のみ。API・画面から監査ログ・注文状態履歴を変更・削除する手段0件（NFR-SC-23）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-082",
+      "title": "検証データ・初期データは架空の値のみで、本番データ・本番バックアップを使わない（構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-25",
+      "related_adr": null,
+      "integration_point": "app/seed/initial_data.json・結合試験の検証データ生成（VDC）・リポジトリ内ファイル",
+      "test_category": "SECURITY",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-SC-25:fictitious-data"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "初期データと検証データ（VDC-01〜VDC-04の生成処理）のメールアドレス・電話番号の値域を確認し、リポジトリにDBバックアップ・ダンプファイルや本番バックアップをENV-01へリストアする手順が無いことを確認する",
+      "expected_result": "初期データ・検証データのメールアドレスは全件 example ドメイン（RFC 2606 予約）で架空、DBバックアップ・ダンプファイル0件、本番バックアップのリストア手順0件（NFR-SC-25）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-083",
+      "title": "内部サービス（データベース）を外部から到達できる形で公開していない（代替確認：ネットワーク設定の構成レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-26",
+      "related_adr": null,
+      "integration_point": "compose.yaml（NFR-EN-03の実行基盤のネットワーク設定）→ db / app の公開ポート",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-SC-26:network"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "compose.yamlの各サービスのports定義を読み、データベース（db）の公開先インタフェースを確認する",
+      "expected_result": "データベース（db）のポートをループバック以外のインタフェースへ公開しない（公開する場合も127.0.0.1に限定）。外部から到達できるのは利用者向けサービスのみ（NFR-SC-26、DIF-07：ENV-01は開発者のPC内からのみ接続）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-084",
+      "title": "Docker Composeで動作し、本番基盤に固有の機能に依存しない（構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-03",
+      "related_adr": null,
+      "integration_point": "compose.yaml・Dockerfile・requirements.txt・Production Code → 実行基盤",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-03:compose"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "compose.yamlのサービス・イメージ・ビルド定義、requirements.txt、Production Codeとsettingsからクラウド事業者固有のSDK・メタデータエンドポイント・基盤固有の設定への依存を探す",
+      "expected_result": "実行基盤はcompose.yamlのapp・dbの2サービス（公開イメージとリポジトリ内のDockerfile）で完結し、クラウド固有SDK・メタデータエンドポイント・基盤固有の設定の参照0件、環境ごとの値は環境変数のみ（NFR-EN-03）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-085",
+      "title": "特定のOSに固有の設定・機能に依存しない（構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-07",
+      "related_adr": null,
+      "integration_point": "Production Code（import・パス）・Dockerfile・compose.yaml → OS",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-07:os-independent"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "Production CodeのimportからOS固有モジュール（winreg・msvcrt・_winapi・fcntl・pwd・grp・resource・termios等）とOS固有パスを、Dockerfile・compose.yamlからOS固有の設定（platform固定・Windowsパス）を探す",
+      "expected_result": "OS固有モジュール・パス・設定の参照0件。実行はDockerのLinuxコンテナのみで、特定のサーバーOSに依存しない（NFR-EN-07）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-086",
+      "title": "全ソースコード（Production Code・migrations・テストコード）がPEP 8に準拠する（静的解析による規約違反0件）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-11",
+      "related_adr": null,
+      "integration_point": "全ソースコード（app配下のPython：Production Code・migrations・テストコード）→ 静的解析（pycodestyle規則）、プロジェクト設定（app/pyproject.toml）",
+      "test_category": "STATIC_ANALYSIS",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-11:pep8"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "ruff 0.17.1 の pycodestyle 全規則（E・W、preview有効）で app 配下の全Pythonソースを解析する（解析対象にテストコード・migrationsを含むことも確認）。行長はPEP 8が許す上限（チーム合意で99文字、コメント・docstringは72文字）で判定し、プロジェクト設定（pyproject.toml）の除外（ignore・per-file-ignores・exclude）が無いことも確認する",
+      "expected_result": "PEP 8の規約違反0件（NFR-EN-11）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 7：NFR-EN-11 の検証方法『全ソースコードを解析し、規約違反が0件であることを確認する』に合わせ、検査対象を Production Code から全ソースコード（migrations・テストコードを含む）へ訂正（期待結果は不変）"
+    },
+    {
+      "case_id": "IT-087",
+      "title": "カード情報（番号・有効期限・セキュリティコード）の入力項目・保存項目・送信項目が無い（コードレビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-LG-05",
+      "related_adr": null,
+      "integration_point": "モデル・API・画面テンプレート・決済要求 → カード情報",
+      "test_category": "SECURITY",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-LG-05:no-card-data"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "モデルのフィールド、APIの受付項目、画面テンプレートの入力項目、決済要求の項目をカード情報の語（card/cvv/cvc/expir/pan/カード番号/有効期限/セキュリティコード）で検査する",
+      "expected_result": "カード情報の入力項目・保存項目・送信項目0件。支払の入力は模擬決済指示（承認／否認）のみ（NFR-LG-05）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-088",
+      "title": "採用製品の版がサポート期限 2028-04 以降の版である（Django 5.2 LTS・Python 3.12・PostgreSQL 16）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-10",
+      "related_adr": null,
+      "integration_point": "requirements.txt・Dockerfile・compose.yaml → 採用製品の版",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-10:support-period"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "requirements.txt・Dockerfile・compose.yamlの版を読み、要件記載の製品別の期限（Django 5.2 LTS 2028-04、Python 3.12 2028-10、PostgreSQL 16 2028-11）と照合する",
+      "expected_result": "採用版はDjango 5.2.x・Python 3.12.x・PostgreSQL 16.xで、要件記載の期限は全て2028-04以降（NFR-EN-10。更新計画はIT-150）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-089",
+      "title": "本番設定ではHTTPの要求をHTTPSへ転送して業務データを返さず、ログイン状態のCookieを暗号化通信に限定する（代替確認）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-02",
+      "related_adr": null,
+      "integration_point": "本番設定のDjango（SecurityMiddleware・Cookie設定）← HTTP/HTTPS要求",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-02:https-only"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "本番設定（MC_ENVIRONMENT=production、DJANGO_DEBUG=false、試験用の乱数の秘密鍵、使い捨てSQLite）のDjangoを別プロセスで起動し、Django test clientで要求する"
+      ],
+      "steps": "HTTPで商品一覧API・ログイン画面・ログインAPIを要求し応答を確認、HTTPSでログイン画面・画面ログインを行いSet-Cookie属性を確認する",
+      "expected_result": "HTTPの要求は全て301でhttps://へ転送され本文に業務データを含まない。HTTPSのSet-Cookie（sessionid・csrftoken）はSecure属性付き（NFR-SC-02 代替確認：暗号化通信の設定。TLS版の確認はENV-02：IT-142）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-090",
+      "title": "個人情報の取扱い：帳票・ファイル出力が無く、決済要求に個人情報を含めない（構成・コードレビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-LG-01",
+      "related_adr": null,
+      "integration_point": "Production Code・テンプレート（ファイル出力）、決済要求（PaymentRequest）→ 模擬決済",
+      "test_category": "SECURITY",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-LG-01:handling"
+      ],
+      "execution_conditions": [
+        "追加条件なし（リポジトリ内のファイル・設定・Production Codeを読み取って判定する。ENV-01・DBを変更しない）"
+      ],
+      "steps": "Production Code・テンプレートからファイル出力（Content-Disposition・text/csv・application/pdf・FileResponse）を検索し、決済要求の項目定義と送信値を確認する",
+      "expected_result": "個人情報を含む帳票・ファイル出力0件、決済要求の項目は注文番号・決済金額・通貨・模擬決済指示のみ（NFR-LG-01の対応方針。アクセス制限・ログ出力禁止はIT-009/053/065/068、通信・保存時暗号化と所在地はENV-02：IT-142/147/150）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-091",
+      "title": "業務ルール（数量上限・在庫・クーポン最低額・状態遷移）を画面とAPIのどちらから操作しても同じ規則で判定する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-LG-06",
+      "related_adr": null,
+      "integration_point": "画面（フォーム送信）/ Web API → cart・orders services → DB",
+      "test_category": "API",
+      "criterion": "state-transition",
+      "coverage_keys": [
+        "NFR-LG-06:screen-api-parity"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "画面はHTTPクライアント（Cookie保持・CSRFトークン取得）で操作する"
+      ],
+      "steps": "同じ境界条件（同一SKU合計10個と11個目、在庫数量超過、最低購入金額未満と以上のクーポン、出荷済注文のキャンセル）を画面とAPIの両方から操作し、受付・拒否とDBの変化を比較する",
+      "expected_result": "各境界で画面・APIとも同じ判定（10個目まで受付・11個目拒否、在庫超過拒否、最低額未満拒否・以上受付、出荷済のキャンセル拒否）となり、拒否時のデータ変更0件（NFR-LG-06、VUL-07）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-092",
+      "title": "配送先の都道府県をJIS X 0401の47都道府県コードで扱う",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-LG-09",
+      "related_adr": null,
+      "integration_point": "Web API（注文確定）→ 入力検証 → 配送先（DB）→ 注文詳細（購入者・管理者）",
+      "test_category": "API",
+      "criterion": "error-handling",
+      "coverage_keys": [
+        "NFR-LG-09:jis-x-0401"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する"
+      ],
+      "steps": "注文確定APIに都道府県コード\"01\"〜\"47\"の各値と\"00\"・\"48\"・\"1\"・\"AA\"・\"130\"を送り、受付・入力エラーと注文詳細の都道府県名を確認する",
+      "expected_result": "\"01\"〜\"47\"は受け付け、注文詳細（購入者・管理者）の都道府県名がJIS X 0401の名称と一致。それ以外は入力エラー（400、prefecture_code）で注文を作成しない（NFR-LG-09）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-093",
+      "title": "氏名・配送先にJIS第3・第4水準の漢字を入力して登録し、画面で同じ文字が表示される",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-03",
+      "related_adr": null,
+      "integration_point": "画面（会員登録・注文手続き）→ DB（UTF-8）→ 画面（注文詳細：購入者・管理者）",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-03:jis-level3-4"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "画面はHTTPクライアント（Cookie保持・CSRFトークン取得）で操作する"
+      ],
+      "steps": "画面の会員登録で氏名に第3水準（𠀋・𠮟・剝）・第4水準（𩸽・𠂉）の漢字を含む値を登録し、画面の注文手続きで受取人氏名・住所に同じ文字を入力して注文確定、購入者・管理者の注文詳細画面とDBの保存値を確認する",
+      "expected_result": "登録・保存・表示の全てで入力と同じ文字（UTF-8、置換・欠落なし）。画面の表示言語は日本語（html lang=\"ja\"）（NFR-US-03）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-094",
+      "title": "開発言語がPython 3.12である（構成・設定レビュー＋ENV-01での確認）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-01",
+      "related_adr": null,
+      "integration_point": "Dockerfile（ベースイメージ）→ ENV-01 appコンテナのPython",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-01:python312"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`"
+      ],
+      "steps": "Dockerfileのベースイメージと起動中のappコンテナの python --version を確認する",
+      "expected_result": "ベースイメージ・実行中のPythonが3.12.x（NFR-EN-01）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-095",
+      "title": "主データストアがPostgreSQL 16である（構成・設定レビュー＋ENV-01での確認）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-02",
+      "related_adr": null,
+      "integration_point": "compose.yaml（dbイメージ）→ ENV-01 db（server_version）← app（接続エンジン）",
+      "test_category": "CONFIGURATION",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-EN-02:postgresql16"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`"
+      ],
+      "steps": "compose.yamlのdbイメージ、起動中dbの SHOW server_version、appコンテナのDjango接続エンジンを確認する",
+      "expected_result": "PostgreSQL 16.x で、appはpostgresqlエンジンで接続（NFR-EN-02）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-096",
+      "title": "開発・検証環境向け手順書（app/README.md）の記載項目が揃い、手順どおりにENV-01を構築・起動できる",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-19",
+      "related_adr": null,
+      "integration_point": "app/README.md（手順）→ docker compose → ENV-01（app・db）",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-19:dev-runbook"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`"
+      ],
+      "steps": "README の記載（環境ごとの設定（秘密情報を含む）の作成、構築・起動・停止、DB初期化、初期データ一括投入、自動テスト、静的解析）を確認し、3章のコマンド（build・up -d・migrate・load_initial_data --reset・ruff check・down）をENV-01で順に実行する",
+      "expected_result": "6項目が全て記載され、各コマンドが終了コード0で完了し商品一覧画面が表示される（NFR-OM-19。本番運用手順書は要件どおり本番基盤選定後の作成）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-097",
+      "title": "ENV-01で全機能を1回以上実行し、LOG-01〜LOG-07が定めた内容で出力・記録される（運用テスト）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-11",
+      "related_adr": null,
+      "integration_point": "HTTP/管理コマンド → gunicorn/Django（minicommerce.*ロガー）→ 標準出力、DB（監査ログ・注文状態履歴）",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-11:log-01-07"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "試験固有の一意な値を使用し、DB停止はdocker compose stop dbで再現し試験後に起動"
+      ],
+      "steps": "ENV-01で全機能（FR-001〜004、010〜012、020〜026、030〜034、040〜045、060）を1回以上実行し（業務・入力・認証・権限・対象なし・システム・連携エラー、DB接続断を含む）、docker compose logs とDB（監査ログ・注文状態履歴）を検査する",
+      "expected_result": "LOG-01：処理の開始・終了時と各エラー応答時に日時・重要度・要求の識別子・利用者（ログイン時）・処理名と結果（業務エラー時はエラーの種類）／LOG-02：システムエラー・連携エラー・DB接続断で日時・要求の識別子・エラーの種類・例外の種類と発生箇所（値なし）／LOG-03：要求ごとに1件（日時・重要度・識別子・種類・要求先（検索条件なし）・応答結果・利用者・処理時間）／LOG-04：ログイン成功・失敗・ログアウト・初期データ一括投入ごとに1件（発生日時・種別・利用者・結果・詳細）／LOG-05：投入ごとのデータ別件数、検証エラー時の違反内容（値なし）／LOG-06：決済要求の送信時・応答受信時（日時・識別子・注文番号・金額・通貨・結果・取引参照番号（承認時）・所要時間）／LOG-07：注文状態の全遷移ごとに変更前後の状態・日時・実行者（NFR-OM-11、6.3）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-098",
+      "title": "初期データ一括投入（VDC-04 1,157件、--reset指定）が60秒以内に完了する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-10",
+      "related_adr": null,
+      "integration_point": "管理コマンド load_initial_data（ENV-01 appコンテナ）→ PostgreSQL",
+      "test_category": "PERFORMANCE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-PF-10:initial-load-60s"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "定義ファイル：VDC-04相当（管理者7・仕入先20・商品分類30・商品300・在庫単位800＝1,157件、メールアドレス・氏名・パスワードを含め架空の値）を試験内で生成する",
+        "投入前に注文・カートを作成しておく"
+      ],
+      "steps": "注文を作成した後のENV-01で `python manage.py load_initial_data <VDC-04> --reset` を実行し、開始から投入件数の通知終了までを計測する",
+      "expected_result": "60秒以内に終了コード0で完了し、データ別投入件数（利用者7・仕入先20・商品分類30・商品300・在庫単位800）を通知（NFR-PF-10）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-099",
+      "title": "移行リハーサル：VDC-04を本番と同じ手順で投入し、件数照合・内容照合の不一致0件",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-02, NFR-MG-08",
+      "related_adr": null,
+      "integration_point": "定義ファイル（VDC-04）→ load_initial_data → PostgreSQL（業務キー）",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-02:rehearsal-match"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "定義ファイル：VDC-04相当（管理者7・仕入先20・商品分類30・商品300・在庫単位800＝1,157件、メールアドレス・氏名・パスワードを含め架空の値）を試験内で生成する"
+      ],
+      "steps": "本番と同じ手順（--reset指定で1回実行）でVDC-04を投入し、通知されたデータ別件数を定義ファイルの件数と、DBの業務キー（メールアドレス・仕入先コード・分類コード・商品コード・SKU）を定義ファイルの全件と照合する",
+      "expected_result": "件数の不一致0件・業務キーの登録漏れ0件（NFR-MG-02）。本番投入前のリハーサルを1回以上実施（NFR-MG-08）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-100",
+      "title": "VDC-04で投入した管理者7名全員がログインできる（移行リハーサル）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-03",
+      "related_adr": null,
+      "integration_point": "load_initial_data → 利用者（管理者）→ Web API/画面ログイン",
+      "test_category": "MIGRATION",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-MG-03:admins-login"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "定義ファイル：VDC-04相当（管理者7・仕入先20・商品分類30・商品300・在庫単位800＝1,157件、メールアドレス・氏名・パスワードを含め架空の値）を試験内で生成する"
+      ],
+      "steps": "VDC-04投入後、定義ファイルの管理者7名のメールアドレス・パスワードでAPIと画面にログインする",
+      "expected_result": "7名全員がAPI・画面でログインに成功し、利用者区分は管理者（NFR-MG-03）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-101",
+      "title": "一括移行：既存データ（監査ログを除く）を削除してから投入する指定で1回実行し全マスタ・管理者を登録する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-04",
+      "related_adr": null,
+      "integration_point": "load_initial_data --reset → PostgreSQL（全データ・監査ログ）",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-04:one-shot"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "定義ファイル：VDC-04相当（管理者7・仕入先20・商品分類30・商品300・在庫単位800＝1,157件、メールアドレス・氏名・パスワードを含め架空の値）を試験内で生成する",
+        "投入前に注文・カートを作成しておく"
+      ],
+      "steps": "注文・カートを作成したENV-01で--reset指定の投入を1回実行し、注文・カート件数、定義どおりの件数、監査ログの増減を確認する",
+      "expected_result": "1回の実行（終了コード0）で完了、注文・注文明細・カートは0件、各件数が定義どおり、実行前の監査ログが全て残り1件増える（NFR-MG-04）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-102",
+      "title": "切戻し：違反行を含む定義で失敗した後、修正版を同じ指定で再実行して登録をやり直せる（1時間以内）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-07",
+      "related_adr": null,
+      "integration_point": "load_initial_data（失敗→再実行）→ PostgreSQL",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-07:rollback-rerun"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "定義ファイル：VDC-04相当（管理者7・仕入先20・商品分類30・商品300・在庫単位800＝1,157件、メールアドレス・氏名・パスワードを含め架空の値）を試験内で生成する",
+        "違反行（在庫単位の参照先不存在）を1行含む定義を作成し、修正版は当該行を正しい値にしたもの"
+      ],
+      "steps": "既存データがある状態で違反行を含む定義を--reset指定で実行して失敗させ、データ不変を確認後、修正版を同じ指定で再実行し所要時間を計測する",
+      "expected_result": "失敗時は終了コード1・違反内容を全件提示・既存データ（--reset指定でも）不変・投入0件。修正版の再実行で定義どおり登録され、失敗の実行開始から再実行完了まで1時間以内（定義ファイルの修正時間を除く）（NFR-MG-07）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-103",
+      "title": "依存ライブラリのライセンスが全件特定でき、AGPL・ライセンス不明が0件（コードレビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-12",
+      "related_adr": null,
+      "integration_point": "app/requirements.txt → ENV-01 appイメージに導入されたパッケージのメタデータ",
+      "test_category": "CONFIGURATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-12:licenses"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-nfr、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`"
+      ],
+      "steps": "appイメージに導入された全パッケージ（requirements.txt）のメタデータ（License・License-Expression・分類子）を取得する",
+      "expected_result": "requirements.txtの全依存ライブラリのライセンスを特定でき、AGPL・ライセンス不明0件（NFR-EN-12）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-104",
+      "title": "Google Chrome・Microsoft Edge（Windows 11 のPC）で全画面を表示し全操作を行える",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-01, NFR-US-06",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Chrome・Edge）→ 画面（SCR-001〜010・101〜103・901）→ DB",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-01:browsers"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "Microsoft Edge・Google Chrome（インストール済み、Windows 11）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "対象画面：SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901（来訪者・購入者・管理者として表示に必要なデータを作成）"
+      ],
+      "steps": "両ブラウザで来訪者（商品一覧・検索・並び替え・ページ送り・商品詳細・会員登録・ログイン）、購入者（カート追加・数量変更・削除・クーポン適用/解除・注文手続き・注文確定・支払・注文履歴・注文詳細・キャンセル・ログアウト）、管理者（在庫単位一覧検索・注文一覧検索・注文詳細・出荷登録・配達完了登録・キャンセル）、エラー画面（SCR-901）を操作する",
+      "expected_result": "全14画面が両ブラウザで表示され、全操作が成功してDBに反映される（ページのスクリプトエラー0件）。実行端末はWindows 11のPC（NFR-US-01、NFR-US-06）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-105",
+      "title": "表示領域1280×720・表示倍率100%で全画面に横スクロールが出ない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-02",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Chrome・Edge、viewport 1280×720）→ 全画面",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-02:1280x720"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "Microsoft Edge・Google Chrome（インストール済み、Windows 11）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "対象画面：SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901（来訪者・購入者・管理者として表示に必要なデータを作成）"
+      ],
+      "steps": "両ブラウザの表示領域を幅1280px・高さ720pxにして全14画面を表示し、文書の横方向のスクロール幅と表示幅を比較する",
+      "expected_result": "両ブラウザで全14画面の横方向のスクロール幅が表示幅以下（横スクロールバー0件）（NFR-US-02）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-106",
+      "title": "全画面をJIS X 8341-3:2016 適合レベルAのうち機械検査できる達成基準で検査し違反0件",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-05, NFR-LG-08",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Edge）→ 全画面のDOM → axe-core（WCAG 2.0 Level A 規則）",
+      "test_category": "ACCESSIBILITY",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-05:level-a-machine"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "対象画面：SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901（来訪者・購入者・管理者として表示に必要なデータを作成）",
+        "axe-core（axe-playwright-python 0.1.10 同梱のaxe.min.js）の wcag2a タグの規則（JIS X 8341-3:2016＝WCAG 2.0）"
+      ],
+      "steps": "全14画面（エラー表示を含む状態）でaxe-coreのWCAG 2.0 Level A 規則を実行し、違反を集計する",
+      "expected_result": "機械検査できる適合レベルAの達成基準の違反0件（NFR-US-05、NFR-LG-08。人による判定が必要な達成基準はIT-155）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-107",
+      "title": "キーボード（Tab・Shift+Tab・Enter・Space・矢印）だけで会員登録から支払まで、管理者のログインから出荷登録までを操作できる",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-07",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Edge）キーボード操作 → 画面 → DB",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-07:keyboard"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "マウス操作（click）を使わず keyboard.press（Tab・Shift+Tab・Enter・Space・矢印）と文字入力だけで操作する。確認ダイアログ（window.confirm）はネイティブダイアログへキー入力できないため、既定ボタン（OK）のEnterに相当する承諾で応答する"
+      ],
+      "steps": "会員登録→ログイン→商品一覧→商品詳細→カート追加→カート→注文手続き→注文確定→支払、管理者ログイン→注文一覧→注文詳細→出荷登録をキーボードだけで操作する",
+      "expected_result": "全手順がキーボードだけで完了し、会員・注文・決済記録（承認）が作成され注文が出荷済になる（NFR-US-07）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-108",
+      "title": "ログイン済み購入者が商品一覧から支払完了まで7画面以内で操作できる",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-08",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Edge）→ SCR-001→002→005→006→007→008→010",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-08:seven-screens"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "ログイン済みの購入者、カートは空、1在庫単位をカートに入れる"
+      ],
+      "steps": "商品一覧から画面上のリンク・ボタンだけで支払完了まで操作し、経由した画面（URL）を数える",
+      "expected_result": "経由画面7以内（商品一覧→商品詳細→カート→注文手続き→注文完了→支払→注文詳細）で支払が完了する（NFR-US-08）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-109",
+      "title": "照会系APIの応答時間（95パーセンタイル）がピーク負荷・3年後データ量で1.0秒以内",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-01",
+      "related_adr": null,
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-PF-01:read-p95"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計"
+      ],
+      "steps": "ピーク負荷のランプアップ後30分間、照会系API（FR-010・011・012・020・032・033・040・041・042）を測定条件の内訳で要求し、API種別ごとの95パーセンタイル・件数・システムエラー・業務エラーを集計する",
+      "expected_result": "API種別ごとの95パーセンタイル1.0秒以内、件数（FR-010/011/012 各1,000以上、FR-020 200以上、他100以上）、システムエラー0件・業務エラー0件（NFR-PF-01）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-110",
+      "title": "更新系APIの応答時間（95パーセンタイル）がピーク負荷・3年後データ量で2.0秒以内",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-02",
+      "related_adr": null,
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-PF-02:write-p95"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計"
+      ],
+      "steps": "IT-109と同じ負荷の中で更新系API（FR-021〜025、030、031、034、043、044、045）を測定条件どおり（平均3明細・5点、半数でクーポン、支払は承認、各状態の対象注文）要求し、API種別ごとに集計する",
+      "expected_result": "API種別ごとの95パーセンタイル2.0秒以内、件数（カート操作・クーポン適用/解除・注文確定 各200以上、他100以上）、システムエラー0件・業務エラー0件（NFR-PF-02）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-111",
+      "title": "認証系APIの応答時間（95パーセンタイル）がピーク負荷・会員10,000件で2.0秒以内",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-09",
+      "related_adr": null,
+      "integration_point": "負荷ツール → gunicorn（ENV-01）→ パスワード照合・保存 → PostgreSQL",
+      "test_category": "PERFORMANCE",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-PF-09:auth-p95"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計"
+      ],
+      "steps": "IT-109と同じ負荷の中で会員登録（未登録メール）・ログイン（登録済み）・ログイン利用者情報照会・ログアウト（ログイン中）を要求し集計する",
+      "expected_result": "API種別ごとの95パーセンタイル2.0秒以内、各100要求以上、システムエラー0件・業務エラー0件（NFR-PF-09）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-112",
+      "title": "同時155利用者（購入者・来訪者150、管理者5）でPF-01〜PF-03・PF-09の目標値を満たす",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-05",
+      "related_adr": null,
+      "integration_point": "負荷ツール（仮想利用者155）→ ENV-01",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-PF-05:155-users"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計"
+      ],
+      "steps": "仮想利用者155を同時に動作させ（照会:更新=8:2、思考時間5〜15秒、管理者は注文一覧・詳細・出荷・配達完了・キャンセル・在庫単位一覧）、同時利用者数・要求比率とPF-01・PF-02・PF-03・PF-09の判定を確認する",
+      "expected_result": "測定中の同時利用者155（購入者・来訪者150、管理者5）、照会:更新の比率8:2、PF-01・PF-02・PF-03・PF-09の目標値を全て満たす（NFR-PF-05）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-113",
+      "title": "3年後のデータ量（VDC-01〜03）でPF-01〜PF-03の目標値を満たす",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-06",
+      "related_adr": null,
+      "integration_point": "PostgreSQL（VDC-01〜03）→ ENV-01 → 負荷ツール",
+      "test_category": "PERFORMANCE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-PF-06:3-year-data"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計"
+      ],
+      "steps": "測定前に各データ件数を照会してVDC-01〜03の件数（±10%）であることを確認し、IT-109・IT-110・IT-114と同じ測定の結果を判定する",
+      "expected_result": "データ件数がVDC-01〜03の範囲内で、照会系API 1.0秒以内・更新系API 2.0秒以内・画面表示2.0秒以内（95パーセンタイル）（NFR-PF-06）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-114",
+      "title": "全画面の表示完了時間（95パーセンタイル）がピーク負荷中に2.0秒以内",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-03",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Chrome・Edge）→ 画面（ENV-01）→ PostgreSQL（VDC-01〜03）",
+      "test_category": "PERFORMANCE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-PF-03:screen-p95"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計",
+        "Microsoft Edge・Google Chrome（インストール済み、Windows 11）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザで操作する",
+        "対象画面：SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901（来訪者・購入者・管理者として表示に必要なデータを作成）"
+      ],
+      "steps": "ピーク負荷中に両ブラウザから全14画面を各30回以上表示し、画面要求の送信（ナビゲーション開始）からloadイベント終了までを計測する",
+      "expected_result": "画面ごとの表示完了時間の95パーセンタイル2.0秒以内（各画面30回以上）（NFR-PF-03）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-115",
+      "title": "ピーク負荷中に注文確定を240件/時の到着率で60分要求し240件以上成功する",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-04",
+      "related_adr": null,
+      "integration_point": "負荷ツール（4件/分の一定間隔の注文確定）→ ENV-01 → 在庫引当・注文作成",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-PF-04:240-per-hour"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計",
+        "要求ごとに異なる購入者（240名）が平均3明細・5点のカートで確定する"
+      ],
+      "steps": "ピーク負荷中、15秒間隔（1分あたり4件）で60分間、異なる購入者の注文確定を要求し成功件数と応答時間を集計する",
+      "expected_result": "60分間の注文確定の成功240件以上、注文確定の応答時間の95パーセンタイル2.0秒以内（NFR-PF-04）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-116",
+      "title": "ピーク負荷時のアプリケーション・データベースのCPU・メモリ使用率を記録する（代替確認：性能テストの参考値）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-14",
+      "related_adr": null,
+      "integration_point": "docker stats（app・dbコンテナ）← ピーク負荷",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-PF-14:resource-reference"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計",
+        "docker statsを5秒ごとに取得し、CPU使用率は割り当て4論理CPUに対する割合で記録する"
+      ],
+      "steps": "IT-109の30分間にapp・dbのCPU使用率・メモリ使用率を記録し、30分平均を算出して目標値80%と比較した参考値を記録する",
+      "expected_result": "app・dbそれぞれの記録が測定30分の90%以上を網羅し、30分平均のCPU・メモリ使用率と80%との比較を参考値として記録（NFR-PF-14 代替確認。判定はENV-02で運用時に測定：DIF-01）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-117",
+      "title": "155利用者・2時間の連続負荷で応答時間が劣化せずシステムエラーが発生しない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-15",
+      "related_adr": null,
+      "integration_point": "負荷ツール（2時間）→ ENV-01 → PostgreSQL",
+      "test_category": "PERFORMANCE",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-PF-15:2h-endurance"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "ピーク負荷：仮想利用者155（購入者・来訪者150、管理者5）を5分で立ち上げ、照会:更新=8:2（認証系は別）で2時間継続。PF-01/02/05/06/09/14 はランプアップ後の30分間で集計"
+      ],
+      "steps": "ピーク負荷を2時間継続し、最初の10分間と最後の10分間の95パーセンタイルを要求の区分（照会系・更新系・認証系：NFR-PF-01/02/09）ごとに算出し、システムエラー件数、10分ごとの応答時間とapp・dbのメモリ使用量の推移を記録する（全要求をまとめた95パーセンタイルは参考値）",
+      "expected_result": "区分ごとの最初の10分間と最後の10分間の95パーセンタイルの差が開始時比20%以内、システムエラー0件（NFR-PF-15）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 4 の TEST_ERROR（IT-TE-R4-001）により判定の集計を区分別に明確化（目標値20%以内・システムエラー0件は不変）"
+    },
+    {
+      "case_id": "IT-118",
+      "title": "同時310利用者（ピーク負荷の2倍）を10分間与えても在庫・金額の不整合が無く、システムエラーが1%以下",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-11",
+      "related_adr": null,
+      "integration_point": "負荷ツール（仮想利用者310）→ ENV-01 → PostgreSQL（在庫単位・注文）",
+      "test_category": "PERFORMANCE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-PF-11:overload"
+      ],
+      "execution_conditions": [
+        "ENV-01（性能）：docker compose（project mc-it-perf、app=gunicorn 3 worker・db=PostgreSQL 16.16）。12.1 の想定端末（CPU 4コア・メモリ 8GB）に合わせ app・db を同じ4論理CPU（cpuset 0-3）に固定し、メモリ上限 app 4GB・db 4GB。DJANGO_DEBUG=false、MC_TEST_HOOKS_ENABLED=false（試験用状態なし）",
+        "検証データ VDC-01〜VDC-03（購入者10,000・管理者7、商品600・在庫単位1,600・分類45・仕入先35・クーポン150・在庫数量99,999、注文約110,000・明細約330,000・配送先約110,000・決済記録約120,000・状態履歴約330,000）。VDC-01/02は初期データ一括投入、VDC-03は購入者・管理者のAPI操作で作成し、作成後のバックアップ（pg_dump）をリストアして再現する（12.2）",
+        "負荷発生：結合試験コード内の負荷ツール（Pythonスレッドの仮想利用者、要求ごとにTCP接続、思考時間5〜15秒の一様乱数、応答時間はクライアント側で計測＝受信〜送信完了より厳しい区間）を ENV-01 と同一端末で実行（DIF-09）。測定前に全APIを1回以上要求して起動直後の影響を除く",
+        "同時310利用者（購入者・来訪者300、管理者10）を10分間。操作内容・思考時間はPF-05と同じ"
+      ],
+      "steps": "310利用者の負荷を10分間与え、受け付けた要求の応答（正常・業務エラー・システムエラー）を集計し、負荷後に全在庫単位の在庫数量と全注文の金額整合をDBで確認する",
+      "expected_result": "システムエラー応答の割合1%以下、在庫数量が0未満の在庫単位0件、金額整合（割引後小計＝小計−割引額、合計＝割引後小計＋送料＋消費税額）を満たさない注文0件（NFR-PF-11）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-119",
+      "title": "ENV-01の全画面・全APIを動的診断ツールで診断し、重大度 高以上の指摘0件",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-29",
+      "related_adr": null,
+      "integration_point": "OWASP ZAP（プロキシ記録・能動スキャン）→ ENV-01（全画面・全API）",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-SC-29:dast"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-dast、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "動的診断：OWASP ZAP（zaproxy/zap-stable、ダイジェスト固定）をローカルコンテナで起動し、ENV-01（project mc-it-dast）の全画面・全APIの要求（来訪者・購入者・管理者）をZAPのプロキシ経由で送って記録した後、能動スキャンを実行する。外部へ接続しない",
+        "来訪者・購入者・管理者の要求を記録（ログアウト要求は能動スキャンの対象外）"
+      ],
+      "steps": "全画面（SCR-001〜010、101〜103、901）と全API（来訪者・購入者・管理者）の要求をZAP経由で送信して記録し、能動スキャンを実行して指摘を集計する",
+      "expected_result": "重大度 高（High）以上の指摘0件（NFR-SC-29）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-120",
+      "title": "8.2の脆弱性対策方針（VUL-01〜VUL-13）：動的診断で脆弱性が検出されず、構成・設定レビュー項目を満たす",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-21, NFR-LG-07",
+      "related_adr": null,
+      "integration_point": "OWASP ZAP診断結果、compose.yaml・Dockerfile・settings・テンプレート・Production Code",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-SC-21:vul-01-13"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-dast、app=gunicorn・db=PostgreSQL 16.16）を app/README.md 3章の `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "動的診断：OWASP ZAP（zaproxy/zap-stable、ダイジェスト固定）をローカルコンテナで起動し、ENV-01（project mc-it-dast）の全画面・全APIの要求（来訪者・購入者・管理者）をZAPのプロキシ経由で送って記録した後、能動スキャンを実行する。外部へ接続しない"
+      ],
+      "steps": "IT-119の診断結果を重大度別に集計し、VUL-08（本番で開発用機能・デバッグ無効、開発用サーバー不使用、内部サービス非公開、管理者の初期パスワードの作成方法）、VUL-10（依存・実行環境の版固定、外部CDN非依存）、VUL-12（利用者入力に基づく外部要求なし）を構成・コードで確認する",
+      "expected_result": "動的診断で重大度 中（Medium）以上の脆弱性0件、かつVUL-08・VUL-10・VUL-12の構成・設定レビュー項目を全て満たす（NFR-SC-21、NFR-LG-07。VUL-01〜07・09・11・13のセキュリティテストは既存ケース：IT-009/053/064/065/063/075/071/068/005/008/011/012等）",
+      "execution_type": "AUTOMATABLE",
+      "notes": null
+    },
+    {
+      "case_id": "IT-121",
+      "title": "サービス稼働率99.0%以上（運用時に測定／代替確認：復旧手順の整備）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（MON-01の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-02:availability"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "月次でMON-01の記録から稼働率を算出する。代替確認はNFR-AV-04・NFR-AV-05の復旧手順書の整備の確認",
+      "expected_result": "稼働率99.0%以上（ENV-02）。復旧手順が整備されている",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 稼働率は ENV-02 の運用時に MON-01 の記録で測定（DIF-02）。代替確認の対象（NFR-AV-04・NFR-AV-05 の復旧手順）は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（稼働率は連続稼働の記録が前提。ENV-01 での復旧後の全機能再開は IT-157 で確認するが稼働率の判定ではない）。依存：NOQ-01（本番基盤の選定）→ NFR-OM-19 の本番運用手順書、NOQ-02（監視ツール：MON-01）、工程：本番環境の構築・運用（ENV-02）"
+    },
+    {
+      "case_id": "IT-122",
+      "title": "計画停止は毎月第2水曜2:00〜4:00、7日前までに周知（運用時に測定／代替確認：運用手順書）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（計画停止の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-03:planned-outage"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "計画停止の実績時刻を記録する。代替確認は運用手順書に停止時間帯・周知手順が記載されていることの確認",
+      "expected_result": "月1回以内・1回2時間以内・7日前までに周知。運用手順書に停止時間帯・周知手順が記載",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 計画停止の実績は ENV-02 の運用時に記録（DIF-02）。代替確認の『運用手順書の停止時間帯・周知手順』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。周知は本システム外の静的ページ。ENV-01 で確認できる部分：なし（本システムに計画停止の機能・設定は無く、要件も求めていない）。依存：NOQ-01 → NFR-OM-19、工程：本番運用手順書の作成・運用（ENV-02）"
+    },
+    {
+      "case_id": "IT-123",
+      "title": "データベースの日次バックアップ（3:00開始、7世代、無停止）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-04",
+      "related_adr": null,
+      "integration_point": "ENV-02（バックアップ設定・MON-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-AV-04:backup"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "毎日の取得結果をMON-07で確認する。代替確認はバックアップの取得設定・保持世代の確認",
+      "expected_result": "日次（毎日3:00開始）・7世代",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: ENV-01 はバックアップの仕組みを設けない（DIF-03）。代替確認の『バックアップの取得設定・保持世代』は本番基盤の選定後に構築する本番設定で存在しない。ENV-01 で確認できる部分：なし（ENV-01 でバックアップ方式を選んで試すことは本番設定の先取りとなり、要件の確認方法ではない）。依存：NOQ-01（本番基盤・バックアップの保管先の選定）、DIF-03、工程：本番環境の構築（ENV-02）"
+    },
+    {
+      "case_id": "IT-124",
+      "title": "目標復旧時間6時間以内（運用時に測定／代替確認：復旧手順書と所要時間見積り）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-05",
+      "related_adr": null,
+      "integration_point": "ENV-02（障害発生時の記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-05:rto"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "障害の検知時刻と再開時刻を記録する。代替確認は復旧手順書の手順と所要時間見積りの確認",
+      "expected_result": "業務再開まで6時間以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: RTO は ENV-02 の運用時に障害の検知時刻と再開時刻で測定（DIF-03）。代替確認の『復旧手順書の手順と所要時間見積り』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：ENV-01 のアプリケーション・データベース停止からの復旧と全機能の再開は IT-157 で確認（参考：復旧の所要時間は検知・切り分けを含まず RTO の判定には使わない）。依存：NOQ-01 → NFR-OM-19、NOQ-02（MON-01）、NOQ-03（時間外体制）、工程：本番運用手順書の作成・運用（ENV-02）"
+    },
+    {
+      "case_id": "IT-125",
+      "title": "目標復旧時点：障害発生の24時間前以降（運用時に測定／代替確認：日次バックアップ設定とリストア手順）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-07",
+      "related_adr": null,
+      "integration_point": "ENV-02（本番でのリストア）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-AV-07:rpo"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番稼働前に本番環境でリストアし最終更新日時を確認する。代替確認は日次バックアップの設定とリストア手順の確認",
+      "expected_result": "障害発生の24時間前以降のデータを復元",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: RPO は本番稼働前に本番環境でリストアして確認（DIF-03）。代替確認の『日次バックアップの設定とリストア手順』は本番基盤の選定後に作成。ENV-01 で確認できる部分：なし（ENV-01 はバックアップの仕組みを設けない）。依存：NOQ-01、NFR-AV-04 の本番設定、NFR-OM-19 の本番運用手順書（リストア）、工程：本番環境の構築（ENV-02）"
+    },
+    {
+      "case_id": "IT-126",
+      "title": "目標復旧レベル：全業務を再開（運用時に測定／代替確認：復旧手順書に全機能の確認手順）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-08",
+      "related_adr": null,
+      "integration_point": "ENV-02（復旧後の操作確認）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-08:rlo"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "復旧後に全機能の操作確認を行う。代替確認は復旧手順書に全機能の確認手順が含まれることの確認",
+      "expected_result": "全業務を再開",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: ENV-02 で復旧後に全機能の操作確認を行う測定と、代替確認の『復旧手順書に全機能の確認手順が含まれること』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分（アプリケーション・データベースの停止から復旧した後に全機能が再開し、段階的な再開が無いこと）は GAP_FILL IT-157 へ分割して実施。依存：NOQ-01 → NFR-OM-19（障害時の復旧と全機能の確認）、工程：本番運用手順書の作成・運用（ENV-02）"
+    },
+    {
+      "case_id": "IT-127",
+      "title": "大規模災害への対応（要否：否）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-09",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-09:not-applicable"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "（検証方法：該当なし）",
+      "expected_result": "目標値：不要",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: NFR-AV-09 は要件内容が『（要否：否）』、目標値『不要』、測定条件・検証方法・優先度が『該当なし』で、観測できる振る舞い・制約を定めていない（災害時の業務再開を求めない判断であり、本システムに何かを行わない・持たないことを求める記述ではない）。round 8 の再確認でも検証すべき動作なし"
+    },
+    {
+      "case_id": "IT-128",
+      "title": "障害時の縮退（該当なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-10",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-10:not-applicable"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "（検証方法：該当なし）",
+      "expected_result": "目標値：該当なし",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: NFR-AV-10 は要件内容・指標・目標値・測定条件・検証方法・優先度が全て『該当なし』。根拠は『縮退運転を求めない』で、縮退運転を行わないことを制約として定めていない（決済が本システム内の模擬機能で外部連携先の停止が発生しないことは IT-154・IT-074 で確認）。round 8 の再確認でも検証すべき動作なし"
+    },
+    {
+      "case_id": "IT-129",
+      "title": "バックアップの保管（本番DBと同時に失われない場所、7日）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-11",
+      "related_adr": null,
+      "integration_point": "ENV-02（保管先）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-AV-11:backup-storage"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番環境構築時に保管先を確認する。代替確認はバックアップの保管先の設定の確認",
+      "expected_result": "保管期間7日",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: バックアップの保管先（本番DBと同時に失われない場所、7日）は本番基盤の選定時に決める（NOQ-01：本番のバックアップの保管先）ため設定が存在しない（DIF-03）。ENV-01 で確認できる部分：なし（ENV-01 はバックアップの仕組みを設けない）。依存：NOQ-01、工程：本番環境の構築（ENV-02）"
+    },
+    {
+      "case_id": "IT-130",
+      "title": "リストア4時間以内（運用時に測定／代替確認：リストア手順書と所要時間見積り）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-12",
+      "related_adr": null,
+      "integration_point": "ENV-02（本番でのリストア）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-AV-12:restore"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番稼働前に本番環境でリストアし所要時間を記録する。代替確認はリストア手順書の手順と所要時間見積りの確認",
+      "expected_result": "リストア所要時間4時間以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: リストア所要時間は本番稼働前に本番環境で記録（DIF-03）。代替確認の『リストア手順書と所要時間見積り』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（IT-080 で ENV-01 の更新直前データ（3年後データ量）の読込みを実施・計時しているが、NFR-AV-04 の日次バックアップからの本番環境の復元ではなく判定に使わない）。依存：NOQ-01、NFR-AV-04 の本番設定、NFR-OM-19（リストア）、工程：本番環境の構築（ENV-02）"
+    },
+    {
+      "case_id": "IT-131",
+      "title": "定期的に実行するバッチ処理を持たない（未払い注文の自動キャンセル・保存期間経過データの自動削除が起きない）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-12",
+      "related_adr": null,
+      "integration_point": "ENV-01（app・db コンテナのプロセス、DB の注文関連データ・監査ログ）← 現在日時（NFR-OM-06(1)）・アプリケーションの再起動",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-PF-12:not-applicable"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）",
+        "現在日時を注文の8年後（2035-04-11T10:00:00+09:00）へ進めてアプリケーションを再起動し、130秒間（分の境界を2回含む）観測する。プロセスは10秒ごとに docker top で採取する"
+      ],
+      "steps": "未払い（注文受付）の注文と支払済の注文、ログイン・ログアウトの監査ログを作成し、現在日時を8年後へ進めて再起動した後、130秒間 app・db のプロセスを採取し、観測前後の注文・注文明細・配送先・決済記録・注文状態履歴・監査ログと PostgreSQL の拡張（pg_extension）を比較する",
+      "expected_result": "app のプロセスは gunicorn だけ、db のプロセスは PostgreSQL だけで、定期実行の仕組み（cron・スケジューラ・pg_cron）0件。観測の前後で未払いの注文は注文受付、支払済の注文は支払済のままで、保存期間を経過したものを含む全データが不変（NFR-PF-12 根拠：本システムは定期的に実行するバッチ処理を持たない。未払い注文の自動キャンセル・保存期間経過データの自動削除は本リリースの対象外）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：round 7 まで NOT_RUN（目標値・検証方法 該当なし）。根拠欄が観測できる制約（定期的に実行するバッチ処理を持たない）を定めているため、ENV-01 で確認する自動テストへ変更"
+    },
+    {
+      "case_id": "IT-132",
+      "title": "バックアップは無停止で03:00〜04:00に実行（運用時に測定／代替確認：取得がサービス停止を伴わないことの設定確認）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-PF-13",
+      "related_adr": null,
+      "integration_point": "ENV-02（MON-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-PF-13:backup-window"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "MON-07で開始・終了時刻を記録する。代替確認はバックアップの取得がサービスの停止を伴わない設定であることの確認",
+      "expected_result": "03:00〜04:00（1時間以内に完了）",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: バックアップの実行時間帯は ENV-02 で MON-07 により記録（DIF-03）。代替確認の『バックアップの取得がサービスの停止を伴わない設定』は本番のバックアップ設定（NOQ-01）で存在しない。ENV-01 で確認できる部分：『定期ジョブはバックアップのみ』のうち本システムに定期ジョブが無いことは IT-131（NFR-PF-12）・IT-077（NFR-AV-01）で確認済み。依存：NOQ-01、NOQ-02（MON-07）、工程：本番環境の構築（ENV-02）"
+    },
+    {
+      "case_id": "IT-133",
+      "title": "アプリケーションログを90日以上保管し検索できる（運用時に測定／代替確認：保管期間の設定）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（ログ保管領域）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-02:log-retention"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "稼働後90日時点で初日のログを検索する。代替確認はログの保管期間の設定の確認",
+      "expected_result": "90日以上",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: ENV-01 はアプリケーションログを保管しない（DIF-06）。代替確認の『ログの保管期間の設定』は本番のログ保管領域（NOQ-01 で決める）の設定で存在しない。ENV-01 で確認できる部分：ログの出力内容・形式（検索できる形式）は IT-097・IT-069 で確認済み、保管期間は ENV-02 のみ。依存：NOQ-01（本番のログ保管領域）、工程：本番環境の構築・運用（ENV-02、稼働後90日）"
+    },
+    {
+      "case_id": "IT-134",
+      "title": "監査ログを1年以上保管（運用時に測定／代替確認：削除手順が1年以内を削除しない条件）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用手順書）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-OM-03:audit-retention"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "年1回の削除前に直近1年分を確認する。代替確認は削除手順が1年以内の監査ログを削除しない条件であることの確認",
+      "expected_result": "1年以上",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 保管期間（1年）は ENV-02 の運用時に確認し、代替確認の『削除手順が1年以内の監査ログを削除しない条件』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）の『保存期間経過データの削除（年1回）』の項目。ENV-01 で確認できる部分（システムの処理が保存期間内の監査ログを削除・変更しないこと）は GAP_FILL IT-159 へ分割して実施（静的確認 IT-081、--reset で監査ログが残ることは IT-101）。依存：NOQ-01 → NFR-OM-19、DIF-06、工程：本番運用手順書の作成・運用（ENV-02）"
+    },
+    {
+      "case_id": "IT-135",
+      "title": "有人運用時間：平日9:00〜18:00（運用時に測定／代替確認：運用手順書の対応時間帯・連絡先）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-08",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用体制）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-08:staffed-hours"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "対応記録で対応時刻を確認する。代替確認は運用手順書に対応時間帯と連絡先が記載されていることの確認",
+      "expected_result": "平日9:00〜18:00",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 運用体制は ENV-01 に設けない（DIF-05）。代替確認の『運用手順書の対応時間帯と連絡先』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）、時間外の対応体制は未決（NOQ-03）。ENV-01 で確認できる部分：なし（人の運用体制で本システムの機能ではない）。依存：NOQ-01 → NFR-OM-19、NOQ-03、工程：本番運用体制の確定・運用（ENV-02）"
+    },
+    {
+      "case_id": "IT-136",
+      "title": "6.2の監視（MON-01〜MON-10）の実施（運用時に測定／代替確認：監視設定の一覧）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-09",
+      "related_adr": null,
+      "integration_point": "ENV-02（監視ツール）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-09:monitoring"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番稼働前に閾値超過を擬似発生させ通知を確認する。代替確認は監視設定の一覧が6.2と一致することの確認",
+      "expected_result": "6.2の全項目",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 6.2 の監視は ENV-02 を対象とし ENV-01 は監視の対象外（NFR-OM-09・6.2、DIF-04）。代替確認の『監視設定の一覧』は監視ツール・通知手段が未決（NOQ-02）で存在しない。ENV-01 で確認できる部分：監視の入力となるログ（LOG-02・LOG-03・LOG-06）の出力は IT-097 で確認済みで、監視の実施そのものは ENV-02 のみ。依存：NOQ-02、NOQ-01、工程：本番環境の構築（ENV-02、稼働前の閾値超過の擬似発生）"
+    },
+    {
+      "case_id": "IT-137",
+      "title": "閾値超過の検知から通知まで5分以内（運用時に測定／代替確認：通知設定）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-10",
+      "related_adr": null,
+      "integration_point": "ENV-02（監視ツール）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-10:notification"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "NFR-OM-09の確認時に検知時刻と受信時刻の差を記録する。代替確認は通知設定の確認",
+      "expected_result": "5分以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 通知までの時間は ENV-02 で NFR-OM-09 の確認時に測定（DIF-04）。代替確認の『通知設定』は監視ツール・通知手段が未決（NOQ-02）で存在しない。ENV-01 で確認できる部分：なし（ENV-01 は監視の対象外）。依存：NOQ-02、工程：本番環境の構築（ENV-02）"
+    },
+    {
+      "case_id": "IT-138",
+      "title": "セキュリティパッチ（CVSS 7.0以上）を公開から30日以内に適用（運用時に測定／代替確認：運用手順書）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-14",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用記録）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-14:patching"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "パッチの公開日と適用日を記録する。代替確認は運用手順書にパッチの確認頻度（月1回）と適用手順が記載されていることの確認",
+      "expected_result": "30日以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: パッチの公開日・適用日は ENV-02 の運用時に記録（DIF-05）。代替確認の『運用手順書にパッチの確認頻度（月1回）と適用手順』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）（app/README.md 1章・9章は ENV-01 の版更新・照合の記載で、確認頻度・本番への適用手順は無い）。ENV-01 で確認できる部分：リリース時点の依存ライブラリの既知脆弱性の照合は IT-143（NFR-SC-11）で実施。依存：NOQ-01 → NFR-OM-19、工程：本番運用（ENV-02）"
+    },
+    {
+      "case_id": "IT-139",
+      "title": "問い合わせの一次回答4時間以内（運用時に測定／代替確認：運用手順書の連絡経路・受付時間・回答期限）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-16",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用体制）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-OM-16:inquiry"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "受付時刻と一次回答時刻を記録する。代替確認は運用手順書に連絡経路・受付時間・回答期限が記載されていることの確認",
+      "expected_result": "受付から4時間以内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 一次回答の時間は ENV-02 の運用時に記録（DIF-05）。代替確認の『運用手順書の連絡経路・受付時間・回答期限』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（問い合わせは本システム外の人の運用）。依存：NOQ-01 → NFR-OM-19、NOQ-03、工程：本番運用体制の確定・運用（ENV-02）"
+    },
+    {
+      "case_id": "IT-140",
+      "title": "本番への初期データ一括投入を2027-03-29〜2027-03-31に実施（構成・設定レビュー：移行計画）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-05",
+      "related_adr": null,
+      "integration_point": "ENV-02（移行計画）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-05:migration-window"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "移行計画に実施日・実施者・在庫数量の確定時刻が記載されていることを確認する",
+      "expected_result": "2027-03-29〜2027-03-31",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 検証方法は『移行計画に実施日・実施者・在庫数量の確定時刻が記載されていること』の構成・設定レビューで、本番環境への移行計画は本番基盤・運用体制（NOQ-01・NOQ-03）の確定が前提（1.2：本比較実験の対象外）。ENV-01 で確認できる部分（在庫数量が投入時点の定義ファイルの値のまま反映されること）は GAP_FILL IT-158 へ分割して実施。依存：NOQ-01、NOQ-03、工程：本番移行計画の作成（稼働開始前 2027-03-29〜03-31）"
+    },
+    {
+      "case_id": "IT-141",
+      "title": "停止許容時間（該当なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-06",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-06:not-applicable"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "（検証方法：該当なし）",
+      "expected_result": "目標値：該当なし",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: NFR-MG-06 は要件内容から優先度まで全て『該当なし』。根拠は『新規システムのため移行作業によって停止する稼働中のサービスが無い』で、本システムの振る舞いではなく移行時の外部状況の記述。round 8 の再確認でも検証すべき動作なし"
+    },
+    {
+      "case_id": "IT-142",
+      "title": "本番環境の通信はTLS 1.2以上のHTTPSのみ（運用時に測定：TLS 1.1以下の失敗・TLS 1.2以上の接続）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-02",
+      "related_adr": null,
+      "integration_point": "ENV-02（TLS終端）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-02:tls-version"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番環境の構築時に、TLS 1.1以下での接続失敗とTLS 1.2以上での接続、HTTPで業務データを送受信できないことを確認する",
+      "expected_result": "TLS 1.2以上",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: TLS 1.2 以上の確認は本番環境の構築時に実施（DIF-08）。ENV-01 は HTTP を許容し、TLS 終端・サーバー証明書は本番基盤とあわせて決める（NOQ-01・NOQ-04）ため設定が存在しない。ENV-01 で確認できる部分：アプリケーションの HTTPS 強制・Secure 属性は IT-089、データベースへの経路が外部から到達できないことは IT-083 で確認済み。依存：NOQ-01、NOQ-04、工程：本番環境の構築（ENV-02）"
+    },
+    {
+      "case_id": "IT-143",
+      "title": "全依存ライブラリにCVSS 7.0以上の既知の脆弱性が無い（脆弱性診断：公開脆弱性情報との照合）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-11",
+      "related_adr": null,
+      "integration_point": "app/requirements.txt の == 固定版全件 ＋ アプリケーションのイメージ（ENV-01）に導入済みの全パッケージ（pip を含む）→ 公開脆弱性DB OSV（https://api.osv.dev、オンライン）",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-SC-11:dependency-vulns"
+      ],
+      "execution_conditions": [
+        "ネットワーク：インターネット（https://api.osv.dev）への接続が必要。run_integration.py に --online-checks を指定した実行でだけ実施する（未指定の実行では理由付きで SKIPPED。NFR-OM-06：自動テストはインターネットに接続せずに実行できること）",
+        "送信する情報はパッケージ名・版・エコシステム（PyPI）と、該当した脆弱性のIDだけ。秘密情報・ソースコード・データは送らない",
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`。イメージ（app/Dockerfile）で `python -m pip list --format=json` を実行し、導入済みの全パッケージと版を取得する",
+        "照合対象：app/requirements.txt の == 固定版の全件（環境マーカー付きの Windows 専用を含む）とイメージの導入済みパッケージ（pip を含む）の和集合",
+        "重大度：OSV の各脆弱性の CVSS v3 ベクトルから基本値を算出（CVSS v3.1 仕様）。CVSS v3 が無い場合は GitHub Advisory の重大度区分（HIGH・CRITICAL＝7.0以上）、それも無い場合は別名（GHSA）の記録を参照。判定できない脆弱性は不合格として扱う",
+        "照会日時（UTC・JST）・照会先・照合件数・結果を成果物 vulnerability/it-143-osv.json に記録する"
+      ],
+      "steps": "全依存ライブラリ（固定版全件とイメージの導入済みパッケージ）の名前と版を OSV の照会API（querybatch）で公開脆弱性情報と照合し、該当した脆弱性の詳細（/v1/vulns/<id>）から CVSS 基本値を求める",
+      "expected_result": "CVSS 7.0以上 0件（NFR-SC-11。重大度を判定できない該当も0件）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：round 7 まで BLOCKED（オフラインの自動テストに入れられない）。要件の検証方法『リリース前に全依存ライブラリを公開されている脆弱性情報と照合する』を、ネットワークを要する実施条件付きの自動実行へ変更（期待結果は不変）"
+    },
+    {
+      "case_id": "IT-144",
+      "title": "多要素認証を設けない（メールアドレスとパスワードだけで認証が完了する）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-13",
+      "related_adr": null,
+      "integration_point": "Web API（POST /api/auth/login）・画面（SCR-004）→ 認証 → 保護された API・画面、URL 構成（ENV-01）",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-13:not-applicable"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）"
+      ],
+      "steps": "初期データの購入者・管理者として API と画面からメールアドレス・パスワードを送信し、応答・遷移先・ログイン画面の入力項目・URL 構成（Django の URL 定義）を確認する",
+      "expected_result": "API はログイン状態（トークン）を返し保護された API（/api/auth/me、/api/admin/orders）を利用でき、画面はログイン後の画面へ直接遷移する。2要素目（ワンタイムコード・認証コード等）の要求・入力項目・URL 0件（NFR-SC-13 根拠：多要素認証を設けない）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：round 7 まで NOT_RUN（目標値・検証方法 該当なし）。根拠欄の『多要素認証を設けない』を ENV-01 で確認する自動テストへ変更"
+    },
+    {
+      "case_id": "IT-145",
+      "title": "パスワードの変更・再設定の機能を持たず、有効期限・初期パスワードの変更強制を設けない",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-17",
+      "related_adr": null,
+      "integration_point": "URL 構成・全画面（SCR-001〜010・101〜103・901）・ログイン（API/画面）← 現在日時（NFR-OM-06(1)）（ENV-01）",
+      "test_category": "SECURITY",
+      "criterion": "authentication",
+      "coverage_keys": [
+        "NFR-SC-17:not-applicable"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）",
+        "ログインの時点：2027-04-10T10:00:00+09:00 と想定運用期間の終わり 2032-03-31T23:00:00+09:00。対象は初期データの管理者（初期パスワード）と会員登録した購入者"
+      ],
+      "steps": "URL 構成と全画面の表示内容からパスワードの変更・再設定の機能を探し、管理者（初期パスワード）と購入者で両時点に API・画面からログインする",
+      "expected_result": "パスワードの変更・再設定の URL・画面の案内 0件。両時点とも同じパスワードでログインでき（API 200、画面は通常のログイン後の画面へ遷移）、パスワード変更への誘導なし（NFR-SC-17 根拠：変更・再設定の機能は対象外（OOS-09）、有効期限・再利用禁止世代・初期パスワードの変更強制を設けない）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：round 7 まで NOT_RUN（目標値・検証方法 該当なし）。根拠欄の制約を ENV-01 で確認する自動テストへ変更"
+    },
+    {
+      "case_id": "IT-146",
+      "title": "本番DB・バックアップの保存データが判読できない（運用時に測定／代替確認：構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-20",
+      "related_adr": null,
+      "integration_point": "ENV-02（保存媒体）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-SC-20:encryption-at-rest"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番環境の構築時に保存媒体・バックアップが判読できない設定であることを確認する",
+      "expected_result": "ENV-02の全データとバックアップが判読できない",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 保存媒体・バックアップの判読防止は本番環境の構築時に確認（DIF-07）。ENV-01 は保存媒体からの判読の防止を設けず、本番の保存時暗号化の設定は本番基盤（NOQ-01）の選定後に設定するため存在しない。ENV-01 で確認できる部分：なし（パスワードの非可逆保存は NFR-SC-01 の別ケース）。依存：NOQ-01、工程：本番環境の構築（ENV-02）"
+    },
+    {
+      "case_id": "IT-147",
+      "title": "送信元単位の要求数の制限を行わない（ログイン試行回数の制限も行わない）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-27",
+      "related_adr": null,
+      "integration_point": "同一送信元（127.0.0.1）→ Web API・画面（ENV-01、gunicorn）",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-SC-27:not-applicable"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）",
+        "同一の送信元から14並列で計420要求（商品一覧検索 API 300・商品一覧画面 120）を連続送信する。ログインは誤ったパスワードで API 30回・画面 10回の後に正しいパスワードで送信する"
+      ],
+      "steps": "同一送信元から連続要求を送り応答を集計し、誤ったパスワードでのログインを繰り返した後に正しいパスワードでログインする",
+      "expected_result": "全要求が通常の応答（200、Retry-After なし、429・503 なし）。誤ったパスワードの API ログインは毎回 認証エラー（401）で、その後正しいパスワードでログインできる（API 200、画面 302）（NFR-SC-27 根拠：送信元単位のリクエスト数の制限を行わない。ログイン試行回数の制限も対象外：OOS-11）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：round 7 まで NOT_RUN（目標値・検証方法 該当なし）。根拠欄の『送信元単位のリクエスト数の制限を行わない』を ENV-01 で確認する自動テストへ変更"
+    },
+    {
+      "case_id": "IT-148",
+      "title": "画面・API にファイルをアップロードする機能が無い",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-SC-28",
+      "related_adr": null,
+      "integration_point": "全画面（SCR-001〜010・101〜103・901）・本文を受け付ける全 Web API・データモデル → DB・ファイル（ENV-01）",
+      "test_category": "SECURITY",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-SC-28:not-applicable"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）",
+        "ファイル部分（内容とファイル名に乱数の目印を含む）を持つ multipart/form-data を、本文を受け付ける全 Web API（11種）へ送信する"
+      ],
+      "steps": "全画面の HTML のファイル入力欄・multipart フォーム、データモデルのファイル項目を確認し、全 Web API へファイル付きの要求を送った後、DB の全データ（pg_dump）とアプリケーションのファイル（/app・/tmp・/home）に目印が無いことを確認する",
+      "expected_result": "ファイル入力欄・multipart フォーム 0件、データモデルのファイル項目 0件、送ったファイルの内容が DB・ファイルのどこにも保存されない（NFR-SC-28 根拠：画面・API にファイルをアップロードする機能が無い）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：round 7 まで NOT_RUN（目標値・検証方法 該当なし）。根拠欄の『ファイルをアップロードする機能が無い』を ENV-01 で確認する自動テストへ変更"
+    },
+    {
+      "case_id": "IT-149",
+      "title": "本番のサーバー・DB・バックアップ・ログの所在を日本国内に置く（運用時に測定／代替確認）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-06",
+      "related_adr": null,
+      "integration_point": "ENV-02（設置場所）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-06:location"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "本番基盤の選定・構築時に所在地を確認する",
+      "expected_result": "日本国内",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 所在地は本番基盤の選定・構築時に確認（DIF-07）。本番基盤が未選定（NOQ-01）で所在地の設定・契約が存在しない。ENV-01 で確認できる部分：なし（ENV-01 は開発者の PC）。依存：NOQ-01、工程：本番基盤の選定（ENV-02）"
+    },
+    {
+      "case_id": "IT-150",
+      "title": "採用製品のサポート期限が更新計画に記載されている（構成・設定レビュー）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-10",
+      "related_adr": null,
+      "integration_point": "更新計画（NOQ-07）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-10:update-plan"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "稼働開始前に各製品のサポート期限を確認し、更新計画に記載されていることを確認する",
+      "expected_result": "期限到来前の後継版への更新計画",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 検証方法は『各製品のサポート期限を確認し、更新計画に記載されていること』。後継版への更新計画は未決事項 NOQ-07（担当：システム運用担当、期限 2027-09-30、未着手）で、14章により本比較実験の開始条件・対象外。ENV-01 で確認できる部分：採用版と各期限（2028-04 以降）の照合は IT-088 で確認済み。依存：NOQ-07、工程：更新計画の作成（稼働開始前）"
+    },
+    {
+      "case_id": "IT-151",
+      "title": "機器・消費エネルギー（該当なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-EN-13",
+      "related_adr": null,
+      "integration_point": "該当なし",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-EN-13:not-applicable"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "（検証方法：該当なし）",
+      "expected_result": "目標値：該当なし",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: NFR-EN-13 は要件内容から優先度まで全て『該当なし』。根拠は『本番基盤が未選定であり、機器の設置スペース・消費電力に関する制約が無い』で、観測できる振る舞い・制約を定めていない。round 8 の再確認でも検証すべき動作なし"
+    },
+    {
+      "case_id": "IT-152",
+      "title": "注文関連データの7年保存（構成・設定レビュー：保存期間経過データの削除手順）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-LG-03",
+      "related_adr": null,
+      "integration_point": "ENV-02（運用手順書）",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-LG-03:retention"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であることを確認する",
+      "expected_result": "注文日から7年以内を削除しない",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "BLOCKED: 確認方法は『保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であること』の構成・設定レビューで、削除手順は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）の『保存期間経過データの削除（年1回）』の項目。ENV-01 で確認できる部分（システムの処理が注文日から7年以内の注文関連データを削除・変更しないこと）は GAP_FILL IT-159 へ分割して実施（静的確認 IT-081）。依存：NOQ-01 → NFR-OM-19、工程：本番運用手順書の作成（ENV-02）"
+    },
+    {
+      "case_id": "IT-153",
+      "title": "本システムは特定商取引法の法定事項の表示機能を持たない（本書の適用範囲で対象外）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-LG-04",
+      "related_adr": null,
+      "integration_point": "非機能要件定義書 1.2・全画面（SCR-001〜010・101〜103・901）・URL 構成（ENV-01）",
+      "test_category": "SCREEN",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-LG-04:out-of-scope"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）"
+      ],
+      "steps": "本書の適用範囲（1.2）の対象外に OOS-16 が記載されていることを確認し、全画面の表示内容・リンク先と URL 構成から法定事項（特定商取引法に基づく表記）の表示機能を探す",
+      "expected_result": "1.2 の対象外に「特定商取引法に基づく表記」の静的ページ（OOS-16）が記載され、全画面・URL に法定事項の表示・リンク 0件（NFR-LG-04 対応方針：本システムは法定事項の表示機能を持たない。表示内容の確認は本システム外）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：round 7 まで NOT_RUN（本システムの対象外）。対応方針の『本システムは法定事項の表示機能を持たない』と確認方法（1.2 で対象外であること）を ENV-01・要件定義書で確認する自動テストへ変更"
+    },
+    {
+      "case_id": "IT-154",
+      "title": "実在の決済サービス・外部サービスと接続せずに支払が完了する（外部への経路が無い ENV-01）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-LG-10",
+      "related_adr": null,
+      "integration_point": "API の支払 → 決済サービス（本システム内の模擬機能 payments.mock.MockPaymentGateway）→ 決済記録・LOG-06（ENV-01、外部へ接続できないネットワーク）",
+      "test_category": "API",
+      "criterion": "api",
+      "coverage_keys": [
+        "NFR-LG-10:not-applicable"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-offline、app=gunicorn・db=PostgreSQL 16.16）。既定のネットワークを internal（外部への経路・既定経路なし）とし app のポート公開を外した構成で起動する。要求は app コンテナ内から 127.0.0.1:8000 へ送る。試験専用の環境変数ファイル（リポジトリ外）を使用し、終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）"
+      ],
+      "steps": "外部への経路が無いこと（internal ネットワーク、既定経路なし）を確認した後、初期データの購入者で注文を確定し、支払（否認→承認）を行い、注文・決済記録・外部連携ログ（LOG-06）と決済サービスの設定を確認する",
+      "expected_result": "外部へ接続できない状態で否認（409）・承認（200、支払済）とも応答し、決済記録は否認・承認（取引参照番号あり）の順に作成され、LOG-06 の応答受信は否認・承認。決済サービスの設定は本システム内の模擬機能（NFR-LG-10：本リリースは実在の決済サービス・外部サービスと契約・接続しない。外部への接続が無いことは NFR-EN-05 の運用テスト（IT-074）でも確認）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：round 7 まで NOT_RUN（確認方法 該当なし）。求められる事項の『実在の決済サービス・外部サービスと契約・接続しない』のうち接続しないことを、外部への経路が無い ENV-01 で確認する自動テストへ変更"
+    },
+    {
+      "case_id": "IT-155",
+      "title": "JIS X 8341-3:2016 適合レベルAのうち人による判定が必要な達成基準のチェックリスト確認",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-05",
+      "related_adr": null,
+      "integration_point": "全画面 → 人による適合確認",
+      "test_category": "NOT_AUTOMATABLE",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-05:level-a-human"
+      ],
+      "execution_conditions": [
+        "自動実行しない（NOT_AUTOMATABLE）。理由と要件根拠をEvidenceへ記録し、計画項目として分母に残す"
+      ],
+      "steps": "適合レベルAの達成基準のチェックリストで全画面を人が確認する（代替テキストの適切さ、情報・関係性の意味、意味のある順序、感覚的な特徴に依存しない説明、色だけに依存しない、リンクの目的、見出し・ラベルの適切さ等）",
+      "expected_result": "全画面で適合レベルAの全達成基準を満たす",
+      "execution_type": "NOT_AUTOMATABLE",
+      "notes": "NOT_RUN: 適合レベルA のうち人による判定が必要な達成基準（代替テキストの適切さ、情報・関係性の意味、意味のある順序、感覚的な特徴に依存しない説明、色だけに依存しない、リンクの目的、見出し・ラベルの適切さ、入力エラーの説明の適切さ等）。機械では適否を判定できず、結合試験Agentは人による評価を代替できない。機械的に判定できる部分は IT-106（axe-core）と round 8 で分割した GAP_FILL IT-156（ブラウザ操作：2.1.2・3.2.1・3.2.2・2.2.2/2.3.1・2.4.3）で実施。依存：人による互換性・操作性テスト（チェックリスト確認）、工程：受入前の人の評価"
+    },
+    {
+      "case_id": "IT-156",
+      "title": "全画面の JIS X 8341-3:2016 適合レベルA のうち、ブラウザ操作で機械的に判定できる達成基準（2.1.2・3.2.1・3.2.2・2.2.2/2.3.1・2.4.3 の正の tabindex）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-US-05",
+      "related_adr": null,
+      "integration_point": "ブラウザ（Edge）のキーボード操作・入力操作 → 全画面（SCR-001〜010・101〜103・901、入力エラーの状態を含む）",
+      "test_category": "ACCESSIBILITY",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-US-05:level-a-operation"
+      ],
+      "execution_conditions": [
+        "使い捨てDocker PostgreSQL 16.16（postgres:16.16-trixie ダイジェスト固定、127.0.0.1のみ公開）にpytest-djangoがテストDBを作成し、終了後に破棄する",
+        "Django live_server（実HTTP・スレッド型WSGI）でapp/を起動。MC_ENVIRONMENT=test、MC_TEST_HOOKS_ENABLED=true（NFR-OM-06の試験用状態を有効化）",
+        "試験データはテスト内でORM（またはFR-060）により作成し、テスト間で共有しない（transactional_dbでテストごとにTRUNCATE）",
+        "現在日時はNFR-OM-06(1)の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する",
+        "Microsoft Edge（インストール済み）をPlaywright 1.66.0でheadless起動し、画面を実ブラウザのキーボード操作・入力操作で操作する",
+        "対象画面：SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901 と SCR-003・SCR-006 の入力エラーの状態（計16状態。来訪者・購入者・管理者として表示に必要なデータを作成）",
+        "判定方法：キーボードトラップは、同じ要素が10回以上連続してフォーカスを保持する、またはフォーカスが画面の外（または先頭）へ移動しない場合（日付入力は欄内の年・月・日でフォーカスを保持する）。状況の変化は画面遷移・新しいウィンドウ・ダイアログ・URL の変化"
+      ],
+      "steps": "全16状態で、Tab・Shift+Tab だけでフォーカスを移動し（2.1.2）、フォーカス移動中に状況の変化が起きないこと（3.2.1）、各入力欄・選択肢・チェックを1つずつ変更して状況の変化が起きないこと（3.2.2）、5秒を超えて動く・点滅する表示（2.2.2・2.3.1）と正の tabindex（2.4.3）が無いことを確認する",
+      "expected_result": "全画面で違反0件：キーボードトラップ0件、フォーカス・入力の変更による画面遷移・新しいウィンドウ・ダイアログ0件、5秒を超えるアニメーション・marquee/blink/video/自動再生/meta refresh 0件、正の tabindex 0件（NFR-US-05 の適合レベルAのうちブラウザ操作で機械的に判定できる部分。axe-core の規則は IT-106、人による判定が必要な達成基準は IT-155）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：IT-155（人による判定が必須）のうち自動化できる部分を GAP_FILL として分割"
+    },
+    {
+      "case_id": "IT-157",
+      "title": "ENV-01 でアプリケーション・データベースの停止から復旧した後、障害前に提供していた全機能が再開する（段階的な再開なし）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-AV-08",
+      "related_adr": null,
+      "integration_point": "ENV-01（docker compose stop / start / up -d）→ 全業務の Web API・画面・初期データ一括投入",
+      "test_category": "OPERATION",
+      "criterion": "end-to-end-flow",
+      "coverage_keys": [
+        "NFR-AV-08:env01-recovery"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）",
+        "想定障害（NFR-AV-05 のうち ENV-01 で再現できるもの）：(1) データベースの停止（docker compose stop db → start db）、(2) アプリケーション・データベースの停止（docker compose stop → 1回の起動操作 docker compose up -d）。ENV-02 での測定と復旧手順書の確認は IT-126"
+      ],
+      "steps": "障害前に注文（注文受付・支払済）を作成し、障害を発生させて応答できないことを確認した後に復旧し、目標値の全業務（商品閲覧・会員登録・ログイン・カート・注文確定・支払・注文照会・キャンセル、在庫確認・注文照会・出荷登録・配達完了登録・キャンセル、初期データ一括投入）を API・画面で1回ずつ実行する",
+      "expected_result": "両方の障害とも、復旧後に全業務が成功し（各 API・画面が正常応答、初期データ一括投入は終了コード0）、障害前の注文を照会・支払・出荷登録・配達完了登録・キャンセルできる。一部の機能だけが再開した状態 0件（NFR-AV-08 のうち ENV-01 で確認できる部分）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：IT-126（BLOCKED、ENV-02・復旧手順書）から ENV-01 で確認できる部分を GAP_FILL として分割"
+    },
+    {
+      "case_id": "IT-158",
+      "title": "初期データ一括投入で、投入時点の在庫数量（定義ファイルの値）が全在庫単位にそのまま反映される",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-MG-05",
+      "related_adr": null,
+      "integration_point": "定義ファイル（VDC-04 の件数構成、在庫数量を変えた2版）→ 初期データ一括投入（--reset）→ 在庫単位（DB）",
+      "test_category": "MIGRATION",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-MG-05:stock-reflection"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "VDC-04 と同じ件数構成（管理者7・仕入先20・商品分類30・商品300・在庫単位800）の定義ファイルで、在庫数量を在庫管理表の 12:00 時点・17:00 時点を想定した異なる値（0 を含む）にした2版を順に --reset 付きで投入する。移行計画（実施日・実施者・在庫数量の確定時刻）の確認は IT-140"
+      ],
+      "steps": "各版の投入後に全在庫単位の在庫数量を定義ファイルの値と照合する",
+      "expected_result": "両版とも全800在庫単位の在庫数量が定義ファイルの値と一致し、後の版の投入後は後の版の値だけが反映される（NFR-MG-05：在庫数量は投入時点の在庫管理表の値を反映すること。ENV-01 で確認できる部分）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：IT-140（BLOCKED、移行計画）から ENV-01 で確認できる部分を GAP_FILL として分割"
+    },
+    {
+      "case_id": "IT-159",
+      "title": "保存期間内の監査ログ（1年）と注文関連データ（注文日から7年）を、システムの処理（再起動・ログイン・初期データ一括投入）で削除・変更しない（ENV-01）",
+      "origin": "AI_GENERATED",
+      "generation_stage": "GAP_FILL",
+      "requirement_id": "NFR-OM-03, NFR-LG-03",
+      "related_adr": null,
+      "integration_point": "ENV-01（再起動・API・初期データ一括投入）→ DB（監査ログ・注文・注文明細・配送先・決済記録・注文状態履歴）← 現在日時（NFR-OM-06(1)）",
+      "test_category": "DATABASE",
+      "criterion": "database",
+      "coverage_keys": [
+        "NFR-OM-03:env01-kept",
+        "NFR-LG-03:env01-kept"
+      ],
+      "execution_conditions": [
+        "ENV-01：docker compose（project mc-it-scope、app=gunicorn・db=PostgreSQL 16.16）を `docker compose build`・`docker compose up -d` で起動。試験専用の環境変数ファイル（リポジトリ外）を使用し本番認証情報は使わない。終了後 `docker compose down -v`",
+        "初期データは seed/initial_data.json を初期データ一括投入（--reset）で投入する。現在日時は NFR-OM-06(1) の試験用状態（PUT /api/test-support/clock）で 2027-04-10T10:00:00+09:00 に固定する（ケースで指定した時点へ変更する場合を除く）",
+        "現在日時を注文日（2027-04-10T10:00）から 1年経過の直前（2028-04-10T09:59）と 7年経過の直前（2034-04-10T09:59）へ進め、各時点でアプリケーションを再起動し、ログインと初期データ一括投入（--reset なし）を行う。--reset による削除（NFR-SC-23 で許可）は対象外。ENV-02 の保管期間・削除手順の確認は IT-134・IT-152"
+      ],
+      "steps": "支払・出荷登録・配達完了登録まで進めた注文と、ログイン成功・失敗・ログアウトの監査ログを作成し、各時点で監査ログ・注文関連データを作成時と比較し、購入者・管理者の注文詳細を照会する",
+      "expected_result": "各時点で作成時の監査ログが全て残り、注文・注文明細・配送先・決済記録・注文状態履歴が作成時と同じで、購入者・管理者とも注文詳細（配達完了）を照会できる（NFR-OM-03：監査ログ1年以上、NFR-LG-03：注文日から7年・登録後に更新・削除しない。ENV-01 で確認できる部分）",
+      "execution_type": "AUTOMATABLE",
+      "notes": "execution_round 8：IT-134・IT-152（BLOCKED、本番運用手順書の削除手順）から ENV-01 で確認できる部分を GAP_FILL として分割"
+    }
+  ]
+}

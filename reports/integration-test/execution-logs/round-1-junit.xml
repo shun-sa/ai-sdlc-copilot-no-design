@@ -1,0 +1,302 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="8" skipped="0" tests="78" time="278.225" timestamp="2026-12-14T08:39:10.796534+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="app.tests.integration.test_it_accounts" name="test_it_001_register_api_to_db" time="3.352" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_002_register_validation_and_order" time="0.502" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_003_concurrent_registration_same_email" time="3.568" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_004_screen_signup_flow" time="0.554" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_005_login_api_and_audit_log" time="5.437" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_006_logout_only_that_login_state" time="1.133" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_007_me_returns_own_information" time="1.406" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_008_token_expiry_boundary" time="0.947" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_009_api_authentication_and_permission_matrix" time="1.960" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_010_screen_login_destinations" time="2.389" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_011_screen_session_inactivity" time="0.927" /><testcase classname="app.tests.integration.test_it_accounts" name="test_it_012_session_fixation_and_httponly" time="0.818"><failure message="assert (['sessionid=&quot;&quot;; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax', 'sessionid=lyezxeh6fnobezbxfp4077go9ugllr2w; expires=Mon, 14 Dec 2026 00:09:33 GMT; HttpOnly; Max-Age=1800; Path=/; SameSite=Lax'] and False)&#10; +  where False = all(&lt;generator object test_it_012_session_fixation_and_httponly.&lt;locals&gt;.&lt;genexpr&gt; at 0x00000206724DEB50&gt;)">base = 'http://localhost:52423'
+
+    def test_it_012_session_fixation_and_httponly(base):
+        make_user("fixation@example.com")
+        client = Http(base)
+        client.get("/login")
+        planted = "attackerchosensessionvalue0123456789"
+        client.cookies["sessionid"] = planted
+        pre_login = dict(client.cookies)
+        response = client.submit("/login", "/login", {"email": "fixation@example.com", "password": PASSWORD})
+        assert response.status == 302, response
+        issued = client.cookies.get("sessionid")
+        assert issued and issued != planted and issued != pre_login.get("sessionid")
+        session_cookies = [h for h in client.set_cookie_headers if h.startswith("sessionid=")]
+&gt;       assert session_cookies and all("httponly" in h.lower() for h in session_cookies)
+E       assert (['sessionid=""; expires=Thu, 01 Jan 1970 00:00:00 GMT; Max-Age=0; Path=/; SameSite=Lax', 'sessionid=lyezxeh6fnobezbxfp4077go9ugllr2w; expires=Mon, 14 Dec 2026 00:09:33 GMT; HttpOnly; Max-Age=1800; Path=/; SameSite=Lax'] and False)
+E        +  where False = all(&lt;generator object test_it_012_session_fixation_and_httponly.&lt;locals&gt;.&lt;genexpr&gt; at 0x00000206724DEB50&gt;)
+
+app\tests\integration\test_it_accounts.py:289: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_admin" name="test_it_046_sku_list_for_administrators" time="1.754" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_047_admin_order_search" time="9.991"><failure message="AssertionError: &lt;Response 400 '{&quot;error&quot;:{&quot;code&quot;:&quot;VALIDATION_ERROR&quot;,&quot;message&quot;:&quot;入力内容に誤りがあります。&quot;,&quot;details&quot;:[{&quot;field&quot;:&quot;order_number&quot;,&quot;reason&quot;:&quot;注文番号は「PO-」と数字8桁で入力してください。&quot;}],&quot;context&quot;:{}}}'&gt;&#10;assert 400 == 200&#10; +  where 400 = &lt;Response 400 '{&quot;error&quot;:{&quot;code&quot;:&quot;VALIDATION_ERROR&quot;,&quot;message&quot;:&quot;入力内容に誤りがあります。&quot;,&quot;details&quot;:[{&quot;field&quot;:&quot;order_number&quot;,&quot;reason&quot;:&quot;注文番号は「PO-」と数字8桁で入力してください。&quot;}],&quot;context&quot;:{}}}'&gt;.status">base = 'http://localhost:52423'
+hooks = &lt;tests.integration._helpers.Hooks object at 0x0000020672949160&gt;
+catalog = &lt;tests.integration._helpers.Catalog object at 0x0000020672948DA0&gt;
+
+    def test_it_047_admin_order_search(base, hooks, catalog):
+        from orders.models import Order
+    
+        hooks.clock(BASE_TIME - timedelta(days=2))
+        sku = catalog.sku(stock=100)
+        make_user("alice@shop.example.com")
+        make_user("bob@shop.example.com")
+        make_user("admin.it@example.com", role="admin", name="管理 一子")
+    
+        def at(text, email):
+            hooks.clock(text)
+            client = api_login(base, email)
+            return client, order_with(client, [(sku, 1)])
+    
+        _, o1 = at("2027-04-09T23:59:59+09:00", "alice@shop.example.com")
+        bob, o2 = at("2027-04-10T00:00:00+09:00", "bob@shop.example.com")
+        assert bob.post(f"/api/orders/{o2['order_id']}/payment", json={}).status == 200
+        alice, o3 = at("2027-04-10T23:59:59+09:00", "alice@shop.example.com")
+        assert alice.post(f"/api/orders/{o3['order_id']}/cancel").status == 200
+        _, o4 = at("2027-04-11T00:00:00+09:00", "bob@shop.example.com")
+        for n in range(18):
+            at(iso_minutes(n), "bob@shop.example.com")
+        admin = api_login(base, "admin.it@example.com")
+    
+        def ids(**query):
+            response = admin.get("/api/admin/orders", query=query)
+            assert response.status == 200, response
+            return [row["order_id"] for row in response.json()["results"]]
+    
+        everything = admin.get("/api/admin/orders").json()
+        assert (everything["total_count"], everything["total_pages"], len(everything["results"])) == (22, 2, 20)
+        expected = [o.pk for o in sorted(Order.objects.all(), key=lambda o: (o.ordered_at, o.order_number), reverse=True)]
+        assert ids() + ids(page=2) == expected
+        assert {"buyer_email", "status", "total", "order_number"} &lt;= set(everything["results"][0])
+        assert ids(order_number=o3["order_number"]) == [o3["order_id"]]
+&gt;       assert ids(order_number=o3["order_number"][:-1]) == []
+               ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+
+app\tests\integration\test_it_admin.py:130: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+query = {'order_number': 'PO-0000000'}
+
+    def ids(**query):
+        response = admin.get("/api/admin/orders", query=query)
+&gt;       assert response.status == 200, response
+E       AssertionError: &lt;Response 400 '{"error":{"code":"VALIDATION_ERROR","message":"入力内容に誤りがあります。","details":[{"field":"order_number","reason":"注文番号は「PO-」と数字8桁で入力してください。"}],"context":{}}}'&gt;
+E       assert 400 == 200
+E        +  where 400 = &lt;Response 400 '{"error":{"code":"VALIDATION_ERROR","message":"入力内容に誤りがあります。","details":[{"field":"order_number","reason":"注文番号は「PO-」と数字8桁で入力してください。"}],"context":{}}}'&gt;.status
+
+app\tests\integration\test_it_admin.py:121: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_admin" name="test_it_048_admin_order_detail" time="1.601" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_049_shipment_and_delivery" time="2.308" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_050_concurrent_shipments" time="2.999" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_051_admin_cancellation" time="1.892" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_052_admin_cancellation_races" time="4.701" /><testcase classname="app.tests.integration.test_it_admin" name="test_it_053_screen_authorization" time="2.408" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_059_checkout_confirmation_dialog" time="4.721" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_060_repeated_clicks_create_one_order_and_one_payment" time="8.769" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_061_cancel_and_delete_confirmation" time="2.572"><failure message="AssertionError: assert (['注文 PO-00000001 をキャンセルします。よろしいですか？'] and 'created' == 'created'&#10; +  where ['注文 PO-00000001 をキャンセルします。よろしいですか？'] = &lt;tests.integration.test_it_browser.Dialogs object at 0x0000020673179F70&gt;.messages&#10;   == 6)&#10;    created and 7&#10; +  and   7 = stock_of(&lt;Sku: Sku object (66)&gt;)">base = 'http://localhost:52423'
+hooks = &lt;tests.integration._helpers.Hooks object at 0x0000020673103230&gt;
+catalog = &lt;tests.integration._helpers.Catalog object at 0x0000020673102960&gt;
+edge_browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=C:\Users\shuns\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe&gt; version=159.0.4402.55&gt;
+
+    def test_it_061_cancel_and_delete_confirmation(base, hooks, catalog, edge_browser):
+        from cart.models import CartItem
+        from orders.models import Order
+    
+        hooks.clock(BASE_TIME)
+        make_user("browser.cancel@example.com")
+        sku = catalog.sku(catalog.product("削除対象"), price=500, stock=10, spec="赤")
+        api = api_login(base, "browser.cancel@example.com")
+        oid = order_with(api, [(sku, 3)])["order_id"]
+        add_to_cart(api, sku, 1)
+        context, page, dialogs = _open(edge_browser, base, "browser.cancel@example.com")
+        try:
+            page.goto(f"/orders/{oid}")
+            dialogs.accept = False
+            page.click('button:has-text("キャンセルする")')
+            page.wait_for_timeout(1000)
+&gt;           assert dialogs.messages and Order.objects.get(pk=oid).status == "created" and stock_of(sku) == 6
+E           AssertionError: assert (['注文 PO-00000001 をキャンセルします。よろしいですか？'] and 'created' == 'created'
+E            +  where ['注文 PO-00000001 をキャンセルします。よろしいですか？'] = &lt;tests.integration.test_it_browser.Dialogs object at 0x0000020673179F70&gt;.messages
+E              == 6)
+E               created and 7
+E            +  and   7 = stock_of(&lt;Sku: Sku object (66)&gt;)
+
+app\tests\integration\test_it_browser.py:176: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_browser" name="test_it_062_admin_confirmation_dialogs" time="4.781" /><testcase classname="app.tests.integration.test_it_browser" name="test_it_063_no_script_execution_and_httponly_session" time="36.695"><failure message="playwright._impl._errors.TimeoutError: Page.expect_navigation: Timeout 30000ms exceeded.&#10;=========================== logs ===========================&#10;waiting for navigation until &quot;load&quot;&#10;============================================================">base = 'http://localhost:52423'
+hooks = &lt;tests.integration._helpers.Hooks object at 0x000002067314D790&gt;
+catalog = &lt;tests.integration._helpers.Catalog object at 0x000002067314E540&gt;
+edge_browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=C:\Users\shuns\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe&gt; version=159.0.4402.55&gt;
+
+    def test_it_063_no_script_execution_and_httponly_session(base, hooks, catalog, edge_browser):
+        from catalog.models import Category
+    
+        hooks.clock(BASE_TIME)
+        make_user("xss.buyer@example.com", name="&lt;script&gt;window.__xss=1&lt;/script&gt;")
+        make_user("xss.admin@example.com", role="admin", name="管理 一子")
+        category = Category.objects.create(code="xss", name="&lt;img src=x onerror=window.__xss=6&gt;", depth=1)
+        product = catalog.product("&lt;img src=x onerror=\"window.__xss=2\"&gt;", description="&lt;script&gt;window.__xss=3&lt;/script&gt;",
+                                  categories=[category])
+        sku = catalog.sku(product, spec="\"&gt;&lt;svg onload=window.__xss=4&gt;", price=1000, stock=10)
+        catalog.coupon("XSS", name="&lt;script&gt;alert(5)&lt;/script&gt;")
+        api = api_login(base, "xss.buyer@example.com")
+        shipping = {"recipient_name": "&lt;script&gt;window.__xss=7&lt;/script&gt;", "postal_code": "1234567", "prefecture_code": "13",
+                    "address1": "&lt;img src=x onerror=window.__xss=8&gt;", "address2": "javascript:window.__xss=9",
+                    "phone": "0312345678"}
+        oid = order_with(api, [(sku, 1)], shipping)["order_id"]
+        add_to_cart(api, sku, 1)
+        assert api.post("/api/cart/coupon", json={"coupon_code": "XSS"}).status == 200
+        payload = "&lt;script&gt;window.__xss=10&lt;/script&gt;"
+        buyer_pages = ["/", f"/?keyword={payload}", f"/?category_id={category.pk}", f"/products/{product.pk}", "/cart",
+                       "/checkout", f"/orders/{oid}/complete", f"/orders/{oid}/payment", "/orders", f"/orders/{oid}"]
+        admin_pages = ["/admin/skus", f"/admin/skus?product_name={payload}", "/admin/orders",
+                       f"/admin/orders?buyer_email={payload}", f"/admin/orders/{oid}", f"/products/{product.pk}"]
+        for email, pages in (("xss.buyer@example.com", buyer_pages), ("xss.admin@example.com", admin_pages)):
+            context, page, dialogs = _open(edge_browser, base, email)
+            try:
+                for path in pages:
+                    page.goto(path)
+                    page.wait_for_load_state("load")
+                    page.wait_for_timeout(200)
+                    assert page.evaluate("() =&gt; window.__xss === undefined"), path
+                    assert dialogs.messages == [], (path, dialogs.messages)
+                cookie_text = page.evaluate("() =&gt; document.cookie")
+                assert "sessionid" not in cookie_text
+                session = [c for c in context.cookies() if c["name"] == "sessionid"]
+                assert session and session[0]["httpOnly"] is True
+            finally:
+                context.close()
+        context = edge_browser.new_context(base_url=base)
+        page = context.new_page()
+        dialogs = Dialogs(page)
+        try:
+            page.goto("/signup")
+            page.fill("#email", "bad-email")
+            page.fill("#name", payload)
+&gt;           with page.expect_navigation():
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+app\tests\integration\test_it_browser.py:272: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+.venv\Lib\site-packages\playwright\_impl\_sync_base.py:89: in __exit__
+    self._event.value
+.venv\Lib\site-packages\playwright\_impl\_sync_base.py:54: in value
+    raise exception
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:394: in finish
+    raise e from None
+.venv\Lib\site-packages\playwright\_impl\channel_owner.py:353: in finish
+    result = await zone.run_async(lambda: awaitable)
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\utils\zones.py:58: in run_async
+    return await func()
+           ^^^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\frame.py:285: in rest
+    navigated_event: "channels.FrameNavigatedEvent" = await wait
+                                                      ^^^^^^^^^^
+.venv\Lib\site-packages\playwright\_impl\waiter.py:201: in wait_for_promise
+    raise rewrite_error_message(
+.venv\Lib\site-packages\playwright\_impl\waiter.py:184: in wait_for_promise
+    result = await race([promise, *self._failures])
+             ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+awaitables = [&lt;Future pending cb=[_handled() at C:\Users\shuns\Desktop\project\ai-sdlc-copilot-no-design\.venv\Lib\site-packages\pl...e-packages\playwright\_impl\utils\tasks.py:33]&gt;, &lt;Future finished exception=TimeoutError('Timeout 30000ms exceeded.')&gt;]
+
+    async def race(awaitables: Sequence[Awaitable[Any]]) -&gt; Any:
+        """`Promise.race(awaitables)`: the result, or the error, of the first awaitable
+        that settles. When several have settled, the first in the list wins.
+    
+        The coroutines in the list run as tasks, which are cancelled when the race ends.
+        A future or a task in the list runs on, as in JS. The errors of the losers are
+        marked as handled, as Promise.race() handles them.
+        """
+        futures: List["asyncio.Future[Any]"] = []
+        owned: List["asyncio.Future[Any]"] = []
+        for awaitable in awaitables:
+            if asyncio.isfuture(awaitable):
+                futures.append(awaitable)
+            else:
+                task: "asyncio.Future[Any]" = asyncio.ensure_future(awaitable)
+                futures.append(task)
+                owned.append(task)
+        for future in futures:
+            future.add_done_callback(_handled)
+        try:
+            await asyncio.wait(futures, return_when=asyncio.FIRST_COMPLETED)
+        finally:
+            winner = next((f for f in futures if f.done()), None)
+            for task in owned:
+                if task is not winner:
+                    task.cancel()
+        assert winner is not None
+&gt;       return winner.result()
+               ^^^^^^^^^^^^^^^
+E       playwright._impl._errors.TimeoutError: Page.expect_navigation: Timeout 30000ms exceeded.
+E       =========================== logs ===========================
+E       waiting for navigation until "load"
+E       ============================================================
+
+.venv\Lib\site-packages\playwright\_impl\utils\tasks.py:131: TimeoutError</failure></testcase><testcase classname="app.tests.integration.test_it_cart" name="test_it_018_add_item_merge_limit_stock" time="1.721" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_019_change_and_delete_with_recalculation" time="1.037" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_020_foreign_missing_and_ordered_items_are_not_found" time="1.677" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_021_amount_breakdown" time="4.214" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_022_coupon_apply_errors_and_order" time="1.216" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_023_coupon_period_second_boundaries" time="2.376" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_024_coupon_remove_and_reevaluation" time="1.276" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_025_cart_created_only_by_fr020_021_025" time="2.853" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_026_concurrent_add_same_sku" time="1.382" /><testcase classname="app.tests.integration.test_it_cart" name="test_it_027_cart_screen" time="1.243" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_013_category_tree_order" time="0.218" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_014_product_search_on_postgresql" time="0.564" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_015_product_search_validation" time="0.239" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_016_product_detail_and_not_found" time="1.493" /><testcase classname="app.tests.integration.test_it_catalog" name="test_it_017_product_screens_and_login_redirect" time="1.542" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_071_internal_info_on_malformed_requests" time="0.883"><failure message="AssertionError: &lt;Response 404 '{&quot;error&quot;:{&quot;code&quot;:&quot;SKU_NOT_FOUND&quot;,&quot;message&quot;:&quot;指定した商品の規格が見つかりません。&quot;,&quot;details&quot;:[],&quot;context&quot;:{}}}'&gt;&#10;assert 404 in (400,)&#10; +  where 404 = &lt;Response 404 '{&quot;error&quot;:{&quot;code&quot;:&quot;SKU_NOT_FOUND&quot;,&quot;message&quot;:&quot;指定した商品の規格が見つかりません。&quot;,&quot;details&quot;:[],&quot;context&quot;:{}}}'&gt;.status">base = 'http://localhost:52423'
+hooks = &lt;tests.integration._helpers.Hooks object at 0x0000020673132810&gt;
+catalog = &lt;tests.integration._helpers.Catalog object at 0x0000020673130B30&gt;
+
+    def test_it_071_internal_info_on_malformed_requests(base, hooks, catalog):
+        make_user("malformed.buyer@example.com")
+        buyer = api_login(base, "malformed.buyer@example.com")
+        checks = [
+            (Http(base).get("/api/no-such-endpoint"), (404,)),
+            (Http(base).get("/no-such-page"), (404,)),
+            (Http(base).post("/api/users", raw_body=b'{"email": '), (400,)),
+            (Http(base).post("/api/auth/login", json=["not", "an", "object"]), (400,)),
+            (Http(base).request("POST", "/api/users", raw_body=b"email=a", headers={"Content-Type": "text/plain"}), (400, 415)),
+            (buyer.request("PUT", "/api/cart", json={}), (405,)),
+            (buyer.post("/api/cart/items", json={"sku_id": 1, "quantity": 10 ** 30}), (400,)),
+            (buyer.get("/api/orders/%00"), (404,)),
+        ]
+        for response, expected in checks:
+&gt;           assert response.status in expected, response
+E           AssertionError: &lt;Response 404 '{"error":{"code":"SKU_NOT_FOUND","message":"指定した商品の規格が見つかりません。","details":[],"context":{}}}'&gt;
+E           assert 404 in (400,)
+E            +  where 404 = &lt;Response 404 '{"error":{"code":"SKU_NOT_FOUND","message":"指定した商品の規格が見つかりません。","details":[],"context":{}}}'&gt;.status
+
+app\tests\integration\test_it_gap.py:53: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_gap" name="test_it_073_test_states_only_where_allowed" time="0.995" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_074_no_external_connections_or_cdn" time="2.224" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_075_injection_strings_are_plain_input" time="4.965" /><testcase classname="app.tests.integration.test_it_gap" name="test_it_076_order_history_and_detail_screens" time="4.072" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_054_load_seed_and_use_it" time="3.920" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_055_reset_reload_keeps_only_audit_log" time="4.821" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_056_violations_change_nothing" time="5.764" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_057_no_personal_data_in_load_output_or_audit" time="2.052" /><testcase classname="app.tests.integration.test_it_initial_data" name="test_it_058_initial_load_not_reachable_from_web" time="1.187"><failure message="AssertionError: ('/api/admin/initial-data', &lt;Response 403 '{&quot;error&quot;: {&quot;code&quot;: &quot;PERMISSION_DENIED&quot;, &quot;message&quot;: &quot;\\u3053\\u306e\\u64cd\\...\u3092\\u884c\\u3046\\u6a29\\u9650\\u304c\\u3042\\u308a\\u307e\\u305b\\u3093\\u3002&quot;, &quot;details&quot;: [], &quot;context&quot;: {}}}'&gt;)&#10;assert 403 == 404&#10; +  where 403 = &lt;Response 403 '{&quot;error&quot;: {&quot;code&quot;: &quot;PERMISSION_DENIED&quot;, &quot;message&quot;: &quot;\\u3053\\u306e\\u64cd\\u4f5c\\u3092\\u884c\\u3046\\u6a29\\u9650\\u304c\\u3042\\u308a\\u307e\\u305b\\u3093\\u3002&quot;, &quot;details&quot;: [], &quot;context&quot;: {}}}'&gt;.status">base = 'http://localhost:52423'
+hooks = &lt;tests.integration._helpers.Hooks object at 0x00000206732522D0&gt;
+
+    def test_it_058_initial_load_not_reachable_from_web(base, hooks):
+        from accounts.models import AuditLog
+    
+        hooks.clock(BASE_TIME)
+        make_user("loader.admin@example.com", role="admin", name="管理 一子")
+        api = api_login(base, "loader.admin@example.com")
+        screen = screen_login(base, "loader.admin@example.com")
+        before, audit = _model_counts(), AuditLog.objects.filter(event_type="initial_data_load").count()
+        payload = json.loads(SEED.read_text(encoding="utf-8"))
+        for path in ("/api/admin/initial-data", "/api/admin/initial_data", "/api/admin/load_initial_data",
+                     "/api/initial-data", "/api/admin/seed"):
+            response = api.post(path, json=payload)
+&gt;           assert response.status == 404, (path, response)
+E           AssertionError: ('/api/admin/initial-data', &lt;Response 403 '{"error": {"code": "PERMISSION_DENIED", "message": "\\u3053\\u306e\\u64cd\\...\u3092\\u884c\\u3046\\u6a29\\u9650\\u304c\\u3042\\u308a\\u307e\\u305b\\u3093\\u3002", "details": [], "context": {}}}'&gt;)
+E           assert 403 == 404
+E            +  where 403 = &lt;Response 403 '{"error": {"code": "PERMISSION_DENIED", "message": "\\u3053\\u306e\\u64cd\\u4f5c\\u3092\\u884c\\u3046\\u6a29\\u9650\\u304c\\u3042\\u308a\\u307e\\u305b\\u3093\\u3002", "details": [], "context": {}}}'&gt;.status
+
+app\tests\integration\test_it_initial_data.py:192: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_orders" name="test_it_028_place_order_persists_everything" time="0.985" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_029_shipping_fee_boundary_at_confirmation" time="1.626" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_030_shipping_validation" time="1.812" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_031_business_errors_and_order_of_judgement" time="3.759" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_032_failure_during_confirmation_rolls_back" time="0.970" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_033_two_buyers_race_for_last_unit" time="2.332" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_034_ten_parallel_confirmations[3]" time="9.704" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_034_ten_parallel_confirmations[5]" time="9.709" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_035_double_submission_of_same_cart" time="1.622" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_036_mock_payment_flow" time="1.079" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_037_payment_errors_and_judgement_order" time="2.676" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_038_payment_timeout_without_resend" time="21.990" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_039_payment_connection_failure_and_malformed_responses" time="1.131" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_040_concurrent_payments_single_approval" time="1.639" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_041_payment_and_cancellation_ordering" time="1.845" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_042_order_history_list" time="3.722" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_043_order_detail_content_and_ownership" time="2.693" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_044_buyer_cancellation" time="2.593" /><testcase classname="app.tests.integration.test_it_orders" name="test_it_045_concurrent_cancellations" time="1.675" /><testcase classname="app.tests.integration.test_it_security" name="test_it_064_csrf_rejected_for_every_screen_update" time="2.350" /><testcase classname="app.tests.integration.test_it_security" name="test_it_065_screen_posts_on_other_buyers_resources" time="1.608" /><testcase classname="app.tests.integration.test_it_security" name="test_it_070_ui44_notice_on_every_screen" time="2.336" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_066_env01_single_start_and_seed" time="16.445" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_067_env01_business_flow_on_gunicorn" time="0.833" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_068_env01_logs_contain_no_secrets" time="0.463"><failure message="assert 409 == 200&#10; +  where 409 = &lt;Response 409 '{&quot;error&quot;:{&quot;code&quot;:&quot;INSUFFICIENT_STOCK&quot;,&quot;message&quot;:&quot;在庫が不足しています（現在の在庫数量：0個）。&quot;,&quot;details&quot;:[],&quot;context&quot;:{&quot;items&quot;:[{&quot;sku_id&quot;:6,&quot;sku&quot;:&quot;BOX-001-M&quot;,&quot;requested_quantity&quot;:1,&quot;stock_quantity&quot;:0}]}}}'&gt;.status&#10; +    where &lt;Response 409 '{&quot;error&quot;:{&quot;code&quot;:&quot;INSUFFICIENT_STOCK&quot;,&quot;message&quot;:&quot;在庫が不足しています（現在の在庫数量：0個）。&quot;,&quot;details&quot;:[],&quot;context&quot;:{&quot;items&quot;:[{&quot;sku_id&quot;:6,&quot;sku&quot;:&quot;BOX-001-M&quot;,&quot;requested_quantity&quot;:1,&quot;stock_quantity&quot;:0}]}}}'&gt; = post('/api/cart/items', json={'sku_id': 6, 'quantity': 1})&#10; +      where post = &lt;tests.integration._helpers.Http object at 0x000002067324AB10&gt;.post">env01 = {'compose': ['docker', 'compose', '-p', 'mc-it', '--project-directory', 'C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-c...db-1  Healthy\n Container mc-it-app-1  Starting\n Container mc-it-app-1  Started\n'), 'ready_after': 4.203000000001339}
+
+    def test_it_068_env01_logs_contain_no_secrets(env01):
+        _clock()
+        tag = secrets.token_hex(4)
+        email, password, name = f"log.{tag}@example.test", f"Pw{tag}Zz9", f"ログ{tag}"
+        address1, address2, phone, postal = f"住所{tag}", f"建物{tag}", "090" + str(secrets.randbelow(10 ** 8)).zfill(8), "7" + str(secrets.randbelow(10 ** 6)).zfill(6)
+        keyword = f"kw{tag}"
+        assert Http(URL).post("/api/users", json={"email": email, "password": password, "password_confirmation": password,
+                                                  "name": name}).status == 201
+        assert Http(URL).post("/api/auth/login", json={"email": email, "password": password + "x"}).status == 401
+        buyer = _login(email, password)
+        token = buyer.token
+        assert buyer.get("/api/auth/me").status == 200
+        assert Http(URL).get("/api/products", query={"keyword": keyword}).status == 200
+        assert Http(URL).get("/", query={"keyword": keyword}).status == 200
+        sku_id = Http(URL).get(f"/api/products/{Http(URL).get('/api/products').json()['results'][0]['product_id']}").json()["skus"][0]["sku_id"]
+&gt;       assert buyer.post("/api/cart/items", json={"sku_id": sku_id, "quantity": 1}).status == 200
+E       assert 409 == 200
+E        +  where 409 = &lt;Response 409 '{"error":{"code":"INSUFFICIENT_STOCK","message":"在庫が不足しています（現在の在庫数量：0個）。","details":[],"context":{"items":[{"sku_id":6,"sku":"BOX-001-M","requested_quantity":1,"stock_quantity":0}]}}}'&gt;.status
+E        +    where &lt;Response 409 '{"error":{"code":"INSUFFICIENT_STOCK","message":"在庫が不足しています（現在の在庫数量：0個）。","details":[],"context":{"items":[{"sku_id":6,"sku":"BOX-001-M","requested_quantity":1,"stock_quantity":0}]}}}'&gt; = post('/api/cart/items', json={'sku_id': 6, 'quantity': 1})
+E        +      where post = &lt;tests.integration._helpers.Http object at 0x000002067324AB10&gt;.post
+
+app\tests\integration\test_it_env01.py:178: AssertionError</failure></testcase><testcase classname="app.tests.integration.test_it_env01" name="test_it_069_env01_log_format_and_request_id" time="1.397" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_072_env01_trace_error_logs_by_request_id" time="1.461" /><testcase classname="app.tests.integration.test_it_env01" name="test_it_071_internal_info_when_database_stopped" time="15.301"><failure message="AssertionError: ('/login', &lt;Response 200 '&#10;  &#10;  &lt;!DOCTYPE html&gt;&#10;  &lt;html lang=&quot;ja&quot;&gt;&#10;  &lt;head&gt;&#10;  &lt;meta charset=&quot;utf-8&quot;&gt;&#10;  &lt;title&gt;ログイン｜MiniComme...er&gt;&lt;/script&gt;&#10;  &lt;/head&gt;&#10;  &lt;body&gt;&#10;  &lt;div class=&quot;verification-notice&quot; role=&quot;note&quot;&gt;稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。&lt;/div&gt;'&gt;)&#10;assert 200 == 500&#10; +  where 200 = &lt;Response 200 '\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang=&quot;ja&quot;&gt;\n&lt;head&gt;\n&lt;meta charset=&quot;utf-8&quot;&gt;\n&lt;title&gt;ログイン｜MiniCommerce&lt;/title&gt;...fer&gt;&lt;/script&gt;\n&lt;/head&gt;\n&lt;body&gt;\n&lt;div class=&quot;verification-notice&quot; role=&quot;note&quot;&gt;稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。&lt;/div&gt;'&gt;.status">env01 = {'compose': ['docker', 'compose', '-p', 'mc-it', '--project-directory', 'C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-c...db-1  Healthy\n Container mc-it-app-1  Starting\n Container mc-it-app-1  Started\n'), 'ready_after': 4.203000000001339}
+
+    def test_it_071_internal_info_when_database_stopped(env01):
+        stop = _run([*env01["compose"], "stop", "db"], timeout=180)
+        assert stop.returncode == 0, stop.stderr
+        try:
+            for path, kind in (("/api/products", "api"), ("/api/categories", "api"), ("/", "screen"), ("/login", "screen")):
+                response = Http(URL, timeout=60).get(path)
+&gt;               assert response.status == 500, (path, response)
+E               AssertionError: ('/login', &lt;Response 200 '
+E                 
+E                 &lt;!DOCTYPE html&gt;
+E                 &lt;html lang="ja"&gt;
+E                 &lt;head&gt;
+E                 &lt;meta charset="utf-8"&gt;
+E                 &lt;title&gt;ログイン｜MiniComme...er&gt;&lt;/script&gt;
+E                 &lt;/head&gt;
+E                 &lt;body&gt;
+E                 &lt;div class="verification-notice" role="note"&gt;稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。&lt;/div&gt;'&gt;)
+E               assert 200 == 500
+E                +  where 200 = &lt;Response 200 '\n\n&lt;!DOCTYPE html&gt;\n&lt;html lang="ja"&gt;\n&lt;head&gt;\n&lt;meta charset="utf-8"&gt;\n&lt;title&gt;ログイン｜MiniCommerce&lt;/title&gt;...fer&gt;&lt;/script&gt;\n&lt;/head&gt;\n&lt;body&gt;\n&lt;div class="verification-notice" role="note"&gt;稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。&lt;/div&gt;'&gt;.status
+
+app\tests\integration\test_it_env01.py:298: AssertionError</failure></testcase></testsuite></testsuites>

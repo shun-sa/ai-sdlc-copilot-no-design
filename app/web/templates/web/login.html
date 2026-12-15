@@ -1,0 +1,24 @@
+{# trace: FR-002, SCR-004, NFR-US-04, NFR-SC-12 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block title %}ログイン{% endblock %}
+{% block content %}
+<h1>ログイン</h1>
+{% if error_message %}<div class="error-box" role="alert"><p>{{ error_message }}</p></div>{% endif %}
+<form method="post" action="{% url 'web:login' %}" class="form">
+  {% csrf_token %}{% form_token %}
+  {% if next %}<input type="hidden" name="next" value="{{ next }}">{% endif %}
+  <p>
+    <label for="email">メールアドレス（必須）</label>
+    <input id="email" name="email" value="{{ email }}" autocomplete="username">
+    {% if errors.email %}<span class="field-error" role="alert">メールアドレスを入力してください。</span>{% endif %}
+  </p>
+  <p>
+    <label for="password">パスワード（必須）</label>
+    <input id="password" name="password" type="password" autocomplete="current-password">
+    {% if errors.password %}<span class="field-error" role="alert">パスワードを入力してください。</span>{% endif %}
+  </p>
+  <button type="submit">ログイン</button>
+</form>
+<p>会員でない方は会員登録してください。 <a href="{% url 'web:signup' %}">会員登録</a></p>
+{% endblock %}

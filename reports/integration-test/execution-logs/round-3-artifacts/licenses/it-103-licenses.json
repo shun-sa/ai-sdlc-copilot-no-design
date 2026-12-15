@@ -1,0 +1,164 @@
+{
+  "packages": {
+    "Django": {
+      "installed": true,
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": []
+    },
+    "djangorestframework": {
+      "installed": true,
+      "license_expression": "BSD-3-Clause",
+      "license": "",
+      "classifiers": []
+    },
+    "psycopg": {
+      "installed": true,
+      "license_expression": null,
+      "license": "GNU Lesser General Public License v3 (LGPLv3)",
+      "classifiers": [
+        "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)"
+      ]
+    },
+    "gunicorn": {
+      "installed": true,
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    "whitenoise": {
+      "installed": true,
+      "license_expression": null,
+      "license": "",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    "asgiref": {
+      "installed": true,
+      "license_expression": null,
+      "license": "BSD-3-Clause",
+      "classifiers": []
+    },
+    "sqlparse": {
+      "installed": true,
+      "license_expression": null,
+      "license": "",
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    "psycopg-binary": {
+      "installed": true,
+      "license_expression": null,
+      "license": "GNU Lesser General Public License v3 (LGPLv3)",
+      "classifiers": [
+        "License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)"
+      ]
+    },
+    "typing_extensions": {
+      "installed": true,
+      "license_expression": "PSF-2.0",
+      "license": "",
+      "classifiers": []
+    },
+    "packaging": {
+      "installed": true,
+      "license_expression": "Apache-2.0 OR BSD-2-Clause",
+      "license": "",
+      "classifiers": []
+    },
+    "tzdata": {
+      "installed": "host",
+      "license_expression": null,
+      "license": "Apache-2.0",
+      "classifiers": []
+    },
+    "pytest": {
+      "installed": true,
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": []
+    },
+    "pytest-django": {
+      "installed": true,
+      "license_expression": null,
+      "license": "pytest-django is released under the BSD (3-clause) license\n----------------------------------------------------------\nCopyright (c) 2015-2018, pytest-django authors (see AUTHORS file)\nAll rights reser",
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    },
+    "pytest-cov": {
+      "installed": true,
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    "ruff": {
+      "installed": true,
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": []
+    },
+    "pluggy": {
+      "installed": true,
+      "license_expression": null,
+      "license": "MIT",
+      "classifiers": [
+        "License :: OSI Approved :: MIT License"
+      ]
+    },
+    "iniconfig": {
+      "installed": true,
+      "license_expression": "MIT",
+      "license": "",
+      "classifiers": []
+    },
+    "Pygments": {
+      "installed": true,
+      "license_expression": "BSD-2-Clause",
+      "license": "",
+      "classifiers": []
+    },
+    "coverage": {
+      "installed": true,
+      "license_expression": null,
+      "license": "Apache-2.0",
+      "classifiers": []
+    },
+    "colorama": {
+      "installed": "host",
+      "license_expression": null,
+      "license": "",
+      "classifiers": [
+        "License :: OSI Approved :: BSD License"
+      ]
+    }
+  },
+  "identified": {
+    "Django": "BSD-3-Clause ",
+    "djangorestframework": "BSD-3-Clause ",
+    "psycopg": " GNU Lesser General Public License v3 (LGPLv3) License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
+    "gunicorn": " MIT License :: OSI Approved :: MIT License",
+    "whitenoise": "  License :: OSI Approved :: MIT License",
+    "asgiref": " BSD-3-Clause",
+    "sqlparse": "  License :: OSI Approved :: BSD License",
+    "psycopg-binary": " GNU Lesser General Public License v3 (LGPLv3) License :: OSI Approved :: GNU Lesser General Public License v3 (LGPLv3)",
+    "typing_extensions": "PSF-2.0 ",
+    "packaging": "Apache-2.0 OR BSD-2-Clause ",
+    "tzdata": " Apache-2.0",
+    "pytest": "MIT ",
+    "pytest-django": " pytest-django is released under the BSD (3-clause) license\n----------------------------------------------------------\nC",
+    "pytest-cov": "MIT  License :: OSI Approved :: MIT License",
+    "ruff": "MIT ",
+    "pluggy": " MIT License :: OSI Approved :: MIT License",
+    "iniconfig": "MIT ",
+    "Pygments": "BSD-2-Clause ",
+    "coverage": " Apache-2.0",
+    "colorama": "  License :: OSI Approved :: BSD License"
+  }
+}

@@ -1,0 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="2" skipped="0" tests="12" time="121.499" timestamp="2026-12-15T03:32:16.415622+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_156_level_a_criteria_checked_by_browser_operation" time="17.751" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_143_dependencies_have_no_known_cvss7_vulnerabilities" time="14.057" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_131_no_periodic_batch_processing" time="5.731"><failure message="ValueError: too many values to unpack (expected 2)">scope_env = &lt;tests.integration._env01.Env01 object at 0x00000234695D38F0&gt;
+
+    def test_it_131_no_periodic_batch_processing(scope_env):
+        _seed(scope_env)
+        _clock(CLOCK)
+        buyer = _login(*SEED_BUYER)
+        # an unpaid order (未払い注文の自動キャンセルは対象外) and a paid
+        # order with login / logout records
+        unpaid = _order(buyer, _sku_id(scope_env, "MUG-001-BL"))
+        paid = _order(buyer, _sku_id(scope_env, "CLO-002-WH"))
+        assert buyer.post(f"/api/orders/{paid}/payment", json={"instruction": "approve"}).status == 200
+        assert buyer.post("/api/auth/logout").status == 204
+        # the system time eight years later: the unpaid order is overdue and
+        # every record is past its retention period (保存期間経過データの
+        # 自動削除は対象外); the application is restarted so that anything
+        # started with the process would run within the window
+        _clock("2035-04-11T10:00:00+09:00")
+        assert scope_env("restart", "app", timeout=300).returncode == 0
+        scope_env.wait_ready()
+&gt;       before = _row_snapshot(scope_env)
+                 ^^^^^^^^^^^^^^^^^^^^^^^^
+
+app\tests\integration\test_it_nfr_scope.py:402: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _
+
+env = &lt;tests.integration._env01.Env01 object at 0x00000234695D38F0&gt;
+
+    def _row_snapshot(env: Env01) -&gt; dict:
+        sql = """select 'order', id::text || '|' || status || '|' || ordered_at::text
+                   from mc_order
+                 union all select 'item', id::text || '|' || order_id::text
+                   from mc_order_item
+                 union all select 'ship', id::text || '|' || order_id::text
+                   from mc_shipping_address
+                 union all select 'payment', id::text || '|' || result
+                   from mc_payment_record
+                 union all select 'history', id::text || '|' || to_status
+                   from mc_order_status_history
+                 union all select 'audit', id::text || '|' || event_type || '|'
+                                  || occurred_at::text
+                   from mc_audit_log;"""
+        snapshot: dict[str, set] = {}
+&gt;       for kind, value in env.psql(sql):
+            ^^^^^^^^^^^
+E       ValueError: too many values to unpack (expected 2)
+
+app\tests\integration\test_it_nfr_scope.py:379: ValueError</failure></testcase><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_144_no_multi_factor_authentication" time="3.653" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_145_no_password_change_reset_or_expiry" time="7.023" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_147_no_request_rate_limit_per_source" time="8.405" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_148_no_file_upload_function" time="6.012" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_153_no_legal_notice_function" time="3.971" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_154_payment_without_any_external_service" time="15.209" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_157_all_functions_resume_after_recovery_on_env01" time="29.064" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_158_stock_quantities_reflect_the_definition_at_load_time" time="5.315" /><testcase classname="app.tests.integration.test_it_nfr_scope" name="test_it_159_records_are_kept_for_the_retention_period" time="5.031"><failure message="AssertionError: {'history', 'item', 'order', 'payment', 'ship'}&#10;assert 5 &gt;= ((((1 + 1) + 1) + 1) + 4)&#10; +  where 5 = len({'history', 'item', 'order', 'payment', 'ship'})">scope_env = &lt;tests.integration._env01.Env01 object at 0x00000234695D38F0&gt;
+
+    def test_it_159_records_are_kept_for_the_retention_period(scope_env):
+        _seed(scope_env)
+        _clock(CLOCK)
+        buyer = _login(*SEED_BUYER)
+        order_id = _order(buyer, _sku_id(scope_env, "MUG-001-BL"))
+        assert (
+            buyer.post(f"/api/orders/{order_id}/payment", json={"instruction": "approve"}).status
+            == 200
+        )
+        admin = _login(*SEED_ADMIN)
+        assert (
+            admin.post(
+                f"/api/admin/orders/{order_id}/shipment", json={"tracking_number": "OM03-1"}
+            ).status
+            == 200
+        )
+        assert admin.post(f"/api/admin/orders/{order_id}/delivery").status == 200
+        assert (
+            Http(URL)
+            .post("/api/auth/login", json={"email": SEED_BUYER[0], "password": "wrong-pass1"})
+            .status
+            == 401
+        )
+        assert buyer.post("/api/auth/logout").status == 204
+        first = _retained(scope_env, order_id)
+&gt;       assert len(first["order"]) &gt;= 1 + 1 + 1 + 1 + 4, first["order"]
+E       AssertionError: {'history', 'item', 'order', 'payment', 'ship'}
+E       assert 5 &gt;= ((((1 + 1) + 1) + 1) + 4)
+E        +  where 5 = len({'history', 'item', 'order', 'payment', 'ship'})
+
+app\tests\integration\test_it_nfr_scope.py:1087: AssertionError</failure></testcase></testsuite></testsuites>

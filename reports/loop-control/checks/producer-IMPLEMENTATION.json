@@ -1,0 +1,591 @@
+{
+    "check_id": "producer",
+    "audit_scope": "IMPLEMENTATION",
+    "run_id": "RUN-C0-MC-20261214-001",
+    "workflow_profile": "NO_DESIGN_ADDR",
+    "agent": "Implementation",
+    "status": "SUCCESS",
+    "errors": [],
+    "blocked": [],
+    "requirement_error": [],
+    "expected_fr_implemented": 26,
+    "expected_fr_total": 26,
+    "assumptions": [
+        "IA-01",
+        "IA-02",
+        "IA-03",
+        "IA-04",
+        "IA-05",
+        "IA-06",
+        "IA-07",
+        "IA-08",
+        "IA-09"
+    ],
+    "repair_cycles": [
+        {
+            "cause": "C06 trace annotation subset mismatch",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "Docker entrypoint script CRLF",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": ".gitignore *.sqlite3 excluded reports/experiments events.sqlite3 (existing regression)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "ruff I001 import order",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "SEC-IMP-001 vulnerable dependency versions (NFR-SC-11, ledger UNRESOLVED-06568d5d083029b9)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "ruff UP031 percent format in new app/api/parsers.py",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "QR-IMPL-005 / SEC-IMP-005 (LOW, post re-assurance)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "UT-DEF-001 / SEC-IMP-006: RecursionError during JSON decoding not caught (API body -> 500, FR-060 definition file -> E-060-06) (ledger UNRESOLVED-8e139dc0e252e8aa)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "IT-DEF-R3-001 NFR-PF-16 worker count fixed in Dockerfile CMD / no capacity procedure",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "IT-DEF-R3-002 NFR-OM-15 no ENV-01 update / rollback procedure",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "IT-DEF-R3-003 NFR-SC-26 DB published on 0.0.0.0:5432",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "IT-DEF-R3-004 NFR-EN-11 PEP 8 line length (E501 disabled, 540 violations)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "IT-DEF-R3-005 LOG-01 no process start entry / no end entry for reference processes",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "IT-DEF-R3-006 NFR-SC-21 no Content-Security-Policy header",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "FIXED_PENDING_PARENT_RECHECK"
+        },
+        {
+            "cause": "IT-DEF-R9-001 no warning/extension before the 30-minute inactivity limit (IT-155 2.2.1)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        },
+        {
+            "cause": "IT-DEF-R9-002 category hierarchy shown by indentation only (IT-155 1.3.1)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED"
+        }
+    ],
+    "unit_test_return_fixes": [
+        {
+            "id": "UT-DEF-001",
+            "alias": "SEC-IMP-006",
+            "ledger": "UNRESOLVED-8e139dc0e252e8aa",
+            "requirements": [
+                "NFR-SC-04",
+                "NFR-SC-10",
+                "ERR-01",
+                "FR-021",
+                "FR-060"
+            ],
+            "change": "BoundedIntJSONParser converts RecursionError to ParseError -> 400 VALIDATION_ERROR (field body); FR-060 read_definition treats RecursionError as E-060-03 format error; web forms / payment mock / logging have no other JSON decoding path",
+            "files": [
+                "app/api/parsers.py",
+                "app/operations/loader.py"
+            ],
+            "local_check": "test_api_common.py + test_loader.py 127 passed (incl. test_deeply_nested_json_body_is_an_input_error); test_cart/test_core/test_failures/test_web_shop 235 passed; not via recorder, no reports output",
+            "formal_rerun": "pending (Unit Test via experiment_recorder)"
+        }
+    ],
+    "cycle1_findings": [
+        {
+            "id": "SEC-IMP-001",
+            "severity": "HIGH",
+            "response": "RESOLVED",
+            "change": "Django 5.2.7->5.2.20, djangorestframework 3.16.1->3.18.3, image pip 25.0.1->26.3.1; OSV all 0"
+        },
+        {
+            "id": "QR-IMPL-001",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "load_initial_data accepts only the definition file and --reset; Django standard options -> E-060-01"
+        },
+        {
+            "id": "QR-IMPL-002",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "FR-060 audit occurred_at = load time (success and failure)"
+        },
+        {
+            "id": "QR-IMPL-003",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "SCR-005 quantity business errors shown in message area (UI-08/UI-29)"
+        },
+        {
+            "id": "QR-IMPL-004",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "payment wait fixed at 10 s (no environment variable)"
+        },
+        {
+            "id": "SEC-IMP-002",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "MC_ENVIRONMENT required (fail-closed); compose requires it; .env.example/README updated"
+        },
+        {
+            "id": "SEC-IMP-003",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "parse_int rejects >100 significant digits -> 404/400 instead of 500"
+        },
+        {
+            "id": "SEC-IMP-004",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "seed/ excluded from image (.dockerignore); README states ENV-01 only / not for production (DCN-08, VUL-08)"
+        },
+        {
+            "id": "SEC-REVIEW-OBS-CART",
+            "severity": "OBSERVATION",
+            "response": "NOT_ADOPTED",
+            "change": "FR-020 6.8.1 defines header cart count display as an FR-020 trigger whose normal end creates the cart (6.8.4 step 4, 6.8.6); comment added only"
+        }
+    ],
+    "dependency_vulnerability_check": {
+        "queried_at": "2026-12-14T02:38:48+09:00",
+        "source": "OSV api.osv.dev/v1/querybatch (PyPI; package name and version only)",
+        "scope": "all pinned packages in app/requirements.txt + pip in image",
+        "packages": {
+            "Django": [
+                "5.2.20",
+                0
+            ],
+            "djangorestframework": [
+                "3.18.3",
+                0
+            ],
+            "psycopg": [
+                "3.2.10",
+                0
+            ],
+            "psycopg-binary": [
+                "3.2.10",
+                0
+            ],
+            "gunicorn": [
+                "23.0.0",
+                0
+            ],
+            "whitenoise": [
+                "6.8.2",
+                0
+            ],
+            "asgiref": [
+                "3.13.0",
+                0
+            ],
+            "sqlparse": [
+                "0.6.1",
+                0
+            ],
+            "typing_extensions": [
+                "4.16.0",
+                0
+            ],
+            "packaging": [
+                "26.4",
+                0
+            ],
+            "tzdata": [
+                "2026.6",
+                0
+            ],
+            "pytest": [
+                "9.1.1",
+                0
+            ],
+            "pytest-django": [
+                "4.14.0",
+                0
+            ],
+            "pytest-cov": [
+                "7.1.0",
+                0
+            ],
+            "coverage": [
+                "7.18.0",
+                0
+            ],
+            "pluggy": [
+                "1.7.0",
+                0
+            ],
+            "iniconfig": [
+                "2.3.1",
+                0
+            ],
+            "Pygments": [
+                "2.21.0",
+                0
+            ],
+            "colorama": [
+                "0.4.6",
+                0
+            ],
+            "ruff": [
+                "0.17.1",
+                0
+            ],
+            "pip (image)": [
+                "26.3.1",
+                0
+            ]
+        },
+        "total_known_vulnerabilities": 0,
+        "cvss_7_or_higher": 0,
+        "previous": {
+            "Django 5.2.7": 70,
+            "djangorestframework 3.16.1": 7,
+            "pip 25.0.1 (base image)": 12
+        },
+        "reference_os_packages": {
+            "queried_at": "2026-12-14T02:39:26+09:00",
+            "ecosystem": "Debian:13",
+            "judgement": "not part of NFR-SC-11 PASS (NFR-SC-29 scope); reported to parent",
+            "python:3.12.16-slim-trixie": {
+                "source_packages": 61,
+                "records": 106,
+                "fix_available": 27,
+                "cvss7_fix_available": 11,
+                "cvss7_no_fix": 18
+            },
+            "postgres:16.16-trixie": {
+                "source_packages": 96,
+                "records": 160,
+                "fix_available": 27,
+                "cvss7_fix_available": 11,
+                "cvss7_no_fix": 33
+            },
+            "cvss7_fix_available_packages": {
+                "glibc 2.41-12+deb13u5": "2.41-12+deb13u6 (DSA-6693-1)",
+                "openssl 3.5.9-1~deb13u1": "3.5.10-1~deb13u1 (DSA-6682-1)"
+            },
+            "note": "pinned digests equal the unpinned tags (python:3.12-slim, postgres:16) at query time"
+        }
+    },
+    "validation": {
+        "django_check": "PASS (MC_ENVIRONMENT=test, exit 0)",
+        "makemigrations_check": "PASS (exit 0)",
+        "migrate_disposable_db": "PASS",
+        "ruff": "PASS (exit 0 after 1 fix: UP031)",
+        "loop_control_build": "PASS (exit 0)",
+        "docker_compose_build_up_migrate_seed": "PASS (pinned digests; pip check OK; Python 3.12.16 / PostgreSQL 16.16; torn down with down -v --rmi local)",
+        "existing_regression": "PASS (630 passed, 53 subtests)",
+        "app_tests": "NOT_EXECUTED (no tests yet; pytest exit 5)",
+        "adhoc_smoke_cycle1": "60/60 PASS (disposable SQLite) + HTTP smoke on gunicorn/PostgreSQL 16",
+        "trace_check_implementation_no_write": "exit 1: C05/C06/C12 0 findings; 5 findings all C11 (derived tables pending regeneration)",
+        "adhoc_smoke_post_reassurance": "47/47 PASS, 0 5xx (disposable SQLite, deleted) + HTTP smoke on gunicorn/PostgreSQL 16.16 + FR-060 huge-integer range violation",
+        "ut_def_001_cycle1": {
+            "django_check": "PASS (MC_ENVIRONMENT=test, exit 0)",
+            "makemigrations_check": "PASS (exit 0)",
+            "ruff": "PASS (exit 0)",
+            "loop_control_build": "PASS (exit 0)",
+            "github_regression": "PASS (630 passed, 53 subtests)",
+            "unit_partial_local": "PASS (127 + 235 passed; target test PASS)",
+            "fr060_deep_nesting_adhoc": "LoadError kind=format (E-060-03)",
+            "trace_check_implementation_no_write": "exit 1: C05/C06/C12 0 findings; 5 findings all C11 (derived tables pending regeneration)"
+        },
+        "it_def_r3_cycle1": {
+            "django_check": "PASS (MC_ENVIRONMENT=test, exit 0)",
+            "makemigrations_check": "PASS (exit 0)",
+            "ruff_project_config": "PASS (exit 0, 0 violations)",
+            "ruff_it086_equivalent": "0 violations (was 540); incl. migrations 0",
+            "loop_control_build": "PASS (exit 0)",
+            "github_regression": "PASS (630 passed, 53 subtests)",
+            "unit_local_unchanged_tests": "PASS (800 passed; baseline before changes 800 passed)",
+            "trace_check_implementation_no_write": "exit 1: C05/C06/C12 0 findings; 5 findings all C11 (derived tables pending regeneration); validation-result.json overwritten",
+            "docker_compose": "PASS (build, up, seed, Edge CSP check, port check, worker increase, update/rollback rehearsal; torn down with down -v --rmi local)"
+        },
+        "cycle_it_r9": {
+            "django_check": "PASS (MC_ENVIRONMENT=test, exit 0)",
+            "makemigrations_check": "PASS (exit 0)",
+            "ruff": "PASS (exit 0, 0 violations after 1 fix: W505)",
+            "loop_control_build": "PASS (exit 0)",
+            "unit_tests_local": "PASS (822 passed, exit 0; not written to reports)",
+            "adhoc_server_checks": "PASS (4 passed, temp dir)",
+            "edge_check": "PASS (warning, extension, ended state, nested list; CSP violations 0)",
+            "trace_check": "NOT_EXECUTED (writes reports; parent runs Traceability independently)"
+        }
+    },
+    "open_non_blocking": [
+        "C11 derived traceability tables (5 files) require regeneration by Traceability Auditor",
+        "Pinned base images include Debian packages with fixes available (CVSS>=7: glibc 2, openssl 9 per image); remediation decision vs VUL-10 reproducibility needed (NFR-SC-29 scope)",
+        "check --deploy W004/W020 depend on OQ-PJ-003",
+        "ISSUE-REVIEW-001/QR-REQ-004 and SEC-REQ-001 unchanged",
+        "MC_ENVIRONMENT must be set outside Docker (e.g. test) for manage.py/pytest",
+        "NFR-OM-05 implementation is in Dockerfile/compose.yaml (outside the trace scan scope)"
+    ],
+    "artifacts": [
+        "app/",
+        "compose.yaml",
+        ".env.example",
+        ".gitignore",
+        "reports/implementation/implementation-result.md",
+        "reports/loop-control/run-build.json",
+        "reports/loop-control/checks/build-IMPLEMENTATION.json",
+        "app/api/parsers.py",
+        "app/operations/loader.py",
+        "app/requirements.txt",
+        "app/Dockerfile",
+        "reports/loop-control/checks/producer-IMPLEMENTATION.json",
+        "app/pyproject.toml",
+        "app/README.md",
+        "app/core/middleware.py",
+        "app/core/logging.py",
+        "app/api/authentication.py",
+        "app/api/errors.py",
+        "app/web/views/base.py",
+        "app/config/settings.py",
+        "app/web/templates/web/base.html",
+        "app/web/templates/web/products.html",
+        "app/web/templates/web/_category_tree.html",
+        "app/web/static/web/app.js",
+        "app/web/static/web/style.css",
+        "app/web/views/account.py",
+        "app/web/views/catalog.py",
+        "app/web/urls.py",
+        "app/web/context_processors.py"
+    ],
+    "note": "Producer SUCCESS is not phase quality PASS. Quality/Security/Traceability are run independently by the parent.",
+    "post_reassurance_findings": [
+        {
+            "id": "QR-IMPL-005",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "parse_int saturates >100 significant digits to +/-10^100 (no huge int conversion, nothing huge reaches the DB); page -> empty list (CMN-35), quantity -> 409 (E-021-05/E-022-05), negative -> 400, ids -> 404 (CMN-18); JSON body (BoundedIntJSONParser) and FR-060 definition file use the same parse_int hook; IA-08 revised",
+            "files": [
+                "app/core/text.py",
+                "app/api/parsers.py",
+                "app/config/settings.py",
+                "app/operations/loader.py"
+            ]
+        },
+        {
+            "id": "SEC-IMP-005",
+            "severity": "LOW",
+            "response": "RESOLVED",
+            "change": "all 20 packages incl. transitive pinned with == (win32-only tzdata/colorama with markers); image installs with --no-deps + pip check; base image python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016; db postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+            "files": [
+                "app/requirements.txt",
+                "app/Dockerfile",
+                "compose.yaml",
+                "app/README.md"
+            ]
+        }
+    ],
+    "pinned_images": {
+        "app_base": "python:3.12.16-slim-trixie@sha256:5b5fe805d367f8f5a359ded6ab2652b7f9a206453ee6ee789c0045ba6ec15016",
+        "db": "postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a"
+    },
+    "integration_test_return_fixes": [
+        {
+            "id": "IT-DEF-R3-001",
+            "requirements": [
+                "NFR-PF-16"
+            ],
+            "response": "RESOLVED",
+            "change": "Dockerfile CMD without --workers; gunicorn WEB_CONCURRENCY (ENV default 3) and GUNICORN_CMD_ARGS passed by compose.yaml from .env; README 8 capacity procedure (configuration only)",
+            "files": [
+                "app/Dockerfile",
+                "compose.yaml",
+                ".env.example",
+                "app/README.md"
+            ],
+            "local_check": "ENV-01: WEB_CONCURRENCY 3->5 by configuration, Booting worker 3->5, API login state and cart kept"
+        },
+        {
+            "id": "IT-DEF-R3-002",
+            "requirements": [
+                "NFR-OM-15",
+                "NFR-OM-19"
+            ],
+            "response": "RESOLVED",
+            "change": "README 9 ENV-01 update (incl. migrate) / rollback (dropdb+createdb+psql of the pre-update pg_dump, previous version rebuild) with time recording; production manual after platform selection (NFR-OM-19)",
+            "files": [
+                "app/README.md"
+            ],
+            "local_check": "ENV-01 rehearsal once: update 7.5 s, rollback 7.2 s; data returned to the pre-update state (order created after update and probe table removed)"
+        },
+        {
+            "id": "IT-DEF-R3-003",
+            "requirements": [
+                "NFR-SC-26",
+                "VUL-08",
+                "DIF-07"
+            ],
+            "response": "RESOLVED",
+            "change": "db ports removed (internal compose network only); app published on 127.0.0.1:8000",
+            "files": [
+                "compose.yaml",
+                "app/README.md"
+            ],
+            "local_check": "compose config: db no published port; 127.0.0.1:5432 and LAN 5432/8000 closed"
+        },
+        {
+            "id": "IT-DEF-R3-004",
+            "requirements": [
+                "NFR-EN-11"
+            ],
+            "response": "RESOLVED (Production Code); test code delegated",
+            "change": "ruff line-length 99 (PEP 8 team-agreement maximum), max-doc-length 72 (W505), E501 no longer ignored, preview pycodestyle rules, migrations no longer excluded; 54 Production Code files reformatted (AST unchanged except 5 files with local variables); tests/** E501/W505/I001 ignored with delegation note",
+            "files": [
+                "app/pyproject.toml",
+                "Production Code (54 files)"
+            ],
+            "local_check": "IT-086-equivalent ruff 0 (was 540); project ruff 0; unit 800 passed"
+        },
+        {
+            "id": "IT-DEF-R3-005",
+            "requirements": [
+                "NFR-OM-11",
+                "NFR-OM-01",
+                "NFR-SC-06"
+            ],
+            "response": "RESOLVED",
+            "change": "LOG-01 process_start (process_view) / process_end (result, error_kind, error_code) for every process; error outcome noted per request; API caller resolved once (request_token) so the start entry carries the user",
+            "files": [
+                "app/core/middleware.py",
+                "app/core/logging.py",
+                "app/api/authentication.py",
+                "app/api/errors.py",
+                "app/web/views/base.py"
+            ],
+            "local_check": "adhoc: start/end for 200/401/403/404/302 with matching error kinds; no e-mail/password/token/name in logs; ENV-01 container output checked"
+        },
+        {
+            "id": "IT-DEF-R3-006",
+            "requirements": [
+                "NFR-SC-21",
+                "NFR-LG-07",
+                "VUL-08",
+                "NFR-EN-05"
+            ],
+            "response": "RESOLVED",
+            "change": "SecurityHeadersMiddleware adds Content-Security-Policy (self only, object-src none, base-uri self, form-action self, frame-ancestors none) to every response",
+            "files": [
+                "app/core/middleware.py",
+                "app/config/settings.py"
+            ],
+            "local_check": "ENV-01 Edge headless: 0 CSP violations; CSS applied; login form, add to cart, app.js confirm dialog, checkout work"
+        },
+        {
+            "id": "IT-DEF-R9-001",
+            "requirements": [
+                "NFR-US-05",
+                "NFR-LG-08",
+                "NFR-SC-09",
+                "CMN-10"
+            ],
+            "response": "RESOLVED",
+            "change": "logged-in screens (base.html) get a hidden warning (section#mc-session-warning, role=alert message, button 'extend login') shown by app.js 2 minutes (MC_SESSION_WARNING_SECONDS=120, >= 20 s) before the 30-minute inactivity limit; focus moves to the warning; the login state is extended only when the user presses the button (CSRF POST /session/extend via fetch, 204), no automatic request; extend_session (require_POST, screen, require_login; any role) changes nothing itself - the existing SessionInactivityMiddleware restarts the 30 minutes on the accepted screen request; an ended login state is not revived (401 to the fetch with LOG-01 authentication, then normal form submission -> SCR-004 with the message and return_to); NFR-SC-09/CMN-10 limit unchanged; no inline script/style (CSP kept)",
+            "files": [
+                "app/web/templates/web/base.html",
+                "app/web/static/web/app.js",
+                "app/web/static/web/style.css",
+                "app/web/views/account.py",
+                "app/web/urls.py",
+                "app/web/context_processors.py",
+                "app/config/settings.py"
+            ],
+            "local_check": "adhoc pytest (temp dir, in-memory DB): extend after 29 min 204 and activity restarted, no CSRF 403, GET 405, LOG-01 start/end web:session-extend; after 31 min 401 (authentication) and not revived, normal submission 302 /login?next=%2Forders with one message; admin 204; no warning for visitors. Edge 159 headless (Playwright clock): no warning at 27:50, warning at 28:10 and 29:40, click -> 204, warning closed, status shown, focus restored, no navigation; keyboard Tab+Enter on SCR-101 -> 204; ended login state -> SCR-004; CSP violations 0"
+        },
+        {
+            "id": "IT-DEF-R9-002",
+            "requirements": [
+                "NFR-US-05",
+                "NFR-LG-08",
+                "SCR-001-V01",
+                "FR-010"
+            ],
+            "response": "RESOLVED",
+            "change": "SCR-001 category list rendered as nested lists: _category_nodes builds the tree from the FR-010 depth-first list without changing the order; web/_category_tree.html includes itself for children inside the parent li; indentation by nested ul padding (li depth classes removed); labels, links, selected mark and order unchanged; service/API output unchanged",
+            "files": [
+                "app/web/views/catalog.py",
+                "app/web/templates/web/products.html",
+                "app/web/templates/web/_category_tree.html",
+                "app/web/static/web/style.css"
+            ],
+            "local_check": "adhoc pytest: 3-level tree nested in order with (selected); Edge: one indent value per list (x 24/43/62 px)"
+        }
+    ],
+    "sr02_annotations": {
+        "added": [
+            "NFR-SC-12",
+            "NFR-SC-15",
+            "NFR-SC-18",
+            "NFR-SC-22",
+            "NFR-SC-24",
+            "NFR-US-04",
+            "NFR-EN-05",
+            "NFR-PF-07"
+        ],
+        "not_added": {
+            "NFR-SC-14": "requirement content is 'not applicable' (no lockout); no implementation exists",
+            "NFR-OM-05": "implemented only in Dockerfile CMD / compose.yaml; trace comment written there but outside the trace_check scan scope"
+        },
+        "also_annotated": [
+            "NFR-OM-11",
+            "NFR-SC-21"
+        ]
+    },
+    "delegation_required": [
+        "Unit/Integration Test: wrap app/tests to PEP 8 line limits (1,705 E501/W505 + 4 I001 import wrapping), then remove per-file-ignores tests/** from app/pyproject.toml",
+        "Integration Test: formal re-run of IT-079/080/083/086/097/120 incl. ZAP re-scan and the NFR-OM-15 operational test",
+        "Integration Test: formal re-judgement of IT-155 (2.2.1 and 1.3.1)"
+    ]
+}

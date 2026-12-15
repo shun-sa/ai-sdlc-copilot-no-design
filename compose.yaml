@@ -1,0 +1,59 @@
+# trace: NFR-OM-05, NFR-EN-02, NFR-EN-03, NFR-SC-26, NFR-PF-16
+# MiniCommerce: Docker Compose (services app / db).
+# Start everything with `docker compose up -d` (NFR-OM-05).
+# Secrets are provided through .env (not committed); copy .env.example to
+# .env and fill in the values.
+# Network (NFR-SC-26, DIF-07): ENV-01 is reached from the developer's PC
+# only. The database is not published to the host at all (the app reaches
+# it on the internal compose network); the app is published on the
+# loopback address only.
+# Processing capacity (NFR-PF-16): WEB_CONCURRENCY (gunicorn workers) and
+# GUNICORN_CMD_ARGS are configuration only; see app/README.md.
+services:
+  db:
+    # PostgreSQL 16 (NFR-EN-02) pinned to a patch-version tag and digest for reproducibility (VUL-10).
+    image: postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a
+    environment:
+      POSTGRES_DB: ${MC_DB_NAME:-minicommerce}
+      POSTGRES_USER: ${MC_DB_USER:?set MC_DB_USER in .env}
+      POSTGRES_PASSWORD: ${MC_DB_PASSWORD:?set MC_DB_PASSWORD in .env}
+      TZ: Asia/Tokyo
+      PGTZ: Asia/Tokyo
+      POSTGRES_INITDB_ARGS: "--encoding=UTF8"
+    volumes:
+      - db-data:/var/lib/postgresql/data
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U $${POSTGRES_USER} -d $${POSTGRES_DB}"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  app:
+    build: ./app
+    env_file:
+      - path: .env
+        required: false
+    environment:
+      MC_ENVIRONMENT: ${MC_ENVIRONMENT:?set MC_ENVIRONMENT in .env (development for ENV-01)}
+      MC_DB_ENGINE: postgresql
+      MC_DB_HOST: db
+      MC_DB_PORT: "5432"
+      MC_DB_NAME: ${MC_DB_NAME:-minicommerce}
+      MC_DB_USER: ${MC_DB_USER:?set MC_DB_USER in .env}
+      MC_DB_PASSWORD: ${MC_DB_PASSWORD:?set MC_DB_PASSWORD in .env}
+      TZ: Asia/Tokyo
+      # NFR-PF-16: number of gunicorn worker processes (default 3).
+      WEB_CONCURRENCY: ${WEB_CONCURRENCY:-3}
+      # NFR-PF-16: further gunicorn settings, e.g. "--threads 2".
+      GUNICORN_CMD_ARGS: ${GUNICORN_CMD_ARGS:-}
+    working_dir: /app
+    volumes:
+      - ./app:/app
+    ports:
+      - "127.0.0.1:8000:8000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db-data:

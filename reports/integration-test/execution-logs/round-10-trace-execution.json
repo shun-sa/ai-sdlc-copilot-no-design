@@ -1,0 +1,11 @@
+{
+  "revision": "WORKTREE:52a9164457bad37da17804476b39e502941dfd6a569ca90065784eebcd256f58",
+  "git_commit": "896ddab6a9f6b7df6e93b9a7b3fff9d9142aab9e",
+  "input_fingerprint": "52a9164457bad37da17804476b39e502941dfd6a569ca90065784eebcd256f58",
+  "junit_files": [
+    {
+      "path": "reports/integration-test/junit.xml",
+      "sha256": "0e25d3b63a3c73a3be959aaf53743b5671b470fb11b4880b3c4b8325216951bb"
+    }
+  ]
+}

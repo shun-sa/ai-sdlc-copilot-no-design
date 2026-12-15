@@ -1,0 +1,23 @@
+{
+  "counts": {
+    "users_buyer": 10000,
+    "users_admin": 7,
+    "products": 600,
+    "skus": 1600,
+    "categories": 45,
+    "suppliers": 35,
+    "coupons": 150,
+    "orders": 110850,
+    "order_items": 332550,
+    "shipping_addresses": 110850,
+    "payments": 120637,
+    "status_history": 326776,
+    "min_stock": 99637
+  },
+  "count_problems": [],
+  "target_problems": {
+    "pf01": [],
+    "pf02": [],
+    "pf03": []
+  }
+}

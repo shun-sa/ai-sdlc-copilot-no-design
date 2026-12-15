@@ -1,0 +1,39 @@
+{
+  "status": "PASS",
+  "junit": {
+    "total": 78,
+    "passed": 78,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "criteria": [
+    "api",
+    "authentication",
+    "database",
+    "end-to-end-flow",
+    "error-handling",
+    "state-transition"
+  ],
+  "coverage": {
+    "required": 80,
+    "common": 0,
+    "ai_only": 73,
+    "external_only": 0,
+    "missing": 7,
+    "ai_initial_coverage_rate": 91.25,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 91.25,
+    "final_covered": 80,
+    "final_missing": 0,
+    "final_coverage_rate": 100.0
+  },
+  "case_counts": {
+    "total": 76,
+    "ai_initial": 70,
+    "ai_gap_fill": 6,
+    "external": 0
+  },
+  "errors": [],
+  "workflow_profile": "NO_DESIGN_ADDR"
+}

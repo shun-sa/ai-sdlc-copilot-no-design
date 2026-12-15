@@ -1,0 +1,20 @@
+{
+    "signature":  {
+                      "origin_phase":  "UNIT_TEST",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/api/parsers.py",
+                      "requirement_reference":  "NFR-SC-04",
+                      "test_case":  "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_is_an_input_error",
+                      "stable_error_type":  "unhandled_recursion_error_500"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-MC-20261214-001-unit-exec-4",
+    "validation_result":  "reports/unit-test/validation-result.json",
+    "errors":  [
+
+               ],
+    "repair":  "Implementation: RecursionError in BoundedIntJSONParser mapped to 400 VALIDATION_ERROR; loader deep nesting mapped to E-060-03. Unit full run unit-exec-4: 797/797 PASS.",
+    "impact":  "Unit Test Validator PASS",
+    "recommended_route":  "IMPLEMENTATION"
+}

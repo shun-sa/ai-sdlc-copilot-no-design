@@ -1,0 +1,271 @@
+{
+    "check_id": "producer",
+    "audit_scope": "UNIT_TEST",
+    "run_id": "RUN-C0-MC-20261214-001",
+    "workflow_profile": "NO_DESIGN_ADDR",
+    "agent": "UnitTest",
+    "status": "SUCCESS",
+    "errors": [],
+    "blocked": [],
+    "requirement_error": [],
+    "known_unresolved": [],
+    "known_unresolved_out_of_unit_scope": [
+        "QR-IMPL-006 (IA-08)",
+        "SEC-IMP-007",
+        "SEC-REQ-001",
+        "QR-REQ-004"
+    ],
+    "new_repair_loop_started": false,
+    "test_summary": {
+        "total": 831,
+        "passed": 831,
+        "failed": 0,
+        "errors": 0,
+        "skipped": 0
+    },
+    "coverage_pct": {
+        "statements": 99.47,
+        "branches": 97.7,
+        "functions": 99.25,
+        "lines": 99.47
+    },
+    "coverage_raw": {
+        "statements": "3188/3205",
+        "branches": "807/826",
+        "functions": "264/266",
+        "lines": "3188/3205"
+    },
+    "expected_fr_with_unit_tests": 26,
+    "expected_fr_total": 26,
+    "validator": {
+        "command": "python .github/skills/unit-test/scripts/validate_unit_test.py",
+        "exit_code": 0,
+        "result": "PASS",
+        "errors": [],
+        "output": "reports/unit-test/validation-result.json"
+    },
+    "measurement": {
+        "executions": [
+            "unit-exec-1",
+            "unit-exec-2",
+            "unit-exec-3",
+            "unit-exec-4",
+            "unit-exec-5",
+            "unit-exec-6",
+            "unit-exec-7",
+            "unit-exec-8",
+            "unit-exec-9"
+        ],
+        "final": "unit-exec-9",
+        "recorder_exit_codes": [
+            1,
+            1,
+            1,
+            0,
+            0,
+            0,
+            0,
+            0,
+            0
+        ],
+        "trace_record": "python .github/skills/traceability-audit/scripts/trace_check.py --record-test-run unit_test (system python, exit 0 right after unit-exec-9; JUnit sha256 e563119a7d0801dbbd17bf133ce37e93b667c5a93fd29a901a54aab7f5d24721, coverage sha256 091a5aceb76c9d569731180deb5b732a5e0f18d01097829a54e3d6b3dac9505f, input_fingerprint 05acc0e87deade5cf8e3b45dc5bc265eb9e8457a0e277a1c3526fced8afc88b6). Scope-attached trace_check not run (instructed).",
+        "superseded": {
+            "unit-exec-5": "invalidated by the Production Code change (implementation-result.md ch.12)",
+            "unit-exec-6": "822 passed, recorder exit 0; trace annotations of three new test classes were narrowed afterwards (TestScreensUseOnlySiteResources, TestProcessLog, TestCheckOrderForLoginStatesNoLongerValid), so the run was repeated as unit-exec-7 (assertions unchanged)",
+            "unit-exec-8": "831 passed, recorder exit 0; trace_check inputs changed after its record (input_fingerprint a158bd67... -> 05acc0e8...), so the execution record was stale. Re-run as unit-exec-9 without changing test code or Production Code"
+        }
+    },
+    "trace_check_unit_scope": {
+        "command": "python .github/skills/traceability-audit/scripts/trace_check.py --scope UNIT_TEST --no-write",
+        "exit_code": 1,
+        "failures": "C11 x7 only (derived traceability tables need regeneration by Traceability Auditor; not hand-edited)",
+        "warnings": "C10 x84 (NFRs judged not unit-testable, reasons in evidence)",
+        "note": "Result from after unit-exec-4. Scope-attached trace_check was not run in this re-verification either (Orchestrator instruction); only --record-test-run unit_test."
+    },
+    "repair_cycles": [
+        {
+            "cause": "UT-DEF-002: test advanced the clock past the 24h login validity (TEST_ERROR)",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "result": "RESOLVED",
+            "full_suite": "PASS (unit-exec-4)"
+        },
+        {
+            "cause": "UT-DEF-001 / SEC-IMP-006: RecursionError not handled while decoding JSON (IMPLEMENTATION_ERROR)",
+            "ledger_issue": "UNRESOLVED-8e139dc0e252e8aa",
+            "initial_failure_cycle": 0,
+            "fixes": 1,
+            "fixed_by": "IMPLEMENTATION (app/api/parsers.py, app/operations/loader.py)",
+            "result": "RESOLVED",
+            "rerun": {
+                "target_test": "PASS",
+                "related_tests": "PASS",
+                "full_suite": "PASS (unit-exec-4)"
+            }
+        }
+    ],
+    "added_regression_tests": [
+        "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_changes_nothing_and_reveals_no_internals (2 cases)",
+        "app/tests/unit/test_loader.py::TestFileAndArgumentErrors::test_deeply_nested_file_is_format_error_and_changes_nothing (2 cases)"
+    ],
+    "report": "reports/unit-test/unit-test-report.md",
+    "assurance_findings_addressed": [
+        {
+            "id": "SEC-UT-001",
+            "classification": "TEST_ERROR",
+            "requirement": [
+                "NFR-SC-19",
+                "AC-UC-002-021"
+            ],
+            "test": "app/tests/unit/test_web_account.py::TestLoginScreen::test_session_cookie_is_http_only_and_renewed",
+            "action": "pre-login session is always established; asserts new session value, HttpOnly, and that a request with the pre-login value is treated as not logged in (no conditional skip)",
+            "mutation_check": "FAILS when session key renewal (cycle_key) is disabled in a temporary copy; old test passed"
+        },
+        {
+            "id": "QR-UT-002",
+            "classification": "TEST_ERROR",
+            "requirement": [
+                "NFR-SC-06",
+                "AC-UC-002-008",
+                "FR-002",
+                "FR-003"
+            ],
+            "test": [
+                "app/tests/unit/test_accounts.py::TestNoPersonalDataInLogs::test_api_login_state_value_never_reaches_application_or_audit_logs",
+                "app/tests/unit/test_accounts.py::TestNoPersonalDataInLogs::test_screen_login_state_value_never_reaches_logs"
+            ],
+            "action": "added: token / session value, e-mails, passwords and name absent from formatted log lines and audit log",
+            "mutation_check": "FAILS when token (INFO), bearer value (DEBUG) or session key (INFO) is logged in a temporary copy"
+        },
+        {
+            "id": "QR-UT-003",
+            "classification": "TEST_ERROR",
+            "requirement": [
+                "FR-021"
+            ],
+            "test": "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_changes_nothing_and_reveals_no_internals",
+            "action": "status_code in (200, 201) -> == 200",
+            "mutation_check": "FAILS (2 cases) when FR-021 returns 201 in a temporary copy"
+        },
+        {
+            "id": "SR-01",
+            "classification": "TEST_ERROR",
+            "requirement": [
+                "NFR-OM-13"
+            ],
+            "test": [
+                "app/tests/unit/test_loader.py::TestResetAndExistingData",
+                "app/tests/unit/test_loader.py::TestFileAndArgumentErrors",
+                "app/tests/unit/test_loader.py::TestResetAndExistingData::test_rerun_after_fixing_the_violating_row_registers_the_file_exactly_once"
+            ],
+            "action": "NFR-OM-13 annotated on the definitions that assert it; added rerun-after-fix test (violation -> 0 rows, fix -> file counts)"
+        },
+        {
+            "id": "QR-UT-001",
+            "classification": "TEST_ERROR",
+            "requirement": [],
+            "test": "reports/unit-test/unit-test-evidence.json",
+            "action": "regenerated in UTF-8 from a UTF-8 script file (cause: PowerShell pipe converted non-ASCII to '?'); DB test description updated from unit-exec-3/793 to unit-exec-5/800"
+        }
+    ],
+    "new_implementation_errors": [],
+    "reverification_2026_12_14": {
+        "trigger": "Production Code changed for IT-DEF-R3-001..006 (CSP, LOG-01 start/end, consolidated bearer-token resolution, WEB_CONCURRENCY, compose exposure, PEP 8 reformat IA-09); unit-exec-5 invalidated",
+        "qr_ut_004_formatting": {
+            "files": [
+                "app/tests/settings.py",
+                "app/tests/unit/__init__.py",
+                "app/tests/unit/conftest.py",
+                "app/tests/unit/test_accounts.py",
+                "app/tests/unit/test_admin.py",
+                "app/tests/unit/test_api_common.py",
+                "app/tests/unit/test_cart.py",
+                "app/tests/unit/test_catalog.py",
+                "app/tests/unit/test_core.py",
+                "app/tests/unit/test_db_constraints.py",
+                "app/tests/unit/test_failures.py",
+                "app/tests/unit/test_loader.py",
+                "app/tests/unit/test_orders.py",
+                "app/tests/unit/test_payments.py",
+                "app/tests/unit/test_pricing.py",
+                "app/tests/unit/test_request_log_and_headers.py",
+                "app/tests/unit/test_settings.py",
+                "app/tests/unit/test_web_account.py",
+                "app/tests/unit/test_web_admin.py",
+                "app/tests/unit/test_web_helpers.py",
+                "app/tests/unit/test_web_shop.py"
+            ],
+            "result": "ruff check app/tests/unit app/tests/settings.py with the tests/** exclusion removed (--config \"lint.per-file-ignores = {}\"): 0 violations (616 before: E501 491, W505 123, I001 2); ruff format --check: 21 files formatted; project 'ruff check app': All checks passed. The tests/** per-file-ignores in app/pyproject.toml is left in place (removed later by Integration Test).",
+            "behaviour_unchanged": "整形前後の AST（docstring を除く）が全20ファイルで一致。docstring・コメントの文言は空白の違いを除き一致。期待値・Assertion は無変更",
+            "trace_annotation_changes": [
+                "ファイル先頭の trace 注釈を72文字以内の複数行に分割（ID と順序は不変）",
+                "72文字を超える定義単位の trace 注釈は、要件ID を trace 行に残し、AC ID を直前の '# AC:' コメント行へ移動（trace_check は定義直前の trace 行を1行だけ読むため。ファイル先頭の trace には全 AC が残る）",
+                "test_db_constraints.py::TestConstraints と test_web_shop.py::TestOrderScreens の trace はカンマ区切りの空白を省いて1行に収めた（ID は不変）",
+                "test_failures.py の補助関数 _raise の trace を FR 14件から NFR-SC-10 に変更（14件の FR は1行72文字に収まらず、補助関数は要件を assert しない。FR は各テストクラスに注釈済みで、要件→テストの対応は不変）"
+            ],
+            "not_touched": [
+                "app/tests/integration/**",
+                "app/pyproject.toml",
+                "Production Code"
+            ]
+        },
+        "added_tests": {
+            "file": "app/tests/unit/test_request_log_and_headers.py",
+            "cases": 22,
+            "classes": {
+                "TestProcessLog": "6 cases; LOG-01 start/end, JST time, level, request id, user, result and error kind (NFR-OM-11/01/18)",
+                "TestStorageFailureWhileIdentifyingTheCaller": "1 case; DB failure while resolving the login state -> 500 without internals, start/end + LOG-02 (NFR-OM-11, NFR-SC-10)",
+                "TestNoConfidentialValuesInProcessLog": "1 case; no password / login state value / e-mail / name / address / phone in any written line (NFR-SC-06)",
+                "TestContentSecurityPolicy": "8 cases; CSP on screens, API, redirects, 401/404/500, only 'self'/'none' sources (NFR-SC-21, NFR-EN-05)",
+                "TestScreensUseOnlySiteResources": "2 cases; no inline script/style/event attribute, no external URL on visitor/buyer/admin screens (NFR-EN-05, NFR-SC-21)",
+                "TestCheckOrderForLoginStatesNoLongerValid": "4 cases; ended/expired login state -> 401 before input/permission (CMN-02/09/14); no-login features keep working"
+            },
+            "mutation_check": "In a temporary copy outside the repository (deleted afterwards): renaming process_start (9 fail), end always success (5 fail), CSP middleware removed (8 fail), external CDN in script-src (8 fail), bearer value logged (8 fail), API user not identified before the start entry (2 fail), inline event attribute or external script in base.html (2 fail each); unmodified copy 22 passed"
+        },
+        "requirements_now_unit_tested": [
+            "NFR-OM-11",
+            "NFR-SC-21",
+            "NFR-EN-05"
+        ],
+        "defects": []
+    },
+    "reverification_2026_12_15": {
+        "trigger": "Production Code changed for IT-DEF-R9-001 (NFR-US-05 2.2.1: warning 2 minutes before the 30-minute limit and POST /session/extend) and IT-DEF-R9-002 (1.3.1: SCR-001 category list as nested lists); unit-exec-7 invalidated (implementation-result.md section 13)",
+        "added_tests": [
+            "app/tests/unit/test_web_account.py::TestSessionExtension (6 cases)",
+            "app/tests/unit/test_request_log_and_headers.py::TestSessionExtensionProcessLog (1 case)",
+            "app/tests/unit/test_web_shop.py::TestCategoryListStructure (2 cases)"
+        ],
+        "requirements": [
+            "NFR-US-05",
+            "NFR-SC-09",
+            "NFR-SC-05",
+            "NFR-OM-11",
+            "NFR-SC-06",
+            "SCR-004",
+            "FR-010",
+            "SCR-001"
+        ],
+        "nfr_us_05": "unit_testable changed to true (server-side extension and nested-list HTML structure); warning timing/focus (app.js) and the full level-A checklist remain integration test (IT-155)",
+        "ruff_check_app": "All checks passed (0)",
+        "production_code_changed": false,
+        "new_defects": [],
+        "event": "unit-exec-8",
+        "recorder_exit_code": 0,
+        "result": "831 passed / 0 failed / 0 errors / 0 skipped"
+    },
+    "rerecord_2026_12_15": {
+        "trigger": "SDLC Orchestrator delegation (dispatch-unit-5): re-record the unit test execution version",
+        "event": "unit-exec-9",
+        "recorder_exit_code": 0,
+        "recorder_result": "PASS (fresh=true, source_unchanged_during_execution=true)",
+        "result": "831 passed / 0 failed / 0 errors / 0 skipped",
+        "testcase_set_identical_to_unit_exec_8": true,
+        "uncovered_locations_identical_to_unit_exec_8": true,
+        "trace_record_exit_code": 0,
+        "validator_exit_code": 0,
+        "test_code_changed": false,
+        "production_code_changed": false,
+        "new_defects": []
+    }
+}

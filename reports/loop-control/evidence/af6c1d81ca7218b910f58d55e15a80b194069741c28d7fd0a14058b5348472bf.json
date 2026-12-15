@@ -1,0 +1,16 @@
+{
+  "status": "PASS",
+  "audit_scope": "IMPLEMENTATION",
+  "method": "inline-annotation",
+  "source_baseline_sha256": null,
+  "errors": [],
+  "warnings": [],
+  "issues": [],
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "excluded_checks": {
+    "C02": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C03": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C04": "EXCLUDED_BY_PROFILE: no design/ADDR stage",
+    "C09": "EXCLUDED_BY_PROFILE: no design/ADDR stage"
+  }
+}

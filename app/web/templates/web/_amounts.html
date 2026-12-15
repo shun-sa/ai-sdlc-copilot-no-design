@@ -1,0 +1,11 @@
+{# trace: FR-026, SCR-005, SCR-006, SCR-010, SCR-103 #}
+{% load mc %}
+<table class="amounts">
+  <caption>金額内訳</caption>
+  <tr><th scope="row">小計（税抜）</th><td>{{ amounts.subtotal|yen }}</td></tr>
+  <tr><th scope="row">割引額</th><td>{{ amounts.discount_amount|yen }}</td></tr>
+  <tr><th scope="row">割引後小計</th><td>{{ amounts.discounted_subtotal|yen }}</td></tr>
+  <tr><th scope="row">送料</th><td>{{ amounts.shipping_fee|yen }}</td></tr>
+  <tr><th scope="row">消費税額</th><td>{{ amounts.tax|yen }}</td></tr>
+  <tr class="total"><th scope="row">合計（税込）</th><td>{{ amounts.total|yen }}</td></tr>
+</table>

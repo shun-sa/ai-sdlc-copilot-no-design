@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "ENVIRONMENT_ERROR",
+    "artifact": "ENV-01 measurement terminal (developer PC)",
+    "requirement_reference": "NFR-PF-15",
+    "test_case": "IT-117 (IT-ENV-R6-001)",
+    "stable_error_type": "endurance_measurement_external_host_load"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-117-round7-junit.json",
+  "errors": [],
+  "repair": "Re-measured the 2-hour endurance run with no other heavy process on the host (execution_round=7): 他の重い処理（ZAP・他の試験・データ作成）を同時に動かさずに2時間連続測定を再実施。round 7：IT-117 PASS（区分別の最初の10分間→最後の10分間の95パーセンタイル：照会系 32.3ms→26.6ms（-17.5%）、更新系 40.4ms→29.8ms（-26.3%）、認証系 149.7ms→134.5ms（-10.1%）、システムエラー 0件、要求 113694件）",
+  "impact": "IT-117 PASS in execution_round=7",
+  "recommended_route": "ENVIRONMENT"
+}

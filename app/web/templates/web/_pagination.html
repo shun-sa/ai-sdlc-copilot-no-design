@@ -1,0 +1,11 @@
+{# trace: SCR-001, SCR-009, SCR-101, SCR-102 #}
+{% if pagination %}
+<nav class="pagination" aria-label="ページ移動">
+  <span class="page-position">{{ pagination.page }} / {{ pagination.total }} ページ</span>
+  <a href="{{ pagination.first }}">先頭</a>
+  {% if pagination.prev %}<a href="{{ pagination.prev }}">前へ</a>{% endif %}
+  {% for item in pagination.numbers %}{% if item.current %}<span aria-current="page">{{ item.number }}（表示中）</span>{% else %}<a href="{{ item.url }}">{{ item.number }}</a>{% endif %}{% endfor %}
+  {% if pagination.next %}<a href="{{ pagination.next }}">次へ</a>{% endif %}
+  <a href="{{ pagination.last }}">最終</a>
+</nav>
+{% endif %}

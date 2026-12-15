@@ -1,0 +1,808 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 8,
+  "purpose": "AUTOMATION_BLOCKED 修正ループ cycle 2：round 7 の BLOCKED 23件・NOT_RUN 12件を要件本文（要件内容・目標値・測定条件・検証方法・根拠／対応方針・確認方法）に照らして再確認し、実施できる対処を行う。期待値・要件の解釈は緩めず、本番の成果物は作らない",
+  "rules": [
+    "本文が観測可能な振る舞い・制約を定める（〜を行わない・〜を持たない・〜は対象外とし〜となる）場合は ENV-01 で確認する自動テストへ変更し、期待値は本文から導く",
+    "本文が検証方法を『該当なし』とするだけで観測できる振る舞いが無い場合は NOT_RUN のまま理由を記録する",
+    "BLOCKED は要件本文の代替確認と ENV-01 で確認できる部分を項目ごとに確かめ、確認できる部分は GAP_FILL として分割し、残る部分は依存先（要件ID・未決事項ID・工程）を明記して残す"
+  ],
+  "summary": {
+    "rechecked": 35,
+    "converted_executed": 8,
+    "converted_pass": 8,
+    "split_into_gap_fill": 4,
+    "gap_fill_pass": 4,
+    "still_blocked": 22,
+    "still_not_run": 5,
+    "results_round_8": {
+      "BLOCKED": 22,
+      "NOT_RUN": 5,
+      "PASS": 8
+    }
+  },
+  "items": [
+    {
+      "case_id": "IT-121",
+      "requirement_id": "NFR-AV-02",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "稼働率は ENV-02 の運用時に MON-01 の記録で測定（DIF-02）。代替確認の対象（NFR-AV-04・NFR-AV-05 の復旧手順）は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（稼働率は連続稼働の記録が前提。ENV-01 での復旧後の全機能再開は IT-157 で確認するが稼働率の判定ではない）。依存：NOQ-01（本番基盤の選定）→ NFR-OM-19 の本番運用手順書、NOQ-02（監視ツール：MON-01）、工程：本番環境の構築・運用（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-02",
+          "NFR-AV-04",
+          "NFR-AV-05",
+          "NFR-OM-19",
+          "MON-01"
+        ],
+        "open_questions": [
+          "NOQ-01",
+          "NOQ-02"
+        ],
+        "differences": [
+          "DIF-02"
+        ],
+        "phase": "本番環境の構築・運用（ENV-02）、本番運用手順書の作成"
+      }
+    },
+    {
+      "case_id": "IT-122",
+      "requirement_id": "NFR-AV-03",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "計画停止の実績は ENV-02 の運用時に記録（DIF-02）。代替確認の『運用手順書の停止時間帯・周知手順』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。周知は本システム外の静的ページ。ENV-01 で確認できる部分：なし（本システムに計画停止の機能・設定は無く、要件も求めていない）。依存：NOQ-01 → NFR-OM-19、工程：本番運用手順書の作成・運用（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-03",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-02"
+        ],
+        "phase": "本番運用手順書の作成・運用（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-123",
+      "requirement_id": "NFR-AV-04",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "ENV-01 はバックアップの仕組みを設けない（DIF-03）。代替確認の『バックアップの取得設定・保持世代』は本番基盤の選定後に構築する本番設定で存在しない。ENV-01 で確認できる部分：なし（ENV-01 でバックアップ方式を選んで試すことは本番設定の先取りとなり、要件の確認方法ではない）。依存：NOQ-01（本番基盤・バックアップの保管先の選定）、DIF-03、工程：本番環境の構築（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-04",
+          "MON-07"
+        ],
+        "open_questions": [
+          "NOQ-01",
+          "NOQ-02"
+        ],
+        "differences": [
+          "DIF-03"
+        ],
+        "phase": "本番環境の構築（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-124",
+      "requirement_id": "NFR-AV-05",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "RTO は ENV-02 の運用時に障害の検知時刻と再開時刻で測定（DIF-03）。代替確認の『復旧手順書の手順と所要時間見積り』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：ENV-01 のアプリケーション・データベース停止からの復旧と全機能の再開は IT-157 で確認（参考：復旧の所要時間は検知・切り分けを含まず RTO の判定には使わない）。依存：NOQ-01 → NFR-OM-19、NOQ-02（MON-01）、NOQ-03（時間外体制）、工程：本番運用手順書の作成・運用（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-05",
+          "NFR-OM-19",
+          "MON-01"
+        ],
+        "open_questions": [
+          "NOQ-01",
+          "NOQ-02",
+          "NOQ-03"
+        ],
+        "differences": [
+          "DIF-03"
+        ],
+        "phase": "本番運用手順書の作成・運用（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-125",
+      "requirement_id": "NFR-AV-07",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "RPO は本番稼働前に本番環境でリストアして確認（DIF-03）。代替確認の『日次バックアップの設定とリストア手順』は本番基盤の選定後に作成。ENV-01 で確認できる部分：なし（ENV-01 はバックアップの仕組みを設けない）。依存：NOQ-01、NFR-AV-04 の本番設定、NFR-OM-19 の本番運用手順書（リストア）、工程：本番環境の構築（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-07",
+          "NFR-AV-04",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-03"
+        ],
+        "phase": "本番環境の構築（ENV-02、本番稼働前のリストア）"
+      }
+    },
+    {
+      "case_id": "IT-126",
+      "requirement_id": "NFR-AV-08",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "SPLIT_AND_KEPT",
+      "how": "ENV-01 の停止→復旧後の全機能再開を IT-157 へ分割",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "split_to": {
+        "case_id": "IT-157",
+        "requirement_id": "NFR-AV-08",
+        "result_round_8": "PASS",
+        "classification": null
+      },
+      "reason": "ENV-02 で復旧後に全機能の操作確認を行う測定と、代替確認の『復旧手順書に全機能の確認手順が含まれること』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分（アプリケーション・データベースの停止から復旧した後に全機能が再開し、段階的な再開が無いこと）は GAP_FILL IT-157 へ分割して実施。依存：NOQ-01 → NFR-OM-19（障害時の復旧と全機能の確認）、工程：本番運用手順書の作成・運用（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-08",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-03"
+        ],
+        "phase": "本番運用手順書の作成・運用（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-127",
+      "requirement_id": "NFR-AV-09",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "NOT_RUN",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "NFR-AV-09 は要件内容が『（要否：否）』、目標値『不要』、測定条件・検証方法・優先度が『該当なし』で、観測できる振る舞い・制約を定めていない（災害時の業務再開を求めない判断であり、本システムに何かを行わない・持たないことを求める記述ではない）。round 8 の再確認でも検証すべき動作なし",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-09"
+        ],
+        "open_questions": [],
+        "differences": [],
+        "phase": "なし（目標値『不要』・検証方法『該当なし』）"
+      }
+    },
+    {
+      "case_id": "IT-128",
+      "requirement_id": "NFR-AV-10",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "NOT_RUN",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "NFR-AV-10 は要件内容・指標・目標値・測定条件・検証方法・優先度が全て『該当なし』。根拠は『縮退運転を求めない』で、縮退運転を行わないことを制約として定めていない（決済が本システム内の模擬機能で外部連携先の停止が発生しないことは IT-154・IT-074 で確認）。round 8 の再確認でも検証すべき動作なし",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-10"
+        ],
+        "open_questions": [],
+        "differences": [],
+        "phase": "なし（全欄『該当なし』）"
+      }
+    },
+    {
+      "case_id": "IT-129",
+      "requirement_id": "NFR-AV-11",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "バックアップの保管先（本番DBと同時に失われない場所、7日）は本番基盤の選定時に決める（NOQ-01：本番のバックアップの保管先）ため設定が存在しない（DIF-03）。ENV-01 で確認できる部分：なし（ENV-01 はバックアップの仕組みを設けない）。依存：NOQ-01、工程：本番環境の構築（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-11",
+          "NFR-AV-04"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-03"
+        ],
+        "phase": "本番環境の構築（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-130",
+      "requirement_id": "NFR-AV-12",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "リストア所要時間は本番稼働前に本番環境で記録（DIF-03）。代替確認の『リストア手順書と所要時間見積り』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（IT-080 で ENV-01 の更新直前データ（3年後データ量）の読込みを実施・計時しているが、NFR-AV-04 の日次バックアップからの本番環境の復元ではなく判定に使わない）。依存：NOQ-01、NFR-AV-04 の本番設定、NFR-OM-19（リストア）、工程：本番環境の構築（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-AV-12",
+          "NFR-AV-04",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-03"
+        ],
+        "phase": "本番環境の構築（ENV-02、本番稼働前のリストア）"
+      }
+    },
+    {
+      "case_id": "IT-131",
+      "requirement_id": "NFR-PF-12",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "CONVERTED",
+      "how": "根拠欄『定期的に実行するバッチ処理を持たない』を ENV-01 で観測",
+      "definition_changed": true,
+      "result_round_8": "PASS",
+      "classification_round_8": null
+    },
+    {
+      "case_id": "IT-132",
+      "requirement_id": "NFR-PF-13",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "バックアップの実行時間帯は ENV-02 で MON-07 により記録（DIF-03）。代替確認の『バックアップの取得がサービスの停止を伴わない設定』は本番のバックアップ設定（NOQ-01）で存在しない。ENV-01 で確認できる部分：『定期ジョブはバックアップのみ』のうち本システムに定期ジョブが無いことは IT-131（NFR-PF-12）・IT-077（NFR-AV-01）で確認済み。依存：NOQ-01、NOQ-02（MON-07）、工程：本番環境の構築（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-PF-13",
+          "NFR-AV-04",
+          "MON-07"
+        ],
+        "open_questions": [
+          "NOQ-01",
+          "NOQ-02"
+        ],
+        "differences": [
+          "DIF-03"
+        ],
+        "phase": "本番環境の構築（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-133",
+      "requirement_id": "NFR-OM-02",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "ENV-01 はアプリケーションログを保管しない（DIF-06）。代替確認の『ログの保管期間の設定』は本番のログ保管領域（NOQ-01 で決める）の設定で存在しない。ENV-01 で確認できる部分：ログの出力内容・形式（検索できる形式）は IT-097・IT-069 で確認済み、保管期間は ENV-02 のみ。依存：NOQ-01（本番のログ保管領域）、工程：本番環境の構築・運用（ENV-02、稼働後90日）",
+      "depends_on": {
+        "requirements": [
+          "NFR-OM-02"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-06"
+        ],
+        "phase": "本番環境の構築・運用（ENV-02、稼働後90日）"
+      }
+    },
+    {
+      "case_id": "IT-134",
+      "requirement_id": "NFR-OM-03",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "SPLIT_AND_KEPT",
+      "how": "システムの処理が保管期間内の監査ログを削除しないことを IT-159 へ分割",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "split_to": {
+        "case_id": "IT-159",
+        "requirement_id": "NFR-OM-03, NFR-LG-03",
+        "result_round_8": "PASS",
+        "classification": null
+      },
+      "reason": "保管期間（1年）は ENV-02 の運用時に確認し、代替確認の『削除手順が1年以内の監査ログを削除しない条件』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）の『保存期間経過データの削除（年1回）』の項目。ENV-01 で確認できる部分（システムの処理が保存期間内の監査ログを削除・変更しないこと）は GAP_FILL IT-159 へ分割して実施（静的確認 IT-081、--reset で監査ログが残ることは IT-101）。依存：NOQ-01 → NFR-OM-19、DIF-06、工程：本番運用手順書の作成・運用（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-OM-03",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-06"
+        ],
+        "phase": "本番運用手順書の作成・運用（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-135",
+      "requirement_id": "NFR-OM-08",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "運用体制は ENV-01 に設けない（DIF-05）。代替確認の『運用手順書の対応時間帯と連絡先』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）、時間外の対応体制は未決（NOQ-03）。ENV-01 で確認できる部分：なし（人の運用体制で本システムの機能ではない）。依存：NOQ-01 → NFR-OM-19、NOQ-03、工程：本番運用体制の確定・運用（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-OM-08",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01",
+          "NOQ-03"
+        ],
+        "differences": [
+          "DIF-05"
+        ],
+        "phase": "本番運用体制の確定・運用（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-136",
+      "requirement_id": "NFR-OM-09",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "6.2 の監視は ENV-02 を対象とし ENV-01 は監視の対象外（NFR-OM-09・6.2、DIF-04）。代替確認の『監視設定の一覧』は監視ツール・通知手段が未決（NOQ-02）で存在しない。ENV-01 で確認できる部分：監視の入力となるログ（LOG-02・LOG-03・LOG-06）の出力は IT-097 で確認済みで、監視の実施そのものは ENV-02 のみ。依存：NOQ-02、NOQ-01、工程：本番環境の構築（ENV-02、稼働前の閾値超過の擬似発生）",
+      "depends_on": {
+        "requirements": [
+          "NFR-OM-09",
+          "MON-01〜MON-10"
+        ],
+        "open_questions": [
+          "NOQ-02",
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-04"
+        ],
+        "phase": "本番環境の構築（ENV-02、稼働前の閾値超過の擬似発生）"
+      }
+    },
+    {
+      "case_id": "IT-137",
+      "requirement_id": "NFR-OM-10",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "通知までの時間は ENV-02 で NFR-OM-09 の確認時に測定（DIF-04）。代替確認の『通知設定』は監視ツール・通知手段が未決（NOQ-02）で存在しない。ENV-01 で確認できる部分：なし（ENV-01 は監視の対象外）。依存：NOQ-02、工程：本番環境の構築（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-OM-10",
+          "NFR-OM-09"
+        ],
+        "open_questions": [
+          "NOQ-02"
+        ],
+        "differences": [
+          "DIF-04"
+        ],
+        "phase": "本番環境の構築（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-138",
+      "requirement_id": "NFR-OM-14",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "パッチの公開日・適用日は ENV-02 の運用時に記録（DIF-05）。代替確認の『運用手順書にパッチの確認頻度（月1回）と適用手順』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）（app/README.md 1章・9章は ENV-01 の版更新・照合の記載で、確認頻度・本番への適用手順は無い）。ENV-01 で確認できる部分：リリース時点の依存ライブラリの既知脆弱性の照合は IT-143（NFR-SC-11）で実施。依存：NOQ-01 → NFR-OM-19、工程：本番運用（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-OM-14",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-05"
+        ],
+        "phase": "本番運用（ENV-02）、本番運用手順書の作成"
+      }
+    },
+    {
+      "case_id": "IT-139",
+      "requirement_id": "NFR-OM-16",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "一次回答の時間は ENV-02 の運用時に記録（DIF-05）。代替確認の『運用手順書の連絡経路・受付時間・回答期限』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（問い合わせは本システム外の人の運用）。依存：NOQ-01 → NFR-OM-19、NOQ-03、工程：本番運用体制の確定・運用（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-OM-16",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01",
+          "NOQ-03"
+        ],
+        "differences": [
+          "DIF-05"
+        ],
+        "phase": "本番運用体制の確定・運用（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-140",
+      "requirement_id": "NFR-MG-05",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "SPLIT_AND_KEPT",
+      "how": "在庫数量が定義ファイルの値のまま反映されることを IT-158 へ分割",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "split_to": {
+        "case_id": "IT-158",
+        "requirement_id": "NFR-MG-05",
+        "result_round_8": "PASS",
+        "classification": null
+      },
+      "reason": "検証方法は『移行計画に実施日・実施者・在庫数量の確定時刻が記載されていること』の構成・設定レビューで、本番環境への移行計画は本番基盤・運用体制（NOQ-01・NOQ-03）の確定が前提（1.2：本比較実験の対象外）。ENV-01 で確認できる部分（在庫数量が投入時点の定義ファイルの値のまま反映されること）は GAP_FILL IT-158 へ分割して実施。依存：NOQ-01、NOQ-03、工程：本番移行計画の作成（稼働開始前 2027-03-29〜03-31）",
+      "depends_on": {
+        "requirements": [
+          "NFR-MG-05"
+        ],
+        "open_questions": [
+          "NOQ-01",
+          "NOQ-03"
+        ],
+        "differences": [],
+        "phase": "本番移行計画の作成（稼働開始前 2027-03-29〜03-31）"
+      }
+    },
+    {
+      "case_id": "IT-141",
+      "requirement_id": "NFR-MG-06",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "NOT_RUN",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "NFR-MG-06 は要件内容から優先度まで全て『該当なし』。根拠は『新規システムのため移行作業によって停止する稼働中のサービスが無い』で、本システムの振る舞いではなく移行時の外部状況の記述。round 8 の再確認でも検証すべき動作なし",
+      "depends_on": {
+        "requirements": [
+          "NFR-MG-06"
+        ],
+        "open_questions": [],
+        "differences": [],
+        "phase": "なし（全欄『該当なし』）"
+      }
+    },
+    {
+      "case_id": "IT-142",
+      "requirement_id": "NFR-SC-02",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "TLS 1.2 以上の確認は本番環境の構築時に実施（DIF-08）。ENV-01 は HTTP を許容し、TLS 終端・サーバー証明書は本番基盤とあわせて決める（NOQ-01・NOQ-04）ため設定が存在しない。ENV-01 で確認できる部分：アプリケーションの HTTPS 強制・Secure 属性は IT-089、データベースへの経路が外部から到達できないことは IT-083 で確認済み。依存：NOQ-01、NOQ-04、工程：本番環境の構築（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-SC-02",
+          "MON-10"
+        ],
+        "open_questions": [
+          "NOQ-01",
+          "NOQ-04"
+        ],
+        "differences": [
+          "DIF-08"
+        ],
+        "phase": "本番環境の構築（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-143",
+      "requirement_id": "NFR-SC-11",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "CONVERTED",
+      "how": "検証方法『公開されている脆弱性情報と照合する』をネットワークを要する実施条件付きで自動実行",
+      "definition_changed": true,
+      "result_round_8": "PASS",
+      "classification_round_8": null
+    },
+    {
+      "case_id": "IT-144",
+      "requirement_id": "NFR-SC-13",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "CONVERTED",
+      "how": "根拠欄『多要素認証を設けない』を ENV-01 で観測",
+      "definition_changed": true,
+      "result_round_8": "PASS",
+      "classification_round_8": null
+    },
+    {
+      "case_id": "IT-145",
+      "requirement_id": "NFR-SC-17",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "CONVERTED",
+      "how": "根拠欄『変更・再設定の機能は対象外、有効期限・初期パスワードの変更強制を設けない』を ENV-01 で観測",
+      "definition_changed": true,
+      "result_round_8": "PASS",
+      "classification_round_8": null
+    },
+    {
+      "case_id": "IT-146",
+      "requirement_id": "NFR-SC-20",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "保存媒体・バックアップの判読防止は本番環境の構築時に確認（DIF-07）。ENV-01 は保存媒体からの判読の防止を設けず、本番の保存時暗号化の設定は本番基盤（NOQ-01）の選定後に設定するため存在しない。ENV-01 で確認できる部分：なし（パスワードの非可逆保存は NFR-SC-01 の別ケース）。依存：NOQ-01、工程：本番環境の構築（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-SC-20",
+          "NFR-AV-11"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-07"
+        ],
+        "phase": "本番環境の構築（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-147",
+      "requirement_id": "NFR-SC-27",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "CONVERTED",
+      "how": "根拠欄『送信元単位のリクエスト数の制限を行わない（ログイン試行回数の制限も対象外）』を ENV-01 で観測",
+      "definition_changed": true,
+      "result_round_8": "PASS",
+      "classification_round_8": null
+    },
+    {
+      "case_id": "IT-148",
+      "requirement_id": "NFR-SC-28",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "CONVERTED",
+      "how": "根拠欄『画面・API にファイルをアップロードする機能が無い』を ENV-01 で観測",
+      "definition_changed": true,
+      "result_round_8": "PASS",
+      "classification_round_8": null
+    },
+    {
+      "case_id": "IT-149",
+      "requirement_id": "NFR-EN-06",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "所在地は本番基盤の選定・構築時に確認（DIF-07）。本番基盤が未選定（NOQ-01）で所在地の設定・契約が存在しない。ENV-01 で確認できる部分：なし（ENV-01 は開発者の PC）。依存：NOQ-01、工程：本番基盤の選定（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-EN-06"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [
+          "DIF-07"
+        ],
+        "phase": "本番基盤の選定（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-150",
+      "requirement_id": "NFR-EN-10",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "検証方法は『各製品のサポート期限を確認し、更新計画に記載されていること』。後継版への更新計画は未決事項 NOQ-07（担当：システム運用担当、期限 2027-09-30、未着手）で、14章により本比較実験の開始条件・対象外。ENV-01 で確認できる部分：採用版と各期限（2028-04 以降）の照合は IT-088 で確認済み。依存：NOQ-07、工程：更新計画の作成（稼働開始前）",
+      "depends_on": {
+        "requirements": [
+          "NFR-EN-10"
+        ],
+        "open_questions": [
+          "NOQ-07"
+        ],
+        "differences": [],
+        "phase": "更新計画の作成（稼働開始前）"
+      }
+    },
+    {
+      "case_id": "IT-151",
+      "requirement_id": "NFR-EN-13",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "KEPT",
+      "how": "ENV-01・開発工程で確認できる部分なし（理由は reason）",
+      "definition_changed": false,
+      "result_round_8": "NOT_RUN",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "reason": "NFR-EN-13 は要件内容から優先度まで全て『該当なし』。根拠は『本番基盤が未選定であり、機器の設置スペース・消費電力に関する制約が無い』で、観測できる振る舞い・制約を定めていない。round 8 の再確認でも検証すべき動作なし",
+      "depends_on": {
+        "requirements": [
+          "NFR-EN-13"
+        ],
+        "open_questions": [],
+        "differences": [],
+        "phase": "なし（全欄『該当なし』）"
+      }
+    },
+    {
+      "case_id": "IT-152",
+      "requirement_id": "NFR-LG-03",
+      "result_round_7": "BLOCKED",
+      "action_round_8": "SPLIT_AND_KEPT",
+      "how": "システムの処理が7年以内の注文関連データを削除・変更しないことを IT-159 へ分割",
+      "definition_changed": false,
+      "result_round_8": "BLOCKED",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "split_to": {
+        "case_id": "IT-159",
+        "requirement_id": "NFR-OM-03, NFR-LG-03",
+        "result_round_8": "PASS",
+        "classification": null
+      },
+      "reason": "確認方法は『保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であること』の構成・設定レビューで、削除手順は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）の『保存期間経過データの削除（年1回）』の項目。ENV-01 で確認できる部分（システムの処理が注文日から7年以内の注文関連データを削除・変更しないこと）は GAP_FILL IT-159 へ分割して実施（静的確認 IT-081）。依存：NOQ-01 → NFR-OM-19、工程：本番運用手順書の作成（ENV-02）",
+      "depends_on": {
+        "requirements": [
+          "NFR-LG-03",
+          "NFR-OM-19"
+        ],
+        "open_questions": [
+          "NOQ-01"
+        ],
+        "differences": [],
+        "phase": "本番運用手順書の作成（ENV-02）"
+      }
+    },
+    {
+      "case_id": "IT-153",
+      "requirement_id": "NFR-LG-04",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "CONVERTED",
+      "how": "対応方針『本システムは法定事項の表示機能を持たない』と確認方法（1.2）を ENV-01・要件定義書で確認",
+      "definition_changed": true,
+      "result_round_8": "PASS",
+      "classification_round_8": null
+    },
+    {
+      "case_id": "IT-154",
+      "requirement_id": "NFR-LG-10",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "CONVERTED",
+      "how": "求められる事項『実在の決済サービス・外部サービスと接続しない』を外部への経路の無い ENV-01 で確認",
+      "definition_changed": true,
+      "result_round_8": "PASS",
+      "classification_round_8": null
+    },
+    {
+      "case_id": "IT-155",
+      "requirement_id": "NFR-US-05",
+      "result_round_7": "NOT_RUN",
+      "action_round_8": "SPLIT_AND_KEPT",
+      "how": "ブラウザ操作で機械的に判定できる達成基準を IT-156 へ分割",
+      "definition_changed": false,
+      "result_round_8": "NOT_RUN",
+      "classification_round_8": "AUTOMATION_BLOCKED",
+      "split_to": {
+        "case_id": "IT-156",
+        "requirement_id": "NFR-US-05",
+        "result_round_8": "PASS",
+        "classification": null
+      },
+      "reason": "適合レベルA のうち人による判定が必要な達成基準（代替テキストの適切さ、情報・関係性の意味、意味のある順序、感覚的な特徴に依存しない説明、色だけに依存しない、リンクの目的、見出し・ラベルの適切さ、入力エラーの説明の適切さ等）。機械では適否を判定できず、結合試験Agentは人による評価を代替できない。機械的に判定できる部分は IT-106（axe-core）と round 8 で分割した GAP_FILL IT-156（ブラウザ操作：2.1.2・3.2.1・3.2.2・2.2.2/2.3.1・2.4.3）で実施。依存：人による互換性・操作性テスト（チェックリスト確認）、工程：受入前の人の評価",
+      "depends_on": {
+        "requirements": [
+          "NFR-US-05",
+          "NFR-LG-08"
+        ],
+        "open_questions": [],
+        "differences": [],
+        "phase": "人による互換性・操作性テスト（チェックリスト確認）"
+      }
+    }
+  ],
+  "new_gap_fill_cases": [
+    {
+      "case_id": "IT-156",
+      "requirement_id": "NFR-US-05",
+      "split_from": [
+        "IT-155"
+      ],
+      "result_round_8": "PASS",
+      "classification": null
+    },
+    {
+      "case_id": "IT-157",
+      "requirement_id": "NFR-AV-08",
+      "split_from": [
+        "IT-126"
+      ],
+      "result_round_8": "PASS",
+      "classification": null
+    },
+    {
+      "case_id": "IT-158",
+      "requirement_id": "NFR-MG-05",
+      "split_from": [
+        "IT-140"
+      ],
+      "result_round_8": "PASS",
+      "classification": null
+    },
+    {
+      "case_id": "IT-159",
+      "requirement_id": "NFR-OM-03, NFR-LG-03",
+      "split_from": [
+        "IT-134",
+        "IT-152"
+      ],
+      "result_round_8": "PASS",
+      "classification": null
+    }
+  ],
+  "plan_changes": "reports/integration-test/analysis/round-8-plan-changes.json"
+}

@@ -1,0 +1,26 @@
+{
+    "signature":  {
+                      "origin_phase":  "UNIT_TEST",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/api/parsers.py",
+                      "requirement_reference":  "NFR-SC-04",
+                      "test_case":  "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_is_an_input_error",
+                      "stable_error_type":  "unhandled_recursion_error_500"
+                  },
+    "action":  "FAILURE",
+    "cycle":  0,
+    "run_id":  "RUN-C0-MC-20261214-001-unit-exec-3",
+    "validation_result":  "reports/unit-test/validation-result.json",
+    "errors":  [
+                   "Test pass rate is 99.87%, required \u003e= 100.00%.",
+                   "Failed tests: 1, allowed: 0.",
+                   "Criterion failed: invalid-input",
+                   "UT-DEF-001: defect is unresolved.",
+                   "UT-DEF-001: Regression rerun \u0027target_test\u0027 is not PASS.",
+                   "UT-DEF-001: Regression rerun \u0027full_suite\u0027 is not PASS.",
+                   "UT-DEF-002: Regression rerun \u0027full_suite\u0027 is not PASS."
+               ],
+    "repair":  "",
+    "impact":  "Deeply nested JSON body returns 500 instead of 400 (NFR-SC-04/NFR-SC-10/ERR-01). Unit test gate FAIL; all errors stem from UT-DEF-001 (=SEC-IMP-006).",
+    "recommended_route":  "IMPLEMENTATION"
+}

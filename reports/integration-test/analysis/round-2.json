@@ -1,0 +1,23 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 2,
+  "analysed_at": "2026-12-14T09:00:00+09:00",
+  "repair_cycle": 1,
+  "method": "round 1のTEST_ERROR（IT-TE-001〜008）だけをTest Codeで修正し、計画（ケース定義・期待結果・実施条件）とProduction Codeは変更せずに全Suiteを再実行した。",
+  "failures": {},
+  "defects": [],
+  "resolutions": {
+    "IT-TE-001": "test_it_accounts.py: HttpOnly判定の対象を値を持つsessionid（発行されたログイン状態）に限定し、発行値のSet-CookieがHttpOnlyであることも明示的に判定（削除指示ヘッダーは対象外）",
+    "IT-TE-002": "test_it_admin.py: 完全一致の否定確認を形式を満たす未使用の注文番号に変更し、7桁・英字混在の注文番号は400 VALIDATION_ERRORとなることを入力エラーの判定に追加（FR-041 E-041-03）",
+    "IT-TE-003": "test_it_initial_data.py: 投入相当URLへのPOSTの判定をケース定義どおり『404等で受け付けない』（403/404/405かつエラー形式）に修正。マスタ件数・監査ログ不変の判定は維持",
+    "IT-TE-004": "test_it_browser.py: 在庫の期待値をFR-021手順9・CMN-38に基づき不承諾後7、承諾キャンセル後10に修正",
+    "IT-TE-005": "test_it_browser.py: 会員登録の入力エラー再表示を、形式を満たすメールアドレス・パスワード未入力で送信するよう修正し、氏名（スクリプト文字列）の入力値保持とパスワードの入力エラー表示・スクリプト非実行を判定",
+    "IT-TE-006": "test_it_env01.py: ログ検査の購入操作に在庫のある初期データ『綿ふきん』（CLO-002-WH）を使用",
+    "IT-TE-007": "test_it_gap.py: 数量10^30を、存在する在庫単位では409（E-021-05）、存在しない在庫単位では404（E-021-04）と判定し、整数でない数量（文字列1e30）は400と判定するよう修正。いずれも内部情報なしを判定",
+    "IT-TE-008": "test_it_env01.py: DB停止時の500（システムエラーのみ）の判定対象をDBを参照する画面（/、/products/1）とAPIにし、DBを参照しない/loginは内部情報を含まないことを判定"
+  },
+  "observations": [
+    {"id": "IT-OBS-001", "related_case": "IT-058", "requirement_id": "NFR-SC-10", "classification": "OBSERVATION_NOT_DEFECT", "summary": "存在しない /api/ パスへのPOSTは、/api/ の受け皿ビュー（api.errors.json_not_found）がCSRF検査の対象のため 403 PERMISSION_DENIED、GETは404 RESOURCE_NOT_FOUNDになる。応答に内部情報はなく、存在しない要求先への応答コードは要件・受領補足条件に定めがない（未記載のエンドポイントは後続工程で具体化）ため不具合とはしない。管理者にも『権限がありません』と通知される点は参考情報として親へ返す"}
+  ]
+}

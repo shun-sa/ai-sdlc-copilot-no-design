@@ -1,0 +1,25 @@
+{
+  "source_baseline_sha256": "d4d11f4a56d739d7e3e21a464d3d3cef964e1140c9066f05cb760782013cedbb",
+  "status": "PASS",
+  "audit_scope": "UNIT_TEST",
+  "criteria": {
+    "discovered": [
+      "architecture-quality",
+      "cross-phase-consistency",
+      "implementation-quality",
+      "integration-test-quality",
+      "requirements-quality",
+      "unit-test-quality"
+    ],
+    "total": 6,
+    "pass": 4,
+    "not_applicable": 2,
+    "fail": 0
+  },
+  "issues": {
+    "total": 10,
+    "unresolved": 2,
+    "blocking": 0
+  },
+  "errors": []
+}

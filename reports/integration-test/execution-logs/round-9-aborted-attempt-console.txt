@@ -1,0 +1,25 @@
+﻿$ C:\Users\shuns\Desktop\project\ai-sdlc-copilot-no-design\.venv\Scripts\python.exe -m pytest app/tests/integration -c app/pyproject.toml --rootdir=. --ds=config.settings -p no:cacheprovider --junitxml=reports/integration-test/junit.xml -rA ...
+============================= test session starts =============================
+platform win32 -- Python 3.12.9, pytest-9.1.1, pluggy-1.7.0
+django: version: 5.2.20, settings: config.settings (from option)
+rootdir: C:\Users\shuns\Desktop\project\ai-sdlc-copilot-no-design
+configfile: app\pyproject.toml
+plugins: cov-7.1.0, django-4.14.0
+collected 136 items
+
+app\tests\integration\test_it_accounts.py ............                   [  8%]
+app\tests\integration\test_it_admin.py ........                          [ 14%]
+app\tests\integration\test_it_browser.py .....                           [ 18%]
+app\tests\integration\test_it_cart.py ..........                         [ 25%]
+app\tests\integration\test_it_catalog.py .....                           [ 29%]
+app\tests\integration\test_it_gap.py .....                               [ 33%]
+app\tests\integration\test_it_initial_data.py .....                      [ 36%]
+app\tests\integration\test_it_nfr_browser.py ....F..                     [ 41%]
+app\tests\integration\test_it_nfr_rules.py ...                           [ 44%]
+app\tests\integration\test_it_nfr_static.py .                            [ 44%]
+app\tests\integration\test_it_orders.py ...................              [ 58%]
+app\tests\integration\test_it_security.py ...                            [ 61%]
+app\tests\integration\test_it_env01.py ......                            [ 65%]
+app\tests\integration\test_it_nfr_dast.py ..                             [ 66%]
+app\tests\integration\test_it_nfr_env01.py ..........                    [ 74%]
+app\tests\integration\test_it_nfr_ops.py .                               [ 75%]

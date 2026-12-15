@@ -1,0 +1,669 @@
+{
+  "SCR-001": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 35,
+      "presses": 36,
+      "visited": 35,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 35,
+      "presses": 36,
+      "visited": 35,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "select[select-one] sort"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-002": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 11,
+      "presses": 12,
+      "visited": 11,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 11,
+      "presses": 12,
+      "visited": 11,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "input[text] quantity"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-003": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 12,
+      "presses": 13,
+      "visited": 12,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 12,
+      "presses": 13,
+      "visited": 12,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "input[email] email",
+        "input[password] password",
+        "input[password] password_confirmation",
+        "input[text] name"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-004": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 10,
+      "presses": 11,
+      "visited": 10,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 10,
+      "presses": 11,
+      "visited": 10,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "input[text] email",
+        "input[password] password"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-005": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 14,
+      "presses": 15,
+      "visited": 14,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 14,
+      "presses": 15,
+      "visited": 14,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "input[text] quantity",
+        "input[text] coupon_code"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-006": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 14,
+      "presses": 15,
+      "visited": 14,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 14,
+      "presses": 15,
+      "visited": 14,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "input[text] recipient_name",
+        "input[text] postal_code",
+        "select[select-one] prefecture_code",
+        "input[text] address1",
+        "input[text] address2",
+        "input[text] phone"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-007": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 8,
+      "presses": 9,
+      "visited": 8,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 8,
+      "presses": 9,
+      "visited": 8,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-008": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 10,
+      "presses": 10,
+      "visited": 9,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 10,
+      "presses": 10,
+      "visited": 9,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "input[radio] instruction",
+        "input[radio] instruction"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-009": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 7,
+      "presses": 8,
+      "visited": 7,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 7,
+      "presses": 8,
+      "visited": 7,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-010": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 9,
+      "presses": 10,
+      "visited": 9,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 9,
+      "presses": 10,
+      "visited": 9,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-101": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 10,
+      "presses": 11,
+      "visited": 10,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 10,
+      "presses": 11,
+      "visited": 10,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[text] sku",
+        "input[text] product_name",
+        "select[select-one] supplier_id",
+        "select[select-one] low_stock_only"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-102": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 16,
+      "presses": 19,
+      "visited": 16,
+      "longest_hold": {
+        "html:0>body:1>main:2>form:1>p:2>input:1|ordered_from": 2,
+        "html:0>body:1>main:2>form:1>p:2>input:3|ordered_to": 2
+      },
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 16,
+      "presses": 19,
+      "visited": 16,
+      "longest_hold": {
+        "html:0>body:1>main:2>form:1>p:2>input:3|ordered_to": 2,
+        "html:0>body:1>main:2>form:1>p:2>input:1|ordered_from": 2
+      },
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[text] order_number",
+        "input[checkbox] status",
+        "input[checkbox] status",
+        "input[checkbox] status",
+        "input[checkbox] status",
+        "input[checkbox] status",
+        "input[date] ordered_from",
+        "input[date] ordered_to",
+        "input[text] buyer_email"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-103": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 6,
+      "presses": 7,
+      "visited": 6,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 6,
+      "presses": 7,
+      "visited": 6,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-901": {
+    "status": 403,
+    "2.1.2 Tab": {
+      "tabbable": 7,
+      "presses": 8,
+      "visited": 7,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 7,
+      "presses": 8,
+      "visited": 7,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-003(入力エラー)": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 12,
+      "presses": 13,
+      "visited": 12,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 12,
+      "presses": 13,
+      "visited": 12,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "input[email] email",
+        "input[password] password",
+        "input[password] password_confirmation",
+        "input[text] name"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  },
+  "SCR-006(入力エラー)": {
+    "status": 200,
+    "2.1.2 Tab": {
+      "tabbable": 14,
+      "presses": 15,
+      "visited": 14,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "2.1.2 Shift+Tab": {
+      "tabbable": 14,
+      "presses": 15,
+      "visited": 14,
+      "longest_hold": {},
+      "stuck": [],
+      "escaped": true
+    },
+    "3.2.1 on focus": {
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "3.2.2 on input": {
+      "controls": [
+        "input[search] keyword",
+        "input[text] recipient_name",
+        "input[text] postal_code",
+        "select[select-one] prefecture_code",
+        "input[text] address1",
+        "input[text] address2",
+        "input[text] phone"
+      ],
+      "navigations": [],
+      "new_pages": 0,
+      "dialogs": [],
+      "url_changed": false
+    },
+    "2.2.2 / 2.3.1 / 2.4.3": {
+      "animations": [],
+      "elements": [],
+      "positive_tabindex": []
+    }
+  }
+}

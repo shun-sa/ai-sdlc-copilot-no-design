@@ -1,0 +1,20 @@
+{
+    "signature":  {
+                      "origin_phase":  "IMPLEMENTATION",
+                      "classification":  "IMPLEMENTATION_ERROR",
+                      "artifact":  "app/requirements.txt",
+                      "requirement_reference":  "NFR-SC-11",
+                      "test_case":  "",
+                      "stable_error_type":  "vulnerable_dependency_version"
+                  },
+    "action":  "RESOLVED",
+    "cycle":  1,
+    "run_id":  "RUN-C0-MC-20261214-001-impl-sec-1",
+    "validation_result":  "reports/security-review/validation-result.json",
+    "errors":  [
+
+               ],
+    "repair":  "Updated Django 5.2.7-\u003e5.2.20, DRF 3.16.1-\u003e3.18.3, pip 26.3.1 pinned in Dockerfile; OSV recheck 0 known vulnerabilities across 21 packages.",
+    "impact":  "Security Review IMPLEMENTATION re-audit PASS",
+    "recommended_route":  "IMPLEMENTATION"
+}

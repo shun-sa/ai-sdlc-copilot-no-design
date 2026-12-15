@@ -1,0 +1,73 @@
+<?xml version="1.0" encoding="utf-8"?><testsuites name="pytest tests"><testsuite name="pytest" errors="0" failures="1" skipped="0" tests="1" time="19.895" timestamp="2026-12-15T03:31:11.506309+09:00" hostname="DESKTOP-T57A7SE"><testcase classname="app.tests.integration.test_it_nfr_browser" name="test_it_156_level_a_criteria_checked_by_browser_operation" time="19.549"><failure message="AssertionError: [('SCR-102', '2.1.2 Tab', {'tabbable': 16, 'visited': 16, 'stuck': ['html:0&gt;body:1&gt;main:2&gt;form:1&gt;p:2&gt;input:1|ordered_f...dy:1&gt;main:2&gt;form:1&gt;p:2&gt;input:3|ordered_to', 'html:0&gt;body:1&gt;main:2&gt;form:1&gt;p:2&gt;input:1|ordered_from'], 'escaped': True})]&#10;assert [('SCR-102', ...aped': True})] == []&#10;  &#10;  Left contains 2 more items, first extra item: ('SCR-102', '2.1.2 Tab', {'tabbable': 16, 'visited': 16, 'stuck': ['html:0&gt;body:1&gt;main:2&gt;form:1&gt;p:2&gt;input:1|ordered_from', 'html:0&gt;body:1&gt;main:2&gt;form:1&gt;p:2&gt;input:3|ordered_to'], 'escaped': True})&#10;  Use -v to get more diff">base = 'http://localhost:61676'
+hooks = &lt;tests.integration._helpers.Hooks object at 0x000001EE93C3EDB0&gt;
+catalog = &lt;tests.integration._helpers.Catalog object at 0x000001EE93C3EEA0&gt;
+edge_browser = &lt;Browser type=&lt;BrowserType name=chromium executable_path=C:\Users\shuns\AppData\Local\ms-playwright\chromium-1259\chrome-win64\chrome.exe&gt; version=159.0.4402.55&gt;
+
+    def test_it_156_level_a_criteria_checked_by_browser_operation(base, hooks, catalog, edge_browser):
+        data = _dataset(catalog, hooks, "lv")
+        report, problems = {}, []
+        for scr, page, status in _screen_states(edge_browser, base, data, base):
+            url, pages_before = page.url, len(page.context.pages)
+            navigations: list[str] = []
+            dialogs: list[str] = []
+    
+            def on_navigation(frame, page=page, navigations=navigations):
+                if frame == page.main_frame:
+                    navigations.append(frame.url)
+    
+            def on_dialog(dialog, dialogs=dialogs):
+                dialogs.append(dialog.message)
+    
+            page.on("framenavigated", on_navigation)
+            page.on("dialog", on_dialog)
+            try:
+                forward = _keyboard_trap(page, "Tab")
+                backward = _keyboard_trap(page, "Shift+Tab")
+                focus_context = {
+                    "navigations": list(navigations),
+                    "new_pages": len(page.context.pages) - pages_before,
+                    "dialogs": list(dialogs),
+                    "url_changed": page.url != url,
+                }
+                changed = _change_every_control(page)
+                input_context = {
+                    "navigations": navigations[len(focus_context["navigations"]) :],
+                    "new_pages": len(page.context.pages) - pages_before,
+                    "dialogs": dialogs[len(focus_context["dialogs"]) :],
+                    "url_changed": page.url != url,
+                }
+                motion = page.evaluate(MOTION)
+            finally:
+                page.remove_listener("framenavigated", on_navigation)
+                page.remove_listener("dialog", on_dialog)
+            report[scr] = {
+                "status": status,
+                "2.1.2 Tab": forward,
+                "2.1.2 Shift+Tab": backward,
+                "3.2.1 on focus": focus_context,
+                "3.2.2 on input": {"controls": changed, **input_context},
+                "2.2.2 / 2.3.1 / 2.4.3": motion,
+            }
+            for key, value in (("2.1.2 Tab", forward), ("2.1.2 Shift+Tab", backward)):
+                if value["stuck"] or not value["escaped"]:
+                    problems.append((scr, key, value))
+            for key, value in (("3.2.1", focus_context), ("3.2.2", input_context)):
+                if (
+                    value["navigations"]
+                    or value["new_pages"]
+                    or value["dialogs"]
+                    or value["url_changed"]
+                ):
+                    problems.append((scr, key, value))
+            if motion["animations"] or motion["elements"] or motion["positive_tabindex"]:
+                problems.append((scr, "2.2.2 / 2.3.1 / 2.4.3", motion))
+        write_artifact("browsers", "it-156-level-a-operation.json", report)
+        assert len(report) == 16
+&gt;       assert problems == [], problems
+E       AssertionError: [('SCR-102', '2.1.2 Tab', {'tabbable': 16, 'visited': 16, 'stuck': ['html:0&gt;body:1&gt;main:2&gt;form:1&gt;p:2&gt;input:1|ordered_f...dy:1&gt;main:2&gt;form:1&gt;p:2&gt;input:3|ordered_to', 'html:0&gt;body:1&gt;main:2&gt;form:1&gt;p:2&gt;input:1|ordered_from'], 'escaped': True})]
+E       assert [('SCR-102', ...aped': True})] == []
+E         
+E         Left contains 2 more items, first extra item: ('SCR-102', '2.1.2 Tab', {'tabbable': 16, 'visited': 16, 'stuck': ['html:0&gt;body:1&gt;main:2&gt;form:1&gt;p:2&gt;input:1|ordered_from', 'html:0&gt;body:1&gt;main:2&gt;form:1&gt;p:2&gt;input:3|ordered_to'], 'escaped': True})
+E         Use -v to get more diff
+
+app\tests\integration\test_it_nfr_browser.py:545: AssertionError</failure></testcase></testsuite></testsuites>

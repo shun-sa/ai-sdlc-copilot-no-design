@@ -1,0 +1,25 @@
+{
+  "started_at": "2026-12-14T04:59:01.773644+00:00",
+  "finished_at": "2026-12-14T07:30:14.005843+00:00",
+  "exit_code": 1,
+  "command": "python app/tests/integration/run_integration.py -rA",
+  "pytest_database": {
+    "image": "postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+    "bind": "127.0.0.1:55433",
+    "removed": true,
+    "removed_with": "docker rm -f -v (container and its anonymous volume)"
+  },
+  "env01": {
+    "compose_project": "mc-it",
+    "removed_with": "docker compose down -v",
+    "projects_removed": {
+      "mc-it": 0,
+      "mc-it-nfr": 0,
+      "mc-it-perf": 0,
+      "mc-it-dast": 0
+    },
+    "containers_left": []
+  },
+  "artifacts": "reports/integration-test/execution-logs/round-4-artifacts",
+  "python": "3.12.9"
+}

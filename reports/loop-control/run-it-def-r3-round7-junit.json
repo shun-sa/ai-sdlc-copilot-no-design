@@ -1,0 +1,10 @@
+{
+  "check_id": "it-def-r3-round7-junit",
+  "command": [
+    "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-no-design\\.venv\\Scripts\\python.exe",
+    "-c",
+    "import sys,xml.etree.ElementTree as E;r=E.parse('reports/integration-test/execution-logs/round-7-junit.xml').getroot();p=('test_it_079_', 'test_it_080_', 'test_it_083_', 'test_it_086_', 'test_it_097_', 'test_it_119_', 'test_it_120_');c=[t for t in r.iter('testcase') if t.get('name','').startswith(p)];sys.exit(0 if len(c)==8 and all(t.find('failure') is None and t.find('error') is None and t.find('skipped') is None for t in c) else 1)"
+  ],
+  "result_path": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+  "timeout_seconds": 60
+}

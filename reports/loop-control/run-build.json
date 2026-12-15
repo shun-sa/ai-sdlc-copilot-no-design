@@ -1,0 +1,10 @@
+{
+    "timeout_seconds": 300,
+    "command": [
+        "python",
+        "-c",
+        "import os, subprocess, sys; env = dict(os.environ, MC_ENVIRONMENT=os.environ.get('MC_ENVIRONMENT') or 'test'); commands = [[sys.executable, 'app/manage.py', 'check'], [sys.executable, 'app/manage.py', 'makemigrations', '--check', '--dry-run'], [sys.executable, '-m', 'ruff', 'check', 'app']]; sys.exit(max([subprocess.call(command, env=env) for command in commands]))"
+    ],
+    "result_path": "reports/loop-control/checks/build-IMPLEMENTATION.json",
+    "check_id": "build"
+}

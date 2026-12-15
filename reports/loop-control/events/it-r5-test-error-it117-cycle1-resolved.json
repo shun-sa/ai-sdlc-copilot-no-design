@@ -1,0 +1,18 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/test_it_nfr_perf.py",
+    "requirement_reference": "NFR-PF-15",
+    "test_case": "IT-117 (IT-TE-R4-001)",
+    "stable_error_type": "endurance_degradation_aggregation_error"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-5",
+  "validation_result": "reports/loop-control/checks/it-117-round5-junit.json",
+  "errors": [],
+  "repair": "Test code only: PF-15 degradation judged per request category (reference/update/auth) with the unchanged target (<=20%, system errors 0); all-request p95 and 10-minute series kept as reference. Full suite execution_round=5: IT-117 PASS (−28.3%/−23.8%/−5.2%, system errors 0).",
+  "impact": "IT-117 PASS in execution_round=5",
+  "recommended_route": "INTEGRATION_TEST"
+}

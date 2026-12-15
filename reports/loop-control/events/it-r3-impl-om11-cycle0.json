@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/core/logging.py",
+    "requirement_reference": "NFR-OM-11",
+    "test_case": "IT-097 (IT-DEF-R3-005)",
+    "stable_error_type": "log01_start_end_entries_missing"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+  "validation_result": "reports/integration-test/execution-logs/round-3-validation-result.json",
+  "errors": [
+    "IT-097: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "NFR-OM-11（6.3 LOG-01）未達：処理開始時のアプリケーションログが無く、参照系処理はLOG-01が出力されない",
+  "recommended_route": "IMPLEMENTATION"
+}

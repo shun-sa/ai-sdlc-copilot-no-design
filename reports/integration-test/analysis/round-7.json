@@ -1,0 +1,110 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 7,
+  "analysed_at": "2026-12-15T03:20:00+09:00",
+  "repair_cycle": 1,
+  "method": "Implementation の修正（implementation-result.md 12章：IT-DEF-R3-001〜006）後に、要件どおりの同じ期待値で全Suiteを正式に再実行した（execution_round 7、123 JUnit testcase、155計画項目）。実行前に QR-UT-004 としてテストコードをProduction Code と同じ規約（line-length 99、max-doc-length 72）へ整形し app/pyproject.toml の tests/** 除外を削除。再判定のためのテスト変更（期待結果は不変）：IT-079 に compose 設定の解決確認、IT-080 に ENV-01 での運用テスト（README 9.1/9.2 を3年後データ量で実施・計時）、IT-086 の対象を全ソースコードへ訂正、IT-097 の LOG-01 を開始・終了の項目まで判定、IT-120 の内部サービス公開確認を解決済み compose 設定で判定。実行前の開発確認（記録外）で検出したテスト側の不備2件（IT-106：CSP 下の axe-core 注入、IT-034：送信開始差）はテストコードで修正してから正式実行した。IT-117（NFR-PF-15）は他の重い処理を同時に動かさずに2時間連続測定を再実施した。VDC-01〜03 はソース変更によりバックアップの対象版が変わったため prepare_vdc.py で再作成した。結果：全123 testcase PASS、計画155件中 PASS 120、BLOCKED 23、NOT_RUN 12（BLOCKED/NOT_RUN 35件は再確認の結果いずれも実行可能にならず：blocked-recheck-round-7.json）。",
+  "failures": {},
+  "defects": [],
+  "resolutions": {
+    "IT-DEF-R3-001": "Implementation：gunicorn のワーカー数を WEB_CONCURRENCY・GUNICORN_CMD_ARGS（compose.yaml・.env）で設定化しDockerfile CMD の --workers 固定を削除、app/README.md 8章に増強手順を記載。round 7：IT-079 PASS（手順書の記載、CMD にワーカー数の固定なし、WEB_CONCURRENCY=6・GUNICORN_CMD_ARGS='--threads 2' が設定だけで app へ渡ることをdocker compose config で確認、ログイン状態・カートは共有DB）",
+    "IT-DEF-R3-002": "Implementation：app/README.md 9章に ENV-01 の更新（データ構造の変更の適用を含む）・切戻し手順を記載。round 7：IT-080 PASS（手順書の記載確認に加え ENV-01・3年後データ量で9.1/9.2を1回実施：更新 13.0秒、切戻し 17.4秒、合計 30.3秒 ≤ 7,200秒、切戻し後の注文・カート・利用者・ログイン状態・監査ログ・在庫が更新直前と一致し、追加した列・表と更新後の注文・ログイン状態が残らない）",
+    "IT-DEF-R3-003": "Implementation：compose.yaml の db の ports を削除（内部ネットワークのみ）、app を 127.0.0.1:8000 に限定。round 7：IT-083 PASS（docker compose config で db の公開ポートなし）、IT-120 の VUL-08 内部サービス非公開も適合",
+    "IT-DEF-R3-004": "Implementation：Production Code を PEP 8（99/72）へ整形し ruff の E501 無効化を削除。Integration Test（QR-UT-004）：app/tests/integration を同じ規約へ整形し tests/** の一時除外を削除。round 7：IT-086 PASS（app 配下の全 Python 125 ファイル（Production Code・migrations・テストコード）で E/W 違反0件、プロジェクト設定の除外なし）",
+    "IT-DEF-R3-005": "Implementation：RequestContextMiddleware で全処理の開始時に LOG-01 process_start、終了時に process_end（結果・エラーの種類）を出力。round 7：IT-097 PASS（全機能の各操作で process_start/process_end が要求の識別子・日時・重要度・処理名・利用者（ログイン時）・結果（エラー時はエラーの種類）付きで出力、LOG-02〜LOG-07 も定めた内容）",
+    "IT-DEF-R3-006": "Implementation：SecurityHeadersMiddleware で全応答に Content-Security-Policy を付与。round 7：IT-119/IT-120 PASS（OWASP ZAP 2.17.1、記録URL 66、能動スキャン 21254 要求で 重大度 中 以上の該当0件。『CSP Header Not Set』は検出されず、CSP の設定不備を示す指摘もなし。High の Path Traversal 1件は再送検証で誤検知（IT-119 の診断レビュー）、Medium の HTTP Only Site は DIF-08）",
+    "IT-ENV-R6-001": "他の重い処理（ZAP・他の試験・データ作成）を同時に動かさずに2時間連続測定を再実施。round 7：IT-117 PASS（区分別の最初の10分間→最後の10分間の95パーセンタイル：照会系 32.3ms→26.6ms（-17.5%）、更新系 40.4ms→29.8ms（-26.3%）、認証系 149.7ms→134.5ms（-10.1%）、システムエラー 0件、要求 113694件）"
+  },
+  "assertion_notes": {
+    "IT-079": "（1）の『設定だけでワーカー数を増やせる』を、Dockerfile CMD の固定なしに加え docker compose config で WEB_CONCURRENCY・GUNICORN_CMD_ARGS の値が app へそのまま渡ることでも判定（期待結果は不変）。アプリケーションの台数は、利用者の状態が共有DBにあり（2）、README 8章が複数台構成を本番基盤選定後の構成追加（プログラム変更なし）と記載することで確認",
+    "IT-080": "手順の記載確認（test_it_nfr_static）に加え、ケース定義の手順『手順がある場合はENV-01で1回実施し所要時間を計測する』を運用テスト（test_it_nfr_ops：README 9.1/9.2、ENV-01、VDC-01〜03）として実装。更新後の版はリハーサル用の移行（既存表への列追加・表の新設）を加えた版で、リポジトリ外の一時配置のローカルgitで管理（リポジトリは変更しない）",
+    "IT-086": "NFR-EN-11 の検証方法『全ソースコードを解析し、規約違反が0件であることを確認する』に照らし、検査対象をテストコード・migrations を含む app 配下の全 Python ソースへ訂正（判断根拠：要件本文の『全ソースコード』はテストコードを除外していない）。ruff の解析対象一覧が全125ファイルと一致すること、pyproject.toml に E/W の除外・per-file-ignores・ファイル除外が無いことも判定（期待結果『PEP 8の規約違反0件』は不変）",
+    "IT-097": "LOG-01 を件数（2件以上）だけでなく、各操作の process_start・process_end の有無と項目（日時 +09:00、重要度、要求の識別子、処理名、利用者（ログイン時）、結果、エラー時の結果 failure とエラーの種類）で判定（期待結果の LOG-01 の記載どおり）",
+    "IT-120": "VUL-08 の内部サービス非公開の確認を、compose.yaml の文字列の正規表現から IT-083 と同じ docker compose config の解決結果（db の公開ポート）へ変更（判定内容は不変）",
+    "IT-106": "画面が Content-Security-Policy（script-src 'self'）を返すようになったため、検査ツール axe-core をインラインの <script> で注入できない。DevTools プロトコル経由で読み込むよう変更（画面の CSP は有効のまま。判定は不変）",
+    "IT-034": "_helpers.concurrently：開始直前にガベージコレクションを実行し、開始の待ち合わせ中は停止（全スレッド・同一プロセスのライブサーバーを止める GC の停止時間を除くため）。送信開始の差 10ms 以内の確認は不変"
+  },
+  "pre_execution_checks": {
+    "runs": [
+      {
+        "id": "dev1",
+        "junit": "reports/integration-test/execution-logs/round-7-precheck-dev1-junit.xml",
+        "scope": "perf・ops 以外の全モジュール",
+        "tests": 112,
+        "failed": [
+          "IT-106",
+          "IT-034[3]",
+          "IT-034[5]"
+        ]
+      },
+      {
+        "id": "dev2",
+        "junit": "reports/integration-test/execution-logs/round-7-precheck-dev2-junit.xml",
+        "scope": "accounts/admin/cart/orders（concurrently 利用の全ケース）・IT-106",
+        "tests": 50,
+        "failed": []
+      },
+      {
+        "id": "dev3",
+        "junit": "reports/integration-test/execution-logs/round-7-precheck-dev3-junit.xml",
+        "scope": "IT-080 運用テスト",
+        "tests": 1,
+        "failed": []
+      }
+    ],
+    "note": "正式な実行結果ではない（evidence・PASS率に含めない）。検出したテスト側の不備は修正後に正式実行 round 7 で全Suiteを再実行した"
+  },
+  "observations": [
+    {
+      "id": "IT-OBS-R7-001",
+      "related_case": "IT-109",
+      "requirement_id": "NFR-PF-06",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "Production Code の変更でバックアップの対象版（ソースの指紋）が変わったため VDC-01〜03 を prepare_vdc.py で再作成（3,097秒、作成時だけ gunicorn 16 worker・127.0.0.1:18000）。作成用クライアント 64 スレッド中 7 本がホスト側のソケット枯渇（WinError 10048 ×6、10055 ×1）で終了したが、件数は 12.2 の範囲内（注文110,850・明細332,550・決済記録120,637・状態履歴326,776）。dump sha256 3cb9d73d…（リポジトリ外）"
+    },
+    {
+      "id": "IT-OBS-R7-002",
+      "related_case": "IT-106",
+      "requirement_id": "NFR-US-05",
+      "classification": "TEST_ERROR_FIXED_BEFORE_EXECUTION",
+      "summary": "既存ケースへの影響確認（CSP）：実行前の開発確認で IT-106 の axe-core 注入（インライン <script>）が新しい CSP（script-src 'self'）で拒否された。画面側の不具合ではなく検査ツールの注入方法の問題（TEST_ERROR）。DevTools プロトコル経由の読込みへ修正し、round 7 で PASS（違反0件）"
+    },
+    {
+      "id": "IT-OBS-R7-003",
+      "related_case": "IT-034",
+      "requirement_id": "NFR-PF-07",
+      "classification": "TEST_ERROR_FIXED_BEFORE_EXECUTION",
+      "summary": "実行前の開発確認で IT-034[3]/[5] の実施条件（送信開始の差 10ms 以内）が 12.3ms・10.8ms で未達（IT-TE-R5-001 と同じ同時送信ハーネスの原因の再発）。concurrently で GC を開始前に実行し待ち合わせ中は停止するよう修正。dev2 と round 7 で concurrently を使う全ケース PASS"
+    },
+    {
+      "id": "IT-OBS-R7-004",
+      "related_case": "IT-117",
+      "requirement_id": "NFR-PF-15",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "10分ごとの照会系95パーセンタイルは t=300〜3300s が 31.7〜34.5ms、t≥3300s が 25.3〜28.9ms へ段差状に低下（劣化ではない）。要求数・構成比は各10分で一定（約9,500要求）、app・db のメモリは一定（app 157→175MiB、db 約193MiB）。段差は PF-03 のブラウザ計測（同一端末の Chrome・Edge、t=2100〜3061s）の終了と同時期で、app・db の CPU 使用率も同時に低下（app 約6〜7%→約4.7%、db 約4.5〜6%→約3.2%）。最も遅い10分間（照会系 34.5ms）でも最初の10分間比 +7% で目標 20% 以内"
+    },
+    {
+      "id": "IT-OBS-R7-005",
+      "related_case": "IT-067, IT-070, IT-109〜IT-118",
+      "requirement_id": "NFR-EN-11",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "PEP 8 整形（QR-UT-004）で、定義単位の trace 3件（test_it_067：FR 16件、test_it_070：SCR 14件、perf fixture：NFR-PF 10件）は空白を省いても1行72文字に収まらない（trace_check は定義直前の trace を1行だけ読む。空白なしの単一語形式 '#trace:' は E265 違反）。72文字に収まるIDを trace 行に残し、残りのIDは直前の通常コメントに記載。ファイル先頭の trace は全IDを保持、計画の requirement_id は不変。定義単位の要件到達（派生表のテスト位置）は該当IDで減る"
+    }
+  ],
+  "formatting": {
+    "scope": "app/tests/integration（25 Python ファイル。新規 test_it_nfr_ops.py を含む）",
+    "method": "ruff format → コメント・docstring の72文字折返し（全角幅2）→ 長い文字列の暗黙連結・埋込みJS/SQL/スクリプトの改行 → 区切り線の短縮。CRLF 維持",
+    "behaviour_unchanged": "整形前後で AST 一致（6ファイルは文字列定数内の空白のみ相違：JS・SQL・埋込みスクリプト、スクリプトはコンパイル確認）、docstring は空白を除き一致、trace のファイル先頭IDは一致",
+    "ruff": {
+      "before": {
+        "E501": 893,
+        "W505": 198,
+        "I001": 4
+      },
+      "after": "ruff check app: All checks passed（0件）、isolated E/W 99/72 で app 全125ファイル 0件"
+    },
+    "pyproject": "app/pyproject.toml の [tool.ruff.lint.per-file-ignores] \"tests/**\" = [\"E501\", \"W505\", \"I001\"] を削除"
+  },
+  "blocked_recheck": "reports/integration-test/analysis/blocked-recheck-round-7.json"
+}

@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/test_it_env01.py",
+    "requirement_reference": "NFR-SC-06",
+    "test_case": "IT-068 (IT-TE-R3-001)",
+    "stable_error_type": "integration_test_expected_value_not_in_requirement"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+  "validation_result": "reports/integration-test/execution-logs/round-3-validation-result.json",
+  "errors": [
+    "IT-068: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "IT-068 の不正Host要求に要件外の応答コード400を期待し、ログ検索（NFR-SC-06）が未判定。Test Code 修正・全Suite再実行が必要",
+  "recommended_route": "INTEGRATION_TEST"
+}

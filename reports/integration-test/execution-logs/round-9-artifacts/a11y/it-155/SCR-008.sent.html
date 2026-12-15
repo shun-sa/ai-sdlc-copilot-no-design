@@ -1,0 +1,57 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>支払（模擬決済）｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer></script>
+</head>
+<body>
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート（1点）</a>
+    <a href="/orders">注文履歴</a>
+    
+      <span class="user-name">閲覧 購入者ckさん</span>
+      <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="YoU1eSFFoO1CuBEDxFEHq8Al0GWXKOOMhL2aZeunBGhhoQOEAAE60WsT4QZchj8T"><button type="submit">ログアウト</button></form>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>支払（模擬決済）</h1>
+
+<dl class="details">
+  <dt>注文番号</dt><dd>PO-00000001</dd>
+  <dt>合計（税込）</dt><dd>1,650円</dd>
+  <dt>注文状態</dt><dd>注文受付</dd>
+</dl>
+<p>本リリースの支払は模擬決済です。実際の決済・請求は行われません。</p>
+<form method="post" action="/orders/100/payment" class="form">
+  <input type="hidden" name="csrfmiddlewaretoken" value="YoU1eSFFoO1CuBEDxFEHq8Al0GWXKOOMhL2aZeunBGhhoQOEAAE60WsT4QZchj8T"><input type="hidden" name="form_token" value="sSO6XtLunDp0UgpycQLtjXbHG7HdFey8"><input type="hidden" name="return_to" value="/orders/100/payment">
+  <fieldset>
+    <legend>模擬決済の結果（必須）</legend>
+    <label><input type="radio" name="instruction" value="approve" checked> 承認</label>
+    <label><input type="radio" name="instruction" value="decline"> 否認</label>
+    
+  </fieldset>
+  <button type="submit">支払う</button>
+</form>
+<p><a href="/orders/100">注文詳細へ戻る</a></p>
+
+</main>
+</body>
+</html>

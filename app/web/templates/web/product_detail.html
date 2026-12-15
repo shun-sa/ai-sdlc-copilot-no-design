@@ -1,0 +1,43 @@
+{# trace: FR-012, FR-021, SCR-002 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block title %}商品詳細{% endblock %}
+{% block content %}
+<h1>{{ product.name }}</h1>
+{% if error_message %}<div class="error-box" role="alert"><p>{{ error_message }}</p></div>{% endif %}
+<dl class="details">
+  <dt>商品コード</dt><dd>{{ product.product_code }}</dd>
+  <dt>所属分類</dt><dd>{% for category in product.categories %}<a href="{% url 'web:product-list' %}?category_id={{ category.category_id }}">{{ category.name }}</a>{% if not forloop.last %}、{% endif %}{% empty %}－{% endfor %}</dd>
+  <dt>商品説明</dt><dd class="description">{% if product.description %}{{ product.description|linebreaksbr }}{% else %}－{% endif %}</dd>
+</dl>
+<table class="list">
+  <caption>規格（在庫単位）</caption>
+  <thead><tr><th scope="col">SKU</th><th scope="col">規格名</th><th scope="col">価格</th><th scope="col">在庫数量</th><th scope="col">在庫状況</th></tr></thead>
+  <tbody>
+  {% for sku in product.skus %}
+    <tr><td>{{ sku.sku }}</td><td>{{ sku.spec_name }}</td><td>{{ sku.price|price_pair }}</td><td>{{ sku.stock_quantity }}個</td><td>{% if sku.in_stock %}在庫あり{% else %}在庫切れ{% endif %}</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% if not mc_is_admin %}
+  {% if all_out_of_stock %}<p class="notice">この商品は現在すべての規格が在庫切れのため、カートに入れられません。</p>{% endif %}
+  <form method="post" action="{% url 'web:add-to-cart' product.product_id %}" class="add-to-cart">
+    {% csrf_token %}{% form_token %}
+    <input type="hidden" name="return_to" value="{% url 'web:product-detail' product.product_id %}">
+    <p>
+      <label for="sku_id">規格（必須）</label>
+      <select id="sku_id" name="sku_id"{% if all_out_of_stock %} disabled{% endif %}>
+        {% for sku in product.skus %}<option value="{{ sku.sku_id }}"{% if not sku.in_stock %} disabled{% endif %}{% if selected_sku_id == sku.sku_id|stringformat:"s" %} selected{% endif %}>{{ sku.spec_name }}（{{ sku.sku }}）{% if not sku.in_stock %} 在庫切れ{% endif %}</option>{% endfor %}
+      </select>
+      {% if sku_error %}<span class="field-error" role="alert">{{ sku_error }}</span>{% endif %}
+    </p>
+    <p>
+      <label for="quantity">数量（必須）</label>
+      <input id="quantity" name="quantity" value="{{ quantity }}" inputmode="numeric" size="4"{% if all_out_of_stock %} disabled{% endif %}>
+      {% if quantity_error %}<span class="field-error" role="alert">数量：{{ quantity_error }}</span>{% endif %}
+    </p>
+    <button type="submit"{% if all_out_of_stock %} disabled{% endif %}>カートに入れる</button>
+  </form>
+{% endif %}
+<p><a href="{% url 'web:product-list' %}">商品一覧へ戻る</a></p>
+{% endblock %}

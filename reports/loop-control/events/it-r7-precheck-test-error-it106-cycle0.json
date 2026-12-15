@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/test_it_nfr_browser.py",
+    "requirement_reference": "NFR-US-05",
+    "test_case": "IT-106",
+    "stable_error_type": "axe_injection_blocked_by_csp"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-precheck-r7-dev1",
+  "validation_result": "reports/loop-control/checks/it-106-r7-precheck-dev1-junit.json",
+  "errors": [
+    "it-106-r7-precheck-dev1-junit: command exit code 1"
+  ],
+  "repair": "",
+  "impact": "Impact of the new CSP (IT-DEF-R3-006 fix) on the test harness: axe-core injected as an inline <script> is blocked by script-src 'self' (pre-execution check of round 7)",
+  "recommended_route": "INTEGRATION_TEST"
+}

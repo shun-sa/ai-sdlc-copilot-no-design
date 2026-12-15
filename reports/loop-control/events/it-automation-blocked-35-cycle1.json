@@ -1,0 +1,34 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "AUTOMATION_BLOCKED",
+    "artifact": "reports/integration-test/nfr-c10-classification.json",
+    "requirement_reference": "NFR",
+    "test_case": "",
+    "stable_error_type": "nfr_not_executable_in_env01"
+  },
+  "action": "FAILURE",
+  "cycle": 1,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-7",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [
+    "Applicable criterion is not PASS: api",
+    "Applicable criterion is not PASS: authentication",
+    "Applicable criterion is not PASS: database",
+    "Applicable criterion is not PASS: end-to-end-flow",
+    "AUTOMATION_BLOCKED count 35 > allowed 0.",
+    "IT-TE-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+    "IT-TE-R4-001: rerun.full_suite must be PASS.",
+    "IT-TE-R5-001: rerun.full_suite must be PASS.",
+    "IT-ENV-R6-001: rerun.full_suite must be PASS."
+  ],
+  "repair": "Cycle 1: after implementation fixes (README ch.8/9, compose, CSP, LOG-01), IntegrationTest re-explored inputs for all 35 BLOCKED/NOT_RUN items (analysis/blocked-recheck-round-7.json) and re-ran full suite round 7; 0 became executable. Full-suite residual errors derive solely from these 35 items.",
+  "impact": "35 NFR plan items BLOCKED(23)/NOT_RUN(12) remain; Integration Validator FAIL; JUnit 123/123 PASS.",
+  "recommended_route": "INTEGRATION_TEST"
+}

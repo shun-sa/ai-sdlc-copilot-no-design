@@ -1,0 +1,18 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/test_it_env01.py",
+    "requirement_reference": "NFR-SC-06",
+    "test_case": "IT-068 (IT-TE-R3-001)",
+    "stable_error_type": "integration_test_expected_value_not_in_requirement"
+  },
+  "action": "RESOLVED",
+  "cycle": 1,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-4",
+  "validation_result": "reports/loop-control/checks/it-068-round4-junit.json",
+  "errors": [],
+  "repair": "Test code only: IT-068 bad-Host assertion changed to 'rejected (>=400)' (status code not defined by the requirement / case definition); log search incl. sessionid/admin token/seed admin values kept. Full suite execution_round=4: IT-068 PASS (122 JUnit testcases, 115 PASS; remaining failures are other causes).",
+  "impact": "IT-068 PASS in execution_round=4",
+  "recommended_route": "INTEGRATION_TEST"
+}

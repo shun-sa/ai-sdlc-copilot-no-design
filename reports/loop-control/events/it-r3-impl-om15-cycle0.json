@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/README.md",
+    "requirement_reference": "NFR-OM-15",
+    "test_case": "IT-080 (IT-DEF-R3-002)",
+    "stable_error_type": "update_rollback_procedure_missing"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+  "validation_result": "reports/integration-test/execution-logs/round-3-validation-result.json",
+  "errors": [
+    "IT-080: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "NFR-OM-15 の運用テスト（更新・切戻し）が前提の手順なしで実施不能",
+  "recommended_route": "IMPLEMENTATION"
+}

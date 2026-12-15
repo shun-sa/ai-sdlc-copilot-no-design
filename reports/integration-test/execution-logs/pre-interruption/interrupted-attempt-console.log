@@ -1,0 +1,16 @@
+﻿$ C:\Users\shuns\Desktop\project\ai-sdlc-copilot-no-design\.venv\Scripts\python.exe -m pytest app/tests/integration -c app/pyproject.toml --rootdir=. --ds=config.settings -p no:cacheprovider --junitxml=reports/integration-test/junit.xml -rA ...
+============================= test session starts =============================
+platform win32 -- Python 3.12.9, pytest-9.1.1, pluggy-1.7.0
+django: version: 5.2.20, settings: config.settings (from option)
+rootdir: C:\Users\shuns\Desktop\project\ai-sdlc-copilot-no-design
+configfile: app\pyproject.toml
+plugins: cov-7.1.0, django-4.14.0
+collected 78 items
+
+app\tests\integration\test_it_accounts.py ...........F                   [ 15%]
+app\tests\integration\test_it_admin.py .F......                          [ 25%]
+app\tests\integration\test_it_browser.py ..F.F                           [ 32%]
+app\tests\integration\test_it_cart.py ..........                         [ 44%]
+app\tests\integration\test_it_catalog.py .....                           [ 51%]
+app\tests\integration\test_it_gap.py F....                               [ 57%]
+app\tests\integration\test_it_initial_data.py .

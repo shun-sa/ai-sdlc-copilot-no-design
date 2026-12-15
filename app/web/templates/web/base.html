@@ -1,0 +1,57 @@
+{# trace: SCR-001, SCR-901, FR-003, FR-004, FR-020, NFR-EN-05, NFR-US-05, NFR-SC-09 #}
+{% load static mc %}<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>{% block title %}{% endblock %}｜MiniCommerce</title>
+<link rel="stylesheet" href="{% static 'web/style.css' %}">
+<script src="{% static 'web/app.js' %}" defer></script>
+</head>
+<body>
+{% if mc_user %}
+<section id="mc-session-warning" class="session-warning" aria-labelledby="mc-session-warning-title" tabindex="-1" hidden data-limit-seconds="{{ mc_session_limit_seconds }}" data-warning-seconds="{{ mc_session_warning_seconds }}">
+  <p id="mc-session-warning-title" class="session-warning-title">まもなくログインが切れます</p>
+  <p id="mc-session-warning-message" role="alert"></p>
+  <form method="post" action="{% url 'web:session-extend' %}" data-session-extend>{% csrf_token %}<input type="hidden" name="return_to" value="{% if request.method == 'GET' %}{{ request.get_full_path }}{% endif %}"><button type="submit">ログインを延長する</button></form>
+</section>
+<p id="mc-session-status" class="session-status" role="status"></p>
+{% endif %}
+<div class="verification-notice" role="note">{{ mc_notice }}</div>
+<header class="site-header">
+{% if mc_is_admin %}
+  <a class="brand" href="{% url 'web:admin-orders' %}">MiniCommerce</a>
+  <nav class="global-nav" aria-label="管理者メニュー">
+    <a href="{% url 'web:admin-skus' %}">在庫単位一覧</a>
+    <a href="{% url 'web:admin-orders' %}">注文一覧</a>
+    <form method="post" action="{% url 'web:logout' %}" class="inline-form">{% csrf_token %}<button type="submit">ログアウト</button></form>
+  </nav>
+{% else %}
+  <a class="brand" href="{% url 'web:product-list' %}">MiniCommerce</a>
+  <form method="get" action="{% url 'web:product-list' %}" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="{{ query.keyword|default:'' }}">
+    {% if keep_search %}{% if query.category_id %}<input type="hidden" name="category_id" value="{{ query.category_id }}">{% endif %}{% if query.sort %}<input type="hidden" name="sort" value="{{ query.sort }}">{% endif %}{% endif %}
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="{% url 'web:cart' %}">カート{% if mc_is_buyer and mc_cart_count is not None %}（{{ mc_cart_count }}点）{% endif %}</a>
+    <a href="{% url 'web:order-history' %}">注文履歴</a>
+    {% if mc_user %}
+      <span class="user-name">{{ mc_user.name }}さん</span>
+      <form method="post" action="{% url 'web:logout' %}" class="inline-form">{% csrf_token %}<button type="submit">ログアウト</button></form>
+    {% else %}
+      <a href="{% url 'web:login' %}">ログイン</a>
+    {% endif %}
+  </nav>
+{% endif %}
+</header>
+<main>
+{% if messages %}
+  <div class="messages" role="status">
+  {% for message in messages %}<p class="message message-{{ message.tags }}">{{ message }}</p>{% endfor %}
+  </div>
+{% endif %}
+{% block content %}{% endblock %}
+</main>
+</body>
+</html>

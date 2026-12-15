@@ -1,0 +1,33 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "AUTOMATION_BLOCKED",
+    "artifact": "reports/integration-test/nfr-c10-classification.json",
+    "requirement_reference": "NFR",
+    "test_case": "",
+    "stable_error_type": "nfr_not_executable_in_env01"
+  },
+  "action": "FAILURE",
+  "cycle": 3,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-9",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [
+    "Applicable criterion is not PASS: authentication",
+    "Applicable criterion is not PASS: database",
+    "Applicable criterion is not PASS: end-to-end-flow",
+    "AUTOMATION_BLOCKED count 26 > allowed 0.",
+    "IT-TE-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+    "IT-TE-R4-001: rerun.full_suite must be PASS.",
+    "IT-TE-R5-001: rerun.full_suite must be PASS.",
+    "IT-ENV-R6-001: rerun.full_suite must be PASS."
+  ],
+  "repair": "Cycle 3: Requirements confirmed dependencies (reports/requirements/blocked-nfr-confirmation.md): 22 BLOCKED depend on production-side work outside the experiment scope (NFR-OM-19, NOQ-01..07, ENV-02, DIF-02..08); 4 NOT_RUN have no defined verification. IT-155 found executable and run in round 9; dependency records corrected. Round 9 re-check: 26 remain. User directed to skip unmeasurable NFR.",
+  "impact": "26 NFR plan items BLOCKED(22)/NOT_RUN(4) remain unexecuted; Integration Validator FAIL; counted in denominator. Change requests CR-01..03 for human approval.",
+  "recommended_route": "REQUIREMENTS"
+}

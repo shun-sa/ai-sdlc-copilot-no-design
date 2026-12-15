@@ -1,0 +1,258 @@
+{
+  "chrome SCR-001": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-002": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-003": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-004": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-005": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-006": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-007": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-008": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-009": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-010": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-101": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-102": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-103": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-901": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 403
+  },
+  "chrome SCR-003(入力エラー)": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "chrome SCR-006(入力エラー)": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-001": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-002": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-003": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-004": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-005": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-006": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-007": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-008": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-009": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-010": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-101": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-102": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-103": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-901": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 403
+  },
+  "msedge SCR-003(入力エラー)": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  },
+  "msedge SCR-006(入力エラー)": {
+    "scroll": 1280,
+    "client": 1280,
+    "body": 1280,
+    "inner": 1280,
+    "zoom": 1,
+    "status": 200
+  }
+}

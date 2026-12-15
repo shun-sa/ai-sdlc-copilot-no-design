@@ -1,0 +1,113 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>注文詳細｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer></script>
+</head>
+<body>
+
+<section id="mc-session-warning" class="session-warning" aria-labelledby="mc-session-warning-title" tabindex="-1" hidden data-limit-seconds="1800" data-warning-seconds="120">
+  <p id="mc-session-warning-title" class="session-warning-title">まもなくログインが切れます</p>
+  <p id="mc-session-warning-message" role="alert"></p>
+  <form method="post" action="/session/extend" data-session-extend><input type="hidden" name="csrfmiddlewaretoken" value="ZPzJwDGyUYsxNiVYVZ7QUfaqFlESeypUqfjkrvFgnVoqWOhUb3MsSg787sJuacVX"><input type="hidden" name="return_to" value="/orders/100"><button type="submit">ログインを延長する</button></form>
+</section>
+<p id="mc-session-status" class="session-status" role="status"></p>
+
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート（1点）</a>
+    <a href="/orders">注文履歴</a>
+    
+      <span class="user-name">閲覧 購入者ckさん</span>
+      <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="ZPzJwDGyUYsxNiVYVZ7QUfaqFlESeypUqfjkrvFgnVoqWOhUb3MsSg787sJuacVX"><button type="submit">ログアウト</button></form>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>注文詳細</h1>
+<dl class="details">
+  <dt>注文番号</dt><dd>PO-00000001</dd>
+  <dt>状態</dt><dd>注文受付</dd>
+  <dt>注文日時</dt><dd>2027/04/10 10:00</dd>
+  <dt>支払日時</dt><dd>－</dd>
+  <dt>出荷日時</dt><dd>－</dd>
+  <dt>配達完了日時</dt><dd>－</dd>
+  <dt>キャンセル日時</dt><dd>－</dd>
+  <dt>配送伝票番号</dt><dd>－</dd>
+</dl>
+
+<p class="actions">
+  <a class="button" href="/orders/100/payment">支払う</a>
+</p>
+
+  <form method="post" action="/orders/100/cancel" class="inline-form"
+        data-confirm="注文 PO-00000001 をキャンセルします。よろしいですか？">
+    <input type="hidden" name="csrfmiddlewaretoken" value="ZPzJwDGyUYsxNiVYVZ7QUfaqFlESeypUqfjkrvFgnVoqWOhUb3MsSg787sJuacVX"><input type="hidden" name="form_token" value="RCNSARPJqJDJlWVTV3cplIPB7lqO0EgJ"><input type="hidden" name="return_to" value="/orders/100">
+    <button type="submit">キャンセルする</button>
+  </form>
+
+
+
+<h2>注文明細</h2>
+<table class="list">
+  <thead><tr><th scope="col">SKU</th><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">単価</th><th scope="col">数量</th><th scope="col">明細金額</th></tr></thead>
+  <tbody>
+  
+    <tr><td>SKU-00557</td><td>ブラウザ商品ck00</td><td>標準</td><td>1,100円（税込）／1,000円（税抜）</td><td>1</td><td>1,000円（税抜）</td></tr>
+  
+  </tbody>
+</table>
+<h2>クーポン</h2>
+<p>クーポンなし</p>
+
+
+<table class="amounts">
+  <caption>金額内訳</caption>
+  <tr><th scope="row">小計（税抜）</th><td>1,000円</td></tr>
+  <tr><th scope="row">割引額</th><td>0円</td></tr>
+  <tr><th scope="row">割引後小計</th><td>1,000円</td></tr>
+  <tr><th scope="row">送料</th><td>500円</td></tr>
+  <tr><th scope="row">消費税額</th><td>150円</td></tr>
+  <tr class="total"><th scope="row">合計（税込）</th><td>1,650円</td></tr>
+</table>
+
+<h2>配送先</h2>
+<dl class="details">
+  <dt>受取人氏名</dt><dd>山田 太郎</dd>
+  <dt>郵便番号</dt><dd>123-4567</dd>
+  <dt>都道府県</dt><dd>東京都</dd>
+  <dt>住所1（市区町村・番地）</dt><dd>千代田区千代田1-1</dd>
+  <dt>住所2（建物名・部屋番号）</dt><dd>－</dd>
+  <dt>電話番号</dt><dd>0312345678</dd>
+</dl>
+<h2>状態履歴</h2>
+<table class="list">
+  <thead><tr><th scope="col">変更日時</th><th scope="col">変更前状態</th><th scope="col">変更後状態</th><th scope="col">実行者の利用者区分</th></tr></thead>
+  <tbody>
+  
+    <tr><td>2027/04/10 10:00</td><td>－</td><td>注文受付</td><td>購入者</td></tr>
+  
+  </tbody>
+</table>
+
+<p><a href="/orders">注文履歴へ戻る</a></p>
+
+</main>
+</body>
+</html>

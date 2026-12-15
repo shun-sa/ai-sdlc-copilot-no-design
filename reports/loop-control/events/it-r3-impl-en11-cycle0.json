@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/pyproject.toml",
+    "requirement_reference": "NFR-EN-11",
+    "test_case": "IT-086 (IT-DEF-R3-004)",
+    "stable_error_type": "pep8_violations"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+  "validation_result": "reports/integration-test/execution-logs/round-3-validation-result.json",
+  "errors": [
+    "IT-086: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "NFR-EN-11 未達：Production CodeにPEP 8違反540件（E501 295、W505 245）、静的解析設定でE501を無効化",
+  "recommended_route": "IMPLEMENTATION"
+}

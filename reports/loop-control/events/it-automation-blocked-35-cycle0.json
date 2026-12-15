@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "AUTOMATION_BLOCKED",
+    "artifact": "reports/integration-test/nfr-c10-classification.json",
+    "requirement_reference": "NFR",
+    "test_case": "",
+    "stable_error_type": "nfr_not_executable_in_env01"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [
+    "AUTOMATION_BLOCKED count 35 > allowed 0."
+  ],
+  "repair": "",
+  "impact": "35 NFR plan items BLOCKED/NOT_RUN: production-only operations, ENV-02 TLS, unapproved plans (NOQ-07), human judgement, or requirement verification '該当なし'. Counted in denominator.",
+  "recommended_route": "ORCHESTRATOR"
+}

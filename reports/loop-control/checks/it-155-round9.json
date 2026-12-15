@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "check_id": "it-155-round9",
+  "errors": [
+    "it-155-round9: command exit code 1"
+  ]
+}

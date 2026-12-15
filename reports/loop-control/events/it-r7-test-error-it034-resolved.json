@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/_helpers.py",
+    "requirement_reference": "NFR-PF-07",
+    "test_case": "IT-034 (IT-TE-R5-001)",
+    "stable_error_type": "concurrent_send_harness_spread"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-034-round7-junit.json",
+  "errors": [],
+  "repair": "Test code only: concurrently() runs gc.collect() before and disables the garbage collector during the start window (10-ms send-spread check kept). dev2 50/50 and execution_round=7 IT-034[3]/[5] and every concurrency case PASS.",
+  "impact": "IT-034 PASS in execution_round=7",
+  "recommended_route": "INTEGRATION_TEST"
+}

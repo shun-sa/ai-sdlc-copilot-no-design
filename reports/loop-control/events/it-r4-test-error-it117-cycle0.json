@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/test_it_nfr_perf.py",
+    "requirement_reference": "NFR-PF-15",
+    "test_case": "IT-117 (IT-TE-R4-001)",
+    "stable_error_type": "endurance_degradation_aggregation_error"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-4",
+  "validation_result": "reports/integration-test/execution-logs/round-4-validation-result.json",
+  "errors": [
+    "IT-117: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "NFR-PF-15 の劣化率を全要求まとめの95パーセンタイル（二峰性）で判定したため構成・揺らぎに過敏（round 3 +1%、round 4 +47%、区分別は −10%/−4%/0%）。Test Code 修正と全Suite再実行が必要",
+  "recommended_route": "INTEGRATION_TEST"
+}

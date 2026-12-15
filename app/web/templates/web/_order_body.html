@@ -1,0 +1,32 @@
+{# trace: FR-033, FR-042, SCR-010, SCR-103 #}
+{% load mc %}
+<h2>注文明細</h2>
+<table class="list">
+  <thead><tr><th scope="col">SKU</th><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">単価</th><th scope="col">数量</th><th scope="col">明細金額</th></tr></thead>
+  <tbody>
+  {% for item in order.items %}
+    <tr><td>{{ item.sku }}</td><td>{{ item.product_name }}</td><td>{{ item.spec_name }}</td><td>{{ item.unit_price|price_pair }}</td><td>{{ item.quantity }}</td><td>{{ item.line_total|yen }}（税抜）</td></tr>
+  {% endfor %}
+  </tbody>
+</table>
+<h2>クーポン</h2>
+<p>{% if order.coupon %}{{ order.coupon.code }} {% discount_text order.coupon.discount_type order.coupon.discount_value %}{% else %}クーポンなし{% endif %}</p>
+{% include "web/_amounts.html" with amounts=order.amounts %}
+<h2>配送先</h2>
+<dl class="details">
+  <dt>受取人氏名</dt><dd>{{ order.shipping_address.recipient_name }}</dd>
+  <dt>郵便番号</dt><dd>{{ order.shipping_address.postal_code|postal }}</dd>
+  <dt>都道府県</dt><dd>{{ order.shipping_address.prefecture_code|prefecture }}</dd>
+  <dt>住所1（市区町村・番地）</dt><dd>{{ order.shipping_address.address1 }}</dd>
+  <dt>住所2（建物名・部屋番号）</dt><dd>{{ order.shipping_address.address2|dash }}</dd>
+  <dt>電話番号</dt><dd>{{ order.shipping_address.phone }}</dd>
+</dl>
+<h2>状態履歴</h2>
+<table class="list">
+  <thead><tr><th scope="col">変更日時</th><th scope="col">変更前状態</th><th scope="col">変更後状態</th><th scope="col">実行者の利用者区分</th>{% if show_actor_id %}<th scope="col">実行者の利用者ID</th>{% endif %}</tr></thead>
+  <tbody>
+  {% for entry in order.status_history %}
+    <tr><td>{{ entry.changed_at|jst }}</td><td>{{ entry.from_status|status_label }}</td><td>{{ entry.to_status|status_label }}</td><td>{{ entry.actor_role|role_label }}</td>{% if show_actor_id %}<td>{{ entry.actor_user_id }}</td>{% endif %}</tr>
+  {% endfor %}
+  </tbody>
+</table>

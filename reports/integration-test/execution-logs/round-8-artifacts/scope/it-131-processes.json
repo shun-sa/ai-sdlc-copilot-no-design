@@ -1,0 +1,29 @@
+{
+  "window_seconds": 134.6,
+  "app_processes": [
+    "/usr/local/bin/python3.12 /usr/local/bin/gunicorn config.wsgi:application --bind 0.0.0.0:8000 --timeout 60 --preload"
+  ],
+  "db_processes": [
+    "postgres",
+    "postgres: autovacuum launcher",
+    "postgres: background writer",
+    "postgres: checkpointer",
+    "postgres: logical replication launcher",
+    "postgres: walwriter"
+  ],
+  "extensions": [
+    "plpgsql"
+  ],
+  "orders": {
+    "1": "created",
+    "2": "paid"
+  },
+  "rows": {
+    "order": 2,
+    "item": 2,
+    "ship": 2,
+    "payment": 1,
+    "history": 3,
+    "audit": 3
+  }
+}

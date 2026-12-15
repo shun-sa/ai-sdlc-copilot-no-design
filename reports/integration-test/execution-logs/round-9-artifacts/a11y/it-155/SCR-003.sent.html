@@ -1,0 +1,67 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>会員登録｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer></script>
+</head>
+<body>
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート</a>
+    <a href="/orders">注文履歴</a>
+    
+      <a href="/login">ログイン</a>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>会員登録</h1>
+<p>会員登録後、ログイン画面からログインしてください。</p>
+
+
+<form method="post" action="/signup" class="form">
+  <input type="hidden" name="csrfmiddlewaretoken" value="lE2nD8egtvckKqkSHdqrfRh62eH5TkvClcBw4xbuyWmQweBvT1WsnBtiQGPElcWR"><input type="hidden" name="form_token" value="PVehd_ktBNJNzjL9Y3JimXsWVv-XdVWX">
+  <p>
+    <label for="email">メールアドレス（必須）</label>
+    <input id="email" name="email" type="email" value="" maxlength="300" autocomplete="email">
+    
+  </p>
+  <p>
+    <label for="password">パスワード（必須）</label>
+    <input id="password" name="password" type="password" autocomplete="new-password">
+    
+  </p>
+  <p class="hint">8〜64文字で、英字と数字をそれぞれ1文字以上含めてください。メールアドレスと同じ文字列（英字の大文字・小文字の違いは区別しない）は使用できません。</p>
+  <p>
+    <label for="password_confirmation">パスワード（確認）（必須）</label>
+    <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password">
+    
+  </p>
+  <p>
+    <label for="name">氏名（必須）</label>
+    <input id="name" name="name" value="" autocomplete="name">
+    
+  </p>
+  <button type="submit">登録する</button>
+</form>
+<p><a href="/login">ログイン画面へ</a></p>
+
+</main>
+</body>
+</html>

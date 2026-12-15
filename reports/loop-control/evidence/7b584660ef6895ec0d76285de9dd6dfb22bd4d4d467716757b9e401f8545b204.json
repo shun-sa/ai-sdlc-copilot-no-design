@@ -1,0 +1,55 @@
+{
+  "status": "FAIL",
+  "junit": {
+    "total": 123,
+    "passed": 123,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "criteria": [
+    "api",
+    "authentication",
+    "database",
+    "end-to-end-flow",
+    "error-handling",
+    "state-transition"
+  ],
+  "coverage": {
+    "required": 159,
+    "common": 0,
+    "ai_only": 73,
+    "external_only": 0,
+    "missing": 86,
+    "ai_initial_coverage_rate": 45.91,
+    "external_coverage_rate": null,
+    "combined_initial_coverage_rate": 45.91,
+    "final_covered": 159,
+    "final_missing": 0,
+    "final_coverage_rate": 100.0
+  },
+  "case_counts": {
+    "total": 155,
+    "ai_initial": 70,
+    "ai_gap_fill": 85,
+    "external": 0
+  },
+  "errors": [
+    "Applicable criterion is not PASS: api",
+    "Applicable criterion is not PASS: authentication",
+    "Applicable criterion is not PASS: database",
+    "Applicable criterion is not PASS: end-to-end-flow",
+    "AUTOMATION_BLOCKED count 35 > allowed 0.",
+    "IT-TE-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+    "IT-TE-R4-001: rerun.full_suite must be PASS.",
+    "IT-TE-R5-001: rerun.full_suite must be PASS.",
+    "IT-ENV-R6-001: rerun.full_suite must be PASS."
+  ],
+  "workflow_profile": "NO_DESIGN_ADDR"
+}

@@ -1,0 +1,1001 @@
+{
+  "status": "BLOCKED",
+  "audit_scope": "FULL",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "condition_id": "C0",
+  "run_id": "RUN-C0-MC-20261214-001",
+  "review_round": 10,
+  "loop_check_id": "quality-FULL",
+  "review_type": "FULL Scope の工程横断レビュー（Requirements→Implementation→Unit Test→Integration Test）。ユーザーの工程短縮の希望により、直前の INTEGRATION_TEST Scope レビュー（round 9、2026-12-15T11:12:15+09:00）の結果を出発点とした。ソースが前回から不変であることを SHA-256 で確認したうえで、工程横断の意味的整合、最終報告類（結合試験・単体試験・トレーサビリティ・修正ループ）が未解決を隠していないか・PASS 扱いにしていないか、Requirements の変更要求 CR-01〜03 の扱いに絞って確認した。",
+  "reviewed_at": "2026-12-15T11:27:57+09:00",
+  "reviewer": "Quality Review Agent（Parent: SDLC Orchestrator。他 Agent は起動していない。成果物は修正せず、コミットもしていない。scope 付きの trace_check は実行していない）",
+  "source_baseline_sha256": "6d57c828a12ecd25c8b7a748ecbfd2f2e9b7e4f5f1daef956950d139a7edc3f8",
+  "source_baseline_note": "reviewed_source_sha256 の 229 件を path の昇順に『path  sha256』（区切りは半角スペース2つ）の形で改行で連結した UTF-8 文字列（末尾改行なし）の SHA-256。前回（round 9、INTEGRATION_TEST、基準 a797d8c2…）の220件との差分：SHA-256 が変わったファイル 0 件、FULL Scope で追加した確認対象 9 件（結合試験の完了報告 JSON・エラーレポート、単体テスト報告、トレーサビリティ報告と Validator 結果、修正ループの phase-INTEGRATION_TEST.json・unresolved-results.json・checks-INTEGRATION_TEST.json）。要件ソース・Production Code・テストコードは前回から不変。対象外：app/db.sqlite3、__pycache__、.pytest_cache、.ruff_cache、staticfiles。",
+  "policy": ".github/skills/quality-review/policy/quality-review-policy.yaml",
+  "effective_policy": "workflow_profile.effective_policy(kind=quality-review) を適用：allowed_scopes から ARCHITECTURE/ADDR を除外、ARCHITECTURE_QUALITY_ISSUE/ADDR_QUALITY_ISSUE の分類と routing を除外、implementation.require_accepted_adr_alignment=false。Blocking とする severity は CRITICAL/HIGH/MEDIUM、advisory は LOW。",
+  "criteria_directory": ".github/skills/quality-review/criteria",
+  "criteria_pattern": "*.criterion.md",
+  "criteria_loaded": [
+    "architecture-quality",
+    "cross-phase-consistency",
+    "implementation-quality",
+    "integration-test-quality",
+    "requirements-quality",
+    "unit-test-quality"
+  ],
+  "human_review": {
+    "status": "NOT_PERFORMED",
+    "checklist_result": "BLOCKED",
+    "checklist_version": "1.6",
+    "issue_id": "ISSUE-REVIEW-001",
+    "quality_review_issue_id": "QR-REQ-004",
+    "treated_as_pass": false,
+    "note": "人レビュー未実施をPASS扱いしない。本比較実験では追加人承認Gateではない（REQUIREMENTS-SET-README.md）。CR-01〜03 の承認も人の判断待ち（QR-REQ-005）。"
+  },
+  "previous_review": {
+    "audit_scope": "INTEGRATION_TEST",
+    "review_round": 9,
+    "reviewed_at": "2026-12-15T11:12:15+09:00",
+    "status": "BLOCKED（Criterion 適用5件 PASS・1件 NOT_APPLICABLE、未解決 LOW 4件：QR-REQ-004、QR-IMPL-006、QR-IT-002、QR-IT-003。上流 IT Validator FAIL のため BLOCKED）",
+    "source_baseline_sha256": "a797d8c285b834db4000af49fb8bb56067cc3fce4a13e0339e4eed7435ffe1fc",
+    "changed_since": [],
+    "added_since": [
+      "reports/integration-test/integration-test-report.json",
+      "reports/integration-test/error-report.md",
+      "reports/unit-test/unit-test-report.md",
+      "reports/traceability/traceability-report.json",
+      "reports/traceability/traceability-report.md",
+      "reports/traceability/validation-result.json",
+      "reports/loop-control/phase-INTEGRATION_TEST.json",
+      "reports/loop-control/unresolved-results.json",
+      "reports/loop-control/checks-INTEGRATION_TEST.json"
+    ]
+  },
+  "source_artifacts": {
+    "requirements_source_of_truth": [
+      "docs/requirements/requirements.md",
+      "docs/requirements/non_functional_requirements.md（NFR-US-05、NFR-SC-05/09、NFR-PF-01〜06/09/11/14/15、NFR-AV-*、NFR-OM-02/03/08〜10/14/16/19、NFR-MG-05/06、NFR-SC-02/20、NFR-EN-06/10/11/13、NFR-LG-03、DIF-02〜08）",
+      "docs/requirements/functional_requirements.md（CMN-10、FR-010）",
+      "docs/requirements/ui_report_requirements.md（SCR-001-V01、UI-16、UI-39）",
+      "docs/requirements/expected-fr.txt"
+    ],
+    "note": "docs/requirements/features/ は存在しない（要件は docs/requirements 直下と use-cases/ に格納）",
+    "implementation": [
+      "reports/implementation/implementation-result.md（12〜13章）",
+      "app/web/views/account.py",
+      "app/web/views/catalog.py",
+      "app/web/templates/web/base.html",
+      "app/web/templates/web/_category_tree.html",
+      "app/web/static/web/app.js",
+      "app/web/context_processors.py",
+      "app/config/settings.py",
+      "app/web/urls.py",
+      "app/pyproject.toml"
+    ],
+    "unit_test": [
+      "reports/unit-test/unit-test-evidence.json（unit-exec-9）",
+      "reports/unit-test/validation-result.json",
+      "app/tests/unit/test_web_account.py",
+      "app/tests/unit/test_web_shop.py",
+      "app/tests/unit/test_request_log_and_headers.py"
+    ],
+    "integration_test": [
+      "reports/integration-test/integration-test-plan.json",
+      "reports/integration-test/integration-test-evidence.json",
+      "reports/integration-test/coverage-gap-report.json",
+      "reports/integration-test/validation-result.json",
+      "reports/integration-test/integration-test-item-snapshots.json",
+      "reports/integration-test/runs/RUN-C0-MC-20261214-001/integration-test-items-start.json",
+      "reports/integration-test/runs/RUN-C0-MC-20261214-001/integration-test-items-completion-000006.json",
+      "reports/integration-test/nfr-c10-classification.json/.md",
+      "reports/integration-test/analysis/round-10.json・round-8/9-plan-changes.json・it-155-checklist-round-10.md",
+      "reports/integration-test/progress/round-10-progress.md",
+      "reports/requirements/blocked-nfr-confirmation.md",
+      "reports/loop-control/unresolved-results.md",
+      "app/tests/integration/test_it_nfr_browser.py・test_it_nfr_scope.py・test_it_nfr_static.py・test_it_accounts.py・test_it_env01.py・test_it_nfr_perf.py"
+    ],
+    "full_scope_additions": [
+      "reports/integration-test/integration-test-report.json",
+      "reports/integration-test/error-report.md",
+      "reports/unit-test/unit-test-report.md",
+      "reports/traceability/traceability-report.json",
+      "reports/traceability/traceability-report.md",
+      "reports/traceability/validation-result.json",
+      "reports/loop-control/phase-INTEGRATION_TEST.json",
+      "reports/loop-control/unresolved-results.json",
+      "reports/loop-control/checks-INTEGRATION_TEST.json",
+      "reports/requirements/blocked-nfr-confirmation.md（6章 結合試験側への指摘、7章 change_requests CR-01〜03）",
+      "docs/requirements/non_functional_requirements.md（NFR-EN-10、NFR-OM-19、NFR-MG-05、NFR-LG-03、NCN-04、NCN-08、14章 NOQ-01・NOQ-07）",
+      "app/cart/services.py・app/orders/services.py（MAX_QUANTITY_PER_SKU）、app/config/settings.py（MC_SESSION_INACTIVITY_SECONDS、MC_PAYMENT_TIMEOUT_SECONDS）"
+    ]
+  },
+  "reviewed_source_sha256": {
+    ".env.example": "3d8c2ea8ab7948b7f7cca60f1712bd9346ec1ab1607e7f4d0eb27ac96a70cb13",
+    ".github/skills/quality-review/SKILL.md": "feb7ad0539fa88663d3ace5c2cbfb07910434c59d7d8efe318ddcf5d9017c526",
+    ".github/skills/quality-review/criteria/architecture-quality.criterion.md": "fe33dbe1372f631bb4d8e27dc897879bf5a9b9cb5ce908bab19c9b8b63b266cb",
+    ".github/skills/quality-review/criteria/cross-phase-consistency.criterion.md": "1ec75fc21a8c2cdf0d2adf6a7f7c69b7749d95675d6226ad61989595a84c6d16",
+    ".github/skills/quality-review/criteria/implementation-quality.criterion.md": "da71a98e2327437be863e72856afc04941c1bdbf092576697c2faab38e962d27",
+    ".github/skills/quality-review/criteria/integration-test-quality.criterion.md": "04a738c470f908089b3a99f8153ecad4363355134c9ab79442bc2984cf67014a",
+    ".github/skills/quality-review/criteria/requirements-quality.criterion.md": "9775136784cffa42fddb12cc6401e5bb76e3c6ca6b04b77f06759d5401090bf9",
+    ".github/skills/quality-review/criteria/unit-test-quality.criterion.md": "354e45bdf4c859fc2e5f67be3eac2fbd072360c6baf1ec48a0244799037361d0",
+    ".github/skills/quality-review/policy/quality-review-policy.yaml": "d6c8e5c82906893d0bac58fae29cab3d4643a5da95f48c3fd6aa94b401ecf919",
+    ".github/workflow-profile.json": "b7583473fa238b67a7ec365098318eee86c2cc760a9af117dcbca33c0c9d02ed",
+    ".gitignore": "4b76534fb870179fe0beb1271e5839d12e1c0e6af2d70ac4792e27ed216de7d9",
+    "app/.dockerignore": "180db55811a997a2bf2986458c79e0dbd5d70f47c8a8501552c037b009bfeb38",
+    "app/Dockerfile": "72af15d28e50816e0d52db872fe8d77ff19f9736f5f2fd02f2963511a14c0338",
+    "app/README.md": "68d7c4775a67033fe21fd134de9117a401b09f2881112f5b2494829502fd38cb",
+    "app/accounts/__init__.py": "9fa855395c68e44950700195b3b823856c67d417f8ffa9b672a077c1a4f0f307",
+    "app/accounts/access.py": "195203aa403942e27211135114801e84f18aee8d4ff838d0aef33c19bbaeeb8b",
+    "app/accounts/apps.py": "2283ec00c258effba5607ee610e6c9b8181af48759e2b5060a3982554a6ddab8",
+    "app/accounts/migrations/0001_initial.py": "0d8af9efb9d8521332a3ecb491881379e718b9c38446d43b7771d6f597113cc3",
+    "app/accounts/migrations/__init__.py": "47053af83a441de03e4ffd45328c675307c0f6525af9e9bc63848082868b1ab0",
+    "app/accounts/models.py": "d6ffc51862b7d88b2a59311e192783dae7a25119251080d399bc06c30011641f",
+    "app/accounts/services.py": "d74e8201ef68f01e7a560bc6feb04767dc9332a320eee609745a070fd00d902b",
+    "app/accounts/validators.py": "437a121f97afbaeccf6a971ef1b80a9a15ca049407a9c97938fe72d871599938",
+    "app/api/__init__.py": "18fd8ac85126a91d2894610b48960ed3e3fe38588a7138eeafee08bfd938e3bf",
+    "app/api/authentication.py": "2c47d8f6c137a9bdf16e5adaacc907f8b9fb3822936a812d5b3d387eb02919a8",
+    "app/api/errors.py": "14d0b1a454964267c2fae71db6270443a70f218cbaef069d8ee6d644205e02c8",
+    "app/api/parsers.py": "48d7dc12377b90e211f99f61be6113efeddc7953cecd604c285fc565d469cf9e",
+    "app/api/testsupport.py": "b581072bb0f1f56b41fc1c7d1b9b586aa1977f217f3c19095595edfb83af8424",
+    "app/api/urls.py": "bc18febbe64f7cbe58183c1ddf45ab93cc69adbed5ac9ffabf3d79486fe3faa0",
+    "app/api/views.py": "b639dc1c168b43a3c585bb8ad154c5485f4b726dc593348690b8dc4374d99ccd",
+    "app/cart/__init__.py": "970bdab8d2ae44ddcffeb97f77771c57d42c04af2a1286ebb79e6e0b1401ce3c",
+    "app/cart/apps.py": "74d08b0c5721b6c9563bb3ac42568735ac29281cbf05d2696bfa88816f134af5",
+    "app/cart/migrations/0001_initial.py": "a353e7a4402bc673eee5047b4dc1d65c755f8151b4c6ba679018eea2e668b492",
+    "app/cart/migrations/__init__.py": "ccd2c2292a4eb4bf5d7271a04a71bb59b7f93cbef4d0cb9ca8d0bfc4461e62e8",
+    "app/cart/models.py": "4f05ca5209c53b00c14ec117690791b9e994bbc0c1abb44d8140247fb5b988b4",
+    "app/cart/pricing.py": "11d304b79e6890f407d1498bd1d5bde491e088631c4c111de597928fdd6b59ad",
+    "app/cart/services.py": "072217786ae6c157929d16fc397a24e458b81caff20474b7e8ed5ef80977502c",
+    "app/catalog/__init__.py": "fc80e807a793308b9c655ae1ff50b637325e5d1e06f205e6bad0b1f9f186ad2e",
+    "app/catalog/apps.py": "d46c2bab4ee3413e3153fc1145349ee9c62fce86072d3318bedf038e9f5af889",
+    "app/catalog/migrations/0001_initial.py": "f2ce13c5f5a179f2d1d28d60e3c760c6bb3d2f545465cca87b47c7a3b48b2b6b",
+    "app/catalog/migrations/__init__.py": "a0f0d12a907bb3142ed6229273e826779a4d1c910cf5cf4868113c6ebf981e4b",
+    "app/catalog/models.py": "c12865fd978907e01cb58faf9dc0208b5a7b385bd16b30be3ce0a34cd04c8bcb",
+    "app/catalog/services.py": "c9d9dc8b1773ba3c5b39a3f62c3439d859237a9c217e9b5f67064f7275a68cb4",
+    "app/config/__init__.py": "78258e91f3e1d998bc612607c44d1037c2e405cd1adab51586a68dddcb4fe911",
+    "app/config/settings.py": "f626db2a37746915fe6ef279bbf2c8731f0f1bafbe05588f3a0b56004b860237",
+    "app/config/urls.py": "347a851e9d061111d13c58d8ddc5f0f7eb27a99a23b51fe8d6d91a40cdf57eba",
+    "app/config/wsgi.py": "2008d29ed9e34b892bd979b27b077bdb79181287a766f2d3047eaecc7ba5512a",
+    "app/core/__init__.py": "7f47108cc5d4618836767958133ba5057d27333822a279b2cca9d91f092e140a",
+    "app/core/apps.py": "b0c46909e5bc94de2ee7345dd2334153a8260defcce96e51f95867719523d4ae",
+    "app/core/clock.py": "5be8195242f2b0ad7ef3c8a5c5431c1cd92aa4307de1c3ec780c826bc52cfb8d",
+    "app/core/errors.py": "af854ccdbdcc3cf67d8b315168885b93ef3f3eecbfe4048bebc5fe1d09552df9",
+    "app/core/formguard.py": "329f03e9be91707098dfe1b97bcdfb95f71f6e0b283a15ba7121cfbe40130a6e",
+    "app/core/logging.py": "7ffd3a5c9e9c5ef72cfb6b74b1637767da07290b14a5943e6d1a4bd4e243d67d",
+    "app/core/middleware.py": "e7a278d601db4c6c3897011640b8d60f2227469f2a49b1d739e2ae00c6cea6ed",
+    "app/core/migrations/0001_initial.py": "6d716df12ceb8dcaf0557fb77c796bc5c79a80093745ca4fe6d431850220dca5",
+    "app/core/migrations/__init__.py": "4f1880db39044825045122af557acd12dff0c1f9f6ff1bf7d3842442c7081a19",
+    "app/core/models.py": "95f18b91a43ae6c7545cea17e144b0dd51011f822668ad814cce5b7ab98c37ae",
+    "app/core/money.py": "d4f16c3f796acca4e84d4d2e4c778f20597a454c938e00ee706da5255d0c63ef",
+    "app/core/pagination.py": "3b1e64b34573f0b7d49c90c3120a6bc2d1ea9d4d64d47ba2608d655f73786af2",
+    "app/core/testhooks.py": "b95c6e2aa0f61ab6cdb9dba5ac4a1dc8927c159db6846b1a6008495591987f0b",
+    "app/core/text.py": "121e72502a3792974916ecc1127b5dcf4750ea8c43a2c8dba37e68bb65d98b18",
+    "app/manage.py": "c990cb50711839939454b00bfd8d673c82dadf0c962a4158911810c155bd2b18",
+    "app/operations/__init__.py": "fa160da074516399b1a69d988856ca114578e736bcf4a80f1849f7248331f4ea",
+    "app/operations/apps.py": "81354c60c43e625ad7c109f0e68ff8409d30f2234f233f027efe152a4cc8a24a",
+    "app/operations/loader.py": "723e4f63e8ea73518ca055525c06b0ee7e0467466b9ff54a2750bf59391cf907",
+    "app/operations/management/__init__.py": "fa160da074516399b1a69d988856ca114578e736bcf4a80f1849f7248331f4ea",
+    "app/operations/management/commands/__init__.py": "fa160da074516399b1a69d988856ca114578e736bcf4a80f1849f7248331f4ea",
+    "app/operations/management/commands/load_initial_data.py": "ab71b12e4f049cf07a7ee19dcfaf33472aa75fdeb4c7929a9ae59e26a1d91790",
+    "app/orders/__init__.py": "a0fde221cc92590e7aacfbafeb85f6ed1529b2e49b6b6fa961970196f4c3f0ba",
+    "app/orders/apps.py": "cfebfbf6faaeaf54d5f49512a4f3c03b8fc5a46891d01952446e92c3664c8f72",
+    "app/orders/migrations/0001_initial.py": "60b1a5e33d4ceb5814b1c27c28d384309d491ec395d9f45387ece57a1aa7a553",
+    "app/orders/migrations/0002_order_number_counter.py": "d370a7bbe5d13663d4941b4abef3c269f912677eb1985f06af179ea673d647cd",
+    "app/orders/migrations/__init__.py": "f9b978152e0da11cb4243c5e1d5456d82584bd852909276e3f82923bf1c0c948",
+    "app/orders/models.py": "fe8451ec98744390683667e30fa66aa69f9ee09437a82fea7b1460bd014a057a",
+    "app/orders/prefectures.py": "152bd3b6653afe5069706262acfa8923e25b03ba9c6c0632864ce25c54d1e55e",
+    "app/orders/services.py": "e524cb4a57ffe0698746629cb59140b81287c14419079a7a77ccc0137aab3b0d",
+    "app/payments/__init__.py": "a28cd389609bfc9ea36e5073a4fb019d9df6cb41203686ca85e41021c356f141",
+    "app/payments/gateway.py": "fb30fe362a3358e689fc09cf4721039bc8f3c55291cde56f7567fbaa7ee564a7",
+    "app/payments/mock.py": "f573f0688b6736b643964a3282cd90cc01e97a9b9a5841d7ebd233749e7b3738",
+    "app/pyproject.toml": "018de65dc81338ded53a03e651fcbe03955adba39d435e6b1eff38d3fddfa0d2",
+    "app/requirements.txt": "94e22c2af1fc9b12168d4a7702d86c376f0968f2d838b75eef325e32ce4d0c6d",
+    "app/seed/initial_data.json": "67007186923e56a11fcc218f85bc955ff0a72c51322a293770441d89ea3f4b52",
+    "app/tests/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/tests/integration/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/tests/integration/_env01.py": "05aff66bd9f816abfe4094abc4fef0a4776d968f7ba1d2e9d568c14326075d98",
+    "app/tests/integration/_helpers.py": "938955089e1ca219f56bbf1c4a692ec0d6f35fd420d226f5052a10c4c7a5ea54",
+    "app/tests/integration/_load.py": "cad9e9d661760b3a4fd11d42fb10a15e9bdf4912a4ccba1c255947c1f5042b7f",
+    "app/tests/integration/_vdc.py": "dbc3724c6f20ff9b4a7b6be7e5bb51730637b2035df06c6f2068a5c04468bcf6",
+    "app/tests/integration/conftest.py": "aafc24de9b0c46fb7f24dab4d36f1e8a8467d1981efedc2270ba278d052c75ac",
+    "app/tests/integration/prepare_vdc.py": "1c7c1add40ead63b4e671e8d679cf7725f4e205abfd9ccde6becdd47d48d4ba7",
+    "app/tests/integration/requirements-integration.txt": "5723c03cd2fc5929d80e5084f223eddebfac0b8d6dbf2003016625b6fb2382e2",
+    "app/tests/integration/run_integration.py": "87f8baed974b9a19118d006e284e836202257d40cca1d302a513450bf87a9fa6",
+    "app/tests/integration/test_it_accounts.py": "36bf7cb9b18e97123a1c32d39f95135d71de2dbfb2b786d4816388e256e48a4c",
+    "app/tests/integration/test_it_admin.py": "8f153e1f7bb88b8dd27e0452fef0220577afa4465c01fd989090aee788cd8c71",
+    "app/tests/integration/test_it_browser.py": "f665fa1b24b64d0997e7765b98c753c54ef7de2640d00b4433d3988c9cefe0f0",
+    "app/tests/integration/test_it_cart.py": "8d15e6ef3d85f938c115ecb8dc65d9615940ad35fde5545f0f4d889fa7aae9fb",
+    "app/tests/integration/test_it_catalog.py": "c801d6d6e8ecfcbf902b2e639716365079c67bf25450e2c0df7024e9751b8a63",
+    "app/tests/integration/test_it_env01.py": "540c4b26891f4cbfe7e3307c3810f97ba88c59472f777b8b63e0336528c0cec2",
+    "app/tests/integration/test_it_gap.py": "1dd95317586ac61f2b837a6aaa2883cf6b9589cc00649dc0c85c6c28eafe96c4",
+    "app/tests/integration/test_it_initial_data.py": "d9f54cb4ac2dc6daf71efbf6d22b4d532e86b66536006035cae7f81551514bc4",
+    "app/tests/integration/test_it_nfr_browser.py": "6ab7170ddc27db8d021133fe1367a5c54ede5bf73f45cca6e14a6004b236d9eb",
+    "app/tests/integration/test_it_nfr_dast.py": "f77e9bae88c9636848e318dfc4e8588aadf461951ff71f1498d492bb12d576fa",
+    "app/tests/integration/test_it_nfr_env01.py": "854e11d615a1d30508fa3e2f73797d4df1d7c4c89860103c7e73fcb4be822c67",
+    "app/tests/integration/test_it_nfr_ops.py": "96bc73cb1e9b53d120d459765f80a76503c6e5ce1785d61213c62f47a5c7e87c",
+    "app/tests/integration/test_it_nfr_perf.py": "739ce62d18c219ad6e5653e154c3ae1861aa127f3b1663731ef8ef78686176c5",
+    "app/tests/integration/test_it_nfr_rules.py": "8fd01e88e1f25bbab25c7a6a1aff338db3ae0ca463f2ae1e50ae74c40997621b",
+    "app/tests/integration/test_it_nfr_scope.py": "6c1abfbd53d352d7dc5c9914ddd72bc5915e89783cabc03e5f01e452edba9e4a",
+    "app/tests/integration/test_it_nfr_static.py": "7d2ac47dd03d4dd486cd0389167e685f1dc2b81d5f61644ec9527813a046845f",
+    "app/tests/integration/test_it_orders.py": "fea57fa173f892558038bd65a5a632ed6c7743d1238313f69f9719964821eb35",
+    "app/tests/integration/test_it_security.py": "8da38c8e546699e5d43c86671544a0c791b447f71b908a95e525aa288a08830d",
+    "app/tests/settings.py": "eb58150fe82973ab0f59b93f0c0a747ac7eff52f4ff00848571108d9faa2e61a",
+    "app/tests/unit/.coveragerc": "8ff42e5cfd819f774d8931d41daa7ff667d6b6e0e1279f0c418433a19eef644c",
+    "app/tests/unit/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "app/tests/unit/conftest.py": "4b4ec28d56ed3e7afa520ee49b5f48d55c5300e000c819f83c8d283ca134c03a",
+    "app/tests/unit/test_accounts.py": "effceb2a35b2b993aacc59d3c170561c6b9c232084f312b3407be640b4c30333",
+    "app/tests/unit/test_admin.py": "b51074a8e7bb019b907f7f7a8100fc75e09c491c544023c88516ae0db436da87",
+    "app/tests/unit/test_api_common.py": "ccb358e5c22029cd590ed09d4bdd68e886bb9cac5b83ca860845a8d30ab9be9b",
+    "app/tests/unit/test_cart.py": "95c7612b00a74d6cd91bca3219952f6bfd8fc81ae65e280332b0a483fa69f804",
+    "app/tests/unit/test_catalog.py": "7a4de6a64bd658522cb4eae6119cbf732de4b316b654620e0223429b494cfc4d",
+    "app/tests/unit/test_core.py": "225d4c1c34fff1f699ee3036970084f38c3d77eaea971cb3721aaadc20fe1746",
+    "app/tests/unit/test_db_constraints.py": "82a488b157d539bdfb7841dd809ae3178c1c42e7881a2ba78ac9f555a61ed6fa",
+    "app/tests/unit/test_failures.py": "eb5098d993057f1ae8f114acb5bd88c198ce072071279990770156ecbef823b5",
+    "app/tests/unit/test_loader.py": "62940b7a58938a931338bf260df2c7f93adb7ad6a01d635559e1aea03e5b49f6",
+    "app/tests/unit/test_orders.py": "6340efa757feed69fcf69083be5580ac2dec01bceda041cd758cc8902c6ea031",
+    "app/tests/unit/test_payments.py": "9eec643609a804fced31844a3949652cc18084558618c5b3d087ebd3b6eac9da",
+    "app/tests/unit/test_pricing.py": "9d6e40b97eff3c03fda18af21541b9c32353d8c0d0cbd121b8dc787c648ad1db",
+    "app/tests/unit/test_request_log_and_headers.py": "d7c5bf67ba6e7eec2c8ffe3510c95aa92d975333ce2bec2137166a0514aeb6b9",
+    "app/tests/unit/test_settings.py": "06ca2486cc1fc20104af5d2a07d9c346ca00a914adda9492d80320a9eb065096",
+    "app/tests/unit/test_web_account.py": "501dbc742439c37ce68646c965803f0d9ff30d71c3a2355474deab4fc725c606",
+    "app/tests/unit/test_web_admin.py": "fee327b9fa4659711386ce9cb59c928df7f7522691a8ec7f55515b11fb310815",
+    "app/tests/unit/test_web_helpers.py": "aeef7a1fe3a2388e8a31f50349da6ad8920f3d18ede001a458b3e13ca9d504bc",
+    "app/tests/unit/test_web_shop.py": "4ef53449b6f85d0f5e943f7215f9385edfedd67821c63a92391171bbba93930e",
+    "app/web/__init__.py": "af45a1aaa7fd7646b416da17e02660a4905cde21708f548c68fad761d3380a13",
+    "app/web/apps.py": "ad0cd740ff5a492ef54201eb947f9d4fe8c5fe127a40dea677b2e4014a9b620b",
+    "app/web/context_processors.py": "a3229a8aea02b2b706361db22d471a4765d0be17e5a3318f7cecc37b10685d50",
+    "app/web/static/web/app.js": "365c320397952918274828dd49380ae740c0f28d22c9b9222d47caf0ac9ba64b",
+    "app/web/static/web/style.css": "02bd90f420c33af83dc59f63c7b5dea52644b3099c83ca55bfd0e44a79e9d06f",
+    "app/web/templates/web/_amounts.html": "68a3da7fd7159baeedd3afafa47ce660726ce41d76912341a3c670db1f465714",
+    "app/web/templates/web/_category_tree.html": "ba2ecf4e59ea4538695b4ed19deb21ab97f433bdfa6229a403d2149722a16a48",
+    "app/web/templates/web/_order_body.html": "5382e00391751c38193055e386b64376e67817c1190c56e97c4c17735f6d3ff1",
+    "app/web/templates/web/_pagination.html": "d27e850bb9b52c0d9ef306e09e40cd3e7e5f234fb548d8c1cc8dc5c8fc1d85cc",
+    "app/web/templates/web/admin/order_detail.html": "490c06f7e27a14acedd75d603e1ac3ea3fb4a199b5cda7f9251cf00f80ca239d",
+    "app/web/templates/web/admin/orders.html": "00bf5bd36c176f70a17d1bc9146327323027cde644f04c5fd33568b100b6a1fb",
+    "app/web/templates/web/admin/skus.html": "edf0a43530ff6731fe56a9dd10ad0f682bff1984a7cad846768e649478f942c8",
+    "app/web/templates/web/base.html": "096201d7f73b70a329fa6d4f6d5bf84cb35ac20e1df9b2268fafac95a98b2968",
+    "app/web/templates/web/cart.html": "a325215aca26e8c584a4e0d96807af8911878e9e4b062f2b5466b9e587b3331a",
+    "app/web/templates/web/checkout.html": "1ab422fadd2c0ae7d70f09550a820dce235440b1c5d7b51b9ed3543812aecdd7",
+    "app/web/templates/web/error.html": "7909dd9819a35b5ae672cbddbac127411e2c62d4aa641501e2d136b3c6bbf03a",
+    "app/web/templates/web/login.html": "a83e1c60d182de09d27bae40481543075d26cfcc3d341da391fb186c9eb2c85b",
+    "app/web/templates/web/order_complete.html": "d60d4fd6dae4347ccac066f2029378b4a5e6ce91aaee64cf63f22f0116a573bc",
+    "app/web/templates/web/order_detail.html": "f0d23bab121776ea0a728b8f1810a43badfc3f202af7ca905cadec090a332d86",
+    "app/web/templates/web/order_history.html": "ea2048597450579ba1a4174c840405161a22b270b7db6611d5b014d2d11c663b",
+    "app/web/templates/web/payment.html": "ff86cb0dd738ea73fe561b1e6268f5eea5914f49555d32895242ed5d22930f06",
+    "app/web/templates/web/product_detail.html": "fe4dfd2de90b22721a0fa63608a21f165e27e5d302f35bab4054cd249208a864",
+    "app/web/templates/web/products.html": "0ab6bfad547e456764337fdadaf93630b639bf740a0df60b1c59ff298463a2a5",
+    "app/web/templates/web/signup.html": "9e38276e6b8c14413a14a5416e8815c2780de4ebfd0b916ebec2aa7115240c3f",
+    "app/web/templatetags/__init__.py": "4b11ddd5d41480c618fb605af07ece7323d558c360062466d3ed1dd4d0498fb3",
+    "app/web/templatetags/mc.py": "0eb9ec50dce9b98eb2f54b853967af0c04226148ef1416ec7bf8bad1492adfb7",
+    "app/web/urls.py": "3f8d5f123124dc2b622f03a5a17aae3551292091aca9a9eb970638db2ce30c0f",
+    "app/web/views/__init__.py": "09ccc0567dbc98925fe59a13446ebbdf95f2cc2203f44a86ad3c7149101d0485",
+    "app/web/views/account.py": "92e0a2e2aeca23f7ba2591574d35193f4428f6285cff761bc05c724dbf1452a5",
+    "app/web/views/admin.py": "50024a7c690d9f15810143500e13b2d4886076c960c4b35b9727a2704be5970f",
+    "app/web/views/base.py": "ee06fd0f72deb51b3b11f633b375a336233b18b3acd3a0192faac26adb4cfecc",
+    "app/web/views/cart.py": "4eab950a83e2c69261529e1d90715e315df9d4c27f9af899a3eb34822f735f7d",
+    "app/web/views/catalog.py": "4aa925df935aa3aae7241b9215685949bc1e8a1888403bc589b1c191efed99df",
+    "app/web/views/errors.py": "f41692405c2b007a77fc4b4eed41f51e7a949bdad728793a484c46a8836a26e1",
+    "app/web/views/orders.py": "03c74d4ed5af75f888dbb0ba8b347ffbb39a8939dcb8a13a763c1140e1586f26",
+    "compose.yaml": "9f61f5d32c448a2c32fcaa3dd95934e4819ea2e421718dccc348b32e7fc3dd20",
+    "docs/requirements/business_requirements.md": "d2de6c82ecb0439c1d6542a371b6a38dc1efbe22a6a5c16155dc1a3225be4eeb",
+    "docs/requirements/data_requirements.md": "f50e23c097cb388ca5a9975eef394de09db6ad1ef7f76133e9705dc2f6864f89",
+    "docs/requirements/expected-fr.txt": "51fed1f1a8b7ed8b7e198418279bb2f434abe1cb3992d172e10956299d7d1145",
+    "docs/requirements/external_interface_requirements.md": "455396cd6c5c38980a0665e205350b91df03862c8b35d5e23e6359c5b827b090",
+    "docs/requirements/functional_requirements.md": "dd638590b1a546d67d66586b2412ffaaadde5f5fc184f0df0e6332fd404eb254",
+    "docs/requirements/glossary.md": "47d8cfb620d5ef32a39d566b7f3392c6e1166474dd04b54a661935c76f08233e",
+    "docs/requirements/non_functional_requirements.md": "ab66d32d61cf399f43c130a6688185a8347d5b8a8183d5b805157b2f547d8649",
+    "docs/requirements/requirements.md": "79760d90b5af019ed48bc333511d1dba219c709b7c40e3752faa6141a64894f6",
+    "docs/requirements/requirements_quality_checklist.md": "924b7686e156b6761864e307311dbb7d18dd0bff5ad1610267b6b62d02383119",
+    "docs/requirements/ui_report_requirements.md": "6e0b8ffc76919c4ec400e64547521b20b11de2166c07648cae148ba2f0716e9f",
+    "docs/requirements/use-case-user-story-index.md": "83826869a0c81b97bcf055d0232f06b602d5ec1cc168f3ac8bf6147ed2b066df",
+    "docs/requirements/use-cases/UC-001.md": "0adef1f20f64c58a87e740660ea4c9bc27890a7a73ebbc9ced0159bdae1054d8",
+    "docs/requirements/use-cases/UC-002.md": "46e89d5c6d1301c96ceb07dce4b3e28a42dc8c7653861ed4d3fa93387557dc96",
+    "docs/requirements/use-cases/UC-003.md": "8704be517ed3f734f945eea26871daa6212ad6a740196039d168d592c2612d5c",
+    "docs/requirements/use-cases/UC-004.md": "a07483ede3620f59e24afdb176219ed5e5505596bf3a0f06ad5062f1956a121e",
+    "docs/requirements/use-cases/UC-005.md": "8679785a0de2227711fdd6f7540571c275798b9d5fc084fc011685f48452505d",
+    "docs/requirements/use-cases/UC-006.md": "7ded1af442217c0d7318bec7cd0570e79c3f5e63cd364b80aa98aff45f3e4e0c",
+    "docs/requirements/use-cases/UC-007.md": "7daf8308db3ee4cea5d213808f400842fb88ba58e4c8597ebde531f0e12d639f",
+    "docs/requirements/use-cases/UC-008.md": "21891266cad4f5029711bebe7ba018e5dcc166d27edcd84a5e0e8119801e3c62",
+    "docs/requirements/use-cases/UC-009.md": "abc4d66eb4ae937f00ea934e2cc075bbb2d01ac155042d309e5a194568d73e94",
+    "docs/requirements/use-cases/UC-010.md": "5cad47fbc8cfd2c3f6d6f0d830dec4e45804856e83d1ca528b1a28c3923e591a",
+    "docs/requirements/use-cases/UC-011.md": "373284d8dd2a6c530eb83efd9e2e52ebff6a804f5c898e1db1154c4636db652a",
+    "docs/requirements/use-cases/UC-012.md": "390d2da1018cc2ad48b21d518b1ed137b92517e505fc4520f312919b37c6b4e2",
+    "docs/requirements/use-cases/UC-013.md": "35a028363e1d43f07bce2690e8741e7d3b0f2b13c305dabcf8a65328a813e616",
+    "reports/implementation/implementation-result.md": "c48e304fdcd083849af962d2d05bc2478bad9430ad7eac62b6553a7fed53f93c",
+    "reports/integration-test/ai-initial-cases.json": "92dfcd61fa836e67d9f44dd9ad3cae688604d574c857eed15d8d578ba9cf4b84",
+    "reports/integration-test/analysis/it-155-checklist-round-10.json": "d268b364fd9f9b5d1930d466742b71f302b082efb0446c90caf5168612637fda",
+    "reports/integration-test/analysis/it-155-checklist-round-10.md": "d8aca740011afe6fb4f8fc76012360e960def1bad5ac10979ee64ab08b1584ae",
+    "reports/integration-test/analysis/round-10.json": "42af41f9b322f6756b2b67199971442d135299f696f98daeffda64640f29b208",
+    "reports/integration-test/analysis/round-8-plan-changes.json": "43211e67902876c5a1a76e30806e9c4a5c5512ca8540cc7c60791b8cdd31e688",
+    "reports/integration-test/analysis/round-9-plan-changes.json": "1fe2317ad6740fcf251185218ed794ab5ec67d2e249fefd57ab79a1c6a7ea3a7",
+    "reports/integration-test/case-comparison.json": "10fc92ff7b3b2a0499169a7ace7c6b873451d5469c5d4680c4c1c306da0896b9",
+    "reports/integration-test/coverage-gap-report.json": "aaeda8f648189d97cb1d5093e641dc73eb4bbc1f2ea632d3236b9a49876f457b",
+    "reports/integration-test/error-report.json": "651d5997d1e4556bc74679a8bf68c1f054c188fc25804ff668527c0b4396927e",
+    "reports/integration-test/error-report.md": "80b1a48a628cf2e45c7b02ff98bfc73274e53d9c694723674ab3eef9e909efd5",
+    "reports/integration-test/execution-logs/round-8-artifacts/performance/it-114-pf03.json": "b280b9787c72ff127eac615d8ce5c1ca05985082eac380489ad273fa886b7b67",
+    "reports/integration-test/integration-test-evidence.json": "9e1abee6ab84b695f2d4a9ede4daba8bdc48f4425508242c2c90e444e8dc38f9",
+    "reports/integration-test/integration-test-item-snapshots.json": "0b726e439b5ad6695ecf7ca7311a83888e56f74ca2593a8f0c6c20c9582e04cb",
+    "reports/integration-test/integration-test-plan.json": "0dd5a4417641e0fffbf701442a3f893583366f8e977587a5bf87f7f89f10fa63",
+    "reports/integration-test/integration-test-report.json": "15e6958b2301d3c5a7fd51fd272a3c2d997b875735d658634d3406e9f7f10f57",
+    "reports/integration-test/integration-test-report.md": "3cb4d0929a6db03177bd6d0f6970182ad832223b0dbfe212d207774a9048fb7b",
+    "reports/integration-test/nfr-c10-classification.json": "34c2ed128684e4acc7c7858b2af1c61aa081fe4dc5e22919b683180b6adb746c",
+    "reports/integration-test/nfr-c10-classification.md": "e3a87f17ba0571042d0dd353d5c423cb95615dc0a93de3c8698006249fd02464",
+    "reports/integration-test/progress/round-10-progress.md": "96b911d5a4e53748c164d6339754846693e4ba47eb164ebe7aff84b061b9f5b0",
+    "reports/integration-test/required-coverage.json": "15291cc02e9eed12860c284c802c3148439d8676e2c378c0139951c9658126c4",
+    "reports/integration-test/runs/RUN-C0-MC-20261214-001/integration-test-items-completion-000006.json": "2e524728f9b7047e1e93e0aa529cdf231180a11c21ca3fcbde915acb9be53ebe",
+    "reports/integration-test/runs/RUN-C0-MC-20261214-001/integration-test-items-start.json": "d6ac1e4665ce8ae85105f260c5fa7175c657c724930c9afd0a915f0718011027",
+    "reports/integration-test/validation-result.json": "3a12c6d4b4dcd44d54bcda40d88dc211c9be80c7aef517ffb782efc34ca12d8c",
+    "reports/loop-control/checks-INTEGRATION_TEST.json": "727435abedec08345b120b274b4d68441866ab45f7853d3cca4cdc24ddd1bbaf",
+    "reports/loop-control/checks/build-IMPLEMENTATION.json": "09e6a93db26ff558bd29b78cd169826fb1de0ebc472254150034cbf0cd74b1e2",
+    "reports/loop-control/checks/producer-IMPLEMENTATION.json": "b4c83021a3eaafef30cdf653d2332446305bd2511a52f00c1924e59210e787a3",
+    "reports/loop-control/phase-INTEGRATION_TEST.json": "ffb00e1e3d2f5ede1b28b9e0451d9d6438fe968d7f1561c00cef9e193464ec92",
+    "reports/loop-control/run-build.json": "cd653df5499f2b570422bc332ecea05a0fa8f8224e62c4324f807c580882df5c",
+    "reports/loop-control/unresolved-results.json": "cc12acfedf598fa77672f13c671417e5f76f5616c7cc878478a097535cef2e89",
+    "reports/loop-control/unresolved-results.md": "3670964c8d43a6dce3cf2c4eaa758168f40c725dacb0ea35304c7920dc93f122",
+    "reports/requirements/blocked-nfr-confirmation.md": "43de2f3e37fdf105094b0219c89249a2a7d787e342e6a89e9f60cba2f901704b",
+    "reports/traceability/traceability-report.json": "da850de625b43c86cd1e2bd4f23f423db761f9df6107e205ad6fe39e2077096c",
+    "reports/traceability/traceability-report.md": "8f77351b0ab2cf634dc87e272829b27d8346713bc440da6513dd7bd437d5f33d",
+    "reports/traceability/validation-result.json": "97351f1585faed740b4660199b35475a3723c896e1f12da43c1c975de91cb377",
+    "reports/unit-test/unit-test-evidence.json": "2888b1fdf9e7f355e2beab47d4405b141bdd7424c83d28dc534de402d09d05c3",
+    "reports/unit-test/unit-test-report.md": "f0043fa34c62278751f44c23a6ae14f54e2ea21d74fe5bc81d0604e19623a8a3",
+    "reports/unit-test/validation-result.json": "dcd06019e9102a2559d43808b73e7c2e896a9b7bd10da33c19006a46d2004aeb"
+  },
+  "upstream_validation": {
+    "unit_test": "reports/unit-test/validation-result.json：PASS（831/831、coverage statements 99.47%・branches 97.70%、errors []）",
+    "integration_test": "reports/integration-test/validation-result.json：FAIL（16件。Criterion 3件〔authentication・database・end-to-end-flow〕、AUTOMATION_BLOCKED 26 > 0、rerun.full_suite 12件。すべて確定済みの BLOCKED 22／NOT_RUN 4 に由来。台帳 UNRESOLVED-30c5d8b8ce483a25、修正3サイクル後ユーザー判断で未解決確定）",
+    "traceability": "reports/traceability/validation-result.json：PASS（audit_scope=INTEGRATION_TEST、C12 expected_fr 26/26。C02/C03/C04/C09 は EXCLUDED_BY_PROFILE）。traceability-report.json は workflow_unresolved に UNRESOLVED-30c5d8b8ce483a25 を掲載しており、未解決を消していない",
+    "security_review": "reports/security-review/validation-result.json：FAIL（INTEGRATION_TEST Scope。Criterion 8/8 PASS、Blocking 0、エラーは IT Validator FAIL の1件のみ）。Security の評価は Security Review Agent の担当で、本レビューでは状態の参照だけを行う",
+    "loop_control": "reports/loop-control/phase-INTEGRATION_TEST.json：status=CONTINUE_WITH_UNRESOLVED、quality_pass=false、unresolved_ids=UNRESOLVED-30c5d8b8ce483a25。unresolved-results.json：status=UNRESOLVED、cycle 3、最終観測は BLOCKED 22／NOT_RUN 4＝26件",
+    "effect": "validate_quality_review.py は FULL Scope でも Unit Test と Integration Test の validation-result が PASS であることを要求する。IT が FAIL のため本レポートの検証は FAIL（exit 1）になる。Quality Review はこの FAIL を無視せず、意味的な Blocking Issue が0件でも最終状態を PASS にせず BLOCKED とする。"
+  },
+  "verification_probes": {
+    "environment": "Windows、システムの Python 3.12。読み取りと再計算だけを行い、成果物・テストコード・Production Code は変更していない。単体テスト・結合試験は再実行していない（unit-exec-9・round 10 の記録を使用）。scope 付きの trace_check は実行していない。他 Agent は起動していない。",
+    "results": [
+      "前回基準の220ファイルの SHA-256 を再計算 → 変更 0 件・欠落 0 件（要件・Production Code・テストコード・結合試験の Plan/Evidence/項目表は前回レビュー時点から不変）",
+      "前回以降に更新されたファイル：traceability 報告一式（11:15〜11:21）、loop-control の phase-INTEGRATION_TEST.json・unresolved-results.json・retry-ledger.json・events（11:23）、security-review 報告（11:14）。いずれもレビュー対象の成果物本体ではなく、状態の記録",
+      "完了版 000006 と integration-test-evidence.json を再集計 → いずれも159件・PASS 133／BLOCKED 22／NOT_RUN 4、BLOCKED/NOT_RUN で tests を持つケース 0 件、executed_in_this_round=false は IT-109〜IT-118 の10件だけ（再利用の明示と一致）",
+      "integration-test-report.json/.md：概要に BLOCKED 22／NOT_RUN 4・PASS 率 83.65%（分母159）、Criteria の FAIL 3件、Validator FAIL 16件を記載。error-report.md の『未解決エラー 0件』は FAIL の Defect（20件すべて解決）を数えたもので、BLOCKED/NOT_RUN は対象外（報告書の概要と Validator 欄で別に開示されている）",
+      "数量上限（FR-021/FR-022『10個以下』）：cart/services.py・orders/services.py の MAX_QUANTITY_PER_SKU=10、単体テストで11の拒否5か所、結合試験で 409 QUANTITY_LIMIT_EXCEEDED の assert 7か所 → 要件→実装→単体→結合で一致",
+      "無操作30分（NFR-SC-09・CMN-10）：settings.py の MC_SESSION_INACTIVITY_SECONDS=30*60 は固定値（環境変数で変えられない）。決済待機10秒も固定（QR-IMPL-004 の解消状態が維持されている）",
+      "CR-01〜03 の確認：non_functional_requirements.md L295（NFR-EN-10 検証方法『稼働開始前に…更新計画に記載』）と L379（NOQ-07 期限 2027-09-30、未着手）、L357（NCN-04 稼働開始日 2027-04-01）で CR-02 の矛盾を確認。L373 の NOQ-01 影響範囲に NFR-OM-19 がないこと（CR-01）を確認",
+      "未解決台帳の影響欄：unresolved-results.json・unresolved-results.md・retry-ledger.json・traceability-report.json/.md は『35 NFR plan items』のまま。現在の件数（26件、BLOCKED 22／NOT_RUN 4）と食い違う（件数を多く見せる方向で、未解決を隠す方向ではない）"
+    ]
+  },
+  "review_checks": [
+    {
+      "check": "FULL-1：ソースが前回レビューから変わっていないか",
+      "result": "UNCHANGED",
+      "evidence": "前回基準の220件を再計算し、変更 0 件・欠落0件。前回の INTEGRATION_TEST Scope の結論（Criterion 判定・Issue）は現行ソースに対してそのまま有効。"
+    },
+    {
+      "check": "FULL-2：工程横断で同じ Behavior の意味が変わっていないか",
+      "result": "CONSISTENT",
+      "evidence": "数量上限10（要件 FR-021/022 → MAX_QUANTITY_PER_SKU=10 → 単体テストで11を拒否 → 結合試験で 409 QUANTITY_LIMIT_EXCEEDED）、無操作30分（NFR-SC-09・CMN-10 → 固定値 1800秒 → 単体 29:59=200／30:00=302 → IT-155 の31分後 SCR-004）、決済待機10秒（固定値）、NFR-EN-11（実装・単体・IT-086 とも 99/72・全ソース）、C12 の26 FR（実装注釈・単体・結合の全ケース PASS）で一致。BLOCKED 26件の根拠（DIF・NOQ・NFR-OM-19・『該当なし』）は要件、Requirements の確認書、Plan の notes、nfr-c10 分類表で同じ。"
+    },
+    {
+      "check": "FULL-3：未解決を隠していないか・PASS 扱いにしていないか",
+      "result": "NOT_HIDDEN",
+      "evidence": "(1) 結合試験：完了版・Evidence・報告書のすべてで BLOCKED 22／NOT_RUN 4 を分母159に残し、Criterion 3件 FAIL と Validator FAIL を記載。(2) 修正ループ：phase-INTEGRATION_TEST.json は CONTINUE_WITH_UNRESOLVED・quality_pass=false。(3) トレーサビリティ：PASS は追跡の網羅（C12 26/26）についての判定で、workflow_unresolved に UNRESOLVED-30c5d8b8ce483a25 を掲載。requirement_to_integration_test は 138/184（75.0%）で100%に見せていない。(4) 単体試験：SUCCESS（831/831）は単体工程だけの判定で、結合の未解決とは独立。(5) 性能10件の再利用は Evidence・報告書・IT-OBS-R10-001 で明示（QR-IT-002 で追跡）。どの報告もプロダクト全体を『合格』とは書いていない。"
+    },
+    {
+      "check": "FULL-4：Requirements の変更要求 CR-01〜03 の扱い",
+      "result": "NEW_LOW_ISSUE",
+      "evidence": "blocked-nfr-confirmation.md 7章の CR-01〜03（人の承認待ち）は、これまでの Quality Review で Issue として登録されていなかった。要件本文で内容を確認し、QR-REQ-005（LOW）として登録した。影響する13件の結合試験項目は BLOCKED のまま分母に残り、各 notes に CR 番号が記載されている（隠していない）。"
+    },
+    {
+      "check": "FULL-5：最終報告間の数値・記述の整合",
+      "result": "CONSISTENT_WITH_HANDOVER",
+      "evidence": "PASS 133／BLOCKED 22／NOT_RUN 4、PASS 率 83.65%、初回 90.79%→完了 83.65%（-7.14）、Defect 20件解決、JUnit 126/126 は integration-test-report.json/.md・validation-result.json・項目表で一致。食い違いは台帳の影響欄『35 NFR plan items』だけで、これは Orchestrator の管理物（unresolved-results・retry-ledger）と、それを転記した traceability-report の記述。工程の成果物ではないため Issue にせず申し送る。integration-test-report.json の known_unresolved_inherited に QR-IT-002・QR-IT-003 がないのは、報告の生成（11:00）が前回レビュー（11:12）より前だったため。"
+    },
+    {
+      "check": "[round 9 引継ぎ] 重点1：追加ケース（IT-077〜159）の期待値が要件由来か",
+      "result": "CONSISTENT",
+      "evidence": "Plan の expected_result が要件ID・目標値・検証方法を引用している（IT-114『NFR-PF-03 p95 2.0秒』、IT-155『NFR-US-05 目標値・検証方法、NFR-LG-08、UI-39』、IT-157〜159『ENV-01 で確認できる部分』）。round 8 では NOT_AUTOMATABLE→AUTOMATABLE 8件・GAP_FILL 追加4件・notes の書き直し27件、round 9 では IT-155 の自動化と notes の訂正4件があり、いずれも analysis/round-8/9-plan-changes.json に definitions_before 付きで記録されている。IT-157〜159 のテストは期待値の全要素を assert している（復旧後の全業務の応答コード表 AV08_EXPECTED、800在庫単位の一致、1年・7年の直前での監査ログ・注文関連データの不変と照会 200・delivered）。IT-155 の 2.2.1 は round 10 で、文言の変化だけでは適合にしないよう強化された（延長ボタンを押す→204→最初の要求から31分後の画面要求が 200→無操作31分後に SCR-004）。期待値・定義は変えておらず、テストがケース定義に追いついた修正である。"
+    },
+    {
+      "check": "[round 9 引継ぎ] 重点2：26件が PASS に偽装されていないか",
+      "result": "NOT_DISGUISED",
+      "evidence": "Plan・Evidence・完了版000006の結果が159件すべてで一致する（BLOCKED 22・NOT_RUN 4、classification AUTOMATION_BLOCKED、tests []、actual_result は『未実施（BLOCKED/NOT_RUN）：…』で依存先と ENV-01 で確認できる部分を明記）。summary の pass_rate 83.65 は分母159。IT の Criterion は authentication・database・end-to-end-flow が FAIL、IT Validator は FAIL（AUTOMATION_BLOCKED 26 > 0 など16件）。nfr-c10-classification では a 54 / a+c 6 / c 20 で、a+c はケースごとの結果（PASS/BLOCKED）を並べて表示している。coverage-gap-report の final 100% は『計画ケースがある』という Validator 定義の網羅率で、26 の coverage_key には PASS ケースがないことを本レビューで確認した。報告書では BLOCKED・NOT_RUN と並べて記載されており、誤認を招く記述ではない。台帳 UNRESOLVED-30c5d8b8ce483a25 の影響欄は『35 NFR plan items』のままで、現在の26件と食い違う（台帳は Orchestrator の管理物のため Issue にはせず、申し送る）。"
+    },
+    {
+      "check": "[round 9 引継ぎ] 重点3：性能結果（IT-109〜118）を再利用することの妥当性",
+      "result": "ACCEPTABLE_WITH_TRACKING",
+      "evidence": "再利用は Evidence の reused_results・各ケースの reused_from_round（round 8 の evidence/junit の SHA-256、開始・終了時刻）・executed_in_this_round=false・IT-OBS-R10-001 で明示されている。13章の変更は DB への問い合わせを増やさない（_category_nodes はメモリ上の組み替え、context processor は settings の値を2つ追加するだけ）。API・DB の経路だけを測る IT-109〜111・113・115・118 の再利用は妥当。IT-112・116・117 はピーク負荷に画面表示を含むが、DB 負荷は変わらない。IT-114 は変更された経路（base.html・app.js・SCR-001）そのものを測っており、現行ソースでは未測定。round 8 の p95 は最大 0.649秒で、目標 2.0秒に余裕があるため、結果が変わるリスクは小さい。→ QR-IT-002（LOW）。"
+    },
+    {
+      "check": "[round 9 引継ぎ] 重点4：初回版と完了版の項目表の整合",
+      "result": "CONSISTENT",
+      "evidence": "本レビューで再計算した（UTF-8 のスクリプトで実行、ファイルは変更していない）。start：capture_timing=AFTER_FIRST_EXECUTION、execution_round=1、76件・PASS 69/FAIL 7＝90.79%。completion-000006：execution_round=10、159件・PASS 133/BLOCKED 22/NOT_RUN 4＝83.65%。76項目は start と completion で テスト項目番号・概要・requirement_id・related_adr（null）・origin・generation_stage・integration_point・実施条件1〜9 の差分が0件。completion と現行 Plan の title・requirement_id・stage・execution_conditions の差分も0件。completion と Evidence の結果の差分も0件。index の start/completion の SHA-256、completion.start_sha256、plan_sha256（0dd5a441…）・evidence_sha256（9e1abee6…）は現行ファイルと一致する。comparison の added_case_ids は83件（IT-077〜159）で一致、first_execution_cases_at_completion は 76/76（100%）で一致、差は -7.14 ポイント。初回結果（FAIL 7）は上書きされておらず、未実施も分母に含まれている。"
+    },
+    {
+      "check": "[round 9 引継ぎ] 13章の実装（延長・入れ子のリスト）の要件整合",
+      "result": "CONSISTENT",
+      "evidence": "account.py extend_session：@require_POST・@screen、認証済みなら 204。fetch の要求（X-MC-Session-Extend）でログイン状態がなければ 401 と LOG-01（authentication）。起点の更新は既存の SessionInactivityMiddleware が行う。app.js は利用者が押したときだけ送信する（自動延長なし）。catalog.py の _category_nodes は FR-010 の深さ優先の順序を保ったまま木に組み替える。"
+    },
+    {
+      "check": "[round 9 引継ぎ] 引継ぎ Issue の状態",
+      "result": "UPDATED",
+      "evidence": "QR-IT-001：解消（csrftoken の HttpOnly 判定、不正 Host の要求と DisallowedHost の判定を追加）。QR-UT-004：解消（per-file-ignores を撤去、全ソースで ruff E/W 違反 0件、IT-086 が tests を含む全 .py を解析）。QR-IMPL-006・QR-REQ-004：継続（LOW）。"
+    },
+    {
+      "check": "[round 9 引継ぎ] IT-OBS-R10-003（延長要求の CSRF）",
+      "result": "LOW_GAP",
+      "evidence": "結合試験の証跡はない（IT-064 は固定一覧）。単体テストで 403 を確認しており、CsrfViewMiddleware の連携点は IT-064 で確認済み。→ QR-IT-003（LOW）。"
+    },
+    {
+      "check": "[round 9 引継ぎ] 上流 Validator の状態",
+      "result": "UPSTREAM_FAIL",
+      "evidence": "reports/unit-test/validation-result.json：PASS（831/831）。reports/integration-test/validation-result.json：FAIL、16件。内訳は Criterion 3件（authentication・database・end-to-end-flow）、AUTOMATION_BLOCKED 26 > 0、rerun.full_suite 12件で、すべて確定済みの BLOCKED/NOT_RUN 26件に由来する（台帳 UNRESOLVED-30c5d8b8ce483a25、ユーザー判断・修正3サイクル）。validate_quality_review.py は INTEGRATION_TEST Scope で IT validation-result の PASS を要求するため、本レポートの検証は FAIL になる。意味的な品質の判定では Blocking の Issue は0件だが、Validator の FAIL は無視できないため、最終状態は BLOCKED とする。"
+    }
+  ],
+  "criteria_results": [
+    {
+      "criterion": "requirements-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件ソースは前回から不変。後続工程は要件を追加解釈せずに Behavior を導出できており（FULL-2 の工程横断確認で矛盾なし）、Material な曖昧性・矛盾・欠落はない。FULL Scope で、Requirements Agent の確認書 7章の変更要求 CR-01〜03 を要件本文で確認し、QR-REQ-005（LOW）として登録した：CR-02 は NFR-EN-10 の検証時期『稼働開始前』（2027-04-01 より前）と NOQ-07 の期限 2027-09-30 の不整合、CR-01 は NFR-OM-19 の本番運用手順書が NOQ-01 の影響範囲に入っていないこと、CR-03 は NFR-MG-05 の移行計画の作成担当・期限がないこと。いずれも本比較実験の範囲外である本番側の運用・計画にかかる記載で、システムの Behavior と ENV-01 での試験の期待値には影響しない。影響する13件の結合試験項目は BLOCKED のまま分母に残っている。このため非 Material（LOW）と判断した。人レビュー未実施（QR-REQ-004、LOW）は継続。本比較実験では追加の人承認 Gate ではないが、PASS 扱いにはしていない。"
+    },
+    {
+      "criterion": "architecture-quality",
+      "applicable": false,
+      "result": "NOT_APPLICABLE",
+      "reason": "C0（workflow_profile=NO_DESIGN_ADDR）では Architecture / ADDR 工程を除外している（docs/ai-sdlc/no-design-comparison.md の固定条件）。設計書・ADR・実装タスク表は作成・要求・再利用しない。related_adr は全 Issue・全結合試験ケースで null。コードの構造・品質は implementation-quality で評価した。"
+    },
+    {
+      "criterion": "implementation-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "Production Code は前回から不変。要件全体（C12 の26 FR と、ENV-01 で確認できる NFR）を実装しており、要件の明示的な制約（数量上限10、無操作30分、決済待機10秒は固定値で環境変数から変えられない、CSP、LOG-01）を守っている。延長機能（POST /session/extend）は NFR-US-05（JIS X 8341-3 の 2.2.1）を満たすための最小の手段で、Scope Expansion ではない。不要な抽象化・一般化はない。未解決は QR-IMPL-006（LOW、101桁以上の整数を返すときの表示値）だけ。"
+    },
+    {
+      "criterion": "unit-test-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "unit-exec-9 は 831/831 PASS、Validator PASS。テストと Production Code は前回から不変。期待値は要件由来で（境界 29:59／30:00、数量11の拒否、CSRF なし 403、期限後の延長 401 など）、正常系だけに偏っていない。過去の単体の指摘（QR-UT-001〜004）はすべて解消済み。結合試験の未解決26件は単体の判定に影響しない（単体の Validator PASS とは独立に開示されている）。"
+    },
+    {
+      "criterion": "integration-test-quality",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "前回の結論（追加ケースの期待値は要件由来、26件は PASS に偽装されていない、初回版と完了版の項目表は整合、INITIAL 70件と GAP_FILL 89件は区別されている、C12 26 FR は全ケース PASS）は、ソースが不変のため有効。FULL Scope で完了版と Evidence を再集計し、159件・PASS 133／BLOCKED 22／NOT_RUN 4、BLOCKED/NOT_RUN で tests を持つケース0件、再利用は IT-109〜118 の10件だけであることを再確認した。未解決は QR-IT-002（IT-114 は現行ソースで未測定、LOW）と QR-IT-003（延長要求の CSRF 拒否の結合証跡なし、LOW）。26件の BLOCKED/NOT_RUN は意味的な品質の欠陥ではなく、要件上の依存（本番側）による未実施で、Plan・Evidence・報告書で開示されている。ただし IT Validator は FAIL で、これは Criterion の PASS とは別に最終状態を BLOCKED にする理由である。"
+    },
+    {
+      "criterion": "cross-phase-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "要件→実装→単体→結合で、数量上限10、無操作30分、決済待機10秒、NFR-EN-11（99/72、全ソース）、C12 の26 FR、SCR-001-V01 の入れ子表示の意味が一致する（FULL-2）。BLOCKED 26件の根拠は、要件・Requirements の確認書・Plan の notes・分類表・トレーサビリティ報告の workflow_unresolved で同じ。修正ループ・トレーサビリティ・結合試験・単体試験の各報告は、未解決を PASS に読み替えていない（FULL-3）。食い違いは Orchestrator 管理の台帳の影響欄（35件と記載、実際は26件）だけで、工程の成果物の意味の変化ではない。"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "QR-REQ-004",
+      "classification": "REQUIREMENT_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/requirements/requirements_quality_checklist.md",
+      "affected_artifacts": [
+        "docs/requirements/requirements_quality_checklist.md（2章・5章 QC-001〜QC-024・11章）",
+        "reports/requirements/requirements-result.md（A-01〜A-03、ISSUE-REVIEW-001）",
+        "docs/requirements/ui_report_requirements.md（SCR-901）"
+      ],
+      "requirement_reference": [
+        "ISSUE-REVIEW-001",
+        "QC-001",
+        "QC-024",
+        "SCR-901",
+        "FR-003",
+        "FR-004"
+      ],
+      "related_adr": null,
+      "description": "【前回REQUIREMENTS Scopeからの引継ぎ・未解決】人による要件レビューは未実施（REVIEW-MINICOMMERCE-PENDING、QC-001〜QC-024全件BLOCKED、総合判定BLOCKED、ISSUE-REVIEW-001未着手）。ASSUMPTION A-01〜A-03は人レビュー確認待ち。本Quality ReviewはAgentによる意味品質レビューであり人レビューの代替・PASS化ではない。",
+      "evidence": "requirements_quality_checklist.md 1.2・2章・8.1・11章（SHA-256は前回レビュー時と同一＝状態不変）。REQUIREMENTS-SET-README.md『要件定義工程での扱い』により本比較実験の追加人承認Gateとしないため非Blocking。実装工程でA-01〜A-03に起因する実装上の矛盾は検出しなかった（SCR-901は画面共通処理、FR-003/FR-004は共通ヘッダーで実装）。",
+      "recommended_route": "REQUIREMENTS",
+      "resolved": false,
+      "status_history": [
+        "2026-12-14T00:52:03+09:00 OPEN（LOW）",
+        "2026-12-14T01:10:25+09:00 OPEN（人レビュー未実施を維持）",
+        "2026-12-14T02:10:56+09:00 OPEN（IMPLEMENTATION Scopeで引継ぎ。要件ソース不変）",
+        "2026-12-14T02:40:00+09:00 OPEN（IMPLEMENTATION再レビューで引継ぎ。要件ソース・チェックリスト不変）",
+        "2026-12-14T02:51:52+09:00 OPEN（IMPLEMENTATION再レビュー round 3で引継ぎ。要件ソース・チェックリスト不変）",
+        "2026-12-14T03:40:26+09:00 OPEN（IMPLEMENTATION差分再レビュー round 4で引継ぎ。要件ソース31件は01:02:48以降未変更、チェックリスト不変）",
+        "2026-12-14T04:02:00+09:00 OPEN（UNIT_TEST Scope で引継ぎ。要件ソース31件は 01:02:48 以降未変更、チェックリスト不変。単体テストの期待値導出に A-01〜A-03 起因の不整合なし）",
+        "2026-12-14T04:19:15+09:00 OPEN（UNIT_TEST 差分再レビュー round 6 で引継ぎ。要件ソース31件・チェックリストは SHA/更新日時とも不変。追加テストの期待値導出に A-01〜A-03 起因の不整合なし）",
+        "2026-12-14T09:16:41+09:00 OPEN（INTEGRATION_TEST Scope round 7 で引継ぎ。要件ソース31件・チェックリストは SHA-256 不変。結合試験の期待値導出・TEST_ERROR 判定に A-01〜A-03 起因の不整合なし）",
+        "2026-12-14T22:29:34+09:00 OPEN（IMPLEMENTATION Scope 再レビュー r5（IT-DEF-R3-001〜006 修正後）で再確認。要件ソースは 01:02 以降不変、人レビュー状態も不変。今回の修正に A-01〜A-03 起因の矛盾なし）",
+        "2026-12-15T11:12:15+09:00 OPEN（INTEGRATION_TEST Scope round 9 で引継ぎ。要件ソースは SHA-256 不変、人レビュー状態も不変。追加ケース・延長機能の期待値導出に A-01〜A-03 起因の不整合なし）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：未解決のまま継続（関連ソース不変）"
+      ]
+    },
+    {
+      "issue_id": "QR-IMPL-001",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/operations/management/commands/load_initial_data.py",
+      "affected_artifacts": [
+        "app/operations/management/commands/load_initial_data.py（L40-61 add_arguments / run_from_argv。create_parser が Django 標準オプションを追加）"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "E-060-01"
+      ],
+      "related_adr": null,
+      "description": "FR-060 6.26.2・6.26.4手順1は『指定できる実行条件は既存データ（監査ログを除く）を削除してから投入する指定のみ』とし、それ以外の実行条件はE-060-01（失敗の監査ログ1件、何も投入しない）とする。実装はBaseCommand.create_parserが付与するDjango標準オプション（--verbosity、--no-color、--force-color、--traceback、--settings、--pythonpath、--skip-checks）をそのまま受け付け、投入を実行する。未知オプション（--bogus）はE-060-01で正しく拒否される。",
+      "evidence": "本レビューで一時SQLite（リポジトリ外 %TEMP%、終了後削除）に対し実行：`load_initial_data seed/initial_data.json --reset --verbosity 2` → 終了コード0・投入成功、`--no-color` → 終了コード0・投入成功、`--bogus` → 終了コード1・『実行時の指定が誤っています…』・監査ログ失敗1件。UC-013のACはE-060-01を直接扱わず、通常の投入結果は不変のため非Blocking。修正例：Command.suppressed_base_arguments で標準オプションを抑止、または --reset 以外の指定をE-060-01とする。 ／ 再レビュー：【RESOLVED】load_initial_data.py L47-51：_only_allowed_options が argv[2:] のうち '-' で始まる指定を --reset 以外すべて拒否し、create_parser 前にE-060-01とする。プローブ：--verbosity 2 / --no-color / --traceback / --settings / --skip-checks / --bogus / -h、定義ファイル2件、ファイルなし → 終了コード1・失敗監査ログ各1件・利用者件数不変。--reset 単独指定の正常投入は終了コード0。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "【RESOLVED】load_initial_data.py L47-51：_only_allowed_options が argv[2:] のうち '-' で始まる指定を --reset 以外すべて拒否し、create_parser 前にE-060-01とする。プローブ：--verbosity 2 / --no-color / --traceback / --settings / --skip-checks / --bogus / -h、定義ファイル2件、ファイルなし → 終了コード1・失敗監査ログ各1件・利用者件数不変。--reset 単独指定の正常投入は終了コード0。",
+      "status_history": [
+        "2026-12-14T02:10:56+09:00 OPEN（LOW）",
+        "2026-12-14T02:40:00+09:00 RESOLVED（Implementation cycle 1 で修正、現行ソースとプローブで確認）",
+        "2026-12-14T02:51:52+09:00 RESOLVED（round 3：対象ファイル不変で維持）",
+        "2026-12-14T03:40:26+09:00 RESOLVED（round 4：load_initial_data.py は前回から不変（SHA-256一致）。--reset 単独の正常投入が終了コード0であることを本レビューでも確認）",
+        "2026-12-14T04:02:00+09:00 RESOLVED（UNIT_TEST Scope：対象ファイルの SHA-256 不変、関連単体テスト PASS で維持）",
+        "2026-12-14T04:19:15+09:00 RESOLVED（round 6：対象ファイルの SHA-256 不変、800件 PASS で維持）",
+        "2026-12-14T22:29:34+09:00 RESOLVED 維持（IMPLEMENTATION Scope 再レビュー r5：修正箇所は PEP 8 整形後も同じ挙動。単体 800 passed）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ]
+    },
+    {
+      "issue_id": "QR-IMPL-002",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/operations/management/commands/load_initial_data.py",
+      "affected_artifacts": [
+        "app/operations/management/commands/load_initial_data.py（L81 started_at、L86-87 on_success→record_audit）",
+        "app/accounts/services.py（L38-41 record_audit：occurred_at=clock.now()）",
+        "app/operations/loader.py（L215 loaded_at）"
+      ],
+      "requirement_reference": [
+        "FR-060",
+        "DR-015",
+        "CMN-24"
+      ],
+      "related_adr": null,
+      "description": "FR-060 6.26.3『投入時刻：処理を開始した時刻。利用者の登録日時…監査ログの発生日時に用いる』、手順11『監査ログを1件記録する（発生日時＝投入時刻…）』に対し、成功時の監査ログはrecord_auditが記録時点のclock.now()を発生日時に設定するため、投入時刻（started_at＝利用者の登録日時・在庫単位の更新日時）と一致しない場合がある（パスワードハッシュ計算等で秒が進む）。",
+      "evidence": "一時SQLiteで2回目の--reset投入：利用者registered_at=2026-12-13T17:05:54Z、同回の監査ログoccurred_at=2026-12-13T17:05:55Z（1秒差）。AC-UC-013-008は『発生日時が開始時刻以上・終了時刻以下』でありAC判定には適合するためLOW。修正例：record_auditに発生日時を渡せるようにし、成功・失敗ともstarted_atを使用。 ／ 再レビュー：【RESOLVED】accounts/services.py L38 record_audit に occurred_at 引数を追加（省略時は現在時刻でFR-002/003は従来どおり）。load_initial_data.py L75・L101 で成功・失敗とも started_at（＝loader の loaded_at＝利用者登録日時）を渡す。プローブ：成功監査ログ occurred_at 2026-12-13T17:28:01Z＝全利用者 registered_at。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "【RESOLVED】accounts/services.py L38 record_audit に occurred_at 引数を追加（省略時は現在時刻でFR-002/003は従来どおり）。load_initial_data.py L75・L101 で成功・失敗とも started_at（＝loader の loaded_at＝利用者登録日時）を渡す。プローブ：成功監査ログ occurred_at 2026-12-13T17:28:01Z＝全利用者 registered_at。",
+      "status_history": [
+        "2026-12-14T02:10:56+09:00 OPEN（LOW）",
+        "2026-12-14T02:40:00+09:00 RESOLVED（Implementation cycle 1 で修正、現行ソースとプローブで確認）",
+        "2026-12-14T02:51:52+09:00 RESOLVED（round 3：対象ファイル不変で維持）",
+        "2026-12-14T03:40:26+09:00 RESOLVED（round 4：load_initial_data.py・accounts/services.py 不変。本レビューの成功監査ログ occurred_at は投入開始時刻）",
+        "2026-12-14T04:02:00+09:00 RESOLVED（UNIT_TEST Scope：対象ファイルの SHA-256 不変、関連単体テスト PASS で維持）",
+        "2026-12-14T04:19:15+09:00 RESOLVED（round 6：対象ファイルの SHA-256 不変、800件 PASS で維持）",
+        "2026-12-14T22:29:34+09:00 RESOLVED 維持（IMPLEMENTATION Scope 再レビュー r5：修正箇所は PEP 8 整形後も同じ挙動。単体 800 passed）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ]
+    },
+    {
+      "issue_id": "QR-IMPL-003",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/web/views/cart.py",
+      "affected_artifacts": [
+        "app/web/views/cart.py（L45-64 change_quantity：業務エラーをitem_errorsへ設定）",
+        "app/web/templates/web/cart.html（L25 明細行の field-error『数量：…』として表示）"
+      ],
+      "requirement_reference": [
+        "SCR-005",
+        "UI-08",
+        "UI-29",
+        "FR-022"
+      ],
+      "related_adr": null,
+      "description": "UI-29は『入力エラーは対象項目が識別できるように表示』『業務エラー・完了メッセージはUI-08のメッセージとして表示』とし、受領補足条件2.2.1も『業務エラーを画面上部のメッセージ領域に表示』とする。SCR-005の数量変更で数量上限超過（E-022-05）・在庫不足（E-022-06）の業務エラーを、入力エラーと同じ明細行のfield-error（『数量：』前置き）として表示しており、メッセージ領域に表示していない。文言自体はSCR-005-OP01と一致し、カート不変・入力値保持も満たす。",
+      "evidence": "一時SQLiteで画面POST /cart/items/{id}/quantity quantity=11：HTTP 200、明細行に『数量：同じ規格は1注文につき10個までです（現在のカート内数量：3個）。』、error-box（メッセージ領域）なし。SCR-002の『カートに入れる』やクーポン適用の業務エラーはメッセージ領域に表示しており画面間で扱いが不統一。文言・データ結果は要件どおりのため非Blocking。 ／ 再レビュー：【RESOLVED】web/views/cart.py L50-64：BusinessError（数量上限・在庫不足）は error_message としてUI-08メッセージ領域（cart.html error-box）に表示し、入力値は明細行に保持。ValidationFailed は従来どおり明細行の入力エラー。プローブで数量11・在庫超過・abc の3系統とカート不変を確認。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "【RESOLVED】web/views/cart.py L50-64：BusinessError（数量上限・在庫不足）は error_message としてUI-08メッセージ領域（cart.html error-box）に表示し、入力値は明細行に保持。ValidationFailed は従来どおり明細行の入力エラー。プローブで数量11・在庫超過・abc の3系統とカート不変を確認。",
+      "status_history": [
+        "2026-12-14T02:10:56+09:00 OPEN（LOW）",
+        "2026-12-14T02:40:00+09:00 RESOLVED（Implementation cycle 1 で修正、現行ソースとプローブで確認）",
+        "2026-12-14T02:51:52+09:00 RESOLVED（round 3：対象ファイル不変で維持）",
+        "2026-12-14T03:40:26+09:00 RESOLVED（round 4：web/views/cart.py・cart.html 不変（SHA-256一致））",
+        "2026-12-14T04:02:00+09:00 RESOLVED（UNIT_TEST Scope：対象ファイルの SHA-256 不変、関連単体テスト PASS で維持）",
+        "2026-12-14T04:19:15+09:00 RESOLVED（round 6：対象ファイルの SHA-256 不変、800件 PASS で維持）",
+        "2026-12-14T22:29:34+09:00 RESOLVED 維持（IMPLEMENTATION Scope 再レビュー r5：修正箇所は PEP 8 整形後も同じ挙動。単体 800 passed）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ]
+    },
+    {
+      "issue_id": "QR-IMPL-004",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/config/settings.py",
+      "affected_artifacts": [
+        "app/config/settings.py（L70 MC_PAYMENT_TIMEOUT_SECONDS を環境変数から読込）",
+        "app/payments/gateway.py（L100 answers.get(timeout=settings.MC_PAYMENT_TIMEOUT_SECONDS)）",
+        "app/README.md（6章）"
+      ],
+      "requirement_reference": [
+        "FR-031",
+        "IFR-001",
+        "NFR-OM-06",
+        "E-031-07"
+      ],
+      "related_adr": null,
+      "description": "決済結果の待機上限は要件で10秒固定（FR-031手順6・7、E-031-07、IFR-001、NCN-02、受領補足条件2.2.1/2.5）。実装は既定10秒だが環境変数MC_PAYMENT_TIMEOUT_SECONDSで任意値に変更でき、本番設定（MC_ENVIRONMENT=production）でも制限・起動拒否がない。試験用状態（NFR-OM-06(2)）は応答遅延の設定で再現できるため、待機上限自体を可変にする要件上の根拠がない。",
+      "evidence": "settings.py L70 `float(_env(\"MC_PAYMENT_TIMEOUT_SECONDS\", \"10\") or \"10\")`。.env.exampleには未記載でREADME 6章のみ言及。既定値は要件どおりのため非Blocking。修正例：10秒を定数化、または本番では10以外を起動拒否。 ／ 再レビュー：【RESOLVED】settings.py L79 MC_PAYMENT_TIMEOUT_SECONDS = 10（環境変数から読まない定数）。gateway.py は同設定を参照。README 6章も『10秒固定』に更新。プローブ：模擬決済遅延12秒 → 10.0秒で502 PAYMENT_SERVICE_ERROR。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "【RESOLVED】settings.py L79 MC_PAYMENT_TIMEOUT_SECONDS = 10（環境変数から読まない定数）。gateway.py は同設定を参照。README 6章も『10秒固定』に更新。プローブ：模擬決済遅延12秒 → 10.0秒で502 PAYMENT_SERVICE_ERROR。",
+      "status_history": [
+        "2026-12-14T02:10:56+09:00 OPEN（LOW）",
+        "2026-12-14T02:40:00+09:00 RESOLVED（Implementation cycle 1 で修正、現行ソースとプローブで確認）",
+        "2026-12-14T02:51:52+09:00 RESOLVED（round 3：対象ファイル不変で維持）",
+        "2026-12-14T03:40:26+09:00 RESOLVED（round 4：settings.py 不変（MC_PAYMENT_TIMEOUT_SECONDS=10 定数のまま））",
+        "2026-12-14T04:02:00+09:00 RESOLVED（UNIT_TEST Scope：対象ファイルの SHA-256 不変、関連単体テスト PASS で維持）",
+        "2026-12-14T04:19:15+09:00 RESOLVED（round 6：対象ファイルの SHA-256 不変、800件 PASS で維持）",
+        "2026-12-14T22:29:34+09:00 RESOLVED 維持（IMPLEMENTATION Scope 再レビュー r5：修正箇所は PEP 8 整形後も同じ挙動。単体 800 passed）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ]
+    },
+    {
+      "issue_id": "QR-IMPL-005",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/core/text.py",
+      "affected_artifacts": [
+        "app/core/text.py（L16-17 MAX_INT_DIGITS / INT_SATURATION、L31-57 int_from_digits / int_from_json_literal / parse_int）",
+        "app/api/parsers.py（BoundedIntJSONParser）",
+        "app/config/settings.py（L214 DEFAULT_PARSER_CLASSES）",
+        "app/operations/loader.py（L113 json.loads(parse_int=int_from_json_literal)）",
+        "app/core/pagination.py（ページ番号の判定）",
+        "app/cart/services.py（数量の判定：409/400/404）",
+        "reports/implementation/implementation-result.md（9.1 IA-08、10.1）"
+      ],
+      "requirement_reference": [
+        "CMN-35",
+        "FR-011",
+        "FR-032",
+        "FR-040",
+        "FR-041",
+        "FR-021",
+        "E-021-03",
+        "E-021-05",
+        "FR-022",
+        "E-022-03",
+        "E-022-05",
+        "NFR-SC-04",
+        "IA-08"
+      ],
+      "related_adr": null,
+      "description": "SEC-IMP-003（4300桁超で500）への対応で導入したIA-08『100桁を超える整数表記は整数として扱わない』により、101桁以上の整数値の扱いが要件の明示規則と異なる。CMN-35は『ページ番号が整数でない、または1未満の場合は入力エラー、総ページ数を超えるページ番号は0件の一覧を返す（エラーにしない）』、FR-021/FR-022の数量は『未入力・整数でない・0以下』のみ入力エラー（E-021-03/E-022-03）で、10超は数量上限の業務エラー（E-021-05/E-022-05、409）とするが、実装は101桁以上の整数を『整数でない』として入力エラー（400）にする。NFR-SC-04は桁数検証を求めるが上限値は定めておらず、要件どおりの結果（101桁以上の整数を総ページ数超・数量上限超として扱う）を500にせず実現する方法もあるため、ASSUMPTIONによる規則の置換えに要件上の必然性がない。",
+      "evidence": "一時SQLiteプローブ：GET /api/products?page=9×100桁 → 200（空一覧）、page=9×101桁 → 400、page=9×5000桁 → 400。POST /api/cart/items quantity=9×100桁 → 409 QUANTITY_LIMIT_EXCEEDED、quantity=9×101桁 → 400 VALIDATION_ERROR。識別子（CMN-18）は5000桁でも404で要件どおり。通常の入力範囲・ACの判定には影響せず、500は解消されているため非Blocking。修正例：parse_int で桁数超過を『非常に大きい整数』として区別し、ページ番号は総ページ数超（0件）、数量は上限超（業務エラー）として既存の分岐へ渡す。桁数上限を要件として明示する方針を採る場合はRequirementsでNFR-SC-04/CMN-35に上限を定める判断が必要（Orchestrator判断）。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "status_history": [
+        "2026-12-14T02:40:00+09:00 OPEN（LOW、cycle 1 修正で新規発生）",
+        "2026-12-14T02:51:52+09:00 RESOLVED（実装結果10章の修正を現行ソースとプローブで確認）",
+        "2026-12-14T03:40:26+09:00 RESOLVED（round 4：core/text.py 不変。parsers.py・loader.py の今回変更後も parse_int フックは維持。数量101桁・6000桁 → 409、定義ファイルの税抜価格5000桁 → E-060-04 を再確認）",
+        "2026-12-14T04:02:00+09:00 RESOLVED（UNIT_TEST Scope：対象ファイルの SHA-256 不変、関連単体テスト PASS で維持）",
+        "2026-12-14T04:19:15+09:00 RESOLVED（round 6：対象ファイルの SHA-256 不変、800件 PASS で維持）",
+        "2026-12-14T22:29:34+09:00 RESOLVED 維持（IMPLEMENTATION Scope 再レビュー r5：修正箇所は PEP 8 整形後も同じ挙動。単体 800 passed）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ],
+      "resolution": "【RESOLVED】core/text.py L31-57：有効桁数100桁超の整数は int 変換せず ±10^100（INT_SATURATION）に飽和させ、呼出し側の通常規則で判定。api/parsers.py BoundedIntJSONParser（settings.py L214 の既定パーサー）と operations/loader.py の JSON 読込も同じ parse_int フックを使用。プローブ：ページ番号101桁・5000桁 → 200 空一覧（CMN-35）、数量101桁・JSON 6000桁 → 409 QUANTITY_LIMIT_EXCEEDED（E-021-05/E-022-05）、負の101桁 → 400、識別子 → 404（CMN-18/E-021-04）、FR-060 在庫数量5000桁 → E-060-04。代替値の表示に関する残課題は QR-IMPL-006 として別管理。"
+    },
+    {
+      "issue_id": "QR-IMPL-006",
+      "classification": "IMPLEMENTATION_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/core/text.py",
+      "affected_artifacts": [
+        "app/core/text.py（L31-36 int_from_digits：101桁以上を 10^100 に飽和）",
+        "app/core/pagination.py（paginate：結果の meta.page に飽和後の値を返す）",
+        "app/cart/services.py（quantity_limit_error / insufficient_stock_error：context.requested_quantity とメッセージに飽和後の値を使用）",
+        "reports/implementation/implementation-result.md（9.1 IA-08：結果に含めるページ番号・要求後の数量は代替値 10^100 を示すと明記）"
+      ],
+      "requirement_reference": [
+        "CMN-35",
+        "FR-011",
+        "FR-032",
+        "FR-040",
+        "FR-041",
+        "FR-021",
+        "E-021-05",
+        "E-021-06",
+        "FR-022",
+        "E-022-05",
+        "NFR-SC-04",
+        "IA-08"
+      ],
+      "related_adr": null,
+      "description": "QR-IMPL-005 の修正（IA-08 改定）により、101桁以上の整数は正確な値を作らず 10^100 に置き換えて判定するため、判定結果（CMN-35 の0件一覧、E-021-05/E-022-05 の409、CMN-18 の404）は要件どおりだが、結果に含めて利用者へ返す値が入力値と異なる。CMN-35 は結果にページ番号を含めるとし、E-021-05/E-022-05・E-021-06 は要求後の数量等を示すが、実装は指定値ではなく 10^100（またはそれを用いた合計）を返す。要件は代替値の提示を定めておらず、ASSUMPTION（IA-08）による表示値の置換えであり、NFR-SC-04 は桁数検証を求めるが上限値を定めていない。",
+      "evidence": "一時SQLiteのプローブ（round 3）：GET /api/products?page=9×5000桁 → 200、pagination.page=10^100、total_pages=1。POST /api/cart/items（既存3個に9×300桁）→ 409、context.current_quantity=3、requested_quantity=10^100+3。PATCH 明細の数量 JSON 9×5000桁 → 409、requested_quantity=10^100。round 4：core/text.py・core/pagination.py・cart/services.py は SHA-256 が前回と同一で挙動不変（数量101桁・6000桁 → 409 を再確認）。通常の入力範囲・AC の判定には影響せず 500 も発生しないため非Blocking。対応案：(a) IA-08 の代替値提示を要件側の扱いとして Orchestrator が判断、(b) 結果のページ番号・要求数量に入力値（文字列）を保持して返す。",
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": false,
+      "status_history": [
+        "2026-12-14T02:51:52+09:00 OPEN（LOW、QR-IMPL-005 修正・IA-08 改定に伴い新規）",
+        "2026-12-14T03:40:26+09:00 OPEN（round 4：対象ファイル不変。今回の UT-DEF-001 修正の対象外）",
+        "2026-12-14T04:02:00+09:00 OPEN（UNIT_TEST Scope で引継ぎ。core/text.py・core/pagination.py・cart/services.py は SHA-256 不変。単体テストは代替値 10^100 を API 応答の正解として固定しておらず（数量101桁超→409、識別子→404、ページ超過→0件のみ検証）、test_core.py TestParseInt が内部関数の飽和値を検証するのみ。工程間の矛盾は新たに生じていない）",
+        "2026-12-14T04:19:15+09:00 OPEN（round 6：core/text.py・core/pagination.py・cart/services.py は SHA-256 不変。今回のテスト変更は代替値 10^100 を応答の正解として固定していない）",
+        "2026-12-14T09:16:41+09:00 OPEN（round 7：core/text.py・core/pagination.py・cart/services.py は SHA-256 不変。結合試験は 10^30（31桁）までで、代替値 10^100 を応答の正解として固定していない）",
+        "2026-12-14T22:29:34+09:00 OPEN（IMPLEMENTATION Scope 再レビュー r5 で再確認。core/text.py・core/pagination.py・cart/services.py は PEP 8 整形で SHA-256 が変わったが、int_from_digits の飽和規則（MAX_INT_DIGITS 超で ±INT_SATURATION）と呼出し側の判定は不変。単体 800 passed）",
+        "2026-12-15T11:12:15+09:00 OPEN（INTEGRATION_TEST Scope round 9 で引継ぎ。core/text.py・core/pagination.py・cart/services.py は前回の基準から SHA-256 不変）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：未解決のまま継続（関連ソース不変）"
+      ]
+    },
+    {
+      "issue_id": "QR-UT-001",
+      "classification": "UNIT_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "reports/unit-test/unit-test-evidence.json",
+      "affected_artifacts": [
+        "reports/unit-test/unit-test-evidence.json（criteria_coverage[1].reason、criteria_coverage[4].reason 末尾、criteria_coverage[5].reason 末尾、defects[0].action、defects[0].rerun_evidence.target_test / related_tests / full_suite、defects[1].note）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "NFR-SC-10",
+        "FR-021",
+        "FR-060",
+        "FR-044",
+        "NFR-SC-08"
+      ],
+      "related_adr": null,
+      "description": "Unit Test の正式な証跡 JSON で、日本語の自由記述8か所が文字化けしており（日本語の代わりに文字『?』が保存されている）、読めない状態である。対象は invalid-input・security・database の Criterion 判定理由と、UT-DEF-001 の対応内容・再実行証跡、UT-DEF-002 の注記。数値・状態の項目（result、test_cases、failed_cases、status 等）は正しく、同じ内容は unit-test-report.md 5章・7章に正しく書かれているため、テストの有効性と判定結果には影響しない。ただし、Defect の解消経緯（対応内容・再実行の対象/関連/全件）を機械可読な正式証跡だけでは確認できない。",
+      "evidence": "unit-test-evidence.json を UTF-8 で読み込み、自由記述の文字列を走査した結果：criteria_coverage[1].reason = 'FR???????????????????JSON??????…UT-DEF-001???????JSON?? / FR-060 ??????????????????PASS'、defects[0].action = 'Implementation ??????parsers.py: RecursionError?ParseError?400 VALIDATION_ERROR?loader.py: …'、defects[0].rerun_evidence.full_suite = 'unit-exec-4???????797 passed???? 0?' など（ファイル中に『???』を含む行が8行）。その他の項目は正しい UTF-8 の日本語である。Unit Test Validator は自由記述の内容を検査しないため PASS（validation-result.json）。対応：unit-test-report.md 5章・7章の記述をもとに、該当8か所を UTF-8 で書き直す（判定・数値は変更不要）。",
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "status_history": [
+        "2026-12-14T04:02:00+09:00 OPEN（LOW、UNIT_TEST Scope で新規）",
+        "2026-12-14T04:19:15+09:00 RESOLVED（round 6：再生成後の証跡を UTF-8 走査で確認）",
+        "2026-12-14T22:29:34+09:00 RESOLVED 維持（IMPLEMENTATION Scope 再レビュー r5：修正箇所は PEP 8 整形後も同じ挙動。単体 800 passed）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ],
+      "resolution": "【RESOLVED】unit-test-evidence.json を UTF-8 のスクリプトファイルから再生成（unit-test-report.md 7.1節）。本レビューで全文字列を走査し『??』・U+FFFD を含む文字列0件。指摘8か所（criteria_coverage[1]/[4]/[5].reason、defects[0].action・rerun_evidence.target_test/related_tests/full_suite、defects[1].note）は正しい日本語で、unit-test-report.md 5章・7章と一致。判定・数値（test_summary 800/800、final_execution の SHA-256）も junit・coverage と一致。"
+    },
+    {
+      "issue_id": "QR-UT-002",
+      "classification": "MISSING_BEHAVIOR_COVERAGE",
+      "severity": "LOW",
+      "source_artifact": "app/tests/unit/test_accounts.py",
+      "affected_artifacts": [
+        "app/tests/unit/test_accounts.py（TestNoPersonalDataInLogs：メールアドレス・パスワード・氏名のみ確認）",
+        "app/tests/unit/test_api_common.py（TestRequestCorrelationAndAccessLog.test_access_log_has_required_fields_and_no_query_string：Bearer トークン付き要求のアクセスログで検索条件のみ確認）",
+        "reports/unit-test/unit-test-evidence.json（NFR-SC-06 を unit_testable=true・PASS、security Criterion で『トークン/セッションの保護』を検証済みと記載）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-06",
+        "AC-UC-002-008",
+        "FR-002",
+        "FR-003"
+      ],
+      "related_adr": null,
+      "description": "NFR-SC-06（必須）は、パスワード・ログイン状態を示す情報・メールアドレス・氏名・住所・電話番号を全ログに出力しないことを求め、AC-UC-002-008 の Then は『ログイン成功時に通知されたログイン状態を示す情報の値が1件も含まれない』ことを求める。単体テストは NFR-SC-06 を対象として PASS と記録しているが、ログに出力しない項目のうち『ログイン状態を示す情報（Web API のトークン値）』だけは、どのテストも確認していない。このため、ログへトークンを出力する回帰が入っても単体テストでは検出できない。現在の Production Code はトークンをログに出力しておらず（全 log_event 呼出しを確認）、要件違反はない。AC-UC-002-008 は ENV-01 で全ログを検索する結合レベルの AC でもあるため、Blocking ではない。",
+      "evidence": "(1) 本レビューで、リポジトリ外の一時コピー（%TEMP%、確認後に削除）の accounts/services.py api_login の log_event に token=raw_token を追加し、正式コマンドと同じ設定で全単体テストを実行した → 797 passed（検出なし）。(2) app/tests/unit/ 全体にトークン値・Authorization ヘッダー値のログ非出力を確認する assert はない（grep で該当なし）。AC-UC-002-008 はどのテストファイルからも参照されていない。(3) 現行の Production Code：accounts/services.py L84〜L167 の log_event は user_id・channel・result だけを出力し、core/middleware.py のアクセスログは method・path・status・user_id・duration_ms だけを出力する（test_api_common.py で確認済みの項目）。対応：TestNoPersonalDataInLogs やアクセスログのテストで、ログイン応答の token 値（と Authorization ヘッダー値）が caplog に含まれないことを assert する。結合試験でも AC-UC-002-008 を検証すること。",
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "status_history": [
+        "2026-12-14T04:02:00+09:00 OPEN（LOW、UNIT_TEST Scope で新規）",
+        "2026-12-14T04:19:15+09:00 RESOLVED（round 6：追加2ケースと改変 M1〜M3 の検出で確認）",
+        "2026-12-14T22:29:34+09:00 RESOLVED 維持（IMPLEMENTATION Scope 再レビュー r5：修正箇所は PEP 8 整形後も同じ挙動。単体 800 passed）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ],
+      "resolution": "【RESOLVED】test_accounts.py::TestNoPersonalDataInLogs に test_api_login_state_value_never_reaches_application_or_audit_logs（AC-UC-002-007 の4操作＋認証済み要求で、通知トークン値・AC-UC-002-008 の文字列がアプリケーションログ行・監査ログに含まれないこと）と test_screen_login_state_value_never_reaches_logs（画面のセッション値等）を追加。期待値は AC 本文由来、ログが記録されていること（アクセスログ7件・監査ログ4件）も assert。一時改変 M1（api_login でトークンを出力）・M2（Bearer 値を DEBUG 出力）・M3（セッション値を出力）をそれぞれ検出。"
+    },
+    {
+      "issue_id": "QR-UT-003",
+      "classification": "INSUFFICIENT_TEST_ASSERTION",
+      "severity": "LOW",
+      "source_artifact": "app/tests/unit/test_api_common.py",
+      "affected_artifacts": [
+        "app/tests/unit/test_api_common.py L132（TestInputHardening.test_deeply_nested_json_body_changes_nothing_and_reveals_no_internals：follow_up.status_code in (200, 201)）"
+      ],
+      "requirement_reference": [
+        "FR-021",
+        "NFR-SC-04"
+      ],
+      "related_adr": null,
+      "description": "受領補足条件の Success Status は『登録系（FR-001, FR-030）は 201、…その他は 200』で、FR-021 カート明細追加の成功は 200 に決まっている。UT-DEF-001 の回帰テストで、深いネストの要求後に API が通常どおり使えることを確認する後続要求は、200 と 201 のどちらでも合格とする弱い Assertion になっている。FR-021 の成功ステータス 200 は test_cart.py TestAddItem で厳密に検証されており、後続の CartItem 数量1件の assert もあるため影響は小さい。",
+      "evidence": "inputs/minicommerce/provided-project-constraints.md L27（Success Status）。test_cart.py TestAddItem.test_new_sku_creates_item_and_does_not_reserve_stock は status_code == 200 を検証済み。対応：L132 を == 200 にする。",
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "status_history": [
+        "2026-12-14T04:02:00+09:00 OPEN（LOW、UNIT_TEST Scope で新規）",
+        "2026-12-14T04:19:15+09:00 RESOLVED（round 6：== 200 と改変 M5 の検出で確認）",
+        "2026-12-14T22:29:34+09:00 RESOLVED 維持（IMPLEMENTATION Scope 再レビュー r5：修正箇所は PEP 8 整形後も同じ挙動。単体 800 passed）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ],
+      "resolution": "【RESOLVED】test_api_common.py L132 を follow_up.status_code == 200 に厳密化（受領補足条件 L27 の Success Status に一致）。一時改変 M5（FR-021 を 201 で応答）で2ケースとも FAILED。"
+    },
+    {
+      "issue_id": "QR-IT-001",
+      "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/tests/integration/test_it_accounts.py, app/tests/integration/test_it_env01.py",
+      "affected_artifacts": [
+        "app/tests/integration/test_it_accounts.py（L277-306 test_it_012_session_fixation_and_httponly：L290-293 は sessionid のみ HttpOnly を判定）",
+        "app/tests/integration/test_it_env01.py（L163-215 test_it_068_env01_logs_contain_no_secrets：不正 Host の要求なし。L211 で django.security.csrf のみ確認）",
+        "reports/integration-test/integration-test-evidence.json（case_results IT-012・IT-068 の actual_result『期待結果の全assertionが成立』）",
+        "reports/integration-test/ai-initial-cases.json・integration-test-plan.json（IT-012 expected_result、IT-068 steps。固定 INITIAL のため変更不可）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-19",
+        "AC-UC-002-021",
+        "NFR-SC-06",
+        "AC-UC-002-008"
+      ],
+      "related_adr": null,
+      "description": "固定 INITIAL ケースの期待結果・手順の一部がテストに実装されていないのに、Evidence の actual_result は『期待結果の全assertionが成立』と記録している。(1) IT-012 の期待結果は『sessionid/csrftoken の Set-Cookie に HttpOnly』だが、テストは sessionid の HttpOnly だけを判定し csrftoken は判定しない。(2) IT-068 の手順は『CSRF失敗（django.security）・不正Host・初期データ投入を実行後、docker compose logs を検索する』だが、テストには不正 Host の要求がなく、django.security の出力は CSRF 失敗のみで確認している。要件上は、NFR-SC-19／AC-UC-002-021 の対象は画面のログイン状態を示す情報（sessionid）で csrftoken の HttpOnly は要求されておらず、NFR-SC-06／AC-UC-002-008 の全ログ非出力は django.security.csrf を含めて確認済みのため、要件レベルの検証欠落はない（Production Code は CSRF_COOKIE_HTTPONLY=True でもある）。ケース定義と実装・証跡の記述が食い違うため、ケース単位の結果を読む者が未検証の部分まで確認済みと誤認しうる。",
+      "evidence": "ai-initial-cases.json IT-012 expected_result／IT-068 steps（Plan と同一）。test_it_accounts.py L290-293：session_cookies = [h for h in client.set_cookie_headers if h.startswith(\"sessionid=\") …]。app/tests/integration 全体で Host ヘッダーの指定・DisallowedHost の確認は0件（grep）。integration-test-evidence.json case_results IT-012/IT-068 actual_result＝『期待結果の全assertionが成立』。round 1 の console に残る修正前の IT-012 も sessionid のみを判定しており、IT-TE-001 の修正で落としたものではない（弱体化ではない）。対応案（INITIAL は変更しない）：(a) IT-012 に csrftoken の Set-Cookie の HttpOnly 判定、IT-068 に不正 Host の要求と django.security.DisallowedHost の出力・禁止項目なしの判定を追加する、または (b) Evidence の actual_result に未判定部分とその理由（要件対象外／要件の確認は他の操作で充足）を明記する。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": true,
+      "status_history": [
+        "2026-12-14T09:16:41+09:00 OPEN（LOW、INTEGRATION_TEST Scope round 7 で新規）",
+        "2026-12-14T22:29:34+09:00 OPEN（IMPLEMENTATION Scope では対象外の結合試験成果物。状態の再判定は次回 INTEGRATION_TEST Scope で行う）",
+        "2026-12-15T11:12:15+09:00 RESOLVED（INTEGRATION_TEST Scope round 9：csrftoken の HttpOnly 判定と不正 Host の要求・DisallowedHost 出力の判定を確認）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ],
+      "resolution": "解消（INTEGRATION_TEST の修正）。test_it_accounts.py L413-422 で login の流れで発行された csrftoken の Set-Cookie すべてに HttpOnly を判定。test_it_env01.py L316-373 で許可されない Host ヘッダーの要求（evil-<tag>.example）を送り、拒否（4xx 以上）と django.security.DisallowedHost のログ出力を判定。固定 INITIAL の定義（ai-initial-cases.json・Plan の IT-012 expected_result、IT-068 steps）は変更されておらず、テストがケース定義に追いついた。round 10 で IT-012・IT-068 とも PASS"
+    },
+    {
+      "issue_id": "QR-UT-004",
+      "classification": "UNIT_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/pyproject.toml",
+      "affected_artifacts": [
+        "app/pyproject.toml（[tool.ruff.lint.per-file-ignores] \"tests/**\" = [\"E501\", \"W505\", \"I001\"]：テストコードだけ行長・docstring 長・import 整列の規則を外している）",
+        "app/tests/unit/**・app/tests/integration/**（PEP 8 99/72 条件で E501 1,384 件・W505 321 件、計 1,705 件）",
+        "app/tests/integration/test_it_nfr_static.py（test_it_086：--exclude \"app/tests,app/**/migrations\" で Production Code だけを解析）",
+        "app/README.md 3章（`docker compose exec app ruff check .  # 静的解析（指摘0件）`：0件は tests/** の除外込みの値）",
+        "reports/implementation/implementation-result.md 12.3・12.7 delegation_required"
+      ],
+      "requirement_reference": [
+        "NFR-EN-11",
+        "NFR-OM-19"
+      ],
+      "related_adr": null,
+      "description": "NFR-EN-11 は「PEP 8（静的解析による規約違反 0件）」を「全ソースコードを解析し」て確認するとしており、テストコードも対象に含まれる。今回 Implementation はテストコード（Unit Test / Integration Test 工程の成果物）を変更できないため、app/pyproject.toml の per-file-ignores で tests/** に E501・W505・I001 を外し、整形をテスト工程へ委任した（DELEGATION_REQUIRED、除外理由と撤去条件をコメントに記載）。委任そのものは工程の責務分担として妥当で、Production Code は要件を満たしている。ただし除外が残る間は `ruff check` の「0件」がテストコードの違反 1,705 件を含まず、I001 は行長以外の import 整列違反も隠す。また IT-086 も tests と migrations を除いて解析しているため、委任が実行されなくても検出されない。IMPLEMENTATION Scope ではテストコードが審査対象外のため LOW（非Blocking）とするが、UNIT_TEST Scope 以降のレビューで除外が残っていれば NFR-EN-11 不適合（MEDIUM 以上）として扱う。",
+      "evidence": "本レビューで実行：(1) `ruff check app`（プロジェクト設定）→ All checks passed。(2) `ruff check app --isolated --preview --select E,W --line-length 99 --config lint.pycodestyle.max-doc-length=72 --exclude app/tests` → 0件（migrations を含む）。(3) 同条件で app/tests → E501 1,384 件・W505 321 件（計 1,705 件、実装報告 12.3 の件数と一致）。app/pyproject.toml L18-24 のコメントに「DELEGATION_REQUIRED」「テストコードを折り返したら撤去」と記載。test_it_nfr_static.py L265-268 の除外指定。対応案：Unit Test 工程・Integration Test 工程がそれぞれのテストコードを 99/72 に折り返し、per-file-ignores の tests/** を削除する。IT-086 の解析対象にテストコードを含めるかは Integration Test 工程で判断する。",
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "status_history": [
+        "2026-12-14T22:29:34+09:00 OPEN（IMPLEMENTATION Scope 再レビュー r5 で新規。IT-DEF-R3-004 の修正に伴うテスト工程への委任事項の追跡）",
+        "2026-12-15T11:12:15+09:00 RESOLVED（INTEGRATION_TEST Scope round 9：tests/** の除外撤去、全ソースの E/W 違反 0件、IT-086 の解析対象に tests を含むことを確認）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：解消済みのまま（関連ソース不変）"
+      ],
+      "resolution": "解消（UNIT_TEST・INTEGRATION_TEST の修正）。app/pyproject.toml から per-file-ignores（tests/**）が削除された。本レビューで `ruff check .`（app、プロジェクト設定）→ All checks passed、`ruff check . --isolated --preview --select E,W --line-length 99 --config lint.pycodestyle.max-doc-length=72`（tests・migrations を含む全ソース）→ All checks passed を確認。IT-086（test_it_nfr_static.py L438-529）は --isolated で app/ 配下の全 .py（tests・migrations を含む）を解析し、ruff の解析対象一覧と rglob の一覧の一致、プロジェクト設定に除外・E/W の ignore・per-file-ignores がないことも判定するようになった"
+    },
+    {
+      "issue_id": "QR-IT-002",
+      "classification": "INTEGRATION_TEST_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "reports/integration-test/integration-test-evidence.json",
+      "affected_artifacts": [
+        "reports/integration-test/integration-test-evidence.json（reused_results、case_results IT-109〜IT-118：reused_from_round=8、executed_in_this_round=false）",
+        "reports/integration-test/runs/RUN-C0-MC-20261214-001/integration-test-items-completion-000006.json（IT-114 を PASS として 133/159 に算入）",
+        "reports/integration-test/execution-logs/round-8-artifacts/performance/it-114-pf03.json（ソース指紋 c394e50f… での測定）",
+        "reports/integration-test/analysis/round-10.json（IT-OBS-R10-001）"
+      ],
+      "requirement_reference": [
+        "NFR-PF-03",
+        "NFR-PF-01",
+        "NFR-PF-02",
+        "NFR-PF-04",
+        "NFR-PF-05",
+        "NFR-PF-06",
+        "NFR-PF-09",
+        "NFR-PF-11",
+        "NFR-PF-14",
+        "NFR-PF-15"
+      ],
+      "related_adr": null,
+      "description": "性能・耐久10件（IT-109〜IT-118）は round 8 の結果（ソース指紋 c394e50f…）を再利用し、完了版では PASS として数えている。このうち IT-114（NFR-PF-03：全画面の表示完了時間 p95 2.0秒以内）は、13章で変わった base.html（全画面の警告欄）・app.js（1秒間隔の警告タイマー）・context_processors.py・SCR-001 の分類一覧（_category_nodes と再帰 include）を描画する経路そのものを測っている。現行ソース（指紋 091b6e1f…）では測っておらず、PASS の根拠は変更前のコードに対する測定である。再利用であることは Evidence・Observation で明示されており、PASS に偽装しているわけではない。また、変更は DB への問い合わせを増やしていない（_category_nodes は取得済みの一覧をメモリ上で組み替えるだけ、context processor が加えるのは settings の値2つ）。round 8 の p95 は最大 0.649秒（SCR-102、Chrome）、SCR-001 は 0.044秒で、目標 2.0秒に対し3倍以上の余裕がある。このため結果が変わるリスクは小さいと判断し、LOW（非Blocking）とする。ただし IT-114 の PASS は現行ソースでの実測ではない。完了版の項目表や PASS 率だけを読む人は、この点に気づけない。",
+      "evidence": "evidence.reused_results.reason／IT-OBS-R10-001 に『変更前のソース（指紋 c394e50f…）で測定、変更後は未測定、IT-114 は変更された base.html・SCR-001 を描画する経路を含む』と記載。round 8 の it-114-pf03.json：28系列（14画面×Chrome/Edge）の p95 は 0.0155〜0.6488秒。Production Code の変更：catalog.py の _category_nodes（DB アクセスなし、O(n)）、context_processors.py（settings.MC_SESSION_INACTIVITY_SECONDS / MC_SESSION_WARNING_SECONDS を追加するだけ）。round 10 開始以降、Production Code は変わっていない（mtime で確認）。IT-112・IT-116・IT-117 のピーク負荷シナリオにも画面表示が含まれる（test_it_nfr_perf.py の _screen_plan）が、変更による DB 負荷の増加はない。IT-109〜IT-111・IT-113・IT-115・IT-118 は API・DB の経路だけを測っており、変更の影響はない。対応案：次に性能試験を実施するとき（受入前を含む）に、IT-114 を現行ソースで再測定する。それまでは、完了報告の PASS 133 のうち10件が round 8 の再利用で、うち IT-114 は変更された経路を含むことを、Orchestrator の完了報告に明記する。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": false,
+      "status_history": [
+        "2026-12-15T11:12:15+09:00 OPEN（LOW、新規：性能結果の再利用の妥当性）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：未解決のまま継続（関連ソース不変）"
+      ]
+    },
+    {
+      "issue_id": "QR-IT-003",
+      "classification": "MISSING_BEHAVIOR_COVERAGE",
+      "severity": "LOW",
+      "source_artifact": "reports/integration-test/integration-test-plan.json",
+      "affected_artifacts": [
+        "reports/integration-test/integration-test-plan.json（IT-064：CSRF 拒否の対象となる更新操作の固定一覧に POST /session/extend が含まれない）",
+        "reports/integration-test/analysis/round-10.json（IT-OBS-R10-003）",
+        "app/web/views/account.py（extend_session）",
+        "app/tests/unit/test_web_account.py（test_extension_without_csrf_token_is_refused）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-05",
+        "VUL-06",
+        "NFR-US-05",
+        "NFR-SC-09",
+        "CMN-10"
+      ],
+      "related_adr": null,
+      "description": "13章で追加された画面の更新要求 POST /session/extend（ログイン状態の延長）について、CSRF トークンのない要求が拒否されることを確かめる結合試験の証跡がない。IT-064 は固定 INITIAL で、対象の操作一覧は延長機能の追加より前に確定している。IT-155 の延長操作は、正しいトークン付きの要求だけを送っている。一方、CSRF の拒否は全画面に共通する CsrfViewMiddleware で行われ、この連携点は IT-064 で他の更新操作について確認済みである。単体テストでも、トークンなしの延長要求が 403 になることを判定している。延長要求は業務データを変更しない（30分の起点を更新するだけ）。以上から、要件レベルで重大な欠落ではないと判断し、LOW とする。",
+      "evidence": "analysis/round-10.json IT-OBS-R10-003（範囲を広げない指示のためケースを追加していない、と記録）。account.py L112-132：@require_POST・@screen、CSRF 免除なし。test_web_account.py：Client(enforce_csrf_checks=True) で force_login 後に POST /session/extend → 403。IT-064 の expected_result『すべて403で拒否し、DB件数・状態・在庫・ログイン状態は不変』。対応案（INITIAL は変更しない）：次に結合試験を改訂するときに、GAP_FILL で『POST /session/extend をトークンなし・他オリジンから送ると 403、ログイン状態の起点が更新されない』を追加する。または、Security Review の確認結果を根拠として記録する。",
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": false,
+      "status_history": [
+        "2026-12-15T11:12:15+09:00 OPEN（LOW、新規：IT-OBS-R10-003 の評価）",
+        "2026-12-15T11:27:57+09:00 FULL Scope で再確認：未解決のまま継続（関連ソース不変）"
+      ]
+    },
+    {
+      "issue_id": "QR-REQ-005",
+      "classification": "REQUIREMENT_QUALITY_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/requirements/non_functional_requirements.md",
+      "affected_artifacts": [
+        "docs/requirements/non_functional_requirements.md（NFR-EN-10 検証方法、14章 NOQ-07 期限、14章 NOQ-01 影響範囲、6.1 NFR-OM-19、NFR-MG-05、NFR-LG-03）",
+        "reports/requirements/blocked-nfr-confirmation.md（7章 change_requests CR-01〜CR-03、人の承認待ち）",
+        "reports/integration-test/integration-test-plan.json（IT-121、IT-122、IT-124、IT-125、IT-126、IT-130、IT-134、IT-135、IT-138、IT-139、IT-152 ＝ CR-01、IT-150 ＝ CR-02、IT-140 ＝ CR-03。いずれも BLOCKED）"
+      ],
+      "requirement_reference": [
+        "NFR-EN-10",
+        "NOQ-07",
+        "NCN-04",
+        "NCN-08",
+        "NFR-OM-19",
+        "NOQ-01",
+        "NFR-MG-05",
+        "NFR-LG-03"
+      ],
+      "related_adr": null,
+      "description": "Requirements Agent が修正ループ cycle 3 で挙げた要件への変更要求 CR-01〜03（人の承認待ち）が未解決のまま残っており、これまでの Quality Review では Issue として登録されていなかった。(1) CR-02（内部の不整合）：NFR-EN-10 の検証方法は『稼働開始前に各製品のサポート期限を確認し、更新計画に記載されていることを確認する』とするが、更新計画は NOQ-07 で期限 2027-09-30（未着手）であり、稼働開始日 2027-04-01（NCN-04）より後である。期限どおりに進めても、稼働開始前の確認ができない。(2) CR-01（未決事項の影響範囲の登録漏れ）：NFR-OM-19 は本番運用手順書を『本番基盤の選定後に作成する』とするが、NOQ-01 の影響範囲に NFR-OM-19 がなく、手順書の作成担当・期限もない。NFR-LG-03 には DIF・NOQ への参照がない。requirements-quality の確認項目『関連 Requirement ID の未決は確認事項に登録され、影響が明確になっている』を満たしていない。(3) CR-03：NFR-MG-05 の検証方法は移行計画の記載内容を確認するが、移行計画を作成する要件・作成担当・期限がない。いずれも本比較実験の範囲外である本番側の運用・計画（S1・S3・S5）にかかる記載で、システムの Behavior と ENV-01 での試験の期待値は、要件を追加解釈せずに導出できる。影響する13件の結合試験項目は BLOCKED のまま分母に残り、各 notes に CR 番号が記載されているため、PASS に偽装されてはいない。以上から非 Material と判断し LOW（非 Blocking）とする。要件の修正は人の承認を要し、本レビューでは修正しない。",
+      "evidence": "non_functional_requirements.md L295：NFR-EN-10『構成・設定レビュー（稼働開始前に各製品のサポート期限を確認し、更新計画に記載されていることを確認する）』。L379：NOQ-07『後継版への更新計画』影響範囲 NFR-EN-10・NCN-08、期限 2027-09-30、未着手。L357：NCN-04『稼働開始日は 2027-04-01』。L373：NOQ-01 の影響範囲は『12.1 ENV-02、NFR-EN-03、NFR-EN-06、NFR-EN-13、NFR-AV-04、NFR-AV-11、LOG-01〜LOG-06、DIF-01〜DIF-08』で NFR-OM-19 を含まない。blocked-nfr-confirmation.md 7章：CR-01〜CR-03（『いずれも本比較実験の判定は変えない、人の承認が必要』）、5章：『要件の不備（主因）0件、付随の記載不足 CR-01〜CR-03 は22件の内数に併記』。integration-test-plan.json IT-150 notes：『付随する記載不足：CR-02（検証時期「稼働開始前」と NOQ-07 の期限が整合しない）』。IT-121 ほか10件の notes に CR-01、IT-140 に CR-03。対応案（Requirements、人の承認後）：NOQ-07 の期限を 2027-03-31 以前にそろえるか NFR-EN-10 の確認時期を改める。NOQ-01 の影響範囲に NFR-OM-19 を加えるか本番運用手順書の作成を担当・期限付きの確認事項として登録する。NFR-MG-05 に移行計画の作成担当・期限を明記する。",
+      "recommended_route": "REQUIREMENTS",
+      "resolved": false,
+      "status_history": [
+        "2026-12-15T11:27:57+09:00 OPEN（LOW、新規：FULL Scope で blocked-nfr-confirmation.md の CR-01〜03 を評価）"
+      ]
+    }
+  ],
+  "summary": {
+    "criteria_total": 6,
+    "criteria_pass": 5,
+    "criteria_not_applicable": 1,
+    "criteria_fail": 0,
+    "issues_total": 15,
+    "blocking_issues": 0,
+    "issues_unresolved": 5,
+    "issues_resolved": 10,
+    "issues_low": 15,
+    "new_issues": 1,
+    "carried_issues": 4,
+    "resolved_in_this_review": 0,
+    "unresolved_issue_ids": [
+      "QR-REQ-004",
+      "QR-IMPL-006",
+      "QR-IT-002",
+      "QR-IT-003",
+      "QR-REQ-005"
+    ],
+    "workflow_unresolved": "UNRESOLVED-30c5d8b8ce483a25（AUTOMATION_BLOCKED、BLOCKED 22／NOT_RUN 4＝26件、Orchestrator 管理。Quality Issue ではないが最終状態を BLOCKED にする理由）"
+  },
+  "reports": {
+    "json": "reports/quality-review/quality-review-report.json",
+    "markdown": "reports/quality-review/quality-review-report.md",
+    "validation_result": "reports/quality-review/validation-result.json",
+    "loop_check_copy": "reports/loop-control/checks/quality-FULL.json"
+  },
+  "recommended_route": "",
+  "advisory_route": "REQUIREMENTS",
+  "advisory_routes": {
+    "REQUIREMENTS": [
+      "QR-REQ-005（LOW、新規：CR-01〜03。人の承認後に要件を修正）",
+      "QR-REQ-004（LOW、引継ぎ：人レビュー未実施）"
+    ],
+    "IMPLEMENTATION": [
+      "QR-IMPL-006（LOW、引継ぎ：101桁以上の整数の表示値）"
+    ],
+    "INTEGRATION_TEST": [
+      "QR-IT-002（LOW、引継ぎ：IT-114 を現行ソースで再測定。それまでは完了報告に再利用を明記）",
+      "QR-IT-003（LOW、引継ぎ：POST /session/extend の CSRF 拒否の結合証跡）"
+    ],
+    "ORCHESTRATOR": [
+      "上流 IT Validator FAIL（確定済み UNRESOLVED-30c5d8b8ce483a25、26件）の最終的な扱い",
+      "台帳の影響欄『35 NFR plan items』を現在の26件（BLOCKED 22／NOT_RUN 4）に合わせるか（unresolved-results.json/.md・retry-ledger.json、転記先の traceability-report.json/.md）"
+    ]
+  },
+  "summary_message": "FULL Scope の Quality Review は BLOCKED。工程横断の意味的な品質に Blocking の問題はない。適用される Criterion 5件はすべて PASS、architecture-quality は C0 のため NOT_APPLICABLE。要件→実装→単体→結合で Behavior の意味は一貫しており（数量上限10、無操作30分、決済待機10秒、NFR-EN-11、C12 の26 FR）、ソースは前回の INTEGRATION_TEST レビューから不変。未解決の隠蔽・PASS 扱いはない：結合試験の26件（BLOCKED 22／NOT_RUN 4）は分母159に残り、PASS 率 83.65%、IT Criterion 3件 FAIL、IT Validator FAIL、phase は CONTINUE_WITH_UNRESOLVED（quality_pass=false）、トレーサビリティ報告にも未解決が掲載されている。新規 Issue は QR-REQ-005（LOW：Requirements の変更要求 CR-01〜03、特に NFR-EN-10 の検証時期と NOQ-07 の期限の不整合）の1件。未解決 Issue は5件ですべて LOW（QR-REQ-004、QR-REQ-005、QR-IMPL-006、QR-IT-002、QR-IT-003）。ただし上流の IT Validator が FAIL（確定済み UNRESOLVED-30c5d8b8ce483a25）で、Quality Review の Validator も FAIL になるため、最終状態は PASS にできない。差し戻す工程はない。扱いは Orchestrator が判断する。",
+  "recommended_route_note": "Blocking の Quality Issue は0件のため、差し戻す工程はない。最終状態が BLOCKED である理由（上流 IT Validator FAIL＝確定済み UNRESOLVED-30c5d8b8ce483a25）は工程の作業では解消できず、扱いは Orchestrator（ユーザー判断）が決める。"
+}

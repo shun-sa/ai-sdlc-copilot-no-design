@@ -1,0 +1,62 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8">
+<title>支払（模擬決済）｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer=""></script>
+</head>
+<body>
+
+<section id="mc-session-warning" class="session-warning" aria-labelledby="mc-session-warning-title" tabindex="-1" hidden="" data-limit-seconds="1800" data-warning-seconds="120">
+  <p id="mc-session-warning-title" class="session-warning-title">まもなくログインが切れます</p>
+  <p id="mc-session-warning-message" role="alert"></p>
+  <form method="post" action="/session/extend" data-session-extend=""><input type="hidden" name="csrfmiddlewaretoken" value="TCg6DS4y8yYQ0zA66udHmmy2d9iOZZ1Zk20HyK3gBvUJ95W2mySjknvKFgnqVDx2"><input type="hidden" name="return_to" value="/orders/100/payment"><button type="submit">ログインを延長する</button></form>
+</section>
+<p id="mc-session-status" class="session-status" role="status"></p>
+
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート（1点）</a>
+    <a href="/orders">注文履歴</a>
+    
+      <span class="user-name">閲覧 購入者ckさん</span>
+      <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="TCg6DS4y8yYQ0zA66udHmmy2d9iOZZ1Zk20HyK3gBvUJ95W2mySjknvKFgnqVDx2"><button type="submit">ログアウト</button></form>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>支払（模擬決済）</h1>
+
+<dl class="details">
+  <dt>注文番号</dt><dd>PO-00000001</dd>
+  <dt>合計（税込）</dt><dd>1,650円</dd>
+  <dt>注文状態</dt><dd>注文受付</dd>
+</dl>
+<p>本リリースの支払は模擬決済です。実際の決済・請求は行われません。</p>
+<form method="post" action="/orders/100/payment" class="form">
+  <input type="hidden" name="csrfmiddlewaretoken" value="TCg6DS4y8yYQ0zA66udHmmy2d9iOZZ1Zk20HyK3gBvUJ95W2mySjknvKFgnqVDx2"><input type="hidden" name="form_token" value="93atefEou_TFY5aPa8SgQy9uqYqFE4tW"><input type="hidden" name="return_to" value="/orders/100/payment">
+  <fieldset>
+    <legend>模擬決済の結果（必須）</legend>
+    <label><input type="radio" name="instruction" value="approve" checked=""> 承認</label>
+    <label><input type="radio" name="instruction" value="decline"> 否認</label>
+    
+  </fieldset>
+  <button type="submit">支払う</button>
+</form>
+<p><a href="/orders/100">注文詳細へ戻る</a></p>
+
+</main>
+
+
+</body></html>

@@ -1,0 +1,70 @@
+<!DOCTYPE html><html lang="ja"><head>
+<meta charset="utf-8">
+<title>注文一覧（管理）｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer=""></script>
+</head>
+<body>
+
+<section id="mc-session-warning" class="session-warning" aria-labelledby="mc-session-warning-title" tabindex="-1" hidden="" data-limit-seconds="1800" data-warning-seconds="120">
+  <p id="mc-session-warning-title" class="session-warning-title">まもなくログインが切れます</p>
+  <p id="mc-session-warning-message" role="alert"></p>
+  <form method="post" action="/session/extend" data-session-extend=""><input type="hidden" name="csrfmiddlewaretoken" value="odNG4kB7XKmnfeQqpfnEla5jsRQZKIsTNcVS8fK4ti8Z59mXt5qFDKfoR7he6LcW"><input type="hidden" name="return_to" value="/admin/orders"><button type="submit">ログインを延長する</button></form>
+</section>
+<p id="mc-session-status" class="session-status" role="status"></p>
+
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/admin/orders">MiniCommerce</a>
+  <nav class="global-nav" aria-label="管理者メニュー">
+    <a href="/admin/skus">在庫単位一覧</a>
+    <a href="/admin/orders">注文一覧</a>
+    <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="odNG4kB7XKmnfeQqpfnEla5jsRQZKIsTNcVS8fK4ti8Z59mXt5qFDKfoR7he6LcW"><button type="submit">ログアウト</button></form>
+  </nav>
+
+</header>
+<main>
+
+
+<h1>注文一覧（管理）</h1>
+
+<form method="get" action="/admin/orders" class="search-form">
+  <p><label for="order_number">注文番号</label><input id="order_number" name="order_number" value="" placeholder="PO-00000001">
+     </p>
+  <fieldset><legend>状態</legend>
+    <label><input type="checkbox" name="status" value="created"> 注文受付</label><label><input type="checkbox" name="status" value="paid"> 支払済</label><label><input type="checkbox" name="status" value="shipped"> 出荷済</label><label><input type="checkbox" name="status" value="delivered"> 配達完了</label><label><input type="checkbox" name="status" value="cancelled"> キャンセル済</label>
+    
+  </fieldset>
+  <p><label for="ordered_from">注文日（開始）</label><input id="ordered_from" name="ordered_from" type="date" value="">
+     
+     <label for="ordered_to">注文日（終了）</label><input id="ordered_to" name="ordered_to" type="date" value="">
+     </p>
+  <p><label for="buyer_email">購入者メールアドレス</label><input id="buyer_email" name="buyer_email" value="">
+     </p>
+  <button type="submit">検索</button>
+  <a href="/admin/orders">条件をクリア</a>
+</form>
+
+  
+    <p>全2件（1〜2件目を表示）</p>
+    <table class="list">
+      <thead><tr><th scope="col">注文番号</th><th scope="col">注文日時</th><th scope="col">購入者メールアドレス</th><th scope="col">購入者氏名</th><th scope="col">状態</th><th scope="col">合計（税込）</th><th scope="col">合計点数</th></tr></thead>
+      <tbody>
+      
+        <tr><td><a href="/admin/orders/101">PO-00000002</a></td><td>2027/04/10 10:00</td><td>brw.buyer.ck@example.com</td><td>閲覧 購入者ck</td><td>支払済</td><td>1,672円</td><td>1点</td></tr>
+      
+        <tr><td><a href="/admin/orders/100">PO-00000001</a></td><td>2027/04/10 10:00</td><td>brw.buyer.ck@example.com</td><td>閲覧 購入者ck</td><td>注文受付</td><td>1,650円</td><td>1点</td></tr>
+      
+      </tbody>
+    </table>
+    
+
+
+  
+
+
+</main>
+
+
+</body></html>

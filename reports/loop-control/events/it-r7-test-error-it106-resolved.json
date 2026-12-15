@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "TEST_ERROR",
+    "artifact": "app/tests/integration/test_it_nfr_browser.py",
+    "requirement_reference": "NFR-US-05",
+    "test_case": "IT-106",
+    "stable_error_type": "axe_injection_blocked_by_csp"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-106-round7-junit.json",
+  "errors": [],
+  "repair": "Test code only: axe-core is loaded through the DevTools protocol (Runtime.evaluate) instead of an inline <script>; the page CSP stays enforced. execution_round=7 IT-106 PASS (0 violations).",
+  "impact": "IT-106 PASS in execution_round=7",
+  "recommended_route": "INTEGRATION_TEST"
+}

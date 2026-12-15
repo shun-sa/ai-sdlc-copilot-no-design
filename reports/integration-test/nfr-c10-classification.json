@@ -1,0 +1,1275 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 10,
+  "source": "reports/traceability/validation-result.json C10 WARN 80件（TEST_TRACEABILITY_MISSING、route INTEGRATION_TEST）",
+  "definitions": {
+    "a": "ENV-01で要件記載の検証方法（代替確認を含む）を自動テストとして実行し、要件を満たした",
+    "b": "検証方法が前提とする成果物が無い、または検証の結果が要件違反（IMPLEMENTATION_ERROR、期待値は要件どおり）",
+    "c": "ENV-01・開発工程では実行できない（ENV-02の運用時測定のみ、人による評価、検証方法が該当なし）。計画にNOT_AUTOMATABLEとして残しBLOCKED/NOT_RUNを記録",
+    "a(ENV)": "ENV-01で自動実行できる（a の対象）が、最終実行では測定環境の外部負荷によりFAIL（ENVIRONMENT_ERROR、環境の担当へ）"
+  },
+  "summary": {
+    "a": 54,
+    "a+c": 6,
+    "c": 20
+  },
+  "rows": [
+    {
+      "requirement_id": "NFR-AV-01",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-077",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-077（PASS）：定期実行の仕組み（cron/スケジューラ/定期ジョブのサービス・依存・設定）0件。サービスはapp・dbのみ、appの起動はmigrate→gunicornの常駐のみ、管理コマンドは運用者が手動実行する初期データ一括投入のみ（NFR-AV-01 代替確認）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-02",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-121",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-121（BLOCKED）：稼働率は ENV-02 の運用時に MON-01 の記録で測定（DIF-02）。代替確認の対象（NFR-AV-04・NFR-AV-05 の復旧手順）は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：DIF-02 の稼働前の代替確認のうち『計画停止以外に停止を要する定期処理が無いこと』は IT-077（NFR-AV-01）・IT-131（NFR-PF-12）で確認済み（round 8 までの記載『なし』を訂正）。残り（稼働率の測定と、代替確認の後半『復旧手順が整備されていること』）は本番運用手順書と ENV-02 の運用にかかる（ENV-01 での復旧後の全機能再開は IT-157 で確認するが稼働率の判定ではない）。依存：NOQ-01（本番基盤の選定）→ NFR-OM-19 の本番運用手順書、NOQ-02（監視ツール：MON-01）、工程：本番環境の構築・運用（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-OM-19 の本番運用手順書（前提 NOQ-01：システム運用担当（情報システム課）、2026-12-25）、MON-01（NOQ-02：システム運用担当、2027-01-29）、DIF-02。範囲外の根拠：S1、S2、S3、S5、S6（OQ-PJ-001）（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-03",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-122",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-122（BLOCKED）：計画停止の実績は ENV-02 の運用時に記録（DIF-02）。代替確認の『運用手順書の停止時間帯・周知手順』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。周知は本システム外の静的ページ。ENV-01 で確認できる部分：DIF-02 の稼働前の代替確認のうち『計画停止以外に停止を要する定期処理が無いこと』は IT-077（NFR-AV-01）・IT-131（NFR-PF-12）で確認済み（round 8 までの記載『なし』を訂正）。残り（計画停止の実績と、代替確認『運用手順書に停止時間帯・周知手順が記載されていること』）は本番運用手順書『計画停止と周知』にかかる。依存：NOQ-01 → NFR-OM-19、工程：本番運用手順書の作成・運用（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-OM-19 の本番運用手順書『計画停止と周知』（前提 NOQ-01：システム運用担当）、DIF-02。範囲外の根拠：S1、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-04",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-123",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-123（BLOCKED）：ENV-01 はバックアップの仕組みを設けない（DIF-03）。代替確認の『バックアップの取得設定・保持世代』は本番基盤の選定後に構築する本番設定で存在しない。ENV-01 で確認できる部分：なし（ENV-01 でバックアップ方式を選んで試すことは本番設定の先取りとなり、要件の確認方法ではない）。依存：NOQ-01（本番基盤・バックアップの保管先の選定）、DIF-03、工程：本番環境の構築（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-01（バックアップの保管先を含む。システム運用担当、2026-12-25）、NOQ-02（MON-07：システム運用担当、2027-01-29）、DIF-03。範囲外の根拠：S1、S2、S3、S5、S6（OQ-PJ-001）（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-05",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-124",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-124（BLOCKED）：RTO は ENV-02 の運用時に障害の検知時刻と再開時刻で測定（DIF-03）。代替確認の『復旧手順書の手順と所要時間見積り』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：ENV-01 のアプリケーション・データベース停止からの復旧と全機能の再開は IT-157 で確認（参考：復旧の所要時間は検知・切り分けを含まず RTO の判定には使わない）。依存：NOQ-01 → NFR-OM-19、NOQ-02（MON-01）、NOQ-03（時間外体制）、工程：本番運用手順書の作成・運用（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-OM-19（前提 NOQ-01）、MON-01（NOQ-02）、NOQ-03（影響範囲に NFR-AV-05。EC事業責任者（取締役）・システム運用担当、2027-02-26）、DIF-03。範囲外の根拠：S1、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-07",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-125",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-125（BLOCKED）：RPO は本番稼働前に本番環境でリストアして確認（DIF-03）。代替確認の『日次バックアップの設定とリストア手順』は本番基盤の選定後に作成。ENV-01 で確認できる部分：なし（ENV-01 はバックアップの仕組みを設けない）。依存：NOQ-01、NFR-AV-04 の本番設定、NFR-OM-19 の本番運用手順書（リストア）、工程：本番環境の構築（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-AV-04 の本番設定（NOQ-01：システム運用担当）、NFR-OM-19『リストア』（前提 NOQ-01）、DIF-03。範囲外の根拠：S1、S2、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-08",
+      "classification": "a+c",
+      "cases": [
+        {
+          "case_id": "IT-126",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        },
+        {
+          "case_id": "IT-157",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-126（BLOCKED）：ENV-02 で復旧後に全機能の操作確認を行う測定と、代替確認の『復旧手順書に全機能の確認手順が含まれること』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分（アプリケーション・データベースの停止から復旧した後に全機能が再開し、段階的な再開が無いこと）は GAP_FILL IT-157 へ分割して実施。依存：NOQ-01 → NFR-OM-19（障害時の復旧と全機能の確認）、工程：本番運用手順書の作成・運用（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-OM-19『障害時の復旧と全機能の確認』（前提 NOQ-01）、DIF-03。範囲外の根拠：S1、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）",
+        "IT-157（PASS）：両方の障害とも、復旧後に全業務が成功し（各 API・画面が正常応答、初期データ一括投入は終了コード0）、障害前の注文を照会・支払・出荷登録・配達完了登録・キャンセルできる。一部の機能だけが再開した状態 0件（NFR-AV-08 のうち ENV-01 で確認できる部分）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-09",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-127",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "NOT_RUN",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-127（NOT_RUN）：NFR-AV-09 は要件内容が『（要否：否）』、目標値『不要』、測定条件・検証方法・優先度が『該当なし』で、観測できる振る舞い・制約を定めていない（災害時の業務再開を求めない判断であり、本システムに何かを行わない・持たないことを求める記述ではない）。round 8 の再確認でも検証すべき動作なし。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『対象なし（該当なし）』— 要件内容『（要否：否）』、目標値『不要』、測定条件・検証方法・優先度『該当なし』。要件が検証方法を定めていない正規の記載（3.1 記入ルール）で要件の不備ではなく、要件上の依存（AUTOMATION_BLOCKED）でもない。結果は NOT_RUN のまま分母に残し、分類の最終判断は親が行う"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-10",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-128",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "NOT_RUN",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-128（NOT_RUN）：NFR-AV-10 は要件内容・指標・目標値・測定条件・検証方法・優先度が全て『該当なし』。根拠は『縮退運転を求めない』で、縮退運転を行わないことを制約として定めていない（決済が本システム内の模擬機能で外部連携先の停止が発生しないことは IT-154・IT-074 で確認）。round 8 の再確認でも検証すべき動作なし。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『対象なし（該当なし）』— 要件内容〜優先度がすべて『該当なし』（外部に接続しないことは NFR-EN-05・NFR-LG-10 の IT-154 で確認済み）。要件が検証方法を定めていない正規の記載（3.1 記入ルール）で要件の不備ではなく、要件上の依存（AUTOMATION_BLOCKED）でもない。結果は NOT_RUN のまま分母に残し、分類の最終判断は親が行う"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-11",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-129",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-129（BLOCKED）：バックアップの保管先（本番DBと同時に失われない場所、7日）は本番基盤の選定時に決める（NOQ-01：本番のバックアップの保管先）ため設定が存在しない（DIF-03）。ENV-01 で確認できる部分：なし（ENV-01 はバックアップの仕組みを設けない）。依存：NOQ-01、工程：本番環境の構築（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-01（バックアップの保管先。システム運用担当、2026-12-25）、DIF-03。範囲外の根拠：S1、S2、S3、S5、S6（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-12",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-130",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-130（BLOCKED）：リストア所要時間は本番稼働前に本番環境で記録（DIF-03）。代替確認の『リストア手順書と所要時間見積り』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（IT-080 で ENV-01 の更新直前データ（3年後データ量）の読込みを実施・計時しているが、NFR-AV-04 の日次バックアップからの本番環境の復元ではなく判定に使わない）。依存：NOQ-01、NFR-AV-04 の本番設定、NFR-OM-19（リストア）、工程：本番環境の構築（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-AV-04 の本番設定（NOQ-01）、NFR-OM-19『リストア』（前提 NOQ-01）、DIF-03。範囲外の根拠：S1、S2、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-01",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-094",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-094（PASS）：ベースイメージ・実行中のPythonが3.12.x（NFR-EN-01）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-02",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-095",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-095（PASS）：PostgreSQL 16.x で、appはpostgresqlエンジンで接続（NFR-EN-02）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-03",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-084",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-084（PASS）：実行基盤はcompose.yamlのapp・dbの2サービス（公開イメージとリポジトリ内のDockerfile）で完結し、クラウド固有SDK・メタデータエンドポイント・基盤固有の設定の参照0件、環境ごとの値は環境変数のみ（NFR-EN-03）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-06",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-149",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-149（BLOCKED）：所在地は本番基盤の選定・構築時に確認（DIF-07）。本番基盤が未選定（NOQ-01）で所在地の設定・契約が存在しない。ENV-01 で確認できる部分：なし（ENV-01 は開発者の PC）。依存：NOQ-01、工程：本番基盤の選定（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-01（影響範囲に NFR-EN-06。システム運用担当、2026-12-25）、DIF-07。範囲外の根拠：S1、S3、S5、S6（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-07",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-085",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-085（PASS）：OS固有モジュール・パス・設定の参照0件。実行はDockerのLinuxコンテナのみで、特定のサーバーOSに依存しない（NFR-EN-07）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-10",
+      "classification": "a+c",
+      "cases": [
+        {
+          "case_id": "IT-088",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        },
+        {
+          "case_id": "IT-150",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-088（PASS）：採用版はDjango 5.2.x・Python 3.12.x・PostgreSQL 16.xで、要件記載の期限は全て2028-04以降（NFR-EN-10。更新計画はIT-150）",
+        "IT-150（BLOCKED）：検証方法は『各製品のサポート期限を確認し、更新計画に記載されていること』。後継版への更新計画は未決事項 NOQ-07（担当：システム運用担当、期限 2027-09-30、未着手）で、14章により本比較実験の開始条件・対象外。ENV-01 で確認できる部分：採用版と各期限（2028-04 以降）の照合は IT-088 で確認済み。依存：NOQ-07、工程：更新計画の作成（稼働開始前）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-07（更新計画。システム運用担当、2027-09-30、未着手）。範囲外の根拠：S3（14章の保留事項）、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-02（検証時期『稼働開始前』と NOQ-07 の期限が整合しない）（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-11",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-086",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-086（PASS）：PEP 8の規約違反0件（NFR-EN-11）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-12",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-103",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-103（PASS）：requirements.txtの全依存ライブラリのライセンスを特定でき、AGPL・ライセンス不明0件（NFR-EN-12）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-13",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-151",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "NOT_RUN",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-151（NOT_RUN）：NFR-EN-13 は要件内容から優先度まで全て『該当なし』。根拠は『本番基盤が未選定であり、機器の設置スペース・消費電力に関する制約が無い』で、観測できる振る舞い・制約を定めていない。round 8 の再確認でも検証すべき動作なし。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『対象なし（該当なし）』— 要件内容〜優先度がすべて『該当なし』（NOQ-01 の影響範囲に含まれるが現行本文は検証を求めない）。要件が検証方法を定めていない正規の記載（3.1 記入ルール）で要件の不備ではなく、要件上の依存（AUTOMATION_BLOCKED）でもない。結果は NOT_RUN のまま分母に残し、分類の最終判断は親が行う"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-01",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-090",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-090（PASS）：個人情報を含む帳票・ファイル出力0件、決済要求の項目は注文番号・決済金額・通貨・模擬決済指示のみ（NFR-LG-01の対応方針。アクセス制限・ログ出力禁止はIT-009/053/065/068、通信・保存時暗号化と所在地はENV-02：IT-142/147/150）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-03",
+      "classification": "a+c",
+      "cases": [
+        {
+          "case_id": "IT-152",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        },
+        {
+          "case_id": "IT-159",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-152（BLOCKED）：確認方法は『保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であること』の構成・設定レビューで、削除手順は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）の『保存期間経過データの削除（年1回）』の項目。ENV-01 で確認できる部分（システムの処理が注文日から7年以内の注文関連データを削除・変更しないこと）は GAP_FILL IT-159 へ分割して実施（静的確認 IT-081）。依存：NOQ-01 → NFR-OM-19、工程：本番運用手順書の作成（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-OM-19『保存期間経過データの削除（年1回）』（前提 NOQ-01）。NFR-LG-03 には DIF・NOQ の記載がなく、依存は NFR-OM-19 経由。範囲外の根拠：S1、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）",
+        "IT-159（PASS）：各時点で作成時の監査ログが全て残り、注文・注文明細・配送先・決済記録・注文状態履歴が作成時と同じで、購入者・管理者とも注文詳細（配達完了）を照会できる（NFR-OM-03：監査ログ1年以上、NFR-LG-03：注文日から7年・登録後に更新・削除しない。ENV-01 で確認できる部分）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-04",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-153",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-153（PASS）：1.2 の対象外に「特定商取引法に基づく表記」の静的ページ（OOS-16）が記載され、全画面・URL に法定事項の表示・リンク 0件（NFR-LG-04 対応方針：本システムは法定事項の表示機能を持たない。表示内容の確認は本システム外）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-05",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-087",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-087（PASS）：カード情報の入力項目・保存項目・送信項目0件。支払の入力は模擬決済指示（承認／否認）のみ（NFR-LG-05）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-06",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-091",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-091（PASS）：各境界で画面・APIとも同じ判定（10個目まで受付・11個目拒否、在庫超過拒否、最低額未満拒否・以上受付、出荷済のキャンセル拒否）となり、拒否時のデータ変更0件（NFR-LG-06、VUL-07）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-07",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-120",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-120（PASS）：動的診断で重大度 中（Medium）以上の脆弱性0件、かつVUL-08・VUL-10・VUL-12の構成・設定レビュー項目を全て満たす（NFR-SC-21、NFR-LG-07。VUL-01〜07・09・11・13のセキュリティテストは既存ケース：IT-009/053/064/065/063/075/071/068/005/008/011/012等）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-08",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-106",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-106（PASS）：機械検査できる適合レベルAの達成基準の違反0件（NFR-US-05、NFR-LG-08。人による判定が必要な達成基準はIT-155）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-09",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-092",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-092（PASS）：\"01\"〜\"47\"は受け付け、注文詳細（購入者・管理者）の都道府県名がJIS X 0401の名称と一致。それ以外は入力エラー（400、prefecture_code）で注文を作成しない（NFR-LG-09）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-10",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-154",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-154（PASS）：外部へ接続できない状態で否認（409）・承認（200、支払済）とも応答し、決済記録は否認・承認（取引参照番号あり）の順に作成され、LOG-06 の応答受信は否認・承認。決済サービスの設定は本システム内の模擬機能（NFR-LG-10：本リリースは実在の決済サービス・外部サービスと契約・接続しない。外部への接続が無いことは NFR-EN-05 の運用テスト（IT-074）でも確認）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-01",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-078",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-078（PASS）：定義で受け付けるデータは利用者・仕入先・商品分類・商品・在庫単位・クーポンのみ。注文系データ名を含む定義は違反として何も投入しない。seed定義に注文系データ0件。--reset投入後の注文・注文明細・配送先・決済記録・注文状態履歴・カートは0件（NFR-MG-01）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-02",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-099",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-099（PASS）：件数の不一致0件・業務キーの登録漏れ0件（NFR-MG-02）。本番投入前のリハーサルを1回以上実施（NFR-MG-08）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-03",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-100",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-100（PASS）：7名全員がAPI・画面でログインに成功し、利用者区分は管理者（NFR-MG-03）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-04",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-101",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-101（PASS）：1回の実行（終了コード0）で完了、注文・注文明細・カートは0件、各件数が定義どおり、実行前の監査ログが全て残り1件増える（NFR-MG-04）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-05",
+      "classification": "a+c",
+      "cases": [
+        {
+          "case_id": "IT-140",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        },
+        {
+          "case_id": "IT-158",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-140（BLOCKED）：検証方法は『移行計画に実施日・実施者・在庫数量の確定時刻が記載されていること』の構成・設定レビューで、本番環境への移行計画は NCN-04（稼働開始日 2027-04-01、関連ID NFR-MG-05・NOQ-01）の本番環境が前提（1.2：本比較実験の対象外）。ENV-01 で確認できる部分（在庫数量が投入時点の定義ファイルの値のまま反映されること）は GAP_FILL IT-158 へ分割して実施。依存：NCN-04（NOQ-01）→ 本番移行計画（作成担当・期限の記載なし）、工程：本番移行計画の作成（稼働開始前 2027-03-29〜03-31）。round 8 まで依存先に挙げた NOQ-03 は要件本文に根拠がないため削除（NOQ-03 は時間外の障害対応体制。投入の実行者は NFR-SC-15 で運用者に限定済み）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NCN-04（稼働開始日 2027-04-01、関連ID NFR-MG-05・NOQ-01）の本番環境・本番移行計画（NOQ-01：システム運用担当。移行計画の作成担当・期限の記載なし）。範囲外の根拠：S1、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-03（同 7章、本比較実験の判定は変えない）",
+        "IT-158（PASS）：両版とも全800在庫単位の在庫数量が定義ファイルの値と一致し、後の版の投入後は後の版の値だけが反映される（NFR-MG-05：在庫数量は投入時点の在庫管理表の値を反映すること。ENV-01 で確認できる部分）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-06",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-141",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "NOT_RUN",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-141（NOT_RUN）：NFR-MG-06 は要件内容から優先度まで全て『該当なし』。根拠は『新規システムのため移行作業によって停止する稼働中のサービスが無い』で、本システムの振る舞いではなく移行時の外部状況の記述。round 8 の再確認でも検証すべき動作なし。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『対象なし（該当なし）』— 要件内容〜優先度がすべて『該当なし』（新規システムのため移行で停止する稼働中のサービスが無い）。要件が検証方法を定めていない正規の記載（3.1 記入ルール）で要件の不備ではなく、要件上の依存（AUTOMATION_BLOCKED）でもない。結果は NOT_RUN のまま分母に残し、分類の最終判断は親が行う"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-07",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-102",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-102（PASS）：失敗時は終了コード1・違反内容を全件提示・既存データ（--reset指定でも）不変・投入0件。修正版の再実行で定義どおり登録され、失敗の実行開始から再実行完了まで1時間以内（定義ファイルの修正時間を除く）（NFR-MG-07）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-08",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-099",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-099（PASS）：件数の不一致0件・業務キーの登録漏れ0件（NFR-MG-02）。本番投入前のリハーサルを1回以上実施（NFR-MG-08）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-02",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-133",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-133（BLOCKED）：ENV-01 はアプリケーションログを保管しない（DIF-06）。代替確認の『ログの保管期間の設定』は本番のログ保管領域（NOQ-01 で決める）の設定で存在しない。ENV-01 で確認できる部分：ログの出力内容・形式（検索できる形式）は IT-097・IT-069 で確認済み、保管期間は ENV-02 のみ。依存：NOQ-01（本番のログ保管領域）、工程：本番環境の構築・運用（ENV-02、稼働後90日）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-01（本番のログ保管領域。システム運用担当、2026-12-25）、DIF-06。範囲外の根拠：S1、S2、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-03",
+      "classification": "a+c",
+      "cases": [
+        {
+          "case_id": "IT-134",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        },
+        {
+          "case_id": "IT-159",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-134（BLOCKED）：保管期間（1年）は ENV-02 の運用時に確認し、代替確認の『削除手順が1年以内の監査ログを削除しない条件』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）の『保存期間経過データの削除（年1回）』の項目。ENV-01 で確認できる部分（システムの処理が保存期間内の監査ログを削除・変更しないこと）は GAP_FILL IT-159 へ分割して実施（静的確認 IT-081、--reset で監査ログが残ることは IT-101）。依存：NOQ-01 → NFR-OM-19、DIF-06、工程：本番運用手順書の作成・運用（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-OM-19『保存期間経過データの削除（年1回）』（前提 NOQ-01）、DIF-06。範囲外の根拠：S1、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）",
+        "IT-159（PASS）：各時点で作成時の監査ログが全て残り、注文・注文明細・配送先・決済記録・注文状態履歴が作成時と同じで、購入者・管理者とも注文詳細（配達完了）を照会できる（NFR-OM-03：監査ログ1年以上、NFR-LG-03：注文日から7年・登録後に更新・削除しない。ENV-01 で確認できる部分）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-08",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-135",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-135（BLOCKED）：運用体制は ENV-01 に設けない（DIF-05）。代替確認の『運用手順書の対応時間帯と連絡先』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）、時間外の対応体制は未決（NOQ-03）。ENV-01 で確認できる部分：なし（人の運用体制で本システムの機能ではない）。依存：NOQ-01 → NFR-OM-19、NOQ-03、工程：本番運用体制の確定・運用（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-03（EC事業責任者（取締役）・システム運用担当、2027-02-26）、NFR-OM-19（前提 NOQ-01）、DIF-05。範囲外の根拠：S1（運用体制の確定）、S3、S5（運用体制）（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-09",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-136",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-136（BLOCKED）：6.2 の監視は ENV-02 を対象とし ENV-01 は監視の対象外（NFR-OM-09・6.2、DIF-04）。代替確認の『監視設定の一覧』は監視ツール・通知手段が未決（NOQ-02）で存在しない。ENV-01 で確認できる部分：監視の入力となるログ（LOG-02・LOG-03・LOG-06）の出力は IT-097 で確認済みで、監視の実施そのものは ENV-02 のみ。依存：NOQ-02、NOQ-01、工程：本番環境の構築（ENV-02、稼働前の閾値超過の擬似発生）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-02（監視ツール・通知手段。システム運用担当、2027-01-29）、NOQ-01（DIF-04）、DIF-04。範囲外の根拠：S1、S2（監視設定）、S3、S5、S6（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-10",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-137",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-137（BLOCKED）：通知までの時間は ENV-02 で NFR-OM-09 の確認時に測定（DIF-04）。代替確認の『通知設定』は監視ツール・通知手段が未決（NOQ-02）で存在しない。ENV-01 で確認できる部分：なし（ENV-01 は監視の対象外）。依存：NOQ-02、工程：本番環境の構築（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-02（通知手段。システム運用担当、2027-01-29）、DIF-04。範囲外の根拠：S1、S2、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-11",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-097",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-097（PASS）：LOG-01：処理の開始・終了時と各エラー応答時に日時・重要度・要求の識別子・利用者（ログイン時）・処理名と結果（業務エラー時はエラーの種類）／LOG-02：システムエラー・連携エラー・DB接続断で日時・要求の識別子・エラーの種類・例外の種類と発生箇所（値なし）／LOG-03：要求ごとに1件（日時・重要度・識別子・種類・要求先（検索条件なし）・応答結果・利用者・処理時間）／LOG-04：ログイン成功・失敗・ログアウト・初期データ一括投入ごとに1件（発生日時・種別・利用者・結果・詳細）／LOG-05：投入ごとのデータ別件数、検証エラー時の違反内容（値なし）／LOG-06：決済要求の送信時・応答受信時（日時・識別子・注文番号・金額・通貨・結果・取引参照番号（承認時）・所要時間）／LOG-07：注文状態の全遷移ごとに変更前後の状態・日時・実行者（NFR-OM-11、6.3）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-14",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-138",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-138（BLOCKED）：パッチの公開日・適用日は ENV-02 の運用時に記録（DIF-05）。代替確認の『運用手順書にパッチの確認頻度（月1回）と適用手順』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）（app/README.md 1章・9章は ENV-01 の版更新・照合の記載で、確認頻度・本番への適用手順は無い）。ENV-01 で確認できる部分：リリース時点の依存ライブラリの既知脆弱性の照合は IT-143（NFR-SC-11）で実施。依存：NOQ-01 → NFR-OM-19、工程：本番運用（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-OM-19『セキュリティパッチの適用』（前提 NOQ-01）、DIF-05。範囲外の根拠：S1、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-15",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-080",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-080（PASS）：更新手順（データ構造の変更の適用を含む）と切戻し手順（更新前のプログラムと更新直前のデータ状態へ戻す）が手順書に記載され、ENV-01で1回実施した更新・切戻しの所要時間が120分以内（NFR-OM-15）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-16",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-139",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-139（BLOCKED）：一次回答の時間は ENV-02 の運用時に記録（DIF-05）。代替確認の『運用手順書の連絡経路・受付時間・回答期限』は本番運用手順書（NFR-OM-19：本番基盤の選定後に作成）。ENV-01 で確認できる部分：なし（問い合わせは本システム外の人の運用）。依存：NOQ-01 → NFR-OM-19（問い合わせの連絡経路）、DIF-05、工程：本番運用手順書の作成・運用（ENV-02）。round 8 まで依存先に挙げた NOQ-03 は要件本文に根拠がないため削除（NOQ-03 の影響範囲は NFR-OM-08・NFR-AV-05。時間外の連絡の扱いは NFR-OM-16 本文が『受付時間外の連絡は翌営業日 9:00 の受付とみなす』と確定済み）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NFR-OM-19『問い合わせの連絡経路』（前提 NOQ-01：システム運用担当）、DIF-05。範囲外の根拠：S1、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）。付随する記載不足：CR-01（同 7章、本比較実験の判定は変えない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-19",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-096",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-096（PASS）：6項目が全て記載され、各コマンドが終了コード0で完了し商品一覧画面が表示される（NFR-OM-19。本番運用手順書は要件どおり本番基盤選定後の作成）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-01",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-109",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-109（PASS）：API種別ごとの95パーセンタイル1.0秒以内、件数（FR-010/011/012 各1,000以上、FR-020 200以上、他100以上）、システムエラー0件・業務エラー0件（NFR-PF-01）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-02",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-110",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-110（PASS）：API種別ごとの95パーセンタイル2.0秒以内、件数（カート操作・クーポン適用/解除・注文確定 各200以上、他100以上）、システムエラー0件・業務エラー0件（NFR-PF-02）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-03",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-114",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-114（PASS）：画面ごとの表示完了時間の95パーセンタイル2.0秒以内（各画面30回以上）（NFR-PF-03）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-04",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-115",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-115（PASS）：60分間の注文確定の成功240件以上、注文確定の応答時間の95パーセンタイル2.0秒以内（NFR-PF-04）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-05",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-112",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-112（PASS）：測定中の同時利用者155（購入者・来訪者150、管理者5）、照会:更新の比率8:2、PF-01・PF-02・PF-03・PF-09の目標値を全て満たす（NFR-PF-05）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-06",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-113",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-113（PASS）：データ件数がVDC-01〜03の範囲内で、照会系API 1.0秒以内・更新系API 2.0秒以内・画面表示2.0秒以内（95パーセンタイル）（NFR-PF-06）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-09",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-111",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-111（PASS）：API種別ごとの95パーセンタイル2.0秒以内、各100要求以上、システムエラー0件・業務エラー0件（NFR-PF-09）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-10",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-098",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-098（PASS）：60秒以内に終了コード0で完了し、データ別投入件数（利用者7・仕入先20・商品分類30・商品300・在庫単位800）を通知（NFR-PF-10）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-11",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-118",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-118（PASS）：システムエラー応答の割合1%以下、在庫数量が0未満の在庫単位0件、金額整合（割引後小計＝小計−割引額、合計＝割引後小計＋送料＋消費税額）を満たさない注文0件（NFR-PF-11）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-12",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-131",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-131（PASS）：app のプロセスは gunicorn だけ、db のプロセスは PostgreSQL だけで、定期実行の仕組み（cron・スケジューラ・pg_cron）0件。観測の前後で未払いの注文は注文受付、支払済の注文は支払済のままで、保存期間を経過したものを含む全データが不変（NFR-PF-12 根拠：本システムは定期的に実行するバッチ処理を持たない。未払い注文の自動キャンセル・保存期間経過データの自動削除は本リリースの対象外）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-13",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-132",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-132（BLOCKED）：バックアップの実行時間帯は ENV-02 で MON-07 により記録（DIF-03）。代替確認の『バックアップの取得がサービスの停止を伴わない設定』は本番のバックアップ設定（NOQ-01）で存在しない。ENV-01 で確認できる部分：『定期ジョブはバックアップのみ』のうち本システムに定期ジョブが無いことは IT-131（NFR-PF-12）・IT-077（NFR-AV-01）で確認済み。依存：NOQ-01、NOQ-02（MON-07）、工程：本番環境の構築（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-01（NFR-AV-04 のバックアップ。システム運用担当）、NOQ-02（MON-07：システム運用担当）、DIF-03。範囲外の根拠：S1、S2、S3、S5（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-14",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-116",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-116（PASS）：app・dbそれぞれの記録が測定30分の90%以上を網羅し、30分平均のCPU・メモリ使用率と80%との比較を参考値として記録（NFR-PF-14 代替確認。判定はENV-02で運用時に測定：DIF-01）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-15",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-117",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-117（PASS）：区分ごとの最初の10分間と最後の10分間の95パーセンタイルの差が開始時比20%以内、システムエラー0件（NFR-PF-15）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-16",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-079",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-079（PASS）：(1) 増強の手順が手順書に記載され、プログラム（ソースコード・イメージ定義）を変更せずに設定だけでワーカー数・アプリケーションの台数を増やせる (2) 画面セッション・APIトークン・カートは共有DBに保存され、プロセス内メモリ・ローカルファイルに依存しない（NFR-PF-16）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-02",
+      "classification": "a+c",
+      "cases": [
+        {
+          "case_id": "IT-089",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        },
+        {
+          "case_id": "IT-142",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-089（PASS）：HTTPの要求は全て301でhttps://へ転送され本文に業務データを含まない。HTTPSのSet-Cookie（sessionid・csrftoken）はSecure属性付き（NFR-SC-02 代替確認：暗号化通信の設定。TLS版の確認はENV-02：IT-142）",
+        "IT-142（BLOCKED）：TLS 1.2 以上の確認は本番環境の構築時に実施（DIF-08）。ENV-01 は HTTP を許容し、TLS 終端・サーバー証明書は本番基盤とあわせて決める（NOQ-01・NOQ-04）ため設定が存在しない。ENV-01 で確認できる部分：アプリケーションの HTTPS 強制・Secure 属性は IT-089、データベースへの経路が外部から到達できないことは IT-083 で確認済み。依存：NOQ-01、NOQ-04、工程：本番環境の構築（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-04（証明書。システム運用担当、2027-01-29）、NOQ-01（DIF-08）、DIF-08。範囲外の根拠：S1、S3、S5、S6（OQ-PJ-003）（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-11",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-143",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-143（PASS）：CVSS 7.0以上 0件（NFR-SC-11。重大度を判定できない該当も0件）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-13",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-144",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-144（PASS）：API はログイン状態（トークン）を返し保護された API（/api/auth/me、/api/admin/orders）を利用でき、画面はログイン後の画面へ直接遷移する。2要素目（ワンタイムコード・認証コード等）の要求・入力項目・URL 0件（NFR-SC-13 根拠：多要素認証を設けない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-17",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-145",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-145（PASS）：パスワードの変更・再設定の URL・画面の案内 0件。両時点とも同じパスワードでログインでき（API 200、画面は通常のログイン後の画面へ遷移）、パスワード変更への誘導なし（NFR-SC-17 根拠：変更・再設定の機能は対象外（OOS-09）、有効期限・再利用禁止世代・初期パスワードの変更強制を設けない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-20",
+      "classification": "c",
+      "cases": [
+        {
+          "case_id": "IT-146",
+          "execution_type": "NOT_AUTOMATABLE",
+          "result": "BLOCKED",
+          "classification": "AUTOMATION_BLOCKED"
+        }
+      ],
+      "basis": [
+        "IT-146（BLOCKED）：保存媒体・バックアップの判読防止は本番環境の構築時に確認（DIF-07）。ENV-01 は保存媒体からの判読の防止を設けず、本番の保存時暗号化の設定は本番基盤（NOQ-01）の選定後に設定するため存在しない。ENV-01 で確認できる部分：なし（パスワードの非可逆保存は NFR-SC-01 の別ケース）。依存：NOQ-01、工程：本番環境の構築（ENV-02）。要件側確認（reports/requirements/blocked-nfr-confirmation.md 4章、2026-12-15）：結論『要件上の依存で未実施』（ENV-01 で実施できる部分は実施済み）。依存先と確認先・Owner：NOQ-01（DIF-07。システム運用担当、2026-12-25）、DIF-07。範囲外の根拠：S1、S2、S3、S5、S6（同 2章。NFR の目標値・代替検証は維持し、PASS 扱い・期待値の緩和はしない）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-21",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-120",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-120（PASS）：動的診断で重大度 中（Medium）以上の脆弱性0件、かつVUL-08・VUL-10・VUL-12の構成・設定レビュー項目を全て満たす（NFR-SC-21、NFR-LG-07。VUL-01〜07・09・11・13のセキュリティテストは既存ケース：IT-009/053/064/065/063/075/071/068/005/008/011/012等）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-23",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-081",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-081（PASS）：監査ログを変更・削除する処理0件、注文状態履歴を変更する処理0件、注文状態履歴の削除は初期データ一括投入の--reset（監査ログ以外の全削除）のみ。API・画面から監査ログ・注文状態履歴を変更・削除する手段0件（NFR-SC-23）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-25",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-082",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-082（PASS）：初期データ・検証データのメールアドレスは全件 example ドメイン（RFC 2606 予約）で架空、DBバックアップ・ダンプファイル0件、本番バックアップのリストア手順0件（NFR-SC-25）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-26",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-083",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-083（PASS）：データベース（db）のポートをループバック以外のインタフェースへ公開しない（公開する場合も127.0.0.1に限定）。外部から到達できるのは利用者向けサービスのみ（NFR-SC-26、DIF-07：ENV-01は開発者のPC内からのみ接続）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-27",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-147",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-147（PASS）：全要求が通常の応答（200、Retry-After なし、429・503 なし）。誤ったパスワードの API ログインは毎回 認証エラー（401）で、その後正しいパスワードでログインできる（API 200、画面 302）（NFR-SC-27 根拠：送信元単位のリクエスト数の制限を行わない。ログイン試行回数の制限も対象外：OOS-11）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-28",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-148",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-148（PASS）：ファイル入力欄・multipart フォーム 0件、データモデルのファイル項目 0件、送ったファイルの内容が DB・ファイルのどこにも保存されない（NFR-SC-28 根拠：画面・API にファイルをアップロードする機能が無い）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-29",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-119",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-119（PASS）：重大度 高（High）以上の指摘0件（NFR-SC-29）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-01",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-104",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-104（PASS）：全14画面が両ブラウザで表示され、全操作が成功してDBに反映される（ページのスクリプトエラー0件）。実行端末はWindows 11のPC（NFR-US-01、NFR-US-06）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-02",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-105",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-105（PASS）：両ブラウザで全14画面の横方向のスクロール幅が表示幅以下（横スクロールバー0件）（NFR-US-02）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-03",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-093",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-093（PASS）：登録・保存・表示の全てで入力と同じ文字（UTF-8、置換・欠落なし）。画面の表示言語は日本語（html lang=\"ja\"）（NFR-US-03）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-05",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-106",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        },
+        {
+          "case_id": "IT-155",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        },
+        {
+          "case_id": "IT-156",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-106（PASS）：機械検査できる適合レベルAの達成基準の違反0件（NFR-US-05、NFR-LG-08。人による判定が必要な達成基準はIT-155）",
+        "IT-155（PASS）：全14画面で JIS X 8341-3:2016 適合レベルA の全達成基準に適合する（不適合0件。該当なしは理由付き）（NFR-US-05 目標値『JIS X 8341-3:2016 適合レベル A』、検証方法『適合レベル A の達成基準のチェックリストで全画面を確認する』、NFR-LG-08、UI-39）",
+        "IT-156（PASS）：全画面で違反0件：キーボードトラップ0件、フォーカス・入力の変更による画面遷移・新しいウィンドウ・ダイアログ0件、5秒を超えるアニメーション・marquee/blink/video/自動再生/meta refresh 0件、正の tabindex 0件（NFR-US-05 の適合レベルAのうちブラウザ操作で機械的に判定できる部分。axe-core の規則は IT-106、人による判定が必要な達成基準は IT-155）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-06",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-104",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-104（PASS）：全14画面が両ブラウザで表示され、全操作が成功してDBに反映される（ページのスクリプトエラー0件）。実行端末はWindows 11のPC（NFR-US-01、NFR-US-06）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-07",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-107",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-107（PASS）：全手順がキーボードだけで完了し、会員・注文・決済記録（承認）が作成され注文が出荷済になる（NFR-US-07）"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-08",
+      "classification": "a",
+      "cases": [
+        {
+          "case_id": "IT-108",
+          "execution_type": "AUTOMATABLE",
+          "result": "PASS",
+          "classification": null
+        }
+      ],
+      "basis": [
+        "IT-108（PASS）：経由画面7以内（商品一覧→商品詳細→カート→注文手続き→注文完了→支払→注文詳細）で支払が完了する（NFR-US-08）"
+      ]
+    }
+  ]
+}

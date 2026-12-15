@@ -1,0 +1,27 @@
+{
+  "audit_rows": 97,
+  "order_rows": [
+    "history|26|created|2027-04-10 10:00:00+09",
+    "history|27|paid|2027-04-10 10:00:00+09",
+    "history|28|shipped|2027-04-10 10:00:00+09",
+    "history|29|delivered|2027-04-10 10:00:00+09",
+    "item|12|1",
+    "order|PO-00000012|delivered|2027-04-10 10:00:00+09|2200",
+    "payment|6|approved",
+    "ship|12|1000001"
+  ],
+  "1年経過の直前": {
+    "audit_kept": true,
+    "order_unchanged": true,
+    "buyer_detail": 200,
+    "admin_detail": 200,
+    "status": "delivered"
+  },
+  "7年経過の直前": {
+    "audit_kept": true,
+    "order_unchanged": true,
+    "buyer_detail": 200,
+    "admin_detail": 200,
+    "status": "delivered"
+  }
+}

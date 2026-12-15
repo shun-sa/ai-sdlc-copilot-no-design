@@ -1,0 +1,15 @@
+# Coverage scope of the unit test run (fixed before measurement; RUN-C0-MC-20261214-001).
+# Measured: every Python source file of the production code under app/ (including settings, wsgi and manage.py).
+# Excluded: the tests themselves and generated Django migrations.
+[run]
+branch = True
+source = app
+relative_files = True
+data_file = reports/unit-test/.coverage
+omit =
+    app/tests/*
+    app/*/migrations/*
+
+[report]
+show_missing = True
+skip_empty = False

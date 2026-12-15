@@ -1,0 +1,105 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>注文手続き｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer></script>
+</head>
+<body>
+
+<section id="mc-session-warning" class="session-warning" aria-labelledby="mc-session-warning-title" tabindex="-1" hidden data-limit-seconds="1800" data-warning-seconds="120">
+  <p id="mc-session-warning-title" class="session-warning-title">まもなくログインが切れます</p>
+  <p id="mc-session-warning-message" role="alert"></p>
+  <form method="post" action="/session/extend" data-session-extend><input type="hidden" name="csrfmiddlewaretoken" value="pRhCRFtWRgIFwtVSWCSkZRF8OI4AP3blQh1dMxsEkdEyFZhOcGxWXSCQgP9cLHHo"><input type="hidden" name="return_to" value="/checkout"><button type="submit">ログインを延長する</button></form>
+</section>
+<p id="mc-session-status" class="session-status" role="status"></p>
+
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート（1点）</a>
+    <a href="/orders">注文履歴</a>
+    
+      <span class="user-name">閲覧 購入者ckさん</span>
+      <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="pRhCRFtWRgIFwtVSWCSkZRF8OI4AP3blQh1dMxsEkdEyFZhOcGxWXSCQgP9cLHHo"><button type="submit">ログアウト</button></form>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>注文手続き（配送先入力・確認）</h1>
+
+
+<h2>注文内容</h2>
+<table class="list">
+  <thead><tr><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">SKU</th><th scope="col">単価</th><th scope="col">数量</th><th scope="col">明細金額</th></tr></thead>
+  <tbody>
+  
+    <tr><td>ブラウザ商品ck01</td><td>標準</td><td>SKU-00558</td><td>1,111円（税込）／1,010円（税抜）</td><td>1</td><td>1,010円（税抜）</td></tr>
+  
+  </tbody>
+</table>
+<p>合計点数：1点</p>
+<h2>クーポン</h2>
+
+  <p>クーポンなし</p>
+
+
+
+<table class="amounts">
+  <caption>金額内訳</caption>
+  <tr><th scope="row">小計（税抜）</th><td>1,010円</td></tr>
+  <tr><th scope="row">割引額</th><td>0円</td></tr>
+  <tr><th scope="row">割引後小計</th><td>1,010円</td></tr>
+  <tr><th scope="row">送料</th><td>500円</td></tr>
+  <tr><th scope="row">消費税額</th><td>151円</td></tr>
+  <tr class="total"><th scope="row">合計（税込）</th><td>1,661円</td></tr>
+</table>
+
+<p>注文を確定すると在庫を確保します。金額は注文確定時点の価格で確定します。</p>
+
+<h2>配送先</h2>
+<form method="post" action="/checkout" class="form"
+      data-confirm="合計（税込）1,661円で注文を確定します。よろしいですか？">
+  <input type="hidden" name="csrfmiddlewaretoken" value="pRhCRFtWRgIFwtVSWCSkZRF8OI4AP3blQh1dMxsEkdEyFZhOcGxWXSCQgP9cLHHo"><input type="hidden" name="form_token" value="jD2SXApFj0q2Udq_wwJ6k-KXi-Nygkc9"><input type="hidden" name="return_to" value="/checkout">
+  <p><label for="recipient_name">受取人氏名（必須）</label>
+     <input id="recipient_name" name="recipient_name" value="閲覧 購入者ck">
+     </p>
+  <p><label for="postal_code">郵便番号（必須）</label>
+     <input id="postal_code" name="postal_code" value="" placeholder="1234567 または 123-4567">
+     </p>
+  <p><label for="prefecture_code">都道府県（必須）</label>
+     <select id="prefecture_code" name="prefecture_code">
+       <option value="">選択してください</option>
+       <option value="01">北海道</option><option value="02">青森県</option><option value="03">岩手県</option><option value="04">宮城県</option><option value="05">秋田県</option><option value="06">山形県</option><option value="07">福島県</option><option value="08">茨城県</option><option value="09">栃木県</option><option value="10">群馬県</option><option value="11">埼玉県</option><option value="12">千葉県</option><option value="13">東京都</option><option value="14">神奈川県</option><option value="15">新潟県</option><option value="16">富山県</option><option value="17">石川県</option><option value="18">福井県</option><option value="19">山梨県</option><option value="20">長野県</option><option value="21">岐阜県</option><option value="22">静岡県</option><option value="23">愛知県</option><option value="24">三重県</option><option value="25">滋賀県</option><option value="26">京都府</option><option value="27">大阪府</option><option value="28">兵庫県</option><option value="29">奈良県</option><option value="30">和歌山県</option><option value="31">鳥取県</option><option value="32">島根県</option><option value="33">岡山県</option><option value="34">広島県</option><option value="35">山口県</option><option value="36">徳島県</option><option value="37">香川県</option><option value="38">愛媛県</option><option value="39">高知県</option><option value="40">福岡県</option><option value="41">佐賀県</option><option value="42">長崎県</option><option value="43">熊本県</option><option value="44">大分県</option><option value="45">宮崎県</option><option value="46">鹿児島県</option><option value="47">沖縄県</option>
+     </select>
+     </p>
+  <p><label for="address1">住所1（市区町村・番地）（必須）</label>
+     <input id="address1" name="address1" value="" size="50">
+     </p>
+  <p><label for="address2">住所2（建物名・部屋番号）（任意）</label>
+     <input id="address2" name="address2" value="" size="50">
+     </p>
+  <p><label for="phone">電話番号（必須）</label>
+     <input id="phone" name="phone" value="" placeholder="0312345678 または 03-1234-5678">
+     </p>
+  <button type="submit">注文を確定する</button>
+</form>
+<p><a href="/cart">カートに戻る</a></p>
+
+</main>
+</body>
+</html>

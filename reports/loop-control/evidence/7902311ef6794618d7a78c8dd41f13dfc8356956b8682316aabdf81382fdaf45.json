@@ -1,0 +1,39 @@
+{
+    "check_id":  "producer",
+    "audit_scope":  "REQUIREMENTS",
+    "run_id":  "RUN-C0-MC-20261214-001",
+    "agent":  "Requirements",
+    "status":  "SUCCESS",
+    "errors":  [
+
+               ],
+    "blocked":  [
+
+                ],
+    "assumptions":  [
+                        "A-01",
+                        "A-02",
+                        "A-03"
+                    ],
+    "resolved":  [
+                     "C-01",
+                     "C-02",
+                     "C-03",
+                     "C-04",
+                     "C-05(QR-REQ-001)",
+                     "C-06(QR-REQ-002)",
+                     "C-07(QR-REQ-003)",
+                     "A-04"
+                 ],
+    "open_non_blocking":  [
+                              "ISSUE-REVIEW-001/QR-REQ-004 human review not performed",
+                              "SEC-REQ-001 LOW advisory"
+                          ],
+    "artifacts":  [
+                      "reports/requirements/input-mapping.md",
+                      "reports/requirements/requirements-validation.md",
+                      "reports/requirements/content-preservation.json",
+                      "reports/requirements/requirements-result.md"
+                  ],
+    "note":  "Producer SUCCESS is not phase quality PASS. Human review not performed and not treated as PASS."
+}

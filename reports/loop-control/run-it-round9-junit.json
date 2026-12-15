@@ -1,0 +1,10 @@
+{
+    "timeout_seconds":  60,
+    "command":  [
+                    "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-no-design\\.venv\\Scripts\\python.exe",
+                    "-c",
+                    "import sys,xml.etree.ElementTree as E;r=E.parse(\u0027reports/integration-test/execution-logs/round-9-junit.xml\u0027).getroot();c=list(r.iter(\u0027testcase\u0027));bad=[t.get(\u0027name\u0027) for t in c if t.find(\u0027failure\u0027) is not None or t.find(\u0027error\u0027) is not None or t.find(\u0027skipped\u0027) is not None];print(len(c),bad);sys.exit(0 if len(c)==126 and not bad else 1)"
+                ],
+    "result_path":  "reports/loop-control/checks/it-round9-junit.json",
+    "check_id":  "it-round9-junit"
+}

@@ -1,0 +1,10 @@
+{
+    "check_id":  "it-round10-junit",
+    "command":  [
+                    "python",
+                    "-c",
+                    "import sys,xml.etree.ElementTree as E; r=E.parse(\u0027reports/integration-test/junit.xml\u0027).getroot(); s=[r] if r.tag==\u0027testsuite\u0027 else list(r.iter(\u0027testsuite\u0027)); f=sum(int(x.get(\u0027failures\u0027,0))+int(x.get(\u0027errors\u0027,0)) for x in s); t=sum(int(x.get(\u0027tests\u0027,0)) for x in s); print(t,f); sys.exit(0 if t\u003e0 and f==0 else 1)"
+                ],
+    "result_path":  "reports/loop-control/checks/it-round10-junit.json",
+    "timeout_seconds":  60
+}

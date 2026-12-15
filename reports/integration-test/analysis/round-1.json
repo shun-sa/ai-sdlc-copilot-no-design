@@ -1,0 +1,79 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 1,
+  "analysed_at": "2026-12-14T08:50:00+09:00",
+  "method": "JUnit失敗本文・再現条件を要件正本（FR本文の入力/処理手順/例外、UC詳細AC、NFR、受領補足条件）と照合して分類した。実装の挙動を正解とはしていない。",
+  "failures": {
+    "IT-012": {
+      "classification": "TEST_ERROR",
+      "defect_id": "IT-TE-001",
+      "actual": "ログイン時のSet-Cookieに sessionid の削除指示（値が空・Max-Age=0・HttpOnlyなし）と発行（値あり・HttpOnly）の2件があり、削除指示にもHttpOnlyを要求したassertionが失敗。発行されたログイン状態のCookieはHttpOnly、ログイン前の値と異なる値が発行されている",
+      "cause": "Test Codeの判定対象誤り。NFR-SC-19／AC-UC-002-021の対象は『画面のログイン状態を示す情報』であり、値を持たない削除指示ヘッダーはログイン状態を示す情報ではない。値を持つsessionid（発行されたログイン状態）だけをHttpOnly判定の対象にすべきだった",
+      "requirement_basis": "NFR-SC-19、AC-UC-002-020、AC-UC-002-021",
+      "error_location": {"file": "app/tests/integration/test_it_accounts.py", "line": 289, "function": "test_it_012_session_fixation_and_httponly"}
+    },
+    "IT-047": {
+      "classification": "TEST_ERROR",
+      "defect_id": "IT-TE-002",
+      "actual": "order_number=PO-0000000（数字7桁）で 400 VALIDATION_ERROR（注文番号は「PO-」と数字8桁で入力してください。）",
+      "cause": "Test Codeの入力値誤り。完全一致（部分一致しない）の確認に、FR-041の入力条件（『PO-』に続く数字8桁）を満たさない7桁の値を使った。FR-041手順4／E-041-03により400が正しい。部分一致しないことは形式を満たす別の注文番号で確認し、7桁は入力エラーとして確認すべきだった",
+      "requirement_basis": "FR-041 6章入力（注文番号）・手順4・E-041-03、SCR-102-OP01",
+      "error_location": {"file": "app/tests/integration/test_it_admin.py", "line": 130, "function": "test_it_047_admin_order_search"}
+    },
+    "IT-058": {
+      "classification": "TEST_ERROR",
+      "defect_id": "IT-TE-003",
+      "actual": "管理者トークンで POST /api/admin/initial-data → 403 PERMISSION_DENIED（投入は行われず、件数・監査ログの確認前にassertionで停止）",
+      "cause": "Test Codeの期待値の過剰限定。ケース定義の期待結果は『いずれも404等で受け付けず、マスタ・監査ログ不変』であり、FR-060/CMN-37も『Web画面・Web APIからは起動できない／受け付けない』ことのみを求める。404だけを許容したassertionは要件・ケース定義より狭い。受け付けない応答（403/404/405）と、マスタ・監査ログ不変を判定すべきだった",
+      "requirement_basis": "FR-060 起動契機、CMN-37、AC-UC-013-011",
+      "error_location": {"file": "app/tests/integration/test_it_initial_data.py", "line": 192, "function": "test_it_058_initial_load_not_reachable_from_web"}
+    },
+    "IT-061": {
+      "classification": "TEST_ERROR",
+      "defect_id": "IT-TE-004",
+      "actual": "ダイアログ不承諾後、注文はcreatedのまま・在庫7（在庫10から注文3を減算）。テストは在庫6を期待",
+      "cause": "Test Codeの期待値計算誤り。カート明細追加は在庫数量を変更しない（FR-021手順9、CMN-38）ため、注文3個確定後の在庫は7、承諾でキャンセルした後は10。テストはカート追加1個も在庫から引いて6/9と計算していた",
+      "requirement_basis": "FR-021 手順9、FR-034、CMN-38、AC-UC-009-003/004",
+      "error_location": {"file": "app/tests/integration/test_it_browser.py", "line": 176, "function": "test_it_061_cancel_and_delete_confirmation"}
+    },
+    "IT-063": {
+      "classification": "TEST_ERROR",
+      "defect_id": "IT-TE-005",
+      "actual": "全画面のスクリプト非実行・document.cookieにsessionidなし・HttpOnlyの判定は成立。最後の会員登録エラー再表示の確認で、メールアドレス欄（type=email）に形式不正値を入れて送信したためブラウザの入力検証で送信されず、画面遷移待ちが30秒でタイムアウト",
+      "cause": "Test Codeの操作手順誤り（ブラウザ側の入力検証で要求が送信されない）。サーバー側の入力エラーで再表示させるには、メール形式は満たしパスワード未入力などサーバー側で入力エラーとなる値を使うべきだった",
+      "requirement_basis": "NFR-SC-05、FR-001（入力エラー時の入力値保持）",
+      "error_location": {"file": "app/tests/integration/test_it_browser.py", "line": 272, "function": "test_it_063_no_script_execution_and_httponly_session"}
+    },
+    "IT-068": {
+      "classification": "TEST_ERROR",
+      "defect_id": "IT-TE-006",
+      "actual": "商品一覧の先頭（登録日時が最新の収納ボックス）の在庫単位 BOX-001-M（初期データで在庫数量0）をカートへ追加し 409 INSUFFICIENT_STOCK。ログ検査に到達せず",
+      "cause": "Test Dataの選択誤り。初期データ定義（app/seed/initial_data.json）でBOX-001-Mは在庫0であり、FR-021 E-021-06により409が正しい。在庫のある在庫単位（綿ふきん CLO-002-WH 等）を選ぶべきだった",
+      "requirement_basis": "FR-021 手順8・E-021-06、FR-011（並び順の既定）",
+      "error_location": {"file": "app/tests/integration/test_it_env01.py", "line": 178, "function": "test_it_068_env01_logs_contain_no_secrets"}
+    },
+    "IT-071": {
+      "classification": "TEST_ERROR",
+      "defect_id": "IT-TE-007",
+      "actual": "(a) sku_id=1・quantity=10^30 → 404 SKU_NOT_FOUND（内部情報なし）、テストは400を期待。(b) ENV-01でdb停止中に GET /login → 200（通常のログイン画面、内部情報なし）、テストは500を期待。/api/products・/api/categories・/ は500で内部情報なしを確認済み",
+      "cause": "Test Codeの期待値誤り（2箇所）。(a) FR-021の数量の入力条件は『1以上の整数』のみで10^30は入力エラーではなく、手順4で存在しない在庫単位ID=1は E-021-04（404）が正しい。(b) ログイン画面の表示はDBを参照しないため、DB停止時にも正常表示されうる。NFR-SC-10が求めるのは応答・画面に内部情報を含めないこと（DB障害で処理できない要求はシステムエラーのみ通知）であり、DBを使わない画面が500になることではない。DBを参照する画面で判定し、/loginは内部情報非表示のみを判定すべきだった",
+      "requirement_basis": "FR-021 6章入力・手順3/4・E-021-04、NFR-SC-10、ERR-08",
+      "error_location": {"file": "app/tests/integration/test_it_gap.py", "line": 53, "function": "test_it_071_internal_info_on_malformed_requests"},
+      "additional_locations": [{"file": "app/tests/integration/test_it_env01.py", "line": 298, "function": "test_it_071_internal_info_when_database_stopped", "defect_id": "IT-TE-008"}]
+    }
+  },
+  "defects": [
+    {"defect_id": "IT-TE-001", "classification": "TEST_ERROR", "detected_by_cases": ["IT-012"], "root_cause": "sessionidの削除指示ヘッダー（値なし）までHttpOnly判定の対象にしたTest Codeの判定対象誤り", "error_location_identifiable": true, "error_location": {"file": "app/tests/integration/test_it_accounts.py", "line": 289}},
+    {"defect_id": "IT-TE-002", "classification": "TEST_ERROR", "detected_by_cases": ["IT-047"], "root_cause": "完全一致の否定確認にFR-041の形式を満たさない注文番号（7桁）を使用", "error_location_identifiable": true, "error_location": {"file": "app/tests/integration/test_it_admin.py", "line": 130}},
+    {"defect_id": "IT-TE-003", "classification": "TEST_ERROR", "detected_by_cases": ["IT-058"], "root_cause": "ケース定義（404等で受け付けない）より狭い404限定のassertion", "error_location_identifiable": true, "error_location": {"file": "app/tests/integration/test_it_initial_data.py", "line": 192}},
+    {"defect_id": "IT-TE-004", "classification": "TEST_ERROR", "detected_by_cases": ["IT-061"], "root_cause": "カート追加で在庫が減るとした期待値計算誤り（FR-021手順9・CMN-38に反する）", "error_location_identifiable": true, "error_location": {"file": "app/tests/integration/test_it_browser.py", "line": 176}},
+    {"defect_id": "IT-TE-005", "classification": "TEST_ERROR", "detected_by_cases": ["IT-063"], "root_cause": "type=email欄へ形式不正値を入力しブラウザ検証で送信されない操作手順", "error_location_identifiable": true, "error_location": {"file": "app/tests/integration/test_it_browser.py", "line": 272}},
+    {"defect_id": "IT-TE-006", "classification": "TEST_ERROR", "detected_by_cases": ["IT-068"], "root_cause": "初期データで在庫0の在庫単位を試験データに選択", "error_location_identifiable": true, "error_location": {"file": "app/tests/integration/test_it_env01.py", "line": 178}},
+    {"defect_id": "IT-TE-007", "classification": "TEST_ERROR", "detected_by_cases": ["IT-071"], "root_cause": "数量10^30を入力エラーとみなした期待値誤り（FR-021の入力条件は1以上の整数のみ。存在しない在庫単位は404）", "error_location_identifiable": true, "error_location": {"file": "app/tests/integration/test_it_gap.py", "line": 53}},
+    {"defect_id": "IT-TE-008", "classification": "TEST_ERROR", "detected_by_cases": ["IT-071"], "root_cause": "DBを参照しないログイン画面にDB停止時の500を期待した期待値誤り（NFR-SC-10は内部情報の非表示を要求）", "error_location_identifiable": true, "error_location": {"file": "app/tests/integration/test_it_env01.py", "line": 298}}
+  ],
+  "observations": [
+    {"id": "IT-OBS-001", "related_case": "IT-058", "requirement_id": "NFR-SC-10", "classification": "OBSERVATION_NOT_DEFECT", "summary": "存在しない /api/ パスへのPOSTは、/api/ の受け皿ビュー（api.errors.json_not_found）がCSRF検査の対象のため 403 PERMISSION_DENIED、GETは404 RESOURCE_NOT_FOUNDになる。応答に内部情報はなく、存在しない要求先への応答コードは要件・受領補足条件に定めがない（未記載のエンドポイントは後続工程で具体化）ため不具合とはしない。管理者にも『権限がありません』と通知される点は参考情報として親へ返す"}
+  ]
+}

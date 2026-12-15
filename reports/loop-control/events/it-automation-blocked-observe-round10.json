@@ -1,0 +1,35 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "AUTOMATION_BLOCKED",
+    "artifact": "reports/integration-test/nfr-c10-classification.json",
+    "requirement_reference": "NFR",
+    "test_case": "",
+    "stable_error_type": "nfr_not_executable_in_env01"
+  },
+  "action": "OBSERVE",
+  "cycle": 3,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-10",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [
+    "Applicable criterion is not PASS: authentication",
+    "Applicable criterion is not PASS: database",
+    "Applicable criterion is not PASS: end-to-end-flow",
+    "AUTOMATION_BLOCKED count 26 > allowed 0.",
+    "IT-TE-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+    "IT-TE-R4-001: rerun.full_suite must be PASS.",
+    "IT-TE-R5-001: rerun.full_suite must be PASS.",
+    "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R9-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R9-002: rerun.full_suite must be PASS."
+  ],
+  "repair": "No additional repair (4th loop not started; user directed to skip unmeasurable NFR). Observation of current state after round 10.",
+  "impact": "26 NFR plan items BLOCKED(22)/NOT_RUN(4) remain; all 16 validator errors derive from them (criteria not PASS, AUTOMATION_BLOCKED, rerun.full_suite).",
+  "recommended_route": "REQUIREMENTS"
+}

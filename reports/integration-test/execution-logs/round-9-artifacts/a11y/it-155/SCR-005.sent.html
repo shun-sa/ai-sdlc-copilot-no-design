@@ -1,0 +1,106 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>カート｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer></script>
+</head>
+<body>
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート（1点）</a>
+    <a href="/orders">注文履歴</a>
+    
+      <span class="user-name">閲覧 購入者ckさん</span>
+      <form method="post" action="/logout" class="inline-form"><input type="hidden" name="csrfmiddlewaretoken" value="QYaYMh7GaXVIbptGoy60R7lQlAWo1xd29li7xDWonPbn5EDHrt6prVdopKZDy2x9"><button type="submit">ログアウト</button></form>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>カート</h1>
+
+
+  <table class="list">
+    <thead><tr><th scope="col">商品名</th><th scope="col">規格名</th><th scope="col">SKU</th><th scope="col">単価</th><th scope="col">数量</th><th scope="col">明細金額</th><th scope="col">在庫数量</th><th scope="col">操作</th></tr></thead>
+    <tbody>
+    
+      <tr>
+        <td><a href="/products/275">ブラウザ商品ck01</a></td>
+        <td>標準</td>
+        <td>SKU-00558</td>
+        <td>1,111円（税込）／1,010円（税抜）</td>
+        <td>
+          <form method="post" action="/cart/items/144/quantity" class="inline-form">
+            <input type="hidden" name="csrfmiddlewaretoken" value="QYaYMh7GaXVIbptGoy60R7lQlAWo1xd29li7xDWonPbn5EDHrt6prVdopKZDy2x9"><input type="hidden" name="form_token" value="4BSulg0fknIfl-HvgD5u9hjqm1LHcAEi"><input type="hidden" name="return_to" value="/cart">
+            <label for="qty-144">数量（必須）</label>
+            <input id="qty-144" name="quantity" size="3" inputmode="numeric" value="1">
+            <button type="submit">数量を変更</button>
+          </form>
+          
+        </td>
+        <td>1,010円（税抜）</td>
+        <td>50個</td>
+        <td>
+          <form method="post" action="/cart/items/144/delete" class="inline-form"
+                data-confirm="ブラウザ商品ck01（標準）をカートから削除します。よろしいですか？">
+            <input type="hidden" name="csrfmiddlewaretoken" value="QYaYMh7GaXVIbptGoy60R7lQlAWo1xd29li7xDWonPbn5EDHrt6prVdopKZDy2x9"><input type="hidden" name="form_token" value="RqnrbXPeQohYsCJ9yhSKEplmuubcJRac"><input type="hidden" name="return_to" value="/cart">
+            <button type="submit">削除</button>
+          </form>
+        </td>
+      </tr>
+    
+    </tbody>
+  </table>
+
+<p>合計点数：1点</p>
+
+<section class="coupon">
+  <h2>クーポン</h2>
+  
+    <form method="post" action="/cart/coupon/apply" class="inline-form">
+      <input type="hidden" name="csrfmiddlewaretoken" value="QYaYMh7GaXVIbptGoy60R7lQlAWo1xd29li7xDWonPbn5EDHrt6prVdopKZDy2x9"><input type="hidden" name="form_token" value="1C_0A-sYZSt_W2sQF07pNqVoAqSkzper"><input type="hidden" name="return_to" value="/cart">
+      <label for="coupon_code">クーポンコード</label>
+      <input id="coupon_code" name="coupon_code" value="" maxlength="40">
+      <button type="submit">適用する</button>
+      
+    </form>
+  
+</section>
+
+
+
+<table class="amounts">
+  <caption>金額内訳</caption>
+  <tr><th scope="row">小計（税抜）</th><td>1,010円</td></tr>
+  <tr><th scope="row">割引額</th><td>0円</td></tr>
+  <tr><th scope="row">割引後小計</th><td>1,010円</td></tr>
+  <tr><th scope="row">送料</th><td>500円</td></tr>
+  <tr><th scope="row">消費税額</th><td>151円</td></tr>
+  <tr class="total"><th scope="row">合計（税込）</th><td>1,661円</td></tr>
+</table>
+
+<p>割引後小計が5,000円以上の場合、送料は無料です（5,000円未満は送料500円）。</p>
+<p>在庫は注文確定時に確保します。価格は注文確定時点の価格で確定します。</p>
+<p>
+  <a class="button" href="/checkout">注文手続きへ進む</a>
+  <a href="/">買い物を続ける</a>
+</p>
+
+</main>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "check_id": "it-106-r7-precheck-dev1-junit",
+  "errors": [
+    "it-106-r7-precheck-dev1-junit: command exit code 1"
+  ]
+}

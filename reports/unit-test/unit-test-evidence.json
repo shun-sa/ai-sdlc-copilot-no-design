@@ -1,0 +1,6140 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "phase": "UNIT_TEST",
+  "final_execution": {
+    "event_id": "unit-exec-9",
+    "junit": "reports/unit-test/junit.xml",
+    "junit_sha256": "e563119a7d0801dbbd17bf133ce37e93b667c5a93fd29a901a54aab7f5d24721",
+    "coverage": "reports/unit-test/coverage.json",
+    "coverage_sha256": "091a5aceb76c9d569731180deb5b732a5e0f18d01097829a54e3d6b3dac9505f",
+    "command_spec": "reports/experiments/RUN-C0-MC-20261214-001/unit-command.json",
+    "recorder_exit_code": 0,
+    "previous_executions": [
+      {
+        "event_id": "unit-exec-1",
+        "recorder_exit_code": 1
+      },
+      {
+        "event_id": "unit-exec-2",
+        "recorder_exit_code": 1
+      },
+      {
+        "event_id": "unit-exec-3",
+        "recorder_exit_code": 1
+      },
+      {
+        "event_id": "unit-exec-4",
+        "recorder_exit_code": 0
+      },
+      {
+        "event_id": "unit-exec-5",
+        "recorder_exit_code": 0
+      },
+      {
+        "event_id": "unit-exec-6",
+        "recorder_exit_code": 0,
+        "note": "822 passed。記録後に追加テスト3クラスの trace 注釈（定義単位の要件ID）を見直したため unit-exec-7 で再実行（判定内容は不変）"
+      },
+      {
+        "event_id": "unit-exec-7",
+        "recorder_exit_code": 0,
+        "note": "822 passed。implementation-result.md 13章の Production Code 変更（IT-DEF-R9-001/002）で陳腐化"
+      },
+      {
+        "event_id": "unit-exec-8",
+        "recorder_exit_code": 0,
+        "note": "831 passed。記録後に trace_check の入力（入力指紋 a158bd67… → 05acc0e8…）が変わり実行版記録が古くなったため、テスト・Production Code を変更せずに unit-exec-9 で再記録"
+      }
+    ],
+    "invalidated_by": "unit-exec-8 は trace_check の入力変更で実行版記録が古くなった（テスト・Production Code は不変）。unit-exec-9 は同じ831ケースの再記録のための正式実行"
+  },
+  "test_summary": {
+    "total": 831,
+    "passed": 831,
+    "failed": 0,
+    "errors": 0,
+    "skipped": 0
+  },
+  "fr_coverage": {
+    "expected": 26,
+    "with_unit_tests": 26,
+    "missing": []
+  },
+  "requirement_coverage": [
+    {
+      "requirement": "DR-001",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "DR-003",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "DR-006",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "DR-008",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "DR-009",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "DR-010",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "DR-013",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-001",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestNoPersonalDataInLogs",
+          "cases": 3,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-008"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestRegisterDuplicate",
+          "cases": 2,
+          "criteria": [
+            "database",
+            "exception",
+            "invalid-input"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-004",
+            "AC-UC-001-017"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestRegisterNormal",
+          "cases": 7,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-001",
+            "AC-UC-001-003",
+            "AC-UC-001-014",
+            "AC-UC-001-015",
+            "AC-UC-001-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestRegisterValidation",
+          "cases": 26,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-005",
+            "AC-UC-001-006",
+            "AC-UC-001-007",
+            "AC-UC-001-008",
+            "AC-UC-001-009",
+            "AC-UC-001-010",
+            "AC-UC-001-011",
+            "AC-UC-001-012",
+            "AC-UC-001-013"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestAccountFailures",
+          "cases": 3,
+          "criteria": [
+            "exception",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestSignupScreen",
+          "cases": 5,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-002",
+            "AC-UC-001-018"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-002",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginFailure",
+          "cases": 4,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-005",
+            "AC-UC-002-006",
+            "AC-UC-002-007",
+            "AC-UC-002-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginStateValidity",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-011",
+            "AC-UC-002-012",
+            "AC-UC-002-013"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginSuccess",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-001",
+            "AC-UC-002-002",
+            "AC-UC-002-004",
+            "AC-UC-002-007",
+            "AC-UC-002-010",
+            "AC-UC-002-020"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestNoPersonalDataInLogs",
+          "cases": 3,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-008"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestAccountFailures",
+          "cases": 3,
+          "criteria": [
+            "exception",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestCheckOrderForLoginStatesNoLongerValid",
+          "cases": 4,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestNoConfidentialValuesInProcessLog",
+          "cases": 1,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestProcessLog",
+          "cases": 6,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestLoginScreen",
+          "cases": 11,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-003",
+            "AC-UC-002-016",
+            "AC-UC-002-017",
+            "AC-UC-002-021"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-003",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLogout",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-007",
+            "AC-UC-002-009",
+            "AC-UC-002-010"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestNoPersonalDataInLogs",
+          "cases": 3,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-008"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestAccountFailures",
+          "cases": 3,
+          "criteria": [
+            "exception",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestCheckOrderForLoginStatesNoLongerValid",
+          "cases": 4,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestNoConfidentialValuesInProcessLog",
+          "cases": 1,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestLogoutScreen",
+          "cases": 5,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-018"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-004",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginStateValidity",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-011",
+            "AC-UC-002-012",
+            "AC-UC-002-013"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-010",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "TestCategoryTree",
+          "cases": 3,
+          "criteria": [
+            "boundary-value",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-001",
+            "AC-UC-003-002"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestCheckOrderForLoginStatesNoLongerValid",
+          "cases": 4,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestProcessLog",
+          "cases": 6,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCategoryListStructure",
+          "cases": 2,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductListScreen",
+          "cases": 8,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-019"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-011",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestInputHardening",
+          "cases": 7,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "TestProductSearchFilters",
+          "cases": 7,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-004",
+            "AC-UC-003-005",
+            "AC-UC-003-006"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "TestProductSearchInputErrors",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-009",
+            "AC-UC-003-010",
+            "AC-UC-003-011",
+            "AC-UC-003-012"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "TestProductSearchOrderAndPaging",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-007",
+            "AC-UC-003-008"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "TestProductSearchScope",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-002",
+            "AC-UC-003-003",
+            "AC-UC-003-013",
+            "AC-UC-003-014",
+            "AC-UC-003-017"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestPagination",
+          "cases": 10,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductListScreen",
+          "cases": 8,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-019"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-012",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_catalog.py",
+          "test": "TestProductDetail",
+          "cases": 7,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-015",
+            "AC-UC-003-016"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductDetailScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-018",
+            "AC-UC-003-021",
+            "AC-UC-004-023",
+            "AC-UC-004-024"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-020",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestCartView",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-017",
+            "AC-UC-004-019",
+            "AC-UC-004-020",
+            "AC-UC-004-021",
+            "AC-UC-004-022"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestCartFailures",
+          "cases": 4,
+          "criteria": [
+            "database",
+            "exception"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestHeaderCartCount",
+          "cases": 1,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCartScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-026",
+            "AC-UC-005-027"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-021",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestInputHardening",
+          "cases": 7,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestAddItem",
+          "cases": 10,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-001",
+            "AC-UC-004-002",
+            "AC-UC-004-003",
+            "AC-UC-004-004",
+            "AC-UC-004-007",
+            "AC-UC-004-008",
+            "AC-UC-004-009",
+            "AC-UC-004-010",
+            "AC-UC-004-027"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestAddItemErrors",
+          "cases": 16,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-012",
+            "AC-UC-004-013",
+            "AC-UC-004-021",
+            "AC-UC-004-022"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestCartHelpers",
+          "cases": 2,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestCartFailures",
+          "cases": 4,
+          "criteria": [
+            "database",
+            "exception"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestCheckOrderForLoginStatesNoLongerValid",
+          "cases": 4,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestProcessLog",
+          "cases": 6,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductDetailScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-018",
+            "AC-UC-003-021",
+            "AC-UC-004-023",
+            "AC-UC-004-024"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-022",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestCartItemOwnership",
+          "cases": 5,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-014"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestChangeQuantity",
+          "cases": 10,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-005",
+            "AC-UC-004-006",
+            "AC-UC-004-011",
+            "AC-UC-004-012",
+            "AC-UC-004-014",
+            "AC-UC-004-018"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestCartFailures",
+          "cases": 4,
+          "criteria": [
+            "database",
+            "exception"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCartScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-026",
+            "AC-UC-005-027"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-023",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestCartItemOwnership",
+          "cases": 5,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-014"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestRemoveItem",
+          "cases": 3,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-015",
+            "AC-UC-004-016"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestCartFailures",
+          "cases": 4,
+          "criteria": [
+            "database",
+            "exception"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCartScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-026",
+            "AC-UC-005-027"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-024",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestApplyCoupon",
+          "cases": 16,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-001",
+            "AC-UC-005-005",
+            "AC-UC-005-006",
+            "AC-UC-005-007",
+            "AC-UC-005-008",
+            "AC-UC-005-009",
+            "AC-UC-005-010",
+            "AC-UC-005-011",
+            "AC-UC-005-023",
+            "AC-UC-005-030"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestApplyCouponConditions",
+          "cases": 7,
+          "criteria": [
+            "boundary-value"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-012",
+            "AC-UC-005-013",
+            "AC-UC-005-014",
+            "AC-UC-005-015",
+            "AC-UC-005-016",
+            "AC-UC-005-017",
+            "AC-UC-005-029",
+            "AC-UC-005-030"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestCartHelpers",
+          "cases": 2,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestCartFailures",
+          "cases": 4,
+          "criteria": [
+            "database",
+            "exception"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCartScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-026",
+            "AC-UC-005-027"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-025",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestRemoveCouponAndReevaluation",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-018",
+            "AC-UC-005-019",
+            "AC-UC-005-020",
+            "AC-UC-005-021",
+            "AC-UC-005-022",
+            "AC-UC-005-024",
+            "AC-UC-005-025"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestCartFailures",
+          "cases": 4,
+          "criteria": [
+            "database",
+            "exception"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCartScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-026",
+            "AC-UC-005-027"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-026",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestCartView",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-017",
+            "AC-UC-004-019",
+            "AC-UC-004-020",
+            "AC-UC-004-021",
+            "AC-UC-004-022"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_cart.py",
+          "test": "TestRemoveCouponAndReevaluation",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-018",
+            "AC-UC-005-019",
+            "AC-UC-005-020",
+            "AC-UC-005-021",
+            "AC-UC-005-022",
+            "AC-UC-005-024",
+            "AC-UC-005-025"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPlaceOrderAmounts",
+          "cases": 4,
+          "criteria": [
+            "boundary-value",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-002",
+            "AC-UC-006-003",
+            "AC-UC-006-004",
+            "AC-UC-006-031"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "TestCalculationExamples",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-016",
+            "AC-UC-004-017",
+            "AC-UC-004-018",
+            "AC-UC-005-001",
+            "AC-UC-005-002",
+            "AC-UC-005-003",
+            "AC-UC-005-004"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "TestCouponApplicability",
+          "cases": 9,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-020",
+            "AC-UC-005-022"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "TestDiscountFor",
+          "cases": 2,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_pricing.py",
+          "test": "TestShippingBoundary",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-004-017",
+            "AC-UC-004-018"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-030",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPlaceOrderAmounts",
+          "cases": 4,
+          "criteria": [
+            "boundary-value",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-002",
+            "AC-UC-006-003",
+            "AC-UC-006-004",
+            "AC-UC-006-031"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPlaceOrderBusinessRules",
+          "cases": 10,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "exception",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-014",
+            "AC-UC-006-015",
+            "AC-UC-006-016",
+            "AC-UC-006-017",
+            "AC-UC-006-018",
+            "AC-UC-006-021",
+            "AC-UC-006-022",
+            "AC-UC-006-032"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPlaceOrderInput",
+          "cases": 26,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-008",
+            "AC-UC-006-009",
+            "AC-UC-006-010",
+            "AC-UC-006-011",
+            "AC-UC-006-012",
+            "AC-UC-006-013",
+            "AC-UC-006-024",
+            "AC-UC-006-025"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPlaceOrderSuccess",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-001",
+            "AC-UC-006-005",
+            "AC-UC-006-006",
+            "AC-UC-006-007"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestNoConfidentialValuesInProcessLog",
+          "cases": 1,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestProcessLog",
+          "cases": 6,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCheckoutScreen",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-026",
+            "AC-UC-006-028"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-031",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_db_constraints.py",
+          "test": "TestConstraints",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestOrderFailures",
+          "cases": 7,
+          "criteria": [
+            "database",
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPayment",
+          "cases": 10,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-001",
+            "AC-UC-007-003",
+            "AC-UC-007-004",
+            "AC-UC-007-005",
+            "AC-UC-007-014",
+            "AC-UC-007-015",
+            "AC-UC-007-016"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPaymentRejections",
+          "cases": 16,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-006",
+            "AC-UC-007-007",
+            "AC-UC-007-008",
+            "AC-UC-007-009",
+            "AC-UC-007-010",
+            "AC-UC-007-011",
+            "AC-UC-007-012",
+            "AC-UC-007-018"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_payments.py",
+          "test": "TestRequestPayment",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestOrderScreens",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-002",
+            "AC-UC-007-005",
+            "AC-UC-008-013",
+            "AC-UC-009-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-032",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestPagination",
+          "cases": 10,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestOrderHistory",
+          "cases": 9,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-008-001",
+            "AC-UC-008-002",
+            "AC-UC-008-003",
+            "AC-UC-008-004",
+            "AC-UC-008-005",
+            "AC-UC-008-011",
+            "AC-UC-008-012"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestOrderScreens",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-002",
+            "AC-UC-007-005",
+            "AC-UC-008-013",
+            "AC-UC-009-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-033",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestOrderDetail",
+          "cases": 11,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-008-006",
+            "AC-UC-008-007",
+            "AC-UC-008-008",
+            "AC-UC-008-009",
+            "AC-UC-008-010",
+            "AC-UC-008-011",
+            "AC-UC-008-015"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestOrderScreens",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-002",
+            "AC-UC-007-005",
+            "AC-UC-008-013",
+            "AC-UC-009-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-034",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestOrderFailures",
+          "cases": 7,
+          "criteria": [
+            "database",
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestCancelOrder",
+          "cases": 10,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-009-001",
+            "AC-UC-009-002",
+            "AC-UC-009-005",
+            "AC-UC-009-006",
+            "AC-UC-009-008",
+            "AC-UC-009-009",
+            "AC-UC-009-010"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestOrderScreens",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-002",
+            "AC-UC-007-005",
+            "AC-UC-008-013",
+            "AC-UC-009-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-040",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin.py",
+          "test": "TestSkuList",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-010-001",
+            "AC-UC-010-002",
+            "AC-UC-010-003",
+            "AC-UC-010-004",
+            "AC-UC-010-005",
+            "AC-UC-010-006",
+            "AC-UC-010-007",
+            "AC-UC-010-008"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_admin.py",
+          "test": "TestSkuListErrors",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-010-009",
+            "AC-UC-010-010",
+            "AC-UC-010-011"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestSkuListScreen",
+          "cases": 5,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-010-010"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-041",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin.py",
+          "test": "TestAdminOrderSearch",
+          "cases": 7,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-001",
+            "AC-UC-011-002",
+            "AC-UC-011-003",
+            "AC-UC-011-004",
+            "AC-UC-011-006",
+            "AC-UC-011-007",
+            "AC-UC-011-008"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_admin.py",
+          "test": "TestAdminOrderSearchErrors",
+          "cases": 14,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-005",
+            "AC-UC-011-018",
+            "AC-UC-011-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestCheckOrderForLoginStatesNoLongerValid",
+          "cases": 4,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestNoConfidentialValuesInProcessLog",
+          "cases": 1,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestOrderListAndDetailScreens",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-009"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-042",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin.py",
+          "test": "TestAdminOrderDetail",
+          "cases": 10,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-009",
+            "AC-UC-011-017"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestOrderListAndDetailScreens",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-009"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-043",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin.py",
+          "test": "TestShipAndDeliver",
+          "cases": 22,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-010",
+            "AC-UC-011-012",
+            "AC-UC-011-013",
+            "AC-UC-011-014",
+            "AC-UC-011-015",
+            "AC-UC-011-016",
+            "AC-UC-011-017",
+            "AC-UC-011-018",
+            "AC-UC-011-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestOrderFailures",
+          "cases": 7,
+          "criteria": [
+            "database",
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestAdminOperationScreens",
+          "cases": 8,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-011",
+            "AC-UC-012-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-044",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin.py",
+          "test": "TestShipAndDeliver",
+          "cases": 22,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-010",
+            "AC-UC-011-012",
+            "AC-UC-011-013",
+            "AC-UC-011-014",
+            "AC-UC-011-015",
+            "AC-UC-011-016",
+            "AC-UC-011-017",
+            "AC-UC-011-018",
+            "AC-UC-011-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestOrderFailures",
+          "cases": 7,
+          "criteria": [
+            "database",
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestAdminOperationScreens",
+          "cases": 8,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-011",
+            "AC-UC-012-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-045",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_admin.py",
+          "test": "TestAdminCancel",
+          "cases": 6,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-012-001",
+            "AC-UC-012-002",
+            "AC-UC-012-004",
+            "AC-UC-012-005",
+            "AC-UC-012-006",
+            "AC-UC-012-007",
+            "AC-UC-012-008"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_failures.py",
+          "test": "TestOrderFailures",
+          "cases": 7,
+          "criteria": [
+            "database",
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestAdminOperationScreens",
+          "cases": 8,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-011",
+            "AC-UC-012-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "FR-060",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestFileAndArgumentErrors",
+          "cases": 21,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-009",
+            "AC-UC-013-011"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestLoadSuccess",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-001",
+            "AC-UC-013-002",
+            "AC-UC-013-003",
+            "AC-UC-013-008",
+            "AC-UC-013-010"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestResetAndExistingData",
+          "cases": 7,
+          "criteria": [
+            "database"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-004",
+            "AC-UC-013-005",
+            "AC-UC-013-007"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestViolations",
+          "cases": 53,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-006",
+            "AC-UC-013-008"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "IFR-001",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPayment",
+          "cases": 10,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-001",
+            "AC-UC-007-003",
+            "AC-UC-007-004",
+            "AC-UC-007-005",
+            "AC-UC-007-014",
+            "AC-UC-007-015",
+            "AC-UC-007-016"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_payments.py",
+          "test": "TestMockGateway",
+          "cases": 12,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_payments.py",
+          "test": "TestRequestPayment",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_payments.py",
+          "test": "TestValidateResponse",
+          "cases": 16,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEnvironmentValues",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-EN-04",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestClock",
+          "cases": 5,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-EN-08",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEntryPoints",
+          "cases": 2,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-EN-09",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEntryPoints",
+          "cases": 2,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-LG-02",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestIncludingTax",
+          "cases": 7,
+          "criteria": [
+            "boundary-value"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestDisplayFilters",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCartScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-026",
+            "AC-UC-005-027"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductListScreen",
+          "cases": 8,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-019"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-01",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestRequestCorrelationAndAccessLog",
+          "cases": 7,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestJsonLinesLogging",
+          "cases": 5,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestProcessLog",
+          "cases": 6,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-04",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestResetAndExistingData",
+          "cases": 7,
+          "criteria": [
+            "database"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-004",
+            "AC-UC-013-005",
+            "AC-UC-013-007"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-06",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestTestSupportEndpoints",
+          "cases": 18,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestTestHooks",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_payments.py",
+          "test": "TestMockGateway",
+          "cases": 12,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEnvironmentGuards",
+          "cases": 6,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-13",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestFileAndArgumentErrors",
+          "cases": 21,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-009",
+            "AC-UC-013-011"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestResetAndExistingData",
+          "cases": 7,
+          "criteria": [
+            "database"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-004",
+            "AC-UC-013-005",
+            "AC-UC-013-007"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-17",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEnvironmentGuards",
+          "cases": 6,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEnvironmentValues",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-OM-18",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestRequestCorrelationAndAccessLog",
+          "cases": 7,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestJsonLinesLogging",
+          "cases": 5,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestProcessLog",
+          "cases": 6,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-PF-08",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestPagination",
+          "cases": 10,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-PF-17",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_payments.py",
+          "test": "TestRequestPayment",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-01",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestRegisterNormal",
+          "cases": 7,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-001",
+            "AC-UC-001-003",
+            "AC-UC-001-014",
+            "AC-UC-001-015",
+            "AC-UC-001-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestLoadSuccess",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-001",
+            "AC-UC-013-002",
+            "AC-UC-013-003",
+            "AC-UC-013-008",
+            "AC-UC-013-010"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-03",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductDetailScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-018",
+            "AC-UC-003-021",
+            "AC-UC-004-023",
+            "AC-UC-004-024"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-04",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestErrorResponses",
+          "cases": 13,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestInputHardening",
+          "cases": 7,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestParseId",
+          "cases": 11,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestParseInt",
+          "cases": 23,
+          "criteria": [
+            "boundary-value",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestTextNormalisation",
+          "cases": 3,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-05",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestCsrf",
+          "cases": 2,
+          "criteria": [
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestSessionExtension",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductListScreen",
+          "cases": 8,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-019"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-06",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestNoPersonalDataInLogs",
+          "cases": 3,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-008"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestRequestCorrelationAndAccessLog",
+          "cases": 7,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestJsonLinesLogging",
+          "cases": 5,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_payments.py",
+          "test": "TestRequestPayment",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestNoConfidentialValuesInProcessLog",
+          "cases": 1,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestSessionExtensionProcessLog",
+          "cases": 1,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-07",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEnvironmentGuards",
+          "cases": 6,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-08",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginStateValidity",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-011",
+            "AC-UC-002-012",
+            "AC-UC-002-013"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginSuccess",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-001",
+            "AC-UC-002-002",
+            "AC-UC-002-004",
+            "AC-UC-002-007",
+            "AC-UC-002-010",
+            "AC-UC-002-020"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestCheckOrderForLoginStatesNoLongerValid",
+          "cases": 4,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestStorageFailureWhileIdentifyingTheCaller",
+          "cases": 1,
+          "criteria": [
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-09",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestSessionExtensionProcessLog",
+          "cases": 1,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        },
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEnvironmentValues",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestInactivityTimeout",
+          "cases": 2,
+          "criteria": [
+            "boundary-value",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-015"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestLoginScreen",
+          "cases": 11,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-003",
+            "AC-UC-002-016",
+            "AC-UC-002-017",
+            "AC-UC-002-021"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestSessionExtension",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-10",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestErrorResponses",
+          "cases": 13,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_api_common.py",
+          "test": "TestInputHardening",
+          "cases": 7,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestErrorTypes",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestStorageFailureWhileIdentifyingTheCaller",
+          "cases": 1,
+          "criteria": [
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEnvironmentGuards",
+          "cases": 6,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_settings.py",
+          "test": "TestEnvironmentValues",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestErrorScreens",
+          "cases": 11,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-12",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginFailure",
+          "cases": 4,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-005",
+            "AC-UC-002-006",
+            "AC-UC-002-007",
+            "AC-UC-002-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginSuccess",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-001",
+            "AC-UC-002-002",
+            "AC-UC-002-004",
+            "AC-UC-002-007",
+            "AC-UC-002-010",
+            "AC-UC-002-020"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-14",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginFailure",
+          "cases": 4,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-005",
+            "AC-UC-002-006",
+            "AC-UC-002-007",
+            "AC-UC-002-019"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-15",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestRegisterNormal",
+          "cases": 7,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-001",
+            "AC-UC-001-003",
+            "AC-UC-001-014",
+            "AC-UC-001-015",
+            "AC-UC-001-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestLoadSuccess",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-001",
+            "AC-UC-013-002",
+            "AC-UC-013-003",
+            "AC-UC-013-008",
+            "AC-UC-013-010"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-16",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestRegisterValidation",
+          "cases": 26,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-005",
+            "AC-UC-001-006",
+            "AC-UC-001-007",
+            "AC-UC-001-008",
+            "AC-UC-001-009",
+            "AC-UC-001-010",
+            "AC-UC-001-011",
+            "AC-UC-001-012",
+            "AC-UC-001-013"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestViolations",
+          "cases": 53,
+          "criteria": [
+            "boundary-value",
+            "database",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-006",
+            "AC-UC-013-008"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-18",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginSuccess",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-001",
+            "AC-UC-002-002",
+            "AC-UC-002-004",
+            "AC-UC-002-007",
+            "AC-UC-002-010",
+            "AC-UC-002-020"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLogout",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-007",
+            "AC-UC-002-009",
+            "AC-UC-002-010"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-19",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestLoginScreen",
+          "cases": 11,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-003",
+            "AC-UC-002-016",
+            "AC-UC-002-017",
+            "AC-UC-002-021"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-22",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginFailure",
+          "cases": 4,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-005",
+            "AC-UC-002-006",
+            "AC-UC-002-007",
+            "AC-UC-002-019"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLoginSuccess",
+          "cases": 5,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-001",
+            "AC-UC-002-002",
+            "AC-UC-002-004",
+            "AC-UC-002-007",
+            "AC-UC-002-010",
+            "AC-UC-002-020"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_accounts.py",
+          "test": "TestLogout",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-007",
+            "AC-UC-002-009",
+            "AC-UC-002-010"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_loader.py",
+          "test": "TestLoadSuccess",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-013-001",
+            "AC-UC-013-002",
+            "AC-UC-013-003",
+            "AC-UC-013-008",
+            "AC-UC-013-010"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-SC-24",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_orders.py",
+          "test": "TestPayment",
+          "cases": 10,
+          "criteria": [
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-001",
+            "AC-UC-007-003",
+            "AC-UC-007-004",
+            "AC-UC-007-005",
+            "AC-UC-007-014",
+            "AC-UC-007-015",
+            "AC-UC-007-016"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_payments.py",
+          "test": "TestRequestPayment",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-US-04",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestSignupScreen",
+          "cases": 5,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-002",
+            "AC-UC-001-018"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCheckoutScreen",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-026",
+            "AC-UC-006-028"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-US-10",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_core.py",
+          "test": "TestFormGuard",
+          "cases": 7,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestSignupScreen",
+          "cases": 5,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-002",
+            "AC-UC-001-018"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestDisplayFilters",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-001",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestScreenHelpers",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCategoryListStructure",
+          "cases": 2,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductListScreen",
+          "cases": 8,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-019"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-002",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductDetailScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-018",
+            "AC-UC-003-021",
+            "AC-UC-004-023",
+            "AC-UC-004-024"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-003",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestSignupScreen",
+          "cases": 5,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-001-002",
+            "AC-UC-001-018"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-004",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestInactivityTimeout",
+          "cases": 2,
+          "criteria": [
+            "boundary-value",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-015"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestLoginScreen",
+          "cases": 11,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-003",
+            "AC-UC-002-016",
+            "AC-UC-002-017",
+            "AC-UC-002-021"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestLogoutScreen",
+          "cases": 5,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-002-018"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestSessionExtension",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestScreenHelpers",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-005",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestDisplayFilters",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestHeaderCartCount",
+          "cases": 1,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCartScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-005-026",
+            "AC-UC-005-027"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-006",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCheckoutScreen",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-026",
+            "AC-UC-006-028"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-007",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCheckoutScreen",
+          "cases": 8,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-006-026",
+            "AC-UC-006-028"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestOrderScreens",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-002",
+            "AC-UC-007-005",
+            "AC-UC-008-013",
+            "AC-UC-009-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-008",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestOrderScreens",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-002",
+            "AC-UC-007-005",
+            "AC-UC-008-013",
+            "AC-UC-009-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-009",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestDisplayFilters",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestScreenHelpers",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestOrderScreens",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-002",
+            "AC-UC-007-005",
+            "AC-UC-008-013",
+            "AC-UC-009-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-010",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestDisplayFilters",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestOrderScreens",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-007-002",
+            "AC-UC-007-005",
+            "AC-UC-008-013",
+            "AC-UC-009-003"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-101",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestSkuListScreen",
+          "cases": 5,
+          "criteria": [
+            "database",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-010-010"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-102",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestOrderListAndDetailScreens",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-009"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-103",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestAdminOperationScreens",
+          "cases": 8,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-011",
+            "AC-UC-012-003"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_admin.py",
+          "test": "TestOrderListAndDetailScreens",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-011-009"
+          ],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestDisplayFilters",
+          "cases": 5,
+          "criteria": [
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "SCR-901",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestCsrf",
+          "cases": 2,
+          "criteria": [
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_helpers.py",
+          "test": "TestErrorScreens",
+          "cases": 11,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestProductDetailScreen",
+          "cases": 12,
+          "criteria": [
+            "boundary-value",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [
+            "AC-UC-003-018",
+            "AC-UC-003-021",
+            "AC-UC-004-023",
+            "AC-UC-004-024"
+          ],
+          "failed_cases": []
+        }
+      ]
+    },
+    {
+      "requirement": "NFR-AV-01",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-02",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-03",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-04",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-05",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-07",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-08",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-09",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-10",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-11",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-AV-12",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "可用性・稼働率・バックアップ・復旧の要件。ENV-02 本番基盤・運用試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-EN-01",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "実行環境・採用技術・構成の制約。構成・設定レビュー、ビルド・静的解析で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-EN-02",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "実行環境・採用技術・構成の制約。構成・設定レビュー、ビルド・静的解析で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-EN-03",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "実行環境・採用技術・構成の制約。構成・設定レビュー、ビルド・静的解析で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-EN-05",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestContentSecurityPolicy",
+          "cases": 8,
+          "criteria": [
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestScreensUseOnlySiteResources",
+          "cases": 2,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ],
+      "scope_note": "単体テストで検証するのは画面が外部の URL・インラインのスクリプト等に依存しないことと、全応答のポリシーが外部 CDN を許可しないこと。外部ネットワーク遮断下での起動・全機能の操作（運用テスト）は結合試験の対象",
+      "changed_in": "unit-exec-7"
+    },
+    {
+      "requirement": "NFR-EN-06",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "実行環境・採用技術・構成の制約。構成・設定レビュー、ビルド・静的解析で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-EN-07",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "実行環境・採用技術・構成の制約。構成・設定レビュー、ビルド・静的解析で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-EN-10",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "実行環境・採用技術・構成の制約。構成・設定レビュー、ビルド・静的解析で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-EN-11",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "PEP 8 準拠は静的解析（ruff check . = All checks passed）で確認。単体テストの対象外"
+    },
+    {
+      "requirement": "NFR-EN-12",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "実行環境・採用技術・構成の制約。構成・設定レビュー、ビルド・静的解析で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-EN-13",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "実行環境・採用技術・構成の制約。構成・設定レビュー、ビルド・静的解析で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-01",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-03",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-04",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-05",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-06",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-07",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-08",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-09",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-LG-10",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "法令・規約への適合。レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-MG-01",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "移行要件。移行計画・運用で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-MG-02",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "移行要件。移行計画・運用で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-MG-03",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "移行要件。移行計画・運用で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-MG-04",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "移行要件。移行計画・運用で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-MG-05",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "移行要件。移行計画・運用で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-MG-06",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "移行要件。移行計画・運用で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-MG-07",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "移行要件。移行計画・運用で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-MG-08",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "移行要件。移行計画・運用で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-02",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-03",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-05",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-08",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-09",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-10",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-11",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestNoConfidentialValuesInProcessLog",
+          "cases": 1,
+          "criteria": [
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestProcessLog",
+          "cases": 6,
+          "criteria": [
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestSessionExtensionProcessLog",
+          "cases": 1,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestStorageFailureWhileIdentifyingTheCaller",
+          "cases": 1,
+          "criteria": [
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ],
+      "scope_note": "単体テストで検証するのは 6.3 LOG-01 の出力内容と出力契機（処理の開始・終了、業務・入力・認証・権限・対象なしエラーの応答時）と NFR-SC-06 の禁止項目の非出力。LOG-02〜LOG-07 の ENV-01 での出力確認・保管期間（運用テスト・運用時に測定）は単体テストの対象外",
+      "changed_in": "unit-exec-7"
+    },
+    {
+      "requirement": "NFR-OM-14",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-15",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-16",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-OM-19",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "運用・保守（監視・ログ保管・手順書・起動操作等）。運用試験・レビューで検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-01",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-02",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-03",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-04",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-05",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-06",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-07",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "10並列の注文確定による在庫整合は実DB・並列要求が必要なため結合試験で検証する。単体では DB 制約（在庫 CHECK≥0、利用中カート一意、承認決済一意）を test_db_constraints.py で確認"
+    },
+    {
+      "requirement": "NFR-PF-09",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-10",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-11",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-12",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-13",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-14",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-15",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-PF-16",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "性能・負荷・同時利用・耐久の要件。性能試験・結合試験（実DB・並列要求）で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-02",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-11",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-13",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-17",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-20",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-21",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestContentSecurityPolicy",
+          "cases": 8,
+          "criteria": [
+            "exception",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        },
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestScreensUseOnlySiteResources",
+          "cases": 2,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": []
+        }
+      ],
+      "scope_note": "単体テストで検証するのは 8.2 の対策のうち全応答の Content-Security-Policy（VUL-05・VUL-08・VUL-10：自サイト以外の資源を許可しない）。脆弱性診断（NFR-SC-29）・セキュリティテストは結合試験の対象",
+      "changed_in": "unit-exec-7"
+    },
+    {
+      "requirement": "NFR-SC-23",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "監査ログ・注文状態履歴の変更手段がないことは構成・コードレビューで検証する。単体では FR-060 --reset が監査ログを残すことを test_loader.py で確認"
+    },
+    {
+      "requirement": "NFR-SC-25",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-26",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-27",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-28",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-SC-29",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "基盤・脆弱性診断・運用レビューで検証するセキュリティ要件、または該当なしの項目（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-US-01",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "ブラウザ上の操作性・アクセシビリティ・確認ダイアログ（JS）。互換性・操作性テスト／結合試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-US-02",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "ブラウザ上の操作性・アクセシビリティ・確認ダイアログ（JS）。互換性・操作性テスト／結合試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-US-03",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "ブラウザ上の操作性・アクセシビリティ・確認ダイアログ（JS）。互換性・操作性テスト／結合試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-US-05",
+      "unit_testable": true,
+      "related_adrs": [],
+      "tests": [
+        {
+          "path": "app/tests/unit/test_request_log_and_headers.py",
+          "test": "TestSessionExtensionProcessLog",
+          "cases": 1,
+          "criteria": [
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        },
+        {
+          "path": "app/tests/unit/test_web_account.py",
+          "test": "TestSessionExtension",
+          "cases": 6,
+          "criteria": [
+            "boundary-value",
+            "exception",
+            "invalid-input",
+            "normal-case",
+            "security"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        },
+        {
+          "path": "app/tests/unit/test_web_shop.py",
+          "test": "TestCategoryListStructure",
+          "cases": 2,
+          "criteria": [
+            "normal-case"
+          ],
+          "result": "PASS",
+          "acceptance_criteria": [],
+          "failed_cases": [],
+          "added_in": "unit-exec-8"
+        }
+      ],
+      "scope_note": "単体テストで検証するのはサーバー側の延長（POST /session/extend：204・30分の起点の更新・失効後は401でログイン状態が復活しない・CSRF・POST限定・LOG-01）と SCR-001 分類一覧の入れ子リスト構造（1.3.1）。警告の表示時期・フォーカス移動（app.js）と適合レベルAのチェックリスト全体は結合試験（IT-155）の対象",
+      "changed_in": "unit-exec-8"
+    },
+    {
+      "requirement": "NFR-US-06",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "ブラウザ上の操作性・アクセシビリティ・確認ダイアログ（JS）。互換性・操作性テスト／結合試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-US-07",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "ブラウザ上の操作性・アクセシビリティ・確認ダイアログ（JS）。互換性・操作性テスト／結合試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-US-08",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "ブラウザ上の操作性・アクセシビリティ・確認ダイアログ（JS）。互換性・操作性テスト／結合試験で検証する（単体テスト対象外）"
+    },
+    {
+      "requirement": "NFR-US-09",
+      "unit_testable": false,
+      "related_adrs": [],
+      "tests": [],
+      "reason": "確定前の確認ダイアログはブラウザ JS（web/static/web/app.js）であり、操作性テスト／結合試験で検証する"
+    }
+  ],
+  "acceptance_criteria_referenced": {
+    "AC-UC-001-001": [
+      "app/tests/unit/test_accounts.py::TestRegisterNormal:PASS"
+    ],
+    "AC-UC-001-002": [
+      "app/tests/unit/test_web_account.py::TestSignupScreen:PASS"
+    ],
+    "AC-UC-001-003": [
+      "app/tests/unit/test_accounts.py::TestRegisterNormal:PASS"
+    ],
+    "AC-UC-001-004": [
+      "app/tests/unit/test_accounts.py::TestRegisterDuplicate:PASS"
+    ],
+    "AC-UC-001-005": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-006": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-007": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-008": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-009": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-010": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-011": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-012": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-013": [
+      "app/tests/unit/test_accounts.py::TestRegisterValidation:PASS"
+    ],
+    "AC-UC-001-014": [
+      "app/tests/unit/test_accounts.py::TestRegisterNormal:PASS"
+    ],
+    "AC-UC-001-015": [
+      "app/tests/unit/test_accounts.py::TestRegisterNormal:PASS"
+    ],
+    "AC-UC-001-017": [
+      "app/tests/unit/test_accounts.py::TestRegisterDuplicate:PASS"
+    ],
+    "AC-UC-001-018": [
+      "app/tests/unit/test_web_account.py::TestSignupScreen:PASS"
+    ],
+    "AC-UC-001-019": [
+      "app/tests/unit/test_accounts.py::TestRegisterNormal:PASS"
+    ],
+    "AC-UC-002-001": [
+      "app/tests/unit/test_accounts.py::TestLoginSuccess:PASS"
+    ],
+    "AC-UC-002-002": [
+      "app/tests/unit/test_accounts.py::TestLoginSuccess:PASS"
+    ],
+    "AC-UC-002-003": [
+      "app/tests/unit/test_web_account.py::TestLoginScreen:PASS"
+    ],
+    "AC-UC-002-004": [
+      "app/tests/unit/test_accounts.py::TestLoginSuccess:PASS"
+    ],
+    "AC-UC-002-005": [
+      "app/tests/unit/test_accounts.py::TestLoginFailure:PASS"
+    ],
+    "AC-UC-002-006": [
+      "app/tests/unit/test_accounts.py::TestLoginFailure:PASS"
+    ],
+    "AC-UC-002-007": [
+      "app/tests/unit/test_accounts.py::TestLoginFailure:PASS",
+      "app/tests/unit/test_accounts.py::TestLoginSuccess:PASS",
+      "app/tests/unit/test_accounts.py::TestLogout:PASS"
+    ],
+    "AC-UC-002-008": [
+      "app/tests/unit/test_accounts.py::TestNoPersonalDataInLogs:PASS"
+    ],
+    "AC-UC-002-009": [
+      "app/tests/unit/test_accounts.py::TestLogout:PASS"
+    ],
+    "AC-UC-002-010": [
+      "app/tests/unit/test_accounts.py::TestLoginSuccess:PASS",
+      "app/tests/unit/test_accounts.py::TestLogout:PASS"
+    ],
+    "AC-UC-002-011": [
+      "app/tests/unit/test_accounts.py::TestLoginStateValidity:PASS"
+    ],
+    "AC-UC-002-012": [
+      "app/tests/unit/test_accounts.py::TestLoginStateValidity:PASS"
+    ],
+    "AC-UC-002-013": [
+      "app/tests/unit/test_accounts.py::TestLoginStateValidity:PASS"
+    ],
+    "AC-UC-002-015": [
+      "app/tests/unit/test_web_account.py::TestInactivityTimeout:PASS"
+    ],
+    "AC-UC-002-016": [
+      "app/tests/unit/test_web_account.py::TestLoginScreen:PASS"
+    ],
+    "AC-UC-002-017": [
+      "app/tests/unit/test_web_account.py::TestLoginScreen:PASS"
+    ],
+    "AC-UC-002-018": [
+      "app/tests/unit/test_web_account.py::TestLogoutScreen:PASS"
+    ],
+    "AC-UC-002-019": [
+      "app/tests/unit/test_accounts.py::TestLoginFailure:PASS"
+    ],
+    "AC-UC-002-020": [
+      "app/tests/unit/test_accounts.py::TestLoginSuccess:PASS"
+    ],
+    "AC-UC-002-021": [
+      "app/tests/unit/test_web_account.py::TestLoginScreen:PASS"
+    ],
+    "AC-UC-003-001": [
+      "app/tests/unit/test_catalog.py::TestCategoryTree:PASS"
+    ],
+    "AC-UC-003-002": [
+      "app/tests/unit/test_catalog.py::TestCategoryTree:PASS",
+      "app/tests/unit/test_catalog.py::TestProductSearchScope:PASS"
+    ],
+    "AC-UC-003-003": [
+      "app/tests/unit/test_catalog.py::TestProductSearchScope:PASS"
+    ],
+    "AC-UC-003-004": [
+      "app/tests/unit/test_catalog.py::TestProductSearchFilters:PASS"
+    ],
+    "AC-UC-003-005": [
+      "app/tests/unit/test_catalog.py::TestProductSearchFilters:PASS"
+    ],
+    "AC-UC-003-006": [
+      "app/tests/unit/test_catalog.py::TestProductSearchFilters:PASS"
+    ],
+    "AC-UC-003-007": [
+      "app/tests/unit/test_catalog.py::TestProductSearchOrderAndPaging:PASS"
+    ],
+    "AC-UC-003-008": [
+      "app/tests/unit/test_catalog.py::TestProductSearchOrderAndPaging:PASS"
+    ],
+    "AC-UC-003-009": [
+      "app/tests/unit/test_catalog.py::TestProductSearchInputErrors:PASS"
+    ],
+    "AC-UC-003-010": [
+      "app/tests/unit/test_catalog.py::TestProductSearchInputErrors:PASS"
+    ],
+    "AC-UC-003-011": [
+      "app/tests/unit/test_catalog.py::TestProductSearchInputErrors:PASS"
+    ],
+    "AC-UC-003-012": [
+      "app/tests/unit/test_catalog.py::TestProductSearchInputErrors:PASS"
+    ],
+    "AC-UC-003-013": [
+      "app/tests/unit/test_catalog.py::TestProductSearchScope:PASS"
+    ],
+    "AC-UC-003-014": [
+      "app/tests/unit/test_catalog.py::TestProductSearchScope:PASS"
+    ],
+    "AC-UC-003-015": [
+      "app/tests/unit/test_catalog.py::TestProductDetail:PASS"
+    ],
+    "AC-UC-003-016": [
+      "app/tests/unit/test_catalog.py::TestProductDetail:PASS"
+    ],
+    "AC-UC-003-017": [
+      "app/tests/unit/test_catalog.py::TestProductSearchScope:PASS"
+    ],
+    "AC-UC-003-018": [
+      "app/tests/unit/test_web_shop.py::TestProductDetailScreen:PASS"
+    ],
+    "AC-UC-003-019": [
+      "app/tests/unit/test_web_shop.py::TestProductListScreen:PASS"
+    ],
+    "AC-UC-003-021": [
+      "app/tests/unit/test_web_shop.py::TestProductDetailScreen:PASS"
+    ],
+    "AC-UC-004-001": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-004-002": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-004-003": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-004-004": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-004-005": [
+      "app/tests/unit/test_cart.py::TestChangeQuantity:PASS"
+    ],
+    "AC-UC-004-006": [
+      "app/tests/unit/test_cart.py::TestChangeQuantity:PASS"
+    ],
+    "AC-UC-004-007": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-004-008": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-004-009": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-004-010": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-004-011": [
+      "app/tests/unit/test_cart.py::TestChangeQuantity:PASS"
+    ],
+    "AC-UC-004-012": [
+      "app/tests/unit/test_cart.py::TestAddItemErrors:PASS",
+      "app/tests/unit/test_cart.py::TestChangeQuantity:PASS"
+    ],
+    "AC-UC-004-013": [
+      "app/tests/unit/test_cart.py::TestAddItemErrors:PASS"
+    ],
+    "AC-UC-004-014": [
+      "app/tests/unit/test_cart.py::TestCartItemOwnership:PASS",
+      "app/tests/unit/test_cart.py::TestChangeQuantity:PASS"
+    ],
+    "AC-UC-004-015": [
+      "app/tests/unit/test_cart.py::TestRemoveItem:PASS"
+    ],
+    "AC-UC-004-016": [
+      "app/tests/unit/test_cart.py::TestRemoveItem:PASS",
+      "app/tests/unit/test_pricing.py::TestCalculationExamples:PASS"
+    ],
+    "AC-UC-004-017": [
+      "app/tests/unit/test_cart.py::TestCartView:PASS",
+      "app/tests/unit/test_pricing.py::TestCalculationExamples:PASS",
+      "app/tests/unit/test_pricing.py::TestShippingBoundary:PASS"
+    ],
+    "AC-UC-004-018": [
+      "app/tests/unit/test_cart.py::TestChangeQuantity:PASS",
+      "app/tests/unit/test_pricing.py::TestCalculationExamples:PASS",
+      "app/tests/unit/test_pricing.py::TestShippingBoundary:PASS"
+    ],
+    "AC-UC-004-019": [
+      "app/tests/unit/test_cart.py::TestCartView:PASS"
+    ],
+    "AC-UC-004-020": [
+      "app/tests/unit/test_cart.py::TestCartView:PASS"
+    ],
+    "AC-UC-004-021": [
+      "app/tests/unit/test_cart.py::TestAddItemErrors:PASS",
+      "app/tests/unit/test_cart.py::TestCartView:PASS"
+    ],
+    "AC-UC-004-022": [
+      "app/tests/unit/test_cart.py::TestAddItemErrors:PASS",
+      "app/tests/unit/test_cart.py::TestCartView:PASS"
+    ],
+    "AC-UC-004-023": [
+      "app/tests/unit/test_web_shop.py::TestProductDetailScreen:PASS"
+    ],
+    "AC-UC-004-024": [
+      "app/tests/unit/test_web_shop.py::TestProductDetailScreen:PASS"
+    ],
+    "AC-UC-004-027": [
+      "app/tests/unit/test_cart.py::TestAddItem:PASS"
+    ],
+    "AC-UC-005-001": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS",
+      "app/tests/unit/test_pricing.py::TestCalculationExamples:PASS"
+    ],
+    "AC-UC-005-002": [
+      "app/tests/unit/test_pricing.py::TestCalculationExamples:PASS"
+    ],
+    "AC-UC-005-003": [
+      "app/tests/unit/test_pricing.py::TestCalculationExamples:PASS"
+    ],
+    "AC-UC-005-004": [
+      "app/tests/unit/test_pricing.py::TestCalculationExamples:PASS"
+    ],
+    "AC-UC-005-005": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS"
+    ],
+    "AC-UC-005-006": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS"
+    ],
+    "AC-UC-005-007": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS"
+    ],
+    "AC-UC-005-008": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS"
+    ],
+    "AC-UC-005-009": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS"
+    ],
+    "AC-UC-005-010": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS"
+    ],
+    "AC-UC-005-011": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS"
+    ],
+    "AC-UC-005-012": [
+      "app/tests/unit/test_cart.py::TestApplyCouponConditions:PASS"
+    ],
+    "AC-UC-005-013": [
+      "app/tests/unit/test_cart.py::TestApplyCouponConditions:PASS"
+    ],
+    "AC-UC-005-014": [
+      "app/tests/unit/test_cart.py::TestApplyCouponConditions:PASS"
+    ],
+    "AC-UC-005-015": [
+      "app/tests/unit/test_cart.py::TestApplyCouponConditions:PASS"
+    ],
+    "AC-UC-005-016": [
+      "app/tests/unit/test_cart.py::TestApplyCouponConditions:PASS"
+    ],
+    "AC-UC-005-017": [
+      "app/tests/unit/test_cart.py::TestApplyCouponConditions:PASS"
+    ],
+    "AC-UC-005-018": [
+      "app/tests/unit/test_cart.py::TestRemoveCouponAndReevaluation:PASS"
+    ],
+    "AC-UC-005-019": [
+      "app/tests/unit/test_cart.py::TestRemoveCouponAndReevaluation:PASS"
+    ],
+    "AC-UC-005-020": [
+      "app/tests/unit/test_cart.py::TestRemoveCouponAndReevaluation:PASS",
+      "app/tests/unit/test_pricing.py::TestCouponApplicability:PASS"
+    ],
+    "AC-UC-005-021": [
+      "app/tests/unit/test_cart.py::TestRemoveCouponAndReevaluation:PASS"
+    ],
+    "AC-UC-005-022": [
+      "app/tests/unit/test_cart.py::TestRemoveCouponAndReevaluation:PASS",
+      "app/tests/unit/test_pricing.py::TestCouponApplicability:PASS"
+    ],
+    "AC-UC-005-023": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS"
+    ],
+    "AC-UC-005-024": [
+      "app/tests/unit/test_cart.py::TestRemoveCouponAndReevaluation:PASS"
+    ],
+    "AC-UC-005-025": [
+      "app/tests/unit/test_cart.py::TestRemoveCouponAndReevaluation:PASS"
+    ],
+    "AC-UC-005-026": [
+      "app/tests/unit/test_web_shop.py::TestCartScreen:PASS"
+    ],
+    "AC-UC-005-027": [
+      "app/tests/unit/test_web_shop.py::TestCartScreen:PASS"
+    ],
+    "AC-UC-005-029": [
+      "app/tests/unit/test_cart.py::TestApplyCouponConditions:PASS"
+    ],
+    "AC-UC-005-030": [
+      "app/tests/unit/test_cart.py::TestApplyCoupon:PASS",
+      "app/tests/unit/test_cart.py::TestApplyCouponConditions:PASS"
+    ],
+    "AC-UC-006-001": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderSuccess:PASS"
+    ],
+    "AC-UC-006-002": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderAmounts:PASS"
+    ],
+    "AC-UC-006-003": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderAmounts:PASS"
+    ],
+    "AC-UC-006-004": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderAmounts:PASS"
+    ],
+    "AC-UC-006-005": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderSuccess:PASS"
+    ],
+    "AC-UC-006-006": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderSuccess:PASS"
+    ],
+    "AC-UC-006-007": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderSuccess:PASS"
+    ],
+    "AC-UC-006-008": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderInput:PASS"
+    ],
+    "AC-UC-006-009": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderInput:PASS"
+    ],
+    "AC-UC-006-010": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderInput:PASS"
+    ],
+    "AC-UC-006-011": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderInput:PASS"
+    ],
+    "AC-UC-006-012": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderInput:PASS"
+    ],
+    "AC-UC-006-013": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderInput:PASS"
+    ],
+    "AC-UC-006-014": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderBusinessRules:PASS"
+    ],
+    "AC-UC-006-015": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderBusinessRules:PASS"
+    ],
+    "AC-UC-006-016": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderBusinessRules:PASS"
+    ],
+    "AC-UC-006-017": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderBusinessRules:PASS"
+    ],
+    "AC-UC-006-018": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderBusinessRules:PASS"
+    ],
+    "AC-UC-006-021": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderBusinessRules:PASS"
+    ],
+    "AC-UC-006-022": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderBusinessRules:PASS"
+    ],
+    "AC-UC-006-024": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderInput:PASS"
+    ],
+    "AC-UC-006-025": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderInput:PASS"
+    ],
+    "AC-UC-006-026": [
+      "app/tests/unit/test_web_shop.py::TestCheckoutScreen:PASS"
+    ],
+    "AC-UC-006-028": [
+      "app/tests/unit/test_web_shop.py::TestCheckoutScreen:PASS"
+    ],
+    "AC-UC-006-031": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderAmounts:PASS"
+    ],
+    "AC-UC-006-032": [
+      "app/tests/unit/test_orders.py::TestPlaceOrderBusinessRules:PASS"
+    ],
+    "AC-UC-007-001": [
+      "app/tests/unit/test_orders.py::TestPayment:PASS"
+    ],
+    "AC-UC-007-002": [
+      "app/tests/unit/test_web_shop.py::TestOrderScreens:PASS"
+    ],
+    "AC-UC-007-003": [
+      "app/tests/unit/test_orders.py::TestPayment:PASS"
+    ],
+    "AC-UC-007-004": [
+      "app/tests/unit/test_orders.py::TestPayment:PASS"
+    ],
+    "AC-UC-007-005": [
+      "app/tests/unit/test_orders.py::TestPayment:PASS",
+      "app/tests/unit/test_web_shop.py::TestOrderScreens:PASS"
+    ],
+    "AC-UC-007-006": [
+      "app/tests/unit/test_orders.py::TestPaymentRejections:PASS"
+    ],
+    "AC-UC-007-007": [
+      "app/tests/unit/test_orders.py::TestPaymentRejections:PASS"
+    ],
+    "AC-UC-007-008": [
+      "app/tests/unit/test_orders.py::TestPaymentRejections:PASS"
+    ],
+    "AC-UC-007-009": [
+      "app/tests/unit/test_orders.py::TestPaymentRejections:PASS"
+    ],
+    "AC-UC-007-010": [
+      "app/tests/unit/test_orders.py::TestPaymentRejections:PASS"
+    ],
+    "AC-UC-007-011": [
+      "app/tests/unit/test_orders.py::TestPaymentRejections:PASS"
+    ],
+    "AC-UC-007-012": [
+      "app/tests/unit/test_orders.py::TestPaymentRejections:PASS"
+    ],
+    "AC-UC-007-014": [
+      "app/tests/unit/test_orders.py::TestPayment:PASS"
+    ],
+    "AC-UC-007-015": [
+      "app/tests/unit/test_orders.py::TestPayment:PASS"
+    ],
+    "AC-UC-007-016": [
+      "app/tests/unit/test_orders.py::TestPayment:PASS"
+    ],
+    "AC-UC-007-018": [
+      "app/tests/unit/test_orders.py::TestPaymentRejections:PASS"
+    ],
+    "AC-UC-008-001": [
+      "app/tests/unit/test_orders.py::TestOrderHistory:PASS"
+    ],
+    "AC-UC-008-002": [
+      "app/tests/unit/test_orders.py::TestOrderHistory:PASS"
+    ],
+    "AC-UC-008-003": [
+      "app/tests/unit/test_orders.py::TestOrderHistory:PASS"
+    ],
+    "AC-UC-008-004": [
+      "app/tests/unit/test_orders.py::TestOrderHistory:PASS"
+    ],
+    "AC-UC-008-005": [
+      "app/tests/unit/test_orders.py::TestOrderHistory:PASS"
+    ],
+    "AC-UC-008-006": [
+      "app/tests/unit/test_orders.py::TestOrderDetail:PASS"
+    ],
+    "AC-UC-008-007": [
+      "app/tests/unit/test_orders.py::TestOrderDetail:PASS"
+    ],
+    "AC-UC-008-008": [
+      "app/tests/unit/test_orders.py::TestOrderDetail:PASS"
+    ],
+    "AC-UC-008-009": [
+      "app/tests/unit/test_orders.py::TestOrderDetail:PASS"
+    ],
+    "AC-UC-008-010": [
+      "app/tests/unit/test_orders.py::TestOrderDetail:PASS"
+    ],
+    "AC-UC-008-011": [
+      "app/tests/unit/test_orders.py::TestOrderDetail:PASS",
+      "app/tests/unit/test_orders.py::TestOrderHistory:PASS"
+    ],
+    "AC-UC-008-012": [
+      "app/tests/unit/test_orders.py::TestOrderHistory:PASS"
+    ],
+    "AC-UC-008-013": [
+      "app/tests/unit/test_web_shop.py::TestOrderScreens:PASS"
+    ],
+    "AC-UC-008-015": [
+      "app/tests/unit/test_orders.py::TestOrderDetail:PASS"
+    ],
+    "AC-UC-009-001": [
+      "app/tests/unit/test_orders.py::TestCancelOrder:PASS"
+    ],
+    "AC-UC-009-002": [
+      "app/tests/unit/test_orders.py::TestCancelOrder:PASS"
+    ],
+    "AC-UC-009-003": [
+      "app/tests/unit/test_web_shop.py::TestOrderScreens:PASS"
+    ],
+    "AC-UC-009-005": [
+      "app/tests/unit/test_orders.py::TestCancelOrder:PASS"
+    ],
+    "AC-UC-009-006": [
+      "app/tests/unit/test_orders.py::TestCancelOrder:PASS"
+    ],
+    "AC-UC-009-008": [
+      "app/tests/unit/test_orders.py::TestCancelOrder:PASS"
+    ],
+    "AC-UC-009-009": [
+      "app/tests/unit/test_orders.py::TestCancelOrder:PASS"
+    ],
+    "AC-UC-009-010": [
+      "app/tests/unit/test_orders.py::TestCancelOrder:PASS"
+    ],
+    "AC-UC-010-001": [
+      "app/tests/unit/test_admin.py::TestSkuList:PASS"
+    ],
+    "AC-UC-010-002": [
+      "app/tests/unit/test_admin.py::TestSkuList:PASS"
+    ],
+    "AC-UC-010-003": [
+      "app/tests/unit/test_admin.py::TestSkuList:PASS"
+    ],
+    "AC-UC-010-004": [
+      "app/tests/unit/test_admin.py::TestSkuList:PASS"
+    ],
+    "AC-UC-010-005": [
+      "app/tests/unit/test_admin.py::TestSkuList:PASS"
+    ],
+    "AC-UC-010-006": [
+      "app/tests/unit/test_admin.py::TestSkuList:PASS"
+    ],
+    "AC-UC-010-007": [
+      "app/tests/unit/test_admin.py::TestSkuList:PASS"
+    ],
+    "AC-UC-010-008": [
+      "app/tests/unit/test_admin.py::TestSkuList:PASS"
+    ],
+    "AC-UC-010-009": [
+      "app/tests/unit/test_admin.py::TestSkuListErrors:PASS"
+    ],
+    "AC-UC-010-010": [
+      "app/tests/unit/test_admin.py::TestSkuListErrors:PASS",
+      "app/tests/unit/test_web_admin.py::TestSkuListScreen:PASS"
+    ],
+    "AC-UC-010-011": [
+      "app/tests/unit/test_admin.py::TestSkuListErrors:PASS"
+    ],
+    "AC-UC-011-001": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearch:PASS"
+    ],
+    "AC-UC-011-002": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearch:PASS"
+    ],
+    "AC-UC-011-003": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearch:PASS"
+    ],
+    "AC-UC-011-004": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearch:PASS"
+    ],
+    "AC-UC-011-005": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearchErrors:PASS"
+    ],
+    "AC-UC-011-006": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearch:PASS"
+    ],
+    "AC-UC-011-007": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearch:PASS"
+    ],
+    "AC-UC-011-008": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearch:PASS"
+    ],
+    "AC-UC-011-009": [
+      "app/tests/unit/test_admin.py::TestAdminOrderDetail:PASS",
+      "app/tests/unit/test_web_admin.py::TestOrderListAndDetailScreens:PASS"
+    ],
+    "AC-UC-011-010": [
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-011-011": [
+      "app/tests/unit/test_web_admin.py::TestAdminOperationScreens:PASS"
+    ],
+    "AC-UC-011-012": [
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-011-013": [
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-011-014": [
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-011-015": [
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-011-016": [
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-011-017": [
+      "app/tests/unit/test_admin.py::TestAdminOrderDetail:PASS",
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-011-018": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearchErrors:PASS",
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-011-019": [
+      "app/tests/unit/test_admin.py::TestAdminOrderSearchErrors:PASS",
+      "app/tests/unit/test_admin.py::TestShipAndDeliver:PASS"
+    ],
+    "AC-UC-012-001": [
+      "app/tests/unit/test_admin.py::TestAdminCancel:PASS"
+    ],
+    "AC-UC-012-002": [
+      "app/tests/unit/test_admin.py::TestAdminCancel:PASS"
+    ],
+    "AC-UC-012-003": [
+      "app/tests/unit/test_web_admin.py::TestAdminOperationScreens:PASS"
+    ],
+    "AC-UC-012-004": [
+      "app/tests/unit/test_admin.py::TestAdminCancel:PASS"
+    ],
+    "AC-UC-012-005": [
+      "app/tests/unit/test_admin.py::TestAdminCancel:PASS"
+    ],
+    "AC-UC-012-006": [
+      "app/tests/unit/test_admin.py::TestAdminCancel:PASS"
+    ],
+    "AC-UC-012-007": [
+      "app/tests/unit/test_admin.py::TestAdminCancel:PASS"
+    ],
+    "AC-UC-012-008": [
+      "app/tests/unit/test_admin.py::TestAdminCancel:PASS"
+    ],
+    "AC-UC-013-001": [
+      "app/tests/unit/test_loader.py::TestLoadSuccess:PASS"
+    ],
+    "AC-UC-013-002": [
+      "app/tests/unit/test_loader.py::TestLoadSuccess:PASS"
+    ],
+    "AC-UC-013-003": [
+      "app/tests/unit/test_loader.py::TestLoadSuccess:PASS"
+    ],
+    "AC-UC-013-004": [
+      "app/tests/unit/test_loader.py::TestResetAndExistingData:PASS"
+    ],
+    "AC-UC-013-005": [
+      "app/tests/unit/test_loader.py::TestResetAndExistingData:PASS"
+    ],
+    "AC-UC-013-006": [
+      "app/tests/unit/test_loader.py::TestViolations:PASS"
+    ],
+    "AC-UC-013-007": [
+      "app/tests/unit/test_loader.py::TestResetAndExistingData:PASS"
+    ],
+    "AC-UC-013-008": [
+      "app/tests/unit/test_loader.py::TestLoadSuccess:PASS",
+      "app/tests/unit/test_loader.py::TestViolations:PASS"
+    ],
+    "AC-UC-013-009": [
+      "app/tests/unit/test_loader.py::TestFileAndArgumentErrors:PASS"
+    ],
+    "AC-UC-013-010": [
+      "app/tests/unit/test_loader.py::TestLoadSuccess:PASS"
+    ],
+    "AC-UC-013-011": [
+      "app/tests/unit/test_loader.py::TestFileAndArgumentErrors:PASS"
+    ]
+  },
+  "criteria_coverage": [
+    {
+      "criterion": "normal-case",
+      "applicable": true,
+      "result": "PASS",
+      "test_cases": 365,
+      "failed_cases": [],
+      "reason": "全FR・画面の正常系（出力・状態変化・副作用）を要件の期待値で検証。全件PASS。unit-exec-6/7：LOG-01 の開始・終了（参照系・更新系・画面）、画面が自サイトの資源だけを使うこと、ログイン状態が無効になった後もログイン不要の機能とログインが使えることを追加。unit-exec-8：延長 204 と30分の起点の更新、SCR-001 分類一覧の入れ子リスト（子は親の項目内、兄弟は表示順、（選択中））を追加",
+      "attribution": "テストケース名による機械的な分類（1ケースが複数のCriterionに属し得る）。unit-exec-5 で追加した3ケース、unit-exec-6/7 で追加した22ケース（test_request_log_and_headers.py）は内容に基づき個別に加算"
+    },
+    {
+      "criterion": "invalid-input",
+      "applicable": true,
+      "result": "PASS",
+      "test_cases": 270,
+      "failed_cases": [],
+      "reason": "FR別の入力条件（未入力・形式・型・範囲・JSON本文）を、全項目同時通知・データ無変更とともに検証。UT-DEF-001 の回帰（深いネストの JSON 本文→400 VALIDATION_ERROR・カート不変）と、FR-060 定義ファイルの値域・一意性・参照整合性・形式・文字コードの違反（深いネスト→E-060-03、違反1行→投入0件、修正後の再実行で定義ファイルの件数どおり投入）を含め全件PASS。unit-exec-6/7：入力エラー応答の LOG-01 終了時のエラーの種類、無効なログイン状態＋入力不正で認証エラーが先に判定されること（CMN-14）を追加。unit-exec-8：CSRF トークンなし・GET による延長要求を追加",
+      "attribution": "テストケース名による機械的な分類（1ケースが複数のCriterionに属し得る）。unit-exec-5 で追加した3ケース、unit-exec-6/7 で追加した22ケース（test_request_log_and_headers.py）は内容に基づき個別に加算"
+    },
+    {
+      "criterion": "boundary-value",
+      "applicable": true,
+      "result": "PASS",
+      "test_cases": 142,
+      "failed_cases": [],
+      "reason": "数量1〜10、合算数量＝在庫/在庫+1、文字数上限/上限+1、有効期間の両端と±1秒・ミリ秒切捨て、送料5,000円、ページ超過、24時間/30分の期限を検証。全件PASS。unit-exec-6/7：24時間ちょうどで失効したログイン状態は権限より先に認証エラー（CMN-09・CMN-14）を追加。unit-exec-8：延長後 29分59秒は有効・30分ちょうどで失効を追加",
+      "attribution": "テストケース名による機械的な分類（1ケースが複数のCriterionに属し得る）。unit-exec-5 で追加した3ケース、unit-exec-6/7 で追加した22ケース（test_request_log_and_headers.py）は内容に基づき個別に加算"
+    },
+    {
+      "criterion": "exception",
+      "applicable": true,
+      "result": "PASS",
+      "test_cases": 47,
+      "failed_cases": [],
+      "reason": "E-xxx のシステム障害（DB更新失敗の注入）、決済の連携エラー/タイムアウト/応答不正、想定外例外で、システムエラー通知と全変更取消（CMN-21）を検証。全件PASS。unit-exec-6/7：システムエラー・ログイン状態の照合中の DB 障害でも LOG-01 の開始・終了が出力され内部情報を応答・ログに出さないこと、システムエラー画面にも CSP が付くことを追加。unit-exec-8：失効後の延長（401／フォーム送信は SCR-004 へ遷移し元の画面へ戻る）、GET 405 を追加",
+      "attribution": "テストケース名による機械的な分類（1ケースが複数のCriterionに属し得る）。unit-exec-5 で追加した3ケース、unit-exec-6/7 で追加した22ケース（test_request_log_and_headers.py）は内容に基づき個別に加算"
+    },
+    {
+      "criterion": "security",
+      "applicable": true,
+      "result": "PASS",
+      "test_cases": 149,
+      "failed_cases": [],
+      "reason": "認証（401）・権限（403）・所有（他人の注文・明細は404）・CSRF・XSSエスケープ・ログ/応答への個人情報・内部情報の非出力、トークン/セッションの保護を検証。ログイン前に確立したセッションの値がログイン後は未ログインとして扱われること（NFR-SC-19、SEC-UT-001）、ログイン状態を示す情報（API のトークン・画面のセッションの値）とメールアドレス・パスワード・氏名がアプリケーションログ・監査ログに出力されないこと（NFR-SC-06・AC-UC-002-008、QR-UT-002）、深いネストの JSON 本文でも内部情報を応答しないことを含め全件PASS。unit-exec-6/7：全応答の Content-Security-Policy が自サイト以外を許可しないこと（NFR-SC-21・NFR-EN-05）、画面にインラインのスクリプト・スタイル・イベント属性・外部 URL がないこと、LOG-01 の開始・終了に認証・権限・対象なし・ログイン失敗の種類が出ること、開始・終了のログにパスワード・ログイン状態を示す情報・メールアドレス・氏名・住所・電話番号が出ないこと（NFR-SC-06）、無効なログイン状態の判定順序（CMN-14）を追加。unit-exec-8：延長の CSRF なし 403、失効後の延長 401 でログイン状態が復活しないこと、LOG-01 にメールアドレス・パスワード・氏名・ログイン状態の値が出ないことを追加",
+      "attribution": "テストケース名による機械的な分類（1ケースが複数のCriterionに属し得る）。unit-exec-5 で追加した3ケース、unit-exec-6/7 で追加した22ケース（test_request_log_and_headers.py）は内容に基づき個別に加算"
+    },
+    {
+      "criterion": "database",
+      "applicable": true,
+      "result": "PASS",
+      "test_cases": 67,
+      "failed_cases": [],
+      "reason": "使い捨てDB（本番マイグレーションから生成）で一意・CHECK・部分一意制約、--reset の削除範囲、ロールバックを検証。PostgreSQL コンテナで DB 固有分岐を補足確認。FR-060 の異常終了時に何も削除・投入されないこと（--reset 指定時を含む。監査ログは失敗1件）と、修正後の再実行で重複なく投入されること（NFR-OM-13）を含め全件PASS。unit-exec-6/7：追加なし",
+      "attribution": "テストケース名による機械的な分類（1ケースが複数のCriterionに属し得る）。unit-exec-5 で追加した3ケース、unit-exec-6/7 で追加した22ケース（test_request_log_and_headers.py）は内容に基づき個別に加算"
+    }
+  ],
+  "defects": [
+    {
+      "id": "UT-DEF-001",
+      "classification": "IMPLEMENTATION_ERROR",
+      "known_issue": "SEC-IMP-006",
+      "related_requirement": [
+        "NFR-SC-04",
+        "NFR-SC-10",
+        "FR-021"
+      ],
+      "related_adr": null,
+      "failing_test": "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_is_an_input_error",
+      "expected": "構文上正しいが深くネストした JSON 本文（sku_id に深さ5000の配列）は入力エラー 400 VALIDATION_ERROR（ERR-01、NFR-SC-04：全外部入力の検証）",
+      "actual": "500 INTERNAL_ERROR（JSON 解析中の RecursionError がシステムエラーとして処理される。応答に内部情報は含まない）",
+      "cause": "api/parsers.py BoundedIntJSONParser.parse が ValueError のみ ParseError に変換し、json.load の RecursionError を捕捉しない",
+      "suggested_fix_location": "app/api/parsers.py BoundedIntJSONParser.parse",
+      "action": "Implementation 工程で修正（parsers.py：RecursionError を ParseError として 400 VALIDATION_ERROR に変換。loader.py：深いネストの定義ファイルを記載形式の誤り（E-060-03）として扱う）。Unit Test 工程では既存テストの期待値・Assertion を変えずに回帰テストを追加し、unit-exec-4 で全件PASSを確認（最終の unit-exec-5 でも PASS）",
+      "regression_test": [
+        "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_is_an_input_error",
+        "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_changes_nothing_and_reveals_no_internals[[-]]",
+        "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_changes_nothing_and_reveals_no_internals[{\"x\": -}]",
+        "app/tests/unit/test_loader.py::TestFileAndArgumentErrors::test_deeply_nested_file_is_format_error_and_changes_nothing[[-]]",
+        "app/tests/unit/test_loader.py::TestFileAndArgumentErrors::test_deeply_nested_file_is_format_error_and_changes_nothing[{\"x\": -}]"
+      ],
+      "resolved": true,
+      "rerun": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "fix": {
+        "stage": "IMPLEMENTATION",
+        "files": [
+          "app/api/parsers.py",
+          "app/operations/loader.py"
+        ],
+        "report": "reports/implementation/implementation-result.md 11章",
+        "repair_cycle": 1
+      },
+      "rerun_evidence": {
+        "target_test": "対象テストのみ確認実行（-k deeply_nested、5 passed。reports へは出力しない）",
+        "related_tests": "test_api_common / test_loader / test_cart / test_core / test_failures / test_admin を確認実行（397 passed。reports へは出力しない）",
+        "full_suite": "unit-exec-4（記録器経由、797 passed、失敗 0件）。最終は unit-exec-5（記録器経由、800 passed、失敗 0件）"
+      },
+      "loop": {
+        "ledger_issue": "UNRESOLVED-8e139dc0e252e8aa",
+        "cycle0": "unit-exec-1〜3",
+        "fix_cycles": 1,
+        "result": "RESOLVED"
+      }
+    },
+    {
+      "id": "UT-DEF-002",
+      "classification": "TEST_ERROR",
+      "related_requirement": [
+        "FR-044",
+        "NFR-SC-08"
+      ],
+      "related_adr": null,
+      "failing_test": "app/tests/unit/test_admin.py::TestShipAndDeliver::test_deliver_shipped_order",
+      "expected": "出荷済の注文への配達完了登録が 200 で成功する",
+      "actual": "401（テストが時刻を1日進めたため、管理者のログイン状態が24時間の有効期限（CMN-09）を超過。要件どおりの挙動）",
+      "cause": "テストデータ（時刻の進め方）の誤り",
+      "action": "テスト内の経過時間を23時間に修正（期待値・判定は変更していない）",
+      "regression_test": "app/tests/unit/test_admin.py::TestShipAndDeliver::test_deliver_shipped_order（有効期限ちょうど以降の認証エラーは test_accounts.py::TestLoginStateValidity で検証）",
+      "resolved": true,
+      "rerun": {
+        "target_test": "PASS",
+        "related_tests": "PASS",
+        "full_suite": "PASS"
+      },
+      "note": "full_suite は unit-exec-4（797 passed、失敗 0件）で PASS。最終の unit-exec-5（800 passed、失敗 0件）でも PASS"
+    }
+  ],
+  "database_tests": [
+    {
+      "target": "純粋ロジック（cart/pricing、core/text・money・clock、accounts/validators、payments の応答検証、テンプレートフィルタ）",
+      "strategy": "NOT_APPLICABLE",
+      "database_type": null,
+      "production_database_used": false,
+      "shared_database_used": false
+    },
+    {
+      "target": "決済サービス連携（payments/gateway）",
+      "strategy": "MOCK",
+      "database_type": "Stub ゲートウェイ（遅延・接続不可・応答不正）",
+      "production_database_used": false,
+      "shared_database_used": false
+    },
+    {
+      "target": "ORM を使う services / Web API / 画面 / FR-060 / DB制約（計測実行 unit-exec-9、831件）",
+      "strategy": "CONTAINER",
+      "database_type": "SQLite インメモリの使い捨てテストDB（pytest-django が本番マイグレーションから生成し実行後に破棄。tests/settings.py は MC_DB_* を無視）。Docker は不使用",
+      "production_database_used": false,
+      "shared_database_used": false
+    },
+    {
+      "target": "DB固有分岐の補足確認（test_db_constraints / test_loader / test_catalog / test_admin、214件PASS、非計測。unit-exec-4 時点のテストで実施し、unit-exec-5 で追加した test_loader の1ケースは含まない）",
+      "strategy": "CONTAINER",
+      "database_type": "PostgreSQL 16.16 Docker コンテナ（postgres:16.16-trixie@sha256:ce811508…、127.0.0.1 のみ、実行後に削除）",
+      "production_database_used": false,
+      "shared_database_used": false,
+      "junit": "reports/unit-test/supplementary/postgres-junit.xml"
+    }
+  ],
+  "database_policy_note": "Django ORM の services 層は Repository を分離しないため、DB を使う業務ロジックは使い捨てDBで検証した（Policy の service_and_domain=mock との差異）。DB に依存しないロジックは DB なし、決済連携は Stub で検証。PostgreSQL 固有の分岐（照合順序 C、advisory lock）は PostgreSQL コンテナで補足確認。",
+  "flaky_tests": [],
+  "skipped_tests": [],
+  "formatting": {
+    "item": "QR-UT-004（NFR-EN-11、PEP 8：行長99・コメント/docstring 72）",
+    "files": [
+      "app/tests/settings.py",
+      "app/tests/unit/__init__.py",
+      "app/tests/unit/conftest.py",
+      "app/tests/unit/test_accounts.py",
+      "app/tests/unit/test_admin.py",
+      "app/tests/unit/test_api_common.py",
+      "app/tests/unit/test_cart.py",
+      "app/tests/unit/test_catalog.py",
+      "app/tests/unit/test_core.py",
+      "app/tests/unit/test_db_constraints.py",
+      "app/tests/unit/test_failures.py",
+      "app/tests/unit/test_loader.py",
+      "app/tests/unit/test_orders.py",
+      "app/tests/unit/test_payments.py",
+      "app/tests/unit/test_pricing.py",
+      "app/tests/unit/test_request_log_and_headers.py",
+      "app/tests/unit/test_settings.py",
+      "app/tests/unit/test_web_account.py",
+      "app/tests/unit/test_web_admin.py",
+      "app/tests/unit/test_web_helpers.py",
+      "app/tests/unit/test_web_shop.py"
+    ],
+    "lint": "tests/** の一時除外を外した設定（--config \"lint.per-file-ignores = {}\"）で ruff check app/tests/unit app/tests/settings.py → All checks passed（0件、整形前 616件）",
+    "behaviour_unchanged": "整形前後の AST（docstring を除く）が全20ファイルで一致。docstring・コメントの文言は空白の違いを除き一致。期待値・Assertion は無変更",
+    "trace_annotation_changes": [
+      "ファイル先頭の trace 注釈を72文字以内の複数行に分割（ID と順序は不変）",
+      "72文字を超える定義単位の trace 注釈は、要件ID を trace 行に残し、AC ID を直前の '# AC:' コメント行へ移動（trace_check は定義直前の trace 行を1行だけ読むため。ファイル先頭の trace には全 AC が残る）",
+      "test_db_constraints.py::TestConstraints と test_web_shop.py::TestOrderScreens の trace はカンマ区切りの空白を省いて1行に収めた（ID は不変）",
+      "test_failures.py の補助関数 _raise の trace を FR 14件から NFR-SC-10 に変更（14件の FR は1行72文字に収まらず、補助関数は要件を assert しない。FR は各テストクラスに注釈済みで、要件→テストの対応は不変）"
+    ]
+  },
+  "changes_from_unit_exec_5": {
+    "requirement_coverage": [
+      {
+        "requirement": "FR-002",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestCheckOrderForLoginStatesNoLongerValid",
+          "app/tests/unit/test_request_log_and_headers.py::TestNoConfidentialValuesInProcessLog",
+          "app/tests/unit/test_request_log_and_headers.py::TestProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "FR-003",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestCheckOrderForLoginStatesNoLongerValid",
+          "app/tests/unit/test_request_log_and_headers.py::TestNoConfidentialValuesInProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "FR-010",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestCheckOrderForLoginStatesNoLongerValid",
+          "app/tests/unit/test_request_log_and_headers.py::TestProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "FR-021",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestCheckOrderForLoginStatesNoLongerValid",
+          "app/tests/unit/test_request_log_and_headers.py::TestProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "FR-030",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestNoConfidentialValuesInProcessLog",
+          "app/tests/unit/test_request_log_and_headers.py::TestProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "FR-041",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestCheckOrderForLoginStatesNoLongerValid",
+          "app/tests/unit/test_request_log_and_headers.py::TestNoConfidentialValuesInProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "NFR-OM-01",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "NFR-OM-18",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "NFR-SC-06",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestNoConfidentialValuesInProcessLog"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "NFR-SC-08",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestCheckOrderForLoginStatesNoLongerValid",
+          "app/tests/unit/test_request_log_and_headers.py::TestStorageFailureWhileIdentifyingTheCaller"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "NFR-SC-10",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestStorageFailureWhileIdentifyingTheCaller"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "NFR-EN-05",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestContentSecurityPolicy",
+          "app/tests/unit/test_request_log_and_headers.py::TestScreensUseOnlySiteResources"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "NFR-OM-11",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestNoConfidentialValuesInProcessLog",
+          "app/tests/unit/test_request_log_and_headers.py::TestProcessLog",
+          "app/tests/unit/test_request_log_and_headers.py::TestStorageFailureWhileIdentifyingTheCaller"
+        ],
+        "removed": [],
+        "unit_testable": true
+      },
+      {
+        "requirement": "NFR-SC-21",
+        "added": [
+          "app/tests/unit/test_request_log_and_headers.py::TestContentSecurityPolicy",
+          "app/tests/unit/test_request_log_and_headers.py::TestScreensUseOnlySiteResources"
+        ],
+        "removed": [],
+        "unit_testable": true
+      }
+    ],
+    "acceptance_criteria": [
+      {
+        "test": "app/tests/unit/test_loader.py::TestResetAndExistingData",
+        "before": [],
+        "after": [
+          "AC-UC-013-004",
+          "AC-UC-013-005",
+          "AC-UC-013-007"
+        ]
+      },
+      {
+        "test": "app/tests/unit/test_loader.py::TestFileAndArgumentErrors",
+        "before": [],
+        "after": [
+          "AC-UC-013-009",
+          "AC-UC-013-011"
+        ]
+      }
+    ]
+  },
+  "changes_from_unit_exec_7": {
+    "trigger": "implementation-result.md 13章（IT-DEF-R9-001/002）",
+    "added_tests": [
+      "app/tests/unit/test_web_account.py::TestSessionExtension (6 cases)",
+      "app/tests/unit/test_request_log_and_headers.py::TestSessionExtensionProcessLog (1 case)",
+      "app/tests/unit/test_web_shop.py::TestCategoryListStructure (2 cases)"
+    ],
+    "production_code_changed_by_unit_test": false,
+    "defects": []
+  },
+  "changes_from_unit_exec_8": {
+    "trigger": "実行版記録（reports/unit-test/trace-execution.json）の再記録。SDLC Orchestrator の委譲（dispatch-unit-5）",
+    "added_tests": [],
+    "test_code_changed": false,
+    "production_code_changed_by_unit_test": false,
+    "testcase_set_identical_to_unit_exec_8": true,
+    "uncovered_locations_identical_to_unit_exec_8": true,
+    "trace_record": "直後にシステムの python で trace_check.py --record-test-run unit_test（終了値 0、JUnit SHA-256 e563119a7d0801dbbd17bf133ce37e93b667c5a93fd29a901a54aab7f5d24721）。scope 付きの trace_check は実行していない",
+    "defects": []
+  }
+}

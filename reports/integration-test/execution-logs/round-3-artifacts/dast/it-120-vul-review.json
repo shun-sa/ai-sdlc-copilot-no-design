@@ -1,0 +1,17 @@
+{
+  "dast_medium_or_higher": {
+    "Medium | Content Security Policy (CSP) Header Not Set | 693 | 10038": [
+      "http://app:8000/",
+      "http://app:8000/?keyword=%E3%83%9E%E3%82%B0&sort=price_asc",
+      "http://app:8000/admin/orders",
+      "http://app:8000/admin/orders/4",
+      "http://app:8000/admin/orders/6",
+      "http://app:8000/admin/orders?status=paid&buyer_email=buyer",
+      "http://app:8000/admin/skus",
+      "http://app:8000/admin/skus?product_name=%E3%83%9E%E3%82%B0&low_stock_only=false",
+      "http://app:8000/cart",
+      "http://app:8000/cart/coupon/apply"
+    ]
+  },
+  "VUL-08 internal service reachable (NFR-SC-26)": "5432:5432"
+}

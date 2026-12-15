@@ -1,0 +1,5424 @@
+{
+  "case_id": "IT-155",
+  "requirement_id": "NFR-US-05",
+  "expected_result": "全14画面で JIS X 8341-3:2016 適合レベルA の全達成基準に適合（不適合0件、該当なしは理由付き）",
+  "standard": "JIS X 8341-3:2016（=WCAG 2.0）適合レベルA 25 達成基準。WCAG 2.1 で追加された適合レベルA 5 達成基準は参考判定",
+  "source": {
+    "path": "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155-checklist.json",
+    "sha256": "2acc569f99a87bab535b48c388163e277e9dac7eb46d201475211b6bd79aa5c1"
+  },
+  "judged_by": "結合試験の自動テスト（判定規則はテストコード、根拠は各状態の採取結果）。要件は実施者を指定していない（reports/requirements/blocked-nfr-confirmation.md 4章 IT-155）",
+  "states": [
+    "SCR-001",
+    "SCR-002",
+    "SCR-003",
+    "SCR-004",
+    "SCR-005",
+    "SCR-006",
+    "SCR-007",
+    "SCR-008",
+    "SCR-009",
+    "SCR-010",
+    "SCR-101",
+    "SCR-102",
+    "SCR-103",
+    "SCR-901",
+    "SCR-002(入力エラー)",
+    "SCR-003(入力エラー)",
+    "SCR-004(入力エラー)",
+    "SCR-005(入力エラー)",
+    "SCR-006(入力エラー)",
+    "SCR-102(入力エラー)",
+    "SCR-103(入力エラー)"
+  ],
+  "summary": {
+    "jis_criteria": 25,
+    "screens": 14,
+    "judgements": 350,
+    "conform": 230,
+    "nonconform": 11,
+    "not_applicable": 109,
+    "criteria_with_nonconformity": [
+      "1.3.1",
+      "2.2.1"
+    ],
+    "wcag21_reference": {
+      "criteria": 5,
+      "conform": 28,
+      "nonconform": 0,
+      "not_applicable": 42
+    }
+  },
+  "per_criterion": [
+    {
+      "sc": "1.1.1",
+      "name": "非テキストコンテンツ",
+      "jis": true,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "1.2.1",
+      "name": "音声のみ及び映像のみ（収録済み）",
+      "jis": true,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "1.2.2",
+      "name": "キャプション（収録済み）",
+      "jis": true,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "1.2.3",
+      "name": "音声解説、又はメディアに対する代替（収録済み）",
+      "jis": true,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "1.3.1",
+      "name": "情報及び関係性",
+      "jis": true,
+      "適合": 13,
+      "不適合": 1,
+      "該当なし": 0
+    },
+    {
+      "sc": "1.3.2",
+      "name": "意味のある順序",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "1.3.3",
+      "name": "感覚的な特徴",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "1.4.1",
+      "name": "色の使用",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "1.4.2",
+      "name": "音声の制御",
+      "jis": true,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "2.1.1",
+      "name": "キーボード",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "2.1.2",
+      "name": "キーボードトラップなし",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "2.2.1",
+      "name": "タイミング調整可能",
+      "jis": true,
+      "適合": 0,
+      "不適合": 10,
+      "該当なし": 4
+    },
+    {
+      "sc": "2.2.2",
+      "name": "一時停止、停止及び非表示",
+      "jis": true,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "2.3.1",
+      "name": "3回の閃光、又は閾値以下",
+      "jis": true,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "2.4.1",
+      "name": "ブロックスキップ",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "2.4.2",
+      "name": "ページタイトル",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "2.4.3",
+      "name": "フォーカス順序",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "2.4.4",
+      "name": "リンクの目的（コンテキスト内）",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "3.1.1",
+      "name": "ページの言語",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "3.2.1",
+      "name": "フォーカス時",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "3.2.2",
+      "name": "入力時",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "3.3.1",
+      "name": "エラーの特定",
+      "jis": true,
+      "適合": 7,
+      "不適合": 0,
+      "該当なし": 7
+    },
+    {
+      "sc": "3.3.2",
+      "name": "ラベル又は説明",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "4.1.1",
+      "name": "構文解析",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "4.1.2",
+      "name": "名前（name）・役割（role）及び値（value）",
+      "jis": true,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "2.1.4",
+      "name": "文字キーのショートカット（WCAG 2.1）",
+      "jis": false,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "2.5.1",
+      "name": "ポインタのジェスチャ（WCAG 2.1）",
+      "jis": false,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    },
+    {
+      "sc": "2.5.2",
+      "name": "ポインタのキャンセル（WCAG 2.1）",
+      "jis": false,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "2.5.3",
+      "name": "ラベルを含む名前（name）（WCAG 2.1）",
+      "jis": false,
+      "適合": 14,
+      "不適合": 0,
+      "該当なし": 0
+    },
+    {
+      "sc": "2.5.4",
+      "name": "動きによる起動（WCAG 2.1）",
+      "jis": false,
+      "適合": 0,
+      "不適合": 0,
+      "該当なし": 14
+    }
+  ],
+  "nonconformities": [
+    {
+      "screen": "SCR-001",
+      "sc": "1.3.1",
+      "verdict": "不適合",
+      "reasons": [
+        "字下げだけで階層を示す平らなリスト ul.category-tree (字下げ [0, 19]px: ['すべての商品（選択中） @0px', 'ブラウザ分類ck @0px', 'ブラウザ子分類ck @19px'])"
+      ],
+      "defect_id": "IT-DEF-R9-002",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, SCR-001-V01"
+    },
+    {
+      "screen": "SCR-002",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない",
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-005",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない",
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-006",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない",
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-007",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-008",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-009",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-010",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-101",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-102",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない",
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    },
+    {
+      "screen": "SCR-103",
+      "sc": "2.2.1",
+      "verdict": "不適合",
+      "reasons": [
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない",
+        "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+      ],
+      "defect_id": "IT-DEF-R9-001",
+      "requirement_id": "NFR-US-05, NFR-LG-08, UI-39, NFR-SC-09, CMN-10（制約として維持）"
+    }
+  ],
+  "wcag21_reference_nonconformities": [],
+  "time_limits": {
+    "visitor": {
+      "signup_after_31_minutes": true,
+      "login_after_31_minutes": true
+    },
+    "SCR-002": {
+      "operation": "form.add-to-cart button[type=submit] 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-002",
+      "time_limit": true
+    },
+    "SCR-005": {
+      "operation": "reload 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-005",
+      "time_limit": true
+    },
+    "SCR-006": {
+      "operation": "button:text-is(\"注文を確定する\") 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-006",
+      "input_after_login": {
+        "#recipient_name": "閲覧 購入者ck",
+        "#phone": ""
+      },
+      "time_limit": true
+    },
+    "SCR-007": {
+      "operation": "reload 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-007",
+      "time_limit": true
+    },
+    "SCR-008": {
+      "operation": "button:text-is(\"支払う\") 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-008",
+      "order_status": "created",
+      "time_limit": true
+    },
+    "SCR-009": {
+      "operation": "reload 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-009",
+      "time_limit": true
+    },
+    "SCR-010": {
+      "operation": "reload 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-010",
+      "time_limit": true
+    },
+    "SCR-101": {
+      "operation": "reload 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-101",
+      "time_limit": true
+    },
+    "SCR-102": {
+      "operation": "reload 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-102",
+      "time_limit": true
+    },
+    "SCR-103": {
+      "operation": "reload 31 minutes after the last request",
+      "warning_or_extension_before_limit": false,
+      "landed": "SCR-004",
+      "message": "ログインが必要です。ログインしていないか、30分間操作がなかったためログインが切れています。",
+      "after_login": "SCR-103",
+      "time_limit": true
+    }
+  },
+  "time_limit_controls_on_screens": [],
+  "cross_reference": {
+    "it-106": {
+      "SCR-001": 0,
+      "SCR-002": 0,
+      "SCR-003": 0,
+      "SCR-004": 0,
+      "SCR-005": 0,
+      "SCR-006": 0,
+      "SCR-007": 0,
+      "SCR-008": 0,
+      "SCR-009": 0,
+      "SCR-010": 0,
+      "SCR-101": 0,
+      "SCR-102": 0,
+      "SCR-103": 0,
+      "SCR-901": 0,
+      "SCR-003(入力エラー)": 0,
+      "SCR-006(入力エラー)": 0
+    },
+    "it-156": true
+  },
+  "matrix": [
+    {
+      "sc": "1.1.1",
+      "name": "非テキストコンテンツ",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（img・svg・canvas・object・embed・iframe・area・input[type=image]、背景画像・生成内容）、axe",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "非テキストコンテンツ0件"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "1.2.1",
+      "name": "音声のみ及び映像のみ（収録済み）",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（video・audio・object・embed・iframe）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "1.2.2",
+      "name": "キャプション（収録済み）",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（video・audio・object・embed・iframe）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "1.2.3",
+      "name": "音声解説、又はメディアに対する代替（収録済み）",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（video・audio・object・embed・iframe）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "音声・映像0件"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "1.3.1",
+      "name": "情報及び関係性",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（見出し、表の th/scope、ラベルの関連付け、fieldset/legend、字下げで階層を示すリスト、見出しの体裁の文字）、axe、スクリーンショット",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "不適合",
+              "reason": "字下げだけで階層を示す平らなリスト ul.category-tree (字下げ [0, 19]px: ['すべての商品（選択中） @0px', 'ブラウザ分類ck @0px', 'ブラウザ子分類ck @19px'])"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "見出し（h1 1件・レベルの飛びなし）、表の th/scope、全入力項目のラベル、選択肢のfieldset/legend、一覧・詳細の構造が要素で表され、表示だけで示す構造なし"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "1.3.2",
+      "name": "意味のある順序",
+      "jis_x_8341_3_2016": true,
+      "method": "計算済みスタイル（order・reverse・rtl・absolute/fixed・float・grid 配置）、Tab 順",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "order・reverse・rtl・absolute/fixed・float・grid 配置なしで表示順=DOM順"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "1.3.3",
+      "name": "感覚的な特徴",
+      "jis_x_8341_3_2016": true,
+      "method": "画面の全文（形・大きさ・位置・色・音の表現）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "画面の説明文に形・大きさ・位置・音だけで示す表現なし"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "1.4.1",
+      "name": "色の使用",
+      "jis_x_8341_3_2016": true,
+      "method": "計算済みスタイル（文中リンクの下線・枠、フォーカス時の outline）、スクリーンショット",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "文中のリンクは下線付き、フォーカスは3pxの枠線、状態・必須・エラーは文字で表示"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "1.4.2",
+      "name": "音声の制御",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（audio・video）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "自動再生する音声0件"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.1.1",
+      "name": "キーボード",
+      "jis_x_8341_3_2016": true,
+      "method": "ブラウザ操作（Tab で全操作部品に到達）、DOM（on属性・独自の役割）、登録されたイベント、IT-107（キーボードだけの操作）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "全35操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "全11操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全11操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "全12操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全12操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "全10操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全10操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "全14操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全14操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "全14操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全14操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "全8操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "全9操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "全8操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "全9操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "全10操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "全17操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全15操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "全8操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全8操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "全7操作部品が Tab で到達できる標準の要素（a・button・input・select）"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.1.2",
+      "name": "キーボードトラップなし",
+      "jis_x_8341_3_2016": true,
+      "method": "ブラウザ操作（Tab・Shift+Tab で画面外へ抜ける、同じ要素の連続保持10回未満）、IT-156",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "Tab・Shift+Tab で全要素を通過し画面外へ抜ける"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.2.1",
+      "name": "タイミング調整可能",
+      "jis_x_8341_3_2016": true,
+      "method": "ブラウザ操作（ブラウザの時計を29分40秒進める）、サーバーの時計を31分後へ進めた操作、画面上の解除・延長の手段の文言",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "ログイン状態を要しない画面で制限時間なし"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "ログイン状態を要しない画面で制限時間なし"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ログイン状態を要しない画面で制限時間なし"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "ログイン状態を要しない画面で制限時間なし"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ログイン状態を要しない画面で制限時間なし"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "不適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "不適合",
+              "reason": "無操作30分でログイン状態が切断される制限時間に対し、解除・調整・延長（終了前の警告と20秒以上の猶予）の手段なし。例外（実時間・必須・20時間）に当たらない"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "ログイン状態を要しない画面で制限時間なし"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.2.2",
+      "name": "一時停止、停止及び非表示",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（animation・marquee・blink・video・meta refresh）、IT-156",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "動き・点滅・自動更新0件"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.3.1",
+      "name": "3回の閃光、又は閾値以下",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（animation・marquee・blink・video）、IT-156",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "閃光する内容0件"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.4.1",
+      "name": "ブロックスキップ",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（header・nav の名前・main・main の最初の見出し h1）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "繰り返しの共通表示（header・nav）の後に main と h1 があり、ランドマークと見出しで読み飛ばせる"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.4.2",
+      "name": "ページタイトル",
+      "jis_x_8341_3_2016": true,
+      "method": "document.title と UI要件の画面名",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "タイトル「商品一覧｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "タイトル「商品詳細｜MiniCommerce」"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "タイトル「商品詳細｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "タイトル「会員登録｜MiniCommerce」"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "タイトル「会員登録｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "タイトル「ログイン｜MiniCommerce」"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "タイトル「ログイン｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "タイトル「カート｜MiniCommerce」"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "タイトル「カート｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "タイトル「注文手続き｜MiniCommerce」"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "タイトル「注文手続き｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "タイトル「注文完了｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "タイトル「支払（模擬決済）｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "タイトル「注文履歴一覧｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "タイトル「注文詳細｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "タイトル「在庫単位一覧（管理）｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "タイトル「注文一覧（管理）｜MiniCommerce」"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "タイトル「注文一覧（管理）｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "タイトル「注文詳細（管理）｜MiniCommerce」"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "タイトル「注文詳細（管理）｜MiniCommerce」"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "タイトル「エラー｜MiniCommerce」"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.4.3",
+      "name": "フォーカス順序",
+      "jis_x_8341_3_2016": true,
+      "method": "ブラウザ操作（Tab・Shift+Tab の順序＝DOM順）、正の tabindex、IT-156",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "フォーカス順=DOM順=表示順（正の tabindex なし）"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.4.4",
+      "name": "リンクの目的（コンテキスト内）",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（全リンクの文言・行き先・ナビゲーションの名前）、axe",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "リンク文言（ナビゲーションの名前・表のセルを含む）で行き先が分かる"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "3.1.1",
+      "name": "ページの言語",
+      "jis_x_8341_3_2016": true,
+      "method": "html の lang、axe",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "html lang=ja"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "3.2.1",
+      "name": "フォーカス時",
+      "jis_x_8341_3_2016": true,
+      "method": "ブラウザ操作（フォーカス移動中の遷移・新しいウィンドウ・ダイアログ・URL変化）、IT-156",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "フォーカスの移動で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "3.2.2",
+      "name": "入力時",
+      "jis_x_8341_3_2016": true,
+      "method": "ブラウザ操作（全入力項目を1つずつ変更した後の遷移・新しいウィンドウ・ダイアログ・URL変化）、IT-156",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "2項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "2項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "2項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "5項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "5項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "3項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "3項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "3項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "3項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "7項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "7項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "1項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "3項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "1項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "1項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "4項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "9項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "9項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "1項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "1項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "1項目の変更で遷移・新しいウィンドウ・ダイアログなし"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "3.3.1",
+      "name": "エラーの特定",
+      "jis_x_8341_3_2016": true,
+      "method": "入力エラーの状態（SCR-002・003・004・005・006・102・103）の DOM（role=alert・項目名と理由）、スクリーンショット",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "SCR-001-IN01〜03 は任意の自由入力・選択肢で入力エラーの条件なし"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "エラーを文字で示し、項目名と理由を項目の位置に表示（role=alert）"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "エラーを文字で示し、項目名と理由を項目の位置に表示（role=alert）"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "エラーを文字で示し、項目名と理由を項目の位置に表示（role=alert）"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "エラーを文字で示し、項目名と理由を項目の位置に表示（role=alert）"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "エラーを文字で示し、項目名と理由を項目の位置に表示（role=alert）"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "入力項目なし（共通表示の検索は SCR-001 と同じ）"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "SCR-008-IN01 は選択肢2つ・初期値『承認』でエラー値を入力できない"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "入力項目なし（共通表示の検索は SCR-001 と同じ）"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "入力項目なし（キャンセルは確認ダイアログの操作）"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "SCR-101-IN01〜04 は任意の自由入力・選択肢で入力エラーの条件なし"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "エラーを文字で示し、項目名と理由を項目の位置に表示（role=alert）"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "エラーを文字で示し、項目名と理由を項目の位置に表示（role=alert）"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "入力項目なし（共通表示の検索は SCR-001 と同じ）"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "3.3.2",
+      "name": "ラベル又は説明",
+      "jis_x_8341_3_2016": true,
+      "method": "DOM（表示されたラベル・legend・必須の表示）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "全入力項目に表示されたラベル（必須は「（必須）」、選択肢は legend）"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "4.1.1",
+      "name": "構文解析",
+      "jis_x_8341_3_2016": true,
+      "method": "送信HTMLの構文（開始・終了タグ、入れ子、属性・id の重複）、DOM と送信HTMLの要素数の比較",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "送信HTMLの開始・終了タグ・入れ子が完全、属性・id の重複なし、DOM と要素数が一致"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "4.1.2",
+      "name": "名前（name）・役割（role）及び値（value）",
+      "jis_x_8341_3_2016": true,
+      "method": "アクセシビリティツリー（DevTools プロトコル：全操作部品の役割・名前）、DOM（独自の役割）、axe",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品35件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品11件に名前・役割・値（標準要素）"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品11件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品12件に名前・役割・値（標準要素）"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品12件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品10件に名前・役割・値（標準要素）"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品10件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品14件に名前・役割・値（標準要素）"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品14件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品14件に名前・役割・値（標準要素）"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品14件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品8件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品10件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品8件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品9件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品10件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品17件に名前・役割・値（標準要素）"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品15件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品8件に名前・役割・値（標準要素）"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品8件に名前・役割・値（標準要素）"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "アクセシビリティツリーの操作部品7件に名前・役割・値（標準要素）"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.1.4",
+      "name": "文字キーのショートカット（WCAG 2.1）",
+      "jis_x_8341_3_2016": false,
+      "method": "登録されたイベント（keydown・keyup・keypress）、accesskey",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "文字キーのショートカットなし"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.5.1",
+      "name": "ポインタのジェスチャ（WCAG 2.1）",
+      "jis_x_8341_3_2016": false,
+      "method": "登録されたイベント（touch・pointermove・gesture・wheel）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "ジェスチャ操作なし"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.5.2",
+      "name": "ポインタのキャンセル（WCAG 2.1）",
+      "jis_x_8341_3_2016": false,
+      "method": "登録されたイベント（mousedown・pointerdown・touchstart）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "起動は標準要素のクリック（アップイベント）だけ。登録されたイベント ['pageshow', 'submit']"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.5.3",
+      "name": "ラベルを含む名前（name）（WCAG 2.1）",
+      "jis_x_8341_3_2016": false,
+      "method": "DOM（aria-label・aria-labelledby・title による名前の上書き）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "適合",
+          "states": {
+            "SCR-001": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "適合",
+          "states": {
+            "SCR-002": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "適合",
+          "states": {
+            "SCR-003": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "適合",
+          "states": {
+            "SCR-004": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "適合",
+          "states": {
+            "SCR-005": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "適合",
+          "states": {
+            "SCR-006": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "適合",
+          "states": {
+            "SCR-007": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "適合",
+          "states": {
+            "SCR-008": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "適合",
+          "states": {
+            "SCR-009": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "適合",
+          "states": {
+            "SCR-010": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "適合",
+          "states": {
+            "SCR-101": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "適合",
+          "states": {
+            "SCR-102": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "適合",
+          "states": {
+            "SCR-103": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "適合",
+          "states": {
+            "SCR-901": {
+              "verdict": "適合",
+              "reason": "名前は表示されたラベル・文言（aria-label・title の上書きなし）"
+            }
+          }
+        }
+      }
+    },
+    {
+      "sc": "2.5.4",
+      "name": "動きによる起動（WCAG 2.1）",
+      "jis_x_8341_3_2016": false,
+      "method": "登録されたイベント（devicemotion・deviceorientation）",
+      "verdicts": {
+        "SCR-001": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-001": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-002": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-002": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            },
+            "SCR-002(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-003": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-003": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            },
+            "SCR-003(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-004": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-004": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            },
+            "SCR-004(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-005": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-005": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            },
+            "SCR-005(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-006": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-006": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            },
+            "SCR-006(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-007": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-007": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-008": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-008": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-009": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-009": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-010": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-010": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-101": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-101": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-102": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-102": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            },
+            "SCR-102(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-103": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-103": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            },
+            "SCR-103(入力エラー)": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        },
+        "SCR-901": {
+          "verdict": "該当なし",
+          "states": {
+            "SCR-901": {
+              "verdict": "該当なし",
+              "reason": "動きによる操作なし"
+            }
+          }
+        }
+      }
+    }
+  ],
+  "evidence_files": [
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-001.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-001.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-001.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-002.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-002.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-002.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-002_入力エラー_.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-002_入力エラー_.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-002_入力エラー_.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-003.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-003.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-003.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-003_入力エラー_.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-003_入力エラー_.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-003_入力エラー_.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-004.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-004.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-004.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-004_入力エラー_.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-004_入力エラー_.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-004_入力エラー_.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-005.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-005.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-005.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-005_入力エラー_.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-005_入力エラー_.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-005_入力エラー_.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-006.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-006.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-006.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-006_入力エラー_.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-006_入力エラー_.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-006_入力エラー_.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-007.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-007.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-007.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-008.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-008.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-008.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-009.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-009.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-009.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-010.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-010.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-010.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-101.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-101.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-101.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-102.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-102.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-102.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-102_入力エラー_.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-102_入力エラー_.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-102_入力エラー_.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-103.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-103.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-103.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-103_入力エラー_.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-103_入力エラー_.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-103_入力エラー_.sent.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-901.dom.html",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-901.jpg",
+    "reports/integration-test/execution-logs/round-9-artifacts/a11y/it-155/SCR-901.sent.html"
+  ]
+}

@@ -1,0 +1,20 @@
+{
+  "signature": {
+    "origin_phase": "IMPLEMENTATION",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/Dockerfile",
+    "requirement_reference": "NFR-PF-16",
+    "test_case": "IT-079 (IT-DEF-R3-001)",
+    "stable_error_type": "capacity_increase_procedure_missing"
+  },
+  "action": "FAILURE",
+  "cycle": 0,
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+  "validation_result": "reports/integration-test/execution-logs/round-3-validation-result.json",
+  "errors": [
+    "IT-079: final AUTOMATABLE case result is 'FAIL', expected PASS."
+  ],
+  "repair": "",
+  "impact": "NFR-PF-16 未達：処理能力の増強手順が無く、ワーカー数がDockerfile CMDに固定（設定だけで増強不可）",
+  "recommended_route": "IMPLEMENTATION"
+}

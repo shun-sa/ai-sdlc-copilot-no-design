@@ -1,0 +1,16 @@
+{
+  "started_at": "2026-12-13T23:52:29.199366+00:00",
+  "finished_at": "2026-12-13T23:59:04.086938+00:00",
+  "exit_code": 0,
+  "command": "python app/tests/integration/run_integration.py ",
+  "pytest_database": {
+    "image": "postgres:16.16-trixie@sha256:ce81150802644ddfac1db4da9e63be6f2a3818aa6ee98a7a28838aeea65dc37a",
+    "bind": "127.0.0.1:55433",
+    "removed": true
+  },
+  "env01": {
+    "compose_project": "mc-it",
+    "removed_with": "docker compose down -v"
+  },
+  "python": "3.12.9"
+}

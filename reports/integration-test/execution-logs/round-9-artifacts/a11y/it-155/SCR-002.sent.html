@@ -1,0 +1,74 @@
+
+
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<title>商品詳細｜MiniCommerce</title>
+<link rel="stylesheet" href="/static/web/style.css">
+<script src="/static/web/app.js" defer></script>
+</head>
+<body>
+<div class="verification-notice" role="note">稼働確認用：決済・出荷は模擬です。実際の支払・商品発送は行いません。</div>
+<header class="site-header">
+
+  <a class="brand" href="/">MiniCommerce</a>
+  <form method="get" action="/" class="header-search" role="search">
+    <label for="header-keyword">キーワード</label>
+    <input id="header-keyword" type="search" name="keyword" value="">
+    
+    <button type="submit">検索</button>
+  </form>
+  <nav class="global-nav" aria-label="メニュー">
+    <a href="/cart">カート</a>
+    <a href="/orders">注文履歴</a>
+    
+      <a href="/login">ログイン</a>
+    
+  </nav>
+
+</header>
+<main>
+
+
+<h1>ブラウザ商品ck00</h1>
+
+<dl class="details">
+  <dt>商品コード</dt><dd>P-00532</dd>
+  <dt>所属分類</dt><dd><a href="/?category_id=56">ブラウザ子分類ck</a></dd>
+  <dt>商品説明</dt><dd class="description">説明</dd>
+</dl>
+<table class="list">
+  <caption>規格（在庫単位）</caption>
+  <thead><tr><th scope="col">SKU</th><th scope="col">規格名</th><th scope="col">価格</th><th scope="col">在庫数量</th><th scope="col">在庫状況</th></tr></thead>
+  <tbody>
+  
+    <tr><td>SKU-00557</td><td>標準</td><td>1,100円（税込）／1,000円（税抜）</td><td>49個</td><td>在庫あり</td></tr>
+  
+  </tbody>
+</table>
+
+  
+  <form method="post" action="/products/274/add-to-cart" class="add-to-cart">
+    <input type="hidden" name="csrfmiddlewaretoken" value="uzD3WPng0bqehQermgOg5opqo68vy3XEu7ccneku5CAK3Ev4y4khd8BCcyg40VoT"><input type="hidden" name="form_token" value="D_1phso8tj98c-T6rdi_lgbb5ex-Jm6R">
+    <input type="hidden" name="return_to" value="/products/274">
+    <p>
+      <label for="sku_id">規格（必須）</label>
+      <select id="sku_id" name="sku_id">
+        <option value="332" selected>標準（SKU-00557）</option>
+      </select>
+      
+    </p>
+    <p>
+      <label for="quantity">数量（必須）</label>
+      <input id="quantity" name="quantity" value="1" inputmode="numeric" size="4">
+      
+    </p>
+    <button type="submit">カートに入れる</button>
+  </form>
+
+<p><a href="/">商品一覧へ戻る</a></p>
+
+</main>
+</body>
+</html>

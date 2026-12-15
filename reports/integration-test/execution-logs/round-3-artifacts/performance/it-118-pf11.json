@@ -1,0 +1,10 @@
+{
+  "requests": 20096,
+  "system_errors": 0,
+  "business_errors": 0,
+  "system_error_ratio": 0.0,
+  "users": 310,
+  "negative_stock_skus": 0,
+  "amount_mismatch_orders": 0,
+  "orders_total": 113190
+}

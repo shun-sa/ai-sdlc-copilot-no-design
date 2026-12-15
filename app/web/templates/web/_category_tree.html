@@ -1,0 +1,8 @@
+{# trace: FR-010, FR-011, SCR-001, NFR-US-05 #}
+{# SCR-001-V01: one level of the category tree; children are nested lists (JIS X 8341-3 1.3.1). #}
+{% for category in nodes %}
+<li><a href="{% querystring category_id=category.category_id page=None %}">{{ category.name }}</a>{% if category.category_id == selected_category_id %}（選択中）{% endif %}{% if category.children %}
+  <ul>
+  {% include "web/_category_tree.html" with nodes=category.children %}
+  </ul>{% endif %}</li>
+{% endfor %}

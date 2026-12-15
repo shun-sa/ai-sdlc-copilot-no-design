@@ -1,0 +1,10 @@
+{
+  "check_id": "it-117-round5-junit",
+  "command": [
+    "C:\\Users\\shuns\\Desktop\\project\\ai-sdlc-copilot-no-design\\.venv\\Scripts\\python.exe",
+    "-c",
+    "import sys,xml.etree.ElementTree as E;r=E.parse('reports/integration-test/execution-logs/round-5-junit.xml').getroot();c=[t for t in r.iter('testcase') if t.get('name')=='test_it_117_two_hour_endurance'];sys.exit(0 if len(c)==1 and c[0].find('failure') is None and c[0].find('error') is None else 1)"
+  ],
+  "result_path": "reports/loop-control/checks/it-117-round5-junit.json",
+  "timeout_seconds": 60
+}

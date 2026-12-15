@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+.pytest_cache/
+.ruff_cache/
+*.sqlite3
+staticfiles/
+.env
+# Initial data definitions contain plain-text passwords and are kept outside the image (DCN-08, VUL-08).
+# ENV-01 reads seed/initial_data.json through the ./app bind mount of compose.yaml.
+seed/

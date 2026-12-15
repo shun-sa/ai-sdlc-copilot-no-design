@@ -1,0 +1,148 @@
+{
+  "request_ids": {
+    "FR-001": "om11-347fa2-FR-001",
+    "FR-001-input-error": "om11-347fa2-FR-001-input-error",
+    "FR-002-failure": "om11-347fa2-FR-002-failure",
+    "FR-002": "om11-347fa2-FR-002",
+    "FR-004": "om11-347fa2-FR-004",
+    "FR-010": "om11-347fa2-FR-010",
+    "FR-011": "om11-347fa2-FR-011",
+    "FR-012": "om11-347fa2-FR-012",
+    "FR-020": "om11-347fa2-FR-020",
+    "FR-021": "om11-347fa2-FR-021",
+    "FR-021-business-error": "om11-347fa2-FR-021-business-error",
+    "FR-022": "om11-347fa2-FR-022",
+    "FR-023": "om11-347fa2-FR-023",
+    "FR-024": "om11-347fa2-FR-024",
+    "FR-025": "om11-347fa2-FR-025",
+    "FR-030": "om11-347fa2-FR-030",
+    "FR-031-declined": "om11-347fa2-FR-031-declined",
+    "FR-031-service-error": "om11-347fa2-FR-031-service-error",
+    "FR-031": "om11-347fa2-FR-031",
+    "FR-032": "om11-347fa2-FR-032",
+    "FR-033": "om11-347fa2-FR-033",
+    "auth-error": "om11-347fa2-auth-error",
+    "permission-error": "om11-347fa2-permission-error",
+    "not-found": "om11-347fa2-not-found",
+    "FR-040": "om11-347fa2-FR-040",
+    "FR-041": "om11-347fa2-FR-041",
+    "FR-042": "om11-347fa2-FR-042",
+    "FR-043": "om11-347fa2-FR-043",
+    "FR-044": "om11-347fa2-FR-044",
+    "FR-034": "om11-347fa2-FR-034",
+    "FR-045": "om11-347fa2-FR-045",
+    "system-error": "om11-347fa2-system-error",
+    "db-connection-lost": "om11-347fa2-db-connection-lost",
+    "FR-003": "om11-347fa2-FR-003"
+  },
+  "problems": {
+    "LOG-01": [
+      "FR-001: start/end entries ['member_registration']",
+      "FR-002: start/end entries ['login']",
+      "FR-004: start/end entries []",
+      "FR-010: start/end entries []",
+      "FR-011: start/end entries []",
+      "FR-012: start/end entries []",
+      "FR-020: start/end entries []",
+      "FR-021: start/end entries ['cart_item_add']",
+      "FR-022: start/end entries ['cart_item_quantity_change']",
+      "FR-023: start/end entries ['cart_item_remove']",
+      "FR-024: start/end entries ['coupon_apply']",
+      "FR-025: start/end entries ['coupon_remove']",
+      "FR-030: start/end entries ['order_confirm']",
+      "FR-031: start/end entries ['payment']",
+      "FR-032: start/end entries []",
+      "FR-033: start/end entries []",
+      "FR-040: start/end entries []",
+      "FR-041: start/end entries []",
+      "FR-042: start/end entries []",
+      "FR-043: start/end entries ['order_ship']",
+      "FR-044: start/end entries ['order_deliver']",
+      "FR-034: start/end entries ['order_cancel']",
+      "FR-045: start/end entries ['order_cancel']",
+      "FR-003: start/end entries ['logout']"
+    ]
+  },
+  "app_events_by_operation": {
+    "FR-001": [
+      "member_registration"
+    ],
+    "FR-001-input-error": [
+      "request_rejected"
+    ],
+    "FR-002-failure": [
+      "login",
+      "request_rejected"
+    ],
+    "FR-002": [
+      "login"
+    ],
+    "FR-004": [],
+    "FR-010": [],
+    "FR-011": [],
+    "FR-012": [],
+    "FR-020": [],
+    "FR-021": [
+      "cart_item_add"
+    ],
+    "FR-021-business-error": [
+      "request_rejected"
+    ],
+    "FR-022": [
+      "cart_item_quantity_change"
+    ],
+    "FR-023": [
+      "cart_item_remove"
+    ],
+    "FR-024": [
+      "coupon_apply"
+    ],
+    "FR-025": [
+      "coupon_remove"
+    ],
+    "FR-030": [
+      "order_confirm"
+    ],
+    "FR-031-declined": [
+      "payment",
+      "request_rejected"
+    ],
+    "FR-031-service-error": [
+      "payment"
+    ],
+    "FR-031": [
+      "payment"
+    ],
+    "FR-032": [],
+    "FR-033": [],
+    "auth-error": [
+      "request_rejected"
+    ],
+    "permission-error": [
+      "request_rejected"
+    ],
+    "not-found": [
+      "request_rejected"
+    ],
+    "FR-040": [],
+    "FR-041": [],
+    "FR-042": [],
+    "FR-043": [
+      "order_ship"
+    ],
+    "FR-044": [
+      "order_deliver"
+    ],
+    "FR-034": [
+      "order_cancel"
+    ],
+    "FR-045": [
+      "order_cancel"
+    ],
+    "system-error": [],
+    "db-connection-lost": [],
+    "FR-003": [
+      "logout"
+    ]
+  }
+}

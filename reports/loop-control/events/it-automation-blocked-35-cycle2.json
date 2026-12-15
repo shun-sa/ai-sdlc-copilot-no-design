@@ -1,0 +1,33 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "AUTOMATION_BLOCKED",
+    "artifact": "reports/integration-test/nfr-c10-classification.json",
+    "requirement_reference": "NFR",
+    "test_case": "",
+    "stable_error_type": "nfr_not_executable_in_env01"
+  },
+  "action": "FAILURE",
+  "cycle": 2,
+  "run_id": "RUN-C0-MC-20261214-001-it-round-8",
+  "validation_result": "reports/integration-test/validation-result.json",
+  "errors": [
+    "Applicable criterion is not PASS: authentication",
+    "Applicable criterion is not PASS: database",
+    "Applicable criterion is not PASS: end-to-end-flow",
+    "AUTOMATION_BLOCKED count 27 > allowed 0.",
+    "IT-TE-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+    "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+    "IT-TE-R4-001: rerun.full_suite must be PASS.",
+    "IT-TE-R5-001: rerun.full_suite must be PASS.",
+    "IT-ENV-R6-001: rerun.full_suite must be PASS."
+  ],
+  "repair": "Cycle 2: IT-143 NFR-SC-11 executed via OSV online check (PASS); 7 NOT_RUN items converted to behavior tests from requirement text (PASS); ENV-01-verifiable parts of 4 BLOCKED items split into GAP_FILL IT-156..159 (PASS). Round 8 full run: JUnit 135/135 PASS. Remaining 27 (BLOCKED 22 / NOT_RUN 5) depend on ENV-02, production operations manual (NFR-OM-19), NOQ-01..07, human judgement, or have no observable behavior.",
+  "impact": "27 NFR plan items BLOCKED/NOT_RUN remain (35->27). Integration Validator FAIL; plan PASS rate 83.02%.",
+  "recommended_route": "INTEGRATION_TEST"
+}

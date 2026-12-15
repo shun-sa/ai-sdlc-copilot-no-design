@@ -1,0 +1,45 @@
+/* MiniCommerce screens: plain CSS, no external fonts or CDNs (UI-35). Minimum width 1280px (UI-03). */
+* { box-sizing: border-box; }
+body { margin: 0; font-family: "Yu Gothic", "Meiryo", sans-serif; color: #1f2328; background: #fff; line-height: 1.6; }
+a { color: #0b57d0; }
+a:focus, button:focus, input:focus, select:focus { outline: 3px solid #f2a900; outline-offset: 1px; }
+.verification-notice { background: #fff3cd; color: #5c4400; border-bottom: 1px solid #e0c36a; padding: 6px 24px; font-weight: bold; }
+.site-header { display: flex; align-items: center; gap: 24px; padding: 12px 24px; border-bottom: 1px solid #d0d7de; flex-wrap: wrap; }
+.brand { font-size: 1.4em; font-weight: bold; text-decoration: none; color: #1f2328; }
+.global-nav { display: flex; align-items: center; gap: 16px; margin-left: auto; }
+.header-search { display: flex; align-items: center; gap: 6px; }
+.inline-form { display: inline-flex; align-items: center; gap: 6px; margin: 0; }
+main { padding: 16px 24px 48px; max-width: 1400px; }
+.messages .message { padding: 8px 12px; border-radius: 4px; margin: 4px 0; }
+.message-success, .message-info { background: #e6f4ea; border: 1px solid #8cc79b; }
+.message-error, .message-warning { background: #fdecea; border: 1px solid #e8a39b; }
+.error-box { background: #fdecea; border: 1px solid #e8a39b; padding: 8px 12px; border-radius: 4px; margin: 8px 0; }
+.field-error { display: block; color: #b3261e; font-weight: bold; }
+.warning { color: #b3261e; font-weight: bold; }
+.notice { background: #f6f8fa; border-left: 4px solid #8c959f; padding: 6px 10px; }
+.two-column { display: flex; gap: 24px; }
+.category-panel { width: 260px; flex-shrink: 0; }
+.results { flex: 1; }
+.category-tree { list-style: none; padding-left: 0; }
+.category-tree ul { list-style: none; padding-left: 1.2em; margin: 0; }
+.session-warning { position: sticky; top: 0; z-index: 10; background: #fdecea; border-bottom: 2px solid #b3261e; padding: 6px 24px; }
+.session-warning p { margin: 4px 0; }
+.session-warning-title { font-weight: bold; }
+.session-warning:focus { outline: 3px solid #f2a900; outline-offset: -3px; }
+.session-status { margin: 0; padding: 0 24px; }
+table.list, table.amounts { border-collapse: collapse; margin: 8px 0 16px; }
+table.list th, table.list td, table.amounts th, table.amounts td { border: 1px solid #d0d7de; padding: 6px 10px; vertical-align: top; text-align: left; }
+table.list thead th { background: #f6f8fa; }
+table.amounts td { text-align: right; min-width: 140px; }
+table.amounts .total th, table.amounts .total td { font-weight: bold; }
+caption { text-align: left; font-weight: bold; padding: 4px 0; }
+dl.details { display: grid; grid-template-columns: max-content 1fr; gap: 4px 16px; }
+dl.details dt { font-weight: bold; }
+dl.details dd { margin: 0; overflow-wrap: anywhere; }
+.description { white-space: normal; }
+.form p, .search-form p { margin: 8px 0; }
+label { margin-right: 6px; }
+.pagination { display: flex; gap: 10px; align-items: center; margin: 8px 0; }
+.button { display: inline-block; padding: 6px 14px; border: 1px solid #0b57d0; border-radius: 4px; text-decoration: none; }
+.actions { display: flex; gap: 16px; flex-wrap: wrap; margin: 12px 0; }
+.empty { color: #57606a; }

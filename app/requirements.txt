@@ -1,0 +1,32 @@
+# MiniCommerce runtime / test dependencies (NFR-EN-09, NFR-EN-12, VUL-10).
+# Every package that pip installs, including transitive dependencies, is pinned with == so that a build always
+# resolves to the same set (checked against OSV: NFR-SC-11, VUL-09). Python 3.12 (NFR-EN-01).
+# When upgrading, change the direct dependency, re-resolve, update the transitive pins and re-run the OSV check.
+
+# --- runtime (direct) ---
+Django==5.2.20
+djangorestframework==3.18.3
+psycopg[binary]==3.2.10
+gunicorn==23.0.0
+whitenoise==6.8.2
+
+# --- runtime (transitive) ---
+asgiref==3.13.0              # via Django
+sqlparse==0.6.1              # via Django
+psycopg-binary==3.2.10       # via psycopg[binary]
+typing_extensions==4.16.0    # via psycopg
+packaging==26.4              # via gunicorn, pytest
+tzdata==2026.6 ; sys_platform == "win32"     # via Django, psycopg (Windows only)
+
+# --- test / static analysis (direct) ---
+pytest==9.1.1
+pytest-django==4.14.0
+pytest-cov==7.1.0
+ruff==0.17.1
+
+# --- test (transitive) ---
+pluggy==1.7.0                # via pytest, pytest-cov
+iniconfig==2.3.1             # via pytest
+Pygments==2.21.0             # via pytest
+coverage==7.18.0             # via pytest-cov
+colorama==0.4.6 ; sys_platform == "win32"    # via pytest (Windows only)

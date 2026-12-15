@@ -1,0 +1,16 @@
+{
+  "12:00": {
+    "skus": 800,
+    "registered": 800,
+    "zero_stock_rows": 1,
+    "mismatched": {},
+    "seconds": 2.44
+  },
+  "17:00": {
+    "skus": 800,
+    "registered": 800,
+    "zero_stock_rows": 1,
+    "mismatched": {},
+    "seconds": 2.5
+  }
+}

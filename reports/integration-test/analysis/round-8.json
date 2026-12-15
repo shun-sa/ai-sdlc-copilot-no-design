@@ -1,0 +1,88 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "execution_round": 8,
+  "analysed_at": "2026-12-15T06:15:00+09:00",
+  "repair_cycle": 2,
+  "method": "AUTOMATION_BLOCKED 修正ループ cycle 2（issue UNRESOLVED-30c5d8b8ce483a25、台帳は親が記録）。round 7 の BLOCKED 23件・NOT_RUN 12件を要件本文（要件内容・目標値・測定条件・検証方法・根拠／対応方針・確認方法）に照らして再確認した。(1) IT-143（NFR-SC-11）を、検証方法どおり公開脆弱性情報（OSV）と照合する自動テストへ変更（ネットワークを要する実施条件、送信はパッケージ名・版のみ、run_integration.py --online-checks 指定時のみ実行）。(2) NOT_RUN 12件のうち本文が観測できる振る舞い・制約を定める7件（IT-131/144/145/147/148/153/154）を ENV-01 で確認する自動テストへ変更し、『該当なし』だけで観測できる振る舞いの無い4件（IT-127/128/141/151）と人の判定が必須の IT-155 は NOT_RUN のまま理由を記録（IT-155 の自動化できる部分は IT-156 へ分割）。(3) BLOCKED 23件を項目ごとに確かめ、ENV-01 で確認できる部分を GAP_FILL IT-157（NFR-AV-08）・IT-158（NFR-MG-05）・IT-159（NFR-OM-03・NFR-LG-03）へ分割し、残る部分は依存先（要件ID・未決事項ID・差異・工程）を計画の notes と blocked-recheck-round-8.json に記録。本番の成果物（本番運用手順書・本番設定）は作成していない。期待値は要件本文から導き、既存ケースの期待値は変更していない。全Suiteを正式に実行（execution_round 8、135 JUnit testcase、159計画項目）：全135 testcase PASS、計画159件中 PASS 132、BLOCKED 22、NOT_RUN 5。",
+  "failures": {},
+  "defects": [],
+  "resolutions": {},
+  "assertion_notes": {
+    "IT-143": "照合対象は app/requirements.txt の == 固定版20件とイメージの導入済み19件（pip 26.3.1 を含む）の和集合21件。OSV querybatch へ名前・版・エコシステムだけを送信（2026-12-15T06:10:44+09:00）。該当0件のため CVSS の算出対象なし。重大度を判定できない該当も不合格とする条件で 0件",
+    "IT-131": "根拠欄『定期的に実行するバッチ処理を持たない（未払い注文の自動キャンセル、保存期間経過データの自動削除は対象外）』から、プロセス（cron・スケジューラ・pg_cron 0件）と、現在日時を8年後へ進めて再起動した後の130秒間に注文状態・データが変化しないことを判定",
+    "IT-144": "根拠欄『多要素認証を設けない』から、API・画面ともメールアドレス・パスワードだけでログイン後の利用へ進み、2要素目の要求・入力項目・URL が無いことを判定",
+    "IT-145": "根拠欄『変更・再設定の機能は対象外（OOS-09）、有効期限・再利用禁止世代・初期パスワードの変更強制を設けない』から、URL・全画面に変更・再設定の機能が無いことと、2027-04-10 と想定運用期間の終わり 2032-03-31 に同じパスワード（管理者は初期パスワード）でログインでき通常の画面へ遷移することを判定",
+    "IT-147": "根拠欄『送信元単位のリクエスト数の制限を行わない（ログイン試行回数の制限も対象外：OOS-11）』から、同一送信元の420要求が全て200（Retry-After・429・503 なし）、誤パスワード30回（API）・10回（画面）の後も正しいパスワードでログインできることを判定",
+    "IT-148": "根拠欄『画面・API にファイルをアップロードする機能が無い』から、全画面のファイル入力欄・multipart フォーム0件、データモデルのファイル項目0件、ファイル付き要求の目印が DB（pg_dump）・ファイル（/app・/tmp・/home）に残らないことを判定。応答コード自体は要件が定めないため判定に使わず記録のみ（IT-OBS-R8-002）",
+    "IT-153": "確認方法『本書の適用範囲（1.2）で対象外であることを確認する』と対応方針『本システムは法定事項の表示機能を持たない』から、1.2 の対象外に OOS-16 が記載されていること、全画面・URL に法定事項の表示・リンクが無いことを判定",
+    "IT-154": "求められる事項『実在の決済サービス・外部サービスと契約・接続しない』のうち接続しないことを、internal ネットワーク（既定経路なし）の ENV-01 で支払（否認→承認）が完了し、決済記録・LOG-06 が作成されることで判定",
+    "IT-156": "IT-155 のチェックリスト（適合レベルAの全達成基準）のうち、ブラウザ操作で機械的に判定できる 2.1.2・3.2.1・3.2.2・2.2.2/2.3.1・2.4.3（正の tabindex）を全16状態で判定。日付入力は欄内の年・月・日でフォーカスを保持するため、同じ要素の連続保持10回以上をトラップとする（実測の最大は2回）",
+    "IT-157": "要件内容『障害からの復旧時に障害前に提供していた全機能を再開する（段階的な再開は行わない）』を、ENV-01 で再現できる想定障害（DB の停止、アプリケーション・DB の停止）について、目標値に列挙された全業務で判定。復旧の所要時間は参考記録で RTO（NFR-AV-05）の判定には使わない",
+    "IT-158": "要件内容『在庫数量は投入時点の在庫管理表の値を反映すること』のうち本システム側（初期データ一括投入が定義ファイルの在庫数量をそのまま登録すること）を、在庫数量を変えた2版（0 を含む）で判定。移行計画の記載確認は IT-140 に残す",
+    "IT-159": "NFR-OM-03（監査ログ1年以上）・NFR-LG-03（注文日から7年、登録後に更新・削除しない）のうちシステムの処理が保管期間内のデータを削除・変更しないことを、1年・7年経過の直前の現在日時で再起動・ログイン・初期データ一括投入（--reset なし）の後に判定。--reset による削除は NFR-SC-23 で許可されているため対象外"
+  },
+  "pre_execution_checks": {
+    "runs": [
+      {
+        "id": "dev1",
+        "junit": "reports/integration-test/execution-logs/round-8-precheck-dev1-junit.xml",
+        "scope": "IT-156 と test_it_nfr_scope（-x）",
+        "tests": 1,
+        "failed": [
+          "IT-156"
+        ]
+      },
+      {
+        "id": "dev2",
+        "junit": "reports/integration-test/execution-logs/round-8-precheck-dev2-junit.xml",
+        "scope": "IT-156 と test_it_nfr_scope（--online-checks）",
+        "tests": 12,
+        "failed": [
+          "IT-131",
+          "IT-159"
+        ]
+      },
+      {
+        "id": "dev3",
+        "junit": "reports/integration-test/execution-logs/round-8-precheck-dev3-junit.xml",
+        "scope": "IT-131・IT-159・IT-143（--online-checks なし）",
+        "tests": 3,
+        "failed": []
+      }
+    ],
+    "note": "新規に作成したテストコードの開発確認（正式な実行結果ではなく、evidence・PASS率に含めない）。dev1：IT-156 のトラップ判定が日付入力の欄内移動（年・月・日）をトラップと誤判定（テストコードの判定規則を修正）。dev2：IT-131・IT-159 で psql の列区切り『|』を連結値の中でも分割（テストコードを修正）。dev3：修正後 PASS、IT-143 は --online-checks なしで理由付き SKIPPED（オフライン実行で失敗しない）。いずれも新規テストの作成中の不備で、正式実行 round 8 の前に修正し全Suiteを実行した"
+  },
+  "observations": [
+    {
+      "id": "IT-OBS-R8-001",
+      "related_case": "IT-143",
+      "requirement_id": "NFR-SC-11",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "NFR-SC-11 の検証方法（公開脆弱性情報との照合）はインターネットへの接続を要し、NFR-OM-06『自動テストは外部インターネットに接続せずに実行できること』と同じ実行で両立しない。IT-143 は run_integration.py --online-checks 指定時だけ実行し、未指定では理由付き SKIPPED とした（正式実行 round 8 は指定）。送信はパッケージ名・版・エコシステムと該当した脆弱性IDのみ。照会：2026-12-15T06:10:44+09:00、https://api.osv.dev/v1/querybatch、21件、該当0件"
+    },
+    {
+      "id": "IT-OBS-R8-002",
+      "related_case": "IT-148",
+      "requirement_id": "NFR-SC-28",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "ファイル付き（multipart/form-data）の要求に対し、本文を読む API は 400、本文を持たない操作の API は本文を読まずに通常どおり処理した（POST /api/admin/orders/{id}/cancel 200、/delivery・購入者の /cancel は状態による 409）。送ったファイルは DB・ファイルのどこにも保存されず、アップロード機能が無いことに反しない。応答コードは要件が定めないため判定に使っていない"
+    },
+    {
+      "id": "IT-OBS-R8-003",
+      "related_case": "IT-157",
+      "requirement_id": "NFR-AV-08",
+      "classification": "OBSERVATION_NOT_DEFECT",
+      "summary": "ENV-01 の復旧所要時間（参考）：DB の停止→起動から最初の応答まで 2.4秒、アプリケーション・DB の停止→docker compose up -d から最初の応答まで 8.2秒。障害の検知・切り分けを含まず、ENV-02 の RTO（NFR-AV-05、IT-124）の判定には使わない"
+    },
+    {
+      "id": "IT-OBS-R8-004",
+      "related_case": "IT-156",
+      "requirement_id": "NFR-US-05",
+      "classification": "TEST_ERROR_FIXED_BEFORE_EXECUTION",
+      "summary": "新規テストの開発確認（dev1・dev2、記録外）で検出したテストコードの不備2件（IT-156 のトラップ判定規則、IT-131・IT-159 の psql 出力の分割）を正式実行前に修正。期待結果は不変"
+    }
+  ],
+  "blocked_recheck": "reports/integration-test/analysis/blocked-recheck-round-8.json",
+  "plan_changes": "reports/integration-test/analysis/round-8-plan-changes.json"
+}

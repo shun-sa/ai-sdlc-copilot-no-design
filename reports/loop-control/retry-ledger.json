@@ -1,0 +1,1370 @@
+{
+  "version": 1,
+  "issues": {
+    "UNRESOLVED-06568d5d083029b9": {
+      "issue_id": "UNRESOLVED-06568d5d083029b9",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/requirements.txt",
+        "requirement_reference": "NFR-SC-11",
+        "test_case": "",
+        "stable_error_type": "vulnerable_dependency_version"
+      },
+      "impact": "Pinned Django 5.2.7 / DRF 3.16.1 have known CVEs (CVSS>=7.0), violating NFR-SC-11/VUL-09. Blocks IMPLEMENTATION security gate.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-impl-sec-0",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: dependency-configuration",
+            "Unresolved blocking Security Review Issue(s): 1"
+          ],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/71bd17b5938215e4134cc580809c4a1c6a86c5ba59dd87485302c6e1b7c7ccdf.json",
+            "sha256": "71bd17b5938215e4134cc580809c4a1c6a86c5ba59dd87485302c6e1b7c7ccdf"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-impl-sec-1",
+          "repair": "Updated Django 5.2.7->5.2.20, DRF 3.16.1->3.18.3, pip 26.3.1 pinned in Dockerfile; OSV recheck 0 known vulnerabilities across 21 packages.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/security-review/validation-result.json",
+            "path": "reports/loop-control/evidence/03a4ad831856a803a9f65e66dd9b4a7af62bbaa8c69e2798fb86209de5f12dbc.json",
+            "sha256": "03a4ad831856a803a9f65e66dd9b4a7af62bbaa8c69e2798fb86209de5f12dbc"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-8e139dc0e252e8aa": {
+      "issue_id": "UNRESOLVED-8e139dc0e252e8aa",
+      "signature": {
+        "origin_phase": "UNIT_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/api/parsers.py",
+        "requirement_reference": "NFR-SC-04",
+        "test_case": "app/tests/unit/test_api_common.py::TestInputHardening::test_deeply_nested_json_body_is_an_input_error",
+        "stable_error_type": "unhandled_recursion_error_500"
+      },
+      "impact": "Deeply nested JSON body returns 500 instead of 400 (NFR-SC-04/NFR-SC-10/ERR-01). Unit test gate FAIL; all errors stem from UT-DEF-001 (=SEC-IMP-006).",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-unit-exec-3",
+          "repair": "",
+          "errors": [
+            "Criterion failed: invalid-input",
+            "Failed tests: 1, allowed: 0.",
+            "Test pass rate is 99.87%, required >= 100.00%.",
+            "UT-DEF-001: Regression rerun 'full_suite' is not PASS.",
+            "UT-DEF-001: Regression rerun 'target_test' is not PASS.",
+            "UT-DEF-001: defect is unresolved.",
+            "UT-DEF-002: Regression rerun 'full_suite' is not PASS."
+          ],
+          "evidence": {
+            "source": "reports/unit-test/validation-result.json",
+            "path": "reports/loop-control/evidence/57ca7a0589943e584a1c708e8d7bca47e1ede224832706e9093ca3ed31a745e6.json",
+            "sha256": "57ca7a0589943e584a1c708e8d7bca47e1ede224832706e9093ca3ed31a745e6"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-unit-exec-4",
+          "repair": "Implementation: RecursionError in BoundedIntJSONParser mapped to 400 VALIDATION_ERROR; loader deep nesting mapped to E-060-03. Unit full run unit-exec-4: 797/797 PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/unit-test/validation-result.json",
+            "path": "reports/loop-control/evidence/b6ee8431ad229c1aa8b6abf834b0969c8e91221b8c1bae8d7f628a8f352cdd24.json",
+            "sha256": "b6ee8431ad229c1aa8b6abf834b0969c8e91221b8c1bae8d7f628a8f352cdd24"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-04a1bb9c1075b6e4": {
+      "issue_id": "UNRESOLVED-04a1bb9c1075b6e4",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "TEST_ERROR",
+        "artifact": "app/tests/integration",
+        "requirement_reference": "NFR-SC-19, FR-041, FR-060, FR-021, NFR-SC-05, NFR-SC-06, NFR-SC-10",
+        "test_case": "IT-012, IT-047, IT-058, IT-061, IT-063, IT-068, IT-071 (IT-TE-001..IT-TE-008)",
+        "stable_error_type": "integration_test_code_expectation_or_data_error"
+      },
+      "impact": "Integration test execution_round=1: 69/76 cases PASS (90.79%). All 7 failing cases were classified TEST_ERROR against the requirements (assertion scope / expected value / test data / browser operation errors in the test code); no Production Code or requirement defect. Integration gate FAIL until the test code is corrected and the full suite re-run.",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-1",
+          "repair": "",
+          "errors": [
+            "IT-012: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-047: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-058: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-061: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-063: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-068: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-071: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "JUnit failed tests 8 > allowed 0.",
+            "JUnit pass rate 89.74% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-1-validation-result.json",
+            "path": "reports/loop-control/evidence/c612b3429902403ec0d4abfc80dca2747a016cd2bde1c7ba94c61b59030dc315.json",
+            "sha256": "c612b3429902403ec0d4abfc80dca2747a016cd2bde1c7ba94c61b59030dc315"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-2",
+          "repair": "Test code only (plan definitions and Production Code unchanged): IT-TE-001..008 corrected per requirements (see reports/integration-test/analysis/round-2.json). Full suite execution_round=2: 76/76 cases, 78/78 JUnit testcases PASS. Integration Test Validator PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/a923dd65896c24063da0bbf3ab45fe24b12815eb5994bb84fdd4fff4c728ac9c.json",
+            "sha256": "a923dd65896c24063da0bbf3ab45fe24b12815eb5994bb84fdd4fff4c728ac9c"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-502806d72916f8b0": {
+      "issue_id": "UNRESOLVED-502806d72916f8b0",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "TEST_ERROR",
+        "artifact": "app/tests/integration/test_it_env01.py",
+        "requirement_reference": "NFR-SC-06",
+        "test_case": "IT-068 (IT-TE-R3-001)",
+        "stable_error_type": "integration_test_expected_value_not_in_requirement"
+      },
+      "impact": "IT-068 の不正Host要求に要件外の応答コード400を期待し、ログ検索（NFR-SC-06）が未判定。Test Code 修正・全Suite再実行が必要",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+          "repair": "",
+          "errors": [
+            "IT-068: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-3-validation-result.json",
+            "path": "reports/loop-control/evidence/f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd.json",
+            "sha256": "f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-4",
+          "repair": "Test code only: IT-068 bad-Host assertion changed to 'rejected (>=400)' (status code not defined by the requirement / case definition); log search incl. sessionid/admin token/seed admin values kept. Full suite execution_round=4: IT-068 PASS (122 JUnit testcases, 115 PASS; remaining failures are other causes).",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-068-round4-junit.json",
+            "path": "reports/loop-control/evidence/6c30003da036beed8d3472d8e359e9cbf2d1fbd1918b65649f5ed72b1160a37e.json",
+            "sha256": "6c30003da036beed8d3472d8e359e9cbf2d1fbd1918b65649f5ed72b1160a37e"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-cfcf434bc92b2ecf": {
+      "issue_id": "UNRESOLVED-cfcf434bc92b2ecf",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/Dockerfile",
+        "requirement_reference": "NFR-PF-16",
+        "test_case": "IT-079 (IT-DEF-R3-001)",
+        "stable_error_type": "capacity_increase_procedure_missing"
+      },
+      "impact": "NFR-PF-16 未達：処理能力の増強手順が無く、ワーカー数がDockerfile CMDに固定（設定だけで増強不可）",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+          "repair": "",
+          "errors": [
+            "IT-079: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-3-validation-result.json",
+            "path": "reports/loop-control/evidence/f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd.json",
+            "sha256": "f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-7-dup-c92b2ecf",
+          "repair": "Same cause as INTEGRATION_TEST-origin issue (duplicate registration). Implementation cycle 1 fix (implementation-result.md ch.12); integration round 7 target/related cases PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-78de18532d7ea856": {
+      "issue_id": "UNRESOLVED-78de18532d7ea856",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/README.md",
+        "requirement_reference": "NFR-OM-15",
+        "test_case": "IT-080 (IT-DEF-R3-002)",
+        "stable_error_type": "update_rollback_procedure_missing"
+      },
+      "impact": "NFR-OM-15 の運用テスト（更新・切戻し）が前提の手順なしで実施不能",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+          "repair": "",
+          "errors": [
+            "IT-080: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-3-validation-result.json",
+            "path": "reports/loop-control/evidence/f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd.json",
+            "sha256": "f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-7-dup-2d7ea856",
+          "repair": "Same cause as INTEGRATION_TEST-origin issue (duplicate registration). Implementation cycle 1 fix (implementation-result.md ch.12); integration round 7 target/related cases PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-902fc9788439ea1f": {
+      "issue_id": "UNRESOLVED-902fc9788439ea1f",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "compose.yaml",
+        "requirement_reference": "NFR-SC-26, NFR-SC-21",
+        "test_case": "IT-083, IT-120 (IT-DEF-R3-003)",
+        "stable_error_type": "internal_service_published_externally"
+      },
+      "impact": "NFR-SC-26／VUL-08 未達：db(PostgreSQL)が0.0.0.0:5432に公開され外部から到達可能",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+          "repair": "",
+          "errors": [
+            "IT-083: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-120: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-3-validation-result.json",
+            "path": "reports/loop-control/evidence/f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd.json",
+            "sha256": "f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-7-dup-8439ea1f",
+          "repair": "Same cause as INTEGRATION_TEST-origin issue (duplicate registration). Implementation cycle 1 fix (implementation-result.md ch.12); integration round 7 target/related cases PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-881cebecfaa06a7c": {
+      "issue_id": "UNRESOLVED-881cebecfaa06a7c",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/pyproject.toml",
+        "requirement_reference": "NFR-EN-11",
+        "test_case": "IT-086 (IT-DEF-R3-004)",
+        "stable_error_type": "pep8_violations"
+      },
+      "impact": "NFR-EN-11 未達：Production CodeにPEP 8違反540件（E501 295、W505 245）、静的解析設定でE501を無効化",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+          "repair": "",
+          "errors": [
+            "IT-086: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-3-validation-result.json",
+            "path": "reports/loop-control/evidence/f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd.json",
+            "sha256": "f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-7-dup-faa06a7c",
+          "repair": "Same cause as INTEGRATION_TEST-origin issue (duplicate registration). Implementation cycle 1 fix (implementation-result.md ch.12); integration round 7 target/related cases PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-b9006ca45397dba3": {
+      "issue_id": "UNRESOLVED-b9006ca45397dba3",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/core/logging.py",
+        "requirement_reference": "NFR-OM-11",
+        "test_case": "IT-097 (IT-DEF-R3-005)",
+        "stable_error_type": "log01_start_end_entries_missing"
+      },
+      "impact": "NFR-OM-11（6.3 LOG-01）未達：処理開始時のアプリケーションログが無く、参照系処理はLOG-01が出力されない",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+          "repair": "",
+          "errors": [
+            "IT-097: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-3-validation-result.json",
+            "path": "reports/loop-control/evidence/f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd.json",
+            "sha256": "f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-7-dup-5397dba3",
+          "repair": "Same cause as INTEGRATION_TEST-origin issue (duplicate registration). Implementation cycle 1 fix (implementation-result.md ch.12); integration round 7 target/related cases PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-f2e990e412a501bd": {
+      "issue_id": "UNRESOLVED-f2e990e412a501bd",
+      "signature": {
+        "origin_phase": "IMPLEMENTATION",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/config/settings.py",
+        "requirement_reference": "NFR-SC-21, NFR-LG-07",
+        "test_case": "IT-120 (IT-DEF-R3-006)",
+        "stable_error_type": "dast_medium_csp_header_missing"
+      },
+      "impact": "NFR-SC-21／NFR-LG-07 未達：動的診断でA05該当（CSPヘッダーなし、重大度 中）を全画面で検出",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-3",
+          "repair": "",
+          "errors": [
+            "IT-120: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-3-validation-result.json",
+            "path": "reports/loop-control/evidence/f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd.json",
+            "sha256": "f2133c687d807e8777d42767221e65afd39a52a51735e7834c0215f5b081cffd"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-7-dup-12a501bd",
+          "repair": "Same cause as INTEGRATION_TEST-origin issue (duplicate registration). Implementation cycle 1 fix (implementation-result.md ch.12); integration round 7 target/related cases PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-5e89745cfa2ca750": {
+      "issue_id": "UNRESOLVED-5e89745cfa2ca750",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "TEST_ERROR",
+        "artifact": "app/tests/integration/test_it_nfr_perf.py",
+        "requirement_reference": "NFR-PF-15",
+        "test_case": "IT-117 (IT-TE-R4-001)",
+        "stable_error_type": "endurance_degradation_aggregation_error"
+      },
+      "impact": "NFR-PF-15 の劣化率を全要求まとめの95パーセンタイル（二峰性）で判定したため構成・揺らぎに過敏（round 3 +1%、round 4 +47%、区分別は −10%/−4%/0%）。Test Code 修正と全Suite再実行が必要",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-4",
+          "repair": "",
+          "errors": [
+            "IT-117: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/execution-logs/round-4-validation-result.json",
+            "path": "reports/loop-control/evidence/c65228414db028aaa5019284f9205e345c3f153d45ba41b70428b758b3820864.json",
+            "sha256": "c65228414db028aaa5019284f9205e345c3f153d45ba41b70428b758b3820864"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-5",
+          "repair": "Test code only: PF-15 degradation judged per request category (reference/update/auth) with the unchanged target (<=20%, system errors 0); all-request p95 and 10-minute series kept as reference. Full suite execution_round=5: IT-117 PASS (−28.3%/−23.8%/−5.2%, system errors 0).",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-117-round5-junit.json",
+            "path": "reports/loop-control/evidence/a69ade4b5a789072f1c27b65664de2f5aba3bb06cddb4450077879d67a3b53cb.json",
+            "sha256": "a69ade4b5a789072f1c27b65664de2f5aba3bb06cddb4450077879d67a3b53cb"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-8821fcb00aa3c45f": {
+      "issue_id": "UNRESOLVED-8821fcb00aa3c45f",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "TEST_ERROR",
+        "artifact": "app/tests/integration/_helpers.py",
+        "requirement_reference": "NFR-PF-07",
+        "test_case": "IT-034 (IT-TE-R5-001)",
+        "stable_error_type": "concurrent_send_harness_spread"
+      },
+      "impact": "IT-034[3] の試行で送信開始の差10.9ms（実施条件10ms超）。ハーネス修正と全Suite再実行が必要",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-precheck-r7-dev1",
+          "repair": "",
+          "errors": [
+            "it-034-r7-precheck-dev1-junit: command exit code 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-034-r7-precheck-dev1-junit.json",
+            "path": "reports/loop-control/evidence/24614c64d9df183abee5772c08a799387cc20c3bf2906a2b5bc757396d7aa66f.json",
+            "sha256": "24614c64d9df183abee5772c08a799387cc20c3bf2906a2b5bc757396d7aa66f"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Test code only: concurrently() runs gc.collect() before and disables the garbage collector during the start window (10-ms send-spread check kept). dev2 50/50 and execution_round=7 IT-034[3]/[5] and every concurrency case PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-034-round7-junit.json",
+            "path": "reports/loop-control/evidence/24e850df0275aa9b41f407716b6d487d862a1a8fd6c7af141ae0108ae372759b.json",
+            "sha256": "24e850df0275aa9b41f407716b6d487d862a1a8fd6c7af141ae0108ae372759b"
+          }
+        }
+      ],
+      "previous_episodes": [
+        {
+          "history": [
+            {
+              "action": "FAILURE",
+              "cycle": 0,
+              "run_id": "RUN-C0-MC-20261214-001-it-exec-5",
+              "repair": "",
+              "errors": [
+                "IT-034: final AUTOMATABLE case result is 'FAIL', expected PASS."
+              ],
+              "evidence": {
+                "source": "reports/integration-test/execution-logs/round-5-validation-result.json",
+                "path": "reports/loop-control/evidence/5b21baace6f02d12d7aba557e71286ea16f7aa0707a8b24884c3ce7592668efb.json",
+                "sha256": "5b21baace6f02d12d7aba557e71286ea16f7aa0707a8b24884c3ce7592668efb"
+              }
+            },
+            {
+              "action": "RESOLVED",
+              "cycle": 0,
+              "run_id": "RUN-C0-MC-20261214-001-it-exec-6",
+              "repair": "Test code only: concurrently() waits for one common start instant and shortens the switch interval while waiting (10-ms send-spread check kept). Full suite execution_round=6: IT-034[3]/[5] and all other concurrency cases PASS.",
+              "errors": [],
+              "evidence": {
+                "source": "reports/loop-control/checks/it-034-round6-junit.json",
+                "path": "reports/loop-control/evidence/6bfe06a067b354d1b3b3a08ddc9c631055cdc6252d12c0647ef7459ef7c0d5a8.json",
+                "sha256": "6bfe06a067b354d1b3b3a08ddc9c631055cdc6252d12c0647ef7459ef7c0d5a8"
+              }
+            }
+          ],
+          "cycle": 0
+        }
+      ]
+    },
+    "UNRESOLVED-604236266b97856a": {
+      "issue_id": "UNRESOLVED-604236266b97856a",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "ENVIRONMENT_ERROR",
+        "artifact": "ENV-01 measurement terminal (developer PC)",
+        "requirement_reference": "NFR-PF-15",
+        "test_case": "IT-117 (IT-ENV-R6-001)",
+        "stable_error_type": "endurance_measurement_external_host_load"
+      },
+      "impact": "NFR-PF-15 の2時間連続測定の途中（t≈3300s）に端末の外部負荷で全区分の応答時間が段差状に上昇（app/db の CPU・メモリは一定）。round 5 は同じコードで PASS。測定中に他の処理が動かない ENV-01 端末で IT-117（全Suite）の再実行が必要",
+      "recommended_route": "ENVIRONMENT",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-6",
+          "repair": "",
+          "errors": [
+            "IT-117: final AUTOMATABLE case result is 'FAIL', expected PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Re-measured the 2-hour endurance run with no other heavy process on the host (execution_round=7): 他の重い処理（ZAP・他の試験・データ作成）を同時に動かさずに2時間連続測定を再実施。round 7：IT-117 PASS（区分別の最初の10分間→最後の10分間の95パーセンタイル：照会系 32.3ms→26.6ms（-17.5%）、更新系 40.4ms→29.8ms（-26.3%）、認証系 149.7ms→134.5ms（-10.1%）、システムエラー 0件、要求 113694件）",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-117-round7-junit.json",
+            "path": "reports/loop-control/evidence/a6daa513d4682d97a3953fefb8666974d6867cfd53b9cb49a908d3938c8a9db7.json",
+            "sha256": "a6daa513d4682d97a3953fefb8666974d6867cfd53b9cb49a908d3938c8a9db7"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-fa1448c62276965a": {
+      "issue_id": "UNRESOLVED-fa1448c62276965a",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/Dockerfile",
+        "requirement_reference": "NFR-PF-16",
+        "test_case": "IT-079",
+        "stable_error_type": "scale_out_procedure_missing"
+      },
+      "impact": "IT-DEF-R3-001: IT-079 FAIL (NFR-PF-16). Integration Test Validator FAIL.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-079: error-report contains unresolved error.",
+            "IT-079: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-DEF-R3-001: defect is unresolved.",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-001: rerun.related_cases must be PASS.",
+            "IT-DEF-R3-001: rerun.target_cases must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS.",
+            "JUnit failed tests 7 > allowed 0.",
+            "JUnit pass rate 94.26% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：gunicorn のワーカー数を WEB_CONCURRENCY・GUNICORN_CMD_ARGS（compose.yaml・.env）で設定化しDockerfile CMD の --workers 固定を削除、app/README.md 8章に増強手順を記載。round 7：IT-079 PASS（手順書の記載、CMD にワーカー数の固定なし、WEB_CONCURRENCY=6・GUNICORN_CMD_ARGS='--threads 2' が設定だけで app へ渡ることをdocker compose config で確認、ログイン状態・カートは共有DB）",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-dec33a3dc86dfe04": {
+      "issue_id": "UNRESOLVED-dec33a3dc86dfe04",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/README.md",
+        "requirement_reference": "NFR-OM-15",
+        "test_case": "IT-080",
+        "stable_error_type": "update_rollback_procedure_missing"
+      },
+      "impact": "IT-DEF-R3-002: IT-080 FAIL (NFR-OM-15). Integration Test Validator FAIL.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-080: error-report contains unresolved error.",
+            "IT-080: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-DEF-R3-002: defect is unresolved.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.related_cases must be PASS.",
+            "IT-DEF-R3-002: rerun.target_cases must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS.",
+            "JUnit failed tests 7 > allowed 0.",
+            "JUnit pass rate 94.26% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：app/README.md 9章に ENV-01 の更新（データ構造の変更の適用を含む）・切戻し手順を記載。round 7：IT-080 PASS（手順書の記載確認に加え ENV-01・3年後データ量で9.1/9.2を1回実施：更新 13.0秒、切戻し 17.4秒、合計 30.3秒 ≤ 7,200秒、切戻し後の注文・カート・利用者・ログイン状態・監査ログ・在庫が更新直前と一致し、追加した列・表と更新後の注文・ログイン状態が残らない）",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-d8d7231e1c20276d": {
+      "issue_id": "UNRESOLVED-d8d7231e1c20276d",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "compose.yaml",
+        "requirement_reference": "NFR-SC-26",
+        "test_case": "IT-083",
+        "stable_error_type": "internal_db_port_exposed"
+      },
+      "impact": "IT-DEF-R3-003: IT-083 FAIL (NFR-SC-26). Integration Test Validator FAIL.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-083: error-report contains unresolved error.",
+            "IT-083: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-120: error-report contains unresolved error.",
+            "IT-120: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-DEF-R3-003: defect is unresolved.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.related_cases must be PASS.",
+            "IT-DEF-R3-003: rerun.target_cases must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS.",
+            "JUnit failed tests 7 > allowed 0.",
+            "JUnit pass rate 94.26% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：compose.yaml の db の ports を削除（内部ネットワークのみ）、app を 127.0.0.1:8000 に限定。round 7：IT-083 PASS（docker compose config で db の公開ポートなし）、IT-120 の VUL-08 内部サービス非公開も適合",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-ad8588049728721c": {
+      "issue_id": "UNRESOLVED-ad8588049728721c",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/pyproject.toml",
+        "requirement_reference": "NFR-EN-11",
+        "test_case": "IT-086",
+        "stable_error_type": "pep8_line_length_violations"
+      },
+      "impact": "IT-DEF-R3-004: IT-086 FAIL (NFR-EN-11). Integration Test Validator FAIL.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-086: error-report contains unresolved error.",
+            "IT-086: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-DEF-R3-004: defect is unresolved.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.related_cases must be PASS.",
+            "IT-DEF-R3-004: rerun.target_cases must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS.",
+            "JUnit failed tests 7 > allowed 0.",
+            "JUnit pass rate 94.26% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：Production Code を PEP 8（99/72）へ整形し ruff の E501 無効化を削除。Integration Test（QR-UT-004）：app/tests/integration を同じ規約へ整形し tests/** の一時除外を削除。round 7：IT-086 PASS（app 配下の全 Python 125 ファイル（Production Code・migrations・テストコード）で E/W 違反0件、プロジェクト設定の除外なし）",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-de0bcef3486c2657": {
+      "issue_id": "UNRESOLVED-de0bcef3486c2657",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/core/logging.py",
+        "requirement_reference": "NFR-OM-11",
+        "test_case": "IT-097",
+        "stable_error_type": "log01_start_and_read_logs_missing"
+      },
+      "impact": "IT-DEF-R3-005: IT-097 FAIL (NFR-OM-11). Integration Test Validator FAIL.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-097: error-report contains unresolved error.",
+            "IT-097: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-DEF-R3-005: defect is unresolved.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.related_cases must be PASS.",
+            "IT-DEF-R3-005: rerun.target_cases must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS.",
+            "JUnit failed tests 7 > allowed 0.",
+            "JUnit pass rate 94.26% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：RequestContextMiddleware で全処理の開始時に LOG-01 process_start、終了時に process_end（結果・エラーの種類）を出力。round 7：IT-097 PASS（全機能の各操作で process_start/process_end が要求の識別子・日時・重要度・処理名・利用者（ログイン時）・結果（エラー時はエラーの種類）付きで出力、LOG-02〜LOG-07 も定めた内容）",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-155b60d21aa92ba6": {
+      "issue_id": "UNRESOLVED-155b60d21aa92ba6",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/config/settings.py",
+        "requirement_reference": "NFR-SC-21",
+        "test_case": "IT-120",
+        "stable_error_type": "csp_header_missing"
+      },
+      "impact": "IT-DEF-R3-006: IT-120 FAIL (NFR-SC-21). Integration Test Validator FAIL.",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-120: error-report contains unresolved error.",
+            "IT-120: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-DEF-R3-006: defect is unresolved.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.related_cases must be PASS.",
+            "IT-DEF-R3-006: rerun.target_cases must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS.",
+            "JUnit failed tests 7 > allowed 0.",
+            "JUnit pass rate 94.26% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：SecurityHeadersMiddleware で全応答に Content-Security-Policy を付与。round 7：IT-119/IT-120 PASS（OWASP ZAP 2.17.1、記録URL 66、能動スキャン 21254 要求で 重大度 中 以上の該当0件。『CSP Header Not Set』は検出されず、CSP の設定不備を示す指摘もなし。High の Path Traversal 1件は再送検証で誤検知（IT-119 の診断レビュー）、Medium の HTTP Only Site は DIF-08）",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+            "path": "reports/loop-control/evidence/2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4.json",
+            "sha256": "2cfaeccac24799596125052328043bdb1473707b6d634c2949e75723dad4e3c4"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-3c48e5c87df27b89": {
+      "issue_id": "UNRESOLVED-3c48e5c87df27b89",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "ENVIRONMENT_ERROR",
+        "artifact": "ENV-01 measurement host",
+        "requirement_reference": "NFR-PF-15",
+        "test_case": "IT-117",
+        "stable_error_type": "endurance_measurement_host_load"
+      },
+      "impact": "IT-ENV-R6-001: IT-117 FAIL (NFR-PF-15). Integration Test Validator FAIL.",
+      "recommended_route": "ORCHESTRATOR",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-117: error-report contains unresolved error.",
+            "IT-117: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-ENV-R6-001: defect is unresolved.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.related_cases must be PASS.",
+            "IT-ENV-R6-001: rerun.target_cases must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS.",
+            "JUnit failed tests 7 > allowed 0.",
+            "JUnit pass rate 94.26% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Re-measured the 2-hour endurance run with no other heavy process on the host (execution_round=7): 他の重い処理（ZAP・他の試験・データ作成）を同時に動かさずに2時間連続測定を再実施。round 7：IT-117 PASS（区分別の最初の10分間→最後の10分間の95パーセンタイル：照会系 32.3ms→26.6ms（-17.5%）、更新系 40.4ms→29.8ms（-26.3%）、認証系 149.7ms→134.5ms（-10.1%）、システムエラー 0件、要求 113694件）",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-117-round7-junit.json",
+            "path": "reports/loop-control/evidence/a6daa513d4682d97a3953fefb8666974d6867cfd53b9cb49a908d3938c8a9db7.json",
+            "sha256": "a6daa513d4682d97a3953fefb8666974d6867cfd53b9cb49a908d3938c8a9db7"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-30c5d8b8ce483a25": {
+      "issue_id": "UNRESOLVED-30c5d8b8ce483a25",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "AUTOMATION_BLOCKED",
+        "artifact": "reports/integration-test/nfr-c10-classification.json",
+        "requirement_reference": "NFR",
+        "test_case": "",
+        "stable_error_type": "nfr_not_executable_in_env01"
+      },
+      "impact": "35 NFR plan items BLOCKED/NOT_RUN: production-only operations, ENV-02 TLS, unapproved plans (NOQ-07), human judgement, or requirement verification '該当なし'. Counted in denominator.",
+      "recommended_route": "ORCHESTRATOR",
+      "cycle": 3,
+      "state": "UNRESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-6",
+          "repair": "",
+          "errors": [
+            "AUTOMATION_BLOCKED count 35 > allowed 0."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2.json",
+            "sha256": "dc1c55dd1083a8f03ba59ff0e31a24c7e568f3812ea0e16f465c404a0398a3e2"
+          }
+        },
+        {
+          "action": "FAILURE",
+          "cycle": 1,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-7",
+          "repair": "Cycle 1: after implementation fixes (README ch.8/9, compose, CSP, LOG-01), IntegrationTest re-explored inputs for all 35 BLOCKED/NOT_RUN items (analysis/blocked-recheck-round-7.json) and re-ran full suite round 7; 0 became executable. Full-suite residual errors derive solely from these 35 items.",
+          "errors": [
+            "AUTOMATION_BLOCKED count 35 > allowed 0.",
+            "Applicable criterion is not PASS: api",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/7b584660ef6895ec0d76285de9dd6dfb22bd4d4d467716757b9e401f8545b204.json",
+            "sha256": "7b584660ef6895ec0d76285de9dd6dfb22bd4d4d467716757b9e401f8545b204"
+          }
+        },
+        {
+          "action": "FAILURE",
+          "cycle": 2,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-8",
+          "repair": "Cycle 2: IT-143 NFR-SC-11 executed via OSV online check (PASS); 7 NOT_RUN items converted to behavior tests from requirement text (PASS); ENV-01-verifiable parts of 4 BLOCKED items split into GAP_FILL IT-156..159 (PASS). Round 8 full run: JUnit 135/135 PASS. Remaining 27 (BLOCKED 22 / NOT_RUN 5) depend on ENV-02, production operations manual (NFR-OM-19), NOQ-01..07, human judgement, or have no observable behavior.",
+          "errors": [
+            "AUTOMATION_BLOCKED count 27 > allowed 0.",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/fdd3f773447120c1b265f542c742991f7903a899a570962d71bfdb09386483ca.json",
+            "sha256": "fdd3f773447120c1b265f542c742991f7903a899a570962d71bfdb09386483ca"
+          }
+        },
+        {
+          "action": "FAILURE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-9",
+          "repair": "Cycle 3: Requirements confirmed dependencies (reports/requirements/blocked-nfr-confirmation.md): 22 BLOCKED depend on production-side work outside the experiment scope (NFR-OM-19, NOQ-01..07, ENV-02, DIF-02..08); 4 NOT_RUN have no defined verification. IT-155 found executable and run in round 9; dependency records corrected. Round 9 re-check: 26 remain. User directed to skip unmeasurable NFR.",
+          "errors": [
+            "AUTOMATION_BLOCKED count 26 > allowed 0.",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/7552543bb97880ae6e50b83393b77dceeb7c9700ce84f98e52f6b40811f1eb22.json",
+            "sha256": "7552543bb97880ae6e50b83393b77dceeb7c9700ce84f98e52f6b40811f1eb22"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-10",
+          "repair": "No additional repair (4th loop not started; user directed to skip unmeasurable NFR). Observation of current state after round 10.",
+          "errors": [
+            "AUTOMATION_BLOCKED count 26 > allowed 0.",
+            "Applicable criterion is not PASS: authentication",
+            "Applicable criterion is not PASS: database",
+            "Applicable criterion is not PASS: end-to-end-flow",
+            "IT-DEF-R3-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-003: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-004: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-005: rerun.full_suite must be PASS.",
+            "IT-DEF-R3-006: rerun.full_suite must be PASS.",
+            "IT-DEF-R9-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R9-002: rerun.full_suite must be PASS.",
+            "IT-ENV-R6-001: rerun.full_suite must be PASS.",
+            "IT-TE-R3-001: rerun.full_suite must be PASS.",
+            "IT-TE-R4-001: rerun.full_suite must be PASS.",
+            "IT-TE-R5-001: rerun.full_suite must be PASS."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/3a12c6d4b4dcd44d54bcda40d88dc211c9be80c7aef517ffb782efc34ca12d8c.json",
+            "sha256": "3a12c6d4b4dcd44d54bcda40d88dc211c9be80c7aef517ffb782efc34ca12d8c"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-final-producer",
+          "repair": "No additional repair. Observation of dependent check result.",
+          "errors": [
+            "AUTOMATION_BLOCKED: 26 cases (BLOCKED 22 / NOT_RUN 4) — ユーザー判断と cycle 3 で未解決確定済み（再調査なし）",
+            "validator: exit 1, 16 errors（全て上記 BLOCKED/NOT_RUN 由来：criteria 3件、AUTOMATION_BLOCKED 1件、rerun.full_suite 12件）"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/producer-INTEGRATION_TEST.json",
+            "path": "reports/loop-control/evidence/baef1fac4b99e5467e8edd68fb0dcacd096473157e77e4991cfa19c594cfaa7a.json",
+            "sha256": "baef1fac4b99e5467e8edd68fb0dcacd096473157e77e4991cfa19c594cfaa7a"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-final-quality",
+          "repair": "No additional repair. Observation of dependent check result.",
+          "errors": [
+            "Integration Test validation-result status is not PASS: 'FAIL'"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/quality-INTEGRATION_TEST.json",
+            "path": "reports/loop-control/evidence/9b939e09fae68c90d167459e260e5726b3d8e6bf547185658efe36a288067afb.json",
+            "sha256": "9b939e09fae68c90d167459e260e5726b3d8e6bf547185658efe36a288067afb"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-it-final-security",
+          "repair": "No additional repair. Observation of dependent check result.",
+          "errors": [
+            "Integration Test validation-result status is not PASS: 'FAIL'"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/security-INTEGRATION_TEST.json",
+            "path": "reports/loop-control/evidence/7c0effe46d9d00a66a9892e2b6295d4c0df7c9387cb64788b713750c94e28565.json",
+            "sha256": "7c0effe46d9d00a66a9892e2b6295d4c0df7c9387cb64788b713750c94e28565"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-full-quality",
+          "repair": "No additional repair. Observation of FULL-scope dependent check.",
+          "errors": [
+            "Integration Test validation-result status is not PASS: 'FAIL'"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/quality-FULL.json",
+            "path": "reports/loop-control/evidence/ce60c3a1b24a480f09c2dc3ed7aeb176bd63b32e18cef44c5c0aac51c7019e36.json",
+            "sha256": "ce60c3a1b24a480f09c2dc3ed7aeb176bd63b32e18cef44c5c0aac51c7019e36"
+          }
+        },
+        {
+          "action": "OBSERVE",
+          "cycle": 3,
+          "run_id": "RUN-C0-MC-20261214-001-full-security",
+          "repair": "No additional repair. Observation of FULL-scope dependent check.",
+          "errors": [
+            "Integration Test validation-result status is not PASS: 'FAIL'"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/security-FULL.json",
+            "path": "reports/loop-control/evidence/e239f9f046b72d551c01626422a59090a7e74cb2ac834c44b3f6a16d98efda24.json",
+            "sha256": "e239f9f046b72d551c01626422a59090a7e74cb2ac834c44b3f6a16d98efda24"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-7a992dab802e2a1c": {
+      "issue_id": "UNRESOLVED-7a992dab802e2a1c",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "TEST_ERROR",
+        "artifact": "app/tests/integration/test_it_nfr_browser.py",
+        "requirement_reference": "NFR-US-05",
+        "test_case": "IT-106",
+        "stable_error_type": "axe_injection_blocked_by_csp"
+      },
+      "impact": "Impact of the new CSP (IT-DEF-R3-006 fix) on the test harness: axe-core injected as an inline <script> is blocked by script-src 'self' (pre-execution check of round 7)",
+      "recommended_route": "INTEGRATION_TEST",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-precheck-r7-dev1",
+          "repair": "",
+          "errors": [
+            "it-106-r7-precheck-dev1-junit: command exit code 1"
+          ],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-106-r7-precheck-dev1-junit.json",
+            "path": "reports/loop-control/evidence/6ad60786a8e10da9ee386571bab8456b8a3485cd763875ae5e42cdd9ddad5448.json",
+            "sha256": "6ad60786a8e10da9ee386571bab8456b8a3485cd763875ae5e42cdd9ddad5448"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+          "repair": "Test code only: axe-core is loaded through the DevTools protocol (Runtime.evaluate) instead of an inline <script>; the page CSP stays enforced. execution_round=7 IT-106 PASS (0 violations).",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-106-round7-junit.json",
+            "path": "reports/loop-control/evidence/7d952ea1124be2ae5db8309923816d7d4f0a8a8a743eef9c582ddcfcffd03e47.json",
+            "sha256": "7d952ea1124be2ae5db8309923816d7d4f0a8a8a743eef9c582ddcfcffd03e47"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-5319b9eb159d93e5": {
+      "issue_id": "UNRESOLVED-5319b9eb159d93e5",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/core/middleware.py",
+        "requirement_reference": "NFR-US-05",
+        "test_case": "IT-155",
+        "stable_error_type": "wcag_2_2_1_session_timeout_no_warning"
+      },
+      "impact": "IT-DEF-R9-001: WCAG Level A non-conformity found by IT-155 (NFR-US-05).",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-9",
+          "repair": "",
+          "errors": [
+            "IT-155: error-report contains unresolved error.",
+            "IT-155: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-DEF-R9-001: defect is unresolved.",
+            "IT-DEF-R9-001: rerun.full_suite must be PASS.",
+            "IT-DEF-R9-001: rerun.related_cases must be PASS.",
+            "IT-DEF-R9-001: rerun.target_cases must be PASS.",
+            "JUnit failed tests 1 > allowed 0.",
+            "JUnit pass rate 99.21% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/7552543bb97880ae6e50b83393b77dceeb7c9700ce84f98e52f6b40811f1eb22.json",
+            "sha256": "7552543bb97880ae6e50b83393b77dceeb7c9700ce84f98e52f6b40811f1eb22"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-10",
+          "repair": "Implementation cycle 1 (implementation-result.md ch.13); unit-exec-8 831/831 PASS; integration round 10 IT-155 PASS (350 judgements, 0 non-conformities), JUnit 126/126 PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-round10-junit.json",
+            "path": "reports/loop-control/evidence/ec5823141bc665586e649327efa62fd4a1f5385499c69ac0b273f9ca6396dd72.json",
+            "sha256": "ec5823141bc665586e649327efa62fd4a1f5385499c69ac0b273f9ca6396dd72"
+          }
+        }
+      ]
+    },
+    "UNRESOLVED-8e9085d1d188b844": {
+      "issue_id": "UNRESOLVED-8e9085d1d188b844",
+      "signature": {
+        "origin_phase": "INTEGRATION_TEST",
+        "classification": "IMPLEMENTATION_ERROR",
+        "artifact": "app/web/templates/web/products.html",
+        "requirement_reference": "NFR-US-05",
+        "test_case": "IT-155",
+        "stable_error_type": "wcag_1_3_1_category_hierarchy_flat"
+      },
+      "impact": "IT-DEF-R9-002: WCAG Level A non-conformity found by IT-155 (NFR-US-05).",
+      "recommended_route": "IMPLEMENTATION",
+      "cycle": 0,
+      "state": "RESOLVED",
+      "history": [
+        {
+          "action": "FAILURE",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-9",
+          "repair": "",
+          "errors": [
+            "IT-155: error-report contains unresolved error.",
+            "IT-155: final AUTOMATABLE case result is 'FAIL', expected PASS.",
+            "IT-DEF-R9-002: defect is unresolved.",
+            "IT-DEF-R9-002: rerun.full_suite must be PASS.",
+            "IT-DEF-R9-002: rerun.related_cases must be PASS.",
+            "IT-DEF-R9-002: rerun.target_cases must be PASS.",
+            "JUnit failed tests 1 > allowed 0.",
+            "JUnit pass rate 99.21% < required 100.00%."
+          ],
+          "evidence": {
+            "source": "reports/integration-test/validation-result.json",
+            "path": "reports/loop-control/evidence/7552543bb97880ae6e50b83393b77dceeb7c9700ce84f98e52f6b40811f1eb22.json",
+            "sha256": "7552543bb97880ae6e50b83393b77dceeb7c9700ce84f98e52f6b40811f1eb22"
+          }
+        },
+        {
+          "action": "RESOLVED",
+          "cycle": 0,
+          "run_id": "RUN-C0-MC-20261214-001-it-round-10",
+          "repair": "Implementation cycle 1 (implementation-result.md ch.13); unit-exec-8 831/831 PASS; integration round 10 IT-155 PASS (350 judgements, 0 non-conformities), JUnit 126/126 PASS.",
+          "errors": [],
+          "evidence": {
+            "source": "reports/loop-control/checks/it-round10-junit.json",
+            "path": "reports/loop-control/evidence/ec5823141bc665586e649327efa62fd4a1f5385499c69ac0b273f9ca6396dd72.json",
+            "sha256": "ec5823141bc665586e649327efa62fd4a1f5385499c69ac0b273f9ca6396dd72"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,26 @@
+{
+  "run_id": "RUN-C0-MC-20261214-001",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "performed_at": "2026-12-14T14:20:00+09:00",
+  "method": "docker volume ls -f dangling=true の各匿名ボリュームを postgres イメージ（--network none、読み取り専用マウント）で開き、PG_VERSION と global/ のカタログに含まれるDB・ロール名を確認して本試験（run_integration.py の使い捨て PostgreSQL：DB mc_it・ロール mcit・テストDB test_mc_it）由来かを判定した。由来を特定できたものだけを docker volume rm で削除し、判別できないものは残した",
+  "cause": "前回までの run_integration.py が docker rm -f（-v なし）で使い捨て PostgreSQL コンテナを削除していたため、イメージの VOLUME /var/lib/postgresql/data の匿名ボリュームが残った。今回 docker rm -f -v に修正（app/tests/integration/run_integration.py）",
+  "removed": [
+    {"volume": "2cbd169d5def06ac97b987f1cbfe56025af244927a0007e2c4b3f297f4748b08", "created_at": "2026-12-13T23:39:06Z", "identified_by": "PG 16, catalog contains mc_it / mcit / test_mc_it", "origin": "execution_round 1 (08:39 JST)"},
+    {"volume": "3b3b89f23332eedd9a297b96b55e74d451fd34e1d1a3c89757d674832e515df8", "created_at": "2026-12-13T19:39:36Z", "identified_by": "PG 16, catalog contains mc_it / mcit / test_mc_it", "origin": "pre-interruption smoke -k test_it_007 (04:39 JST)"},
+    {"volume": "9fc006b4b15fb86d9e08a9c348c91c02c052f3714ab00d46eda87bff423dbf81", "created_at": "2026-12-13T23:52:29Z", "identified_by": "PG 16, catalog contains mc_it / mcit / test_mc_it", "origin": "execution_round 2 (08:52 JST)"},
+    {"volume": "a512e89be368927e77ed6e7f3cfa4cb781c6d32d452066368fef8ca285824dcd", "created_at": "2026-12-14T00:08:02Z", "identified_by": "PG 16, catalog contains mc_it / mcit / test_mc_it", "origin": "run_integration.py 実行（09:08 JST、round 2 後。本試験の使い捨てDB構成）"},
+    {"volume": "b356632b07e339a94ea76a934847d5cf49f8a5560cf1a7cd02650ef08a8de3e1", "created_at": "2026-12-13T19:56:29Z", "identified_by": "PG 16, catalog contains mc_it / mcit", "origin": "pre-interruption full run (04:56 JST)"}
+  ],
+  "kept_not_identifiable": [
+    {"volume": "606f5d0f6c2ce27e29511c35ace0fb2e8a1c1cd0353e7136a97454bd15514647", "created_at": "2026-11-13T14:20:54Z", "content": "PG 16, catalog contains minicommerce only (no mc_it / test_mc_it)", "reason": "本試験由来と判別できない（作成日が1か月前、DB名が別構成）"},
+    {"volume": "2515ae588295c3455f8e912afa9a075d5d5fc97faa76058c7227322b6d6ea700", "created_at": "2026-11-13T13:43:43Z", "content": "PG 16, catalog contains minicommerce only", "reason": "本試験由来と判別できない"},
+    {"volume": "ai-sdlc-copilot_db_data", "created_at": "2026-10-21T11:46:07Z", "content": "named volume of compose project ai-sdlc-copilot", "reason": "別プロジェクトの名前付きボリューム"}
+  ],
+  "this_delegation": {
+    "pytest_database": "docker rm -f -v（run_integration.py finally）",
+    "env01_projects": "mc-it / mc-it-nfr / mc-it-perf / mc-it-dast: docker compose down -v --remove-orphans（各モジュールの終了時と run_integration.py finally）",
+    "diagnosis_tool": "mc-it-zap: docker rm -f -v",
+    "verification_data_creation": "mc-it-vdc（prepare_vdc.py）: docker compose down -v。中断した1回目と、中断させた開発用の性能実行（mc-it-perf と使い捨て PostgreSQL）は手動で down -v / rm -f -v",
+    "verification_data_backup": "VDC-01〜03 のバックアップ（vdc.dump、21.4 MB、架空値のみ）と manifest は再試験時のリストア用にリポジトリ外 %LOCALAPPDATA%/mc-it/vdc に保持（12.2 VDC-03）。不要になれば削除可能"
+  }
+}

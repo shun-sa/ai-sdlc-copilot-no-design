@@ -1,0 +1,18 @@
+{# trace: FR-030, FR-033, SCR-007 #}
+{% extends "web/base.html" %}
+{% load mc %}
+{% block title %}注文完了{% endblock %}
+{% block content %}
+<h1>注文完了</h1>
+<p class="complete">ご注文を受け付けました。</p>
+<dl class="details">
+  <dt>注文番号</dt><dd>{{ order.order_number }}</dd>
+  <dt>合計（税込）</dt><dd>{{ order.amounts.total|yen }}</dd>
+  <dt>注文状態</dt><dd>{{ order.status|status_label }}</dd>
+</dl>
+{% if order.can_pay %}<p>お支払いの完了後に出荷します。</p>{% endif %}
+<p>
+  {% if order.can_pay %}<a class="button" href="{% url 'web:order-payment' order.order_id %}">支払へ進む</a>{% endif %}
+  <a href="{% url 'web:order-detail' order.order_id %}">注文詳細を見る</a>
+</p>
+{% endblock %}

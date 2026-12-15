@@ -1,0 +1,34 @@
+{
+  "status": "FAIL",
+  "test_summary": {
+    "total": 793,
+    "passed": 792,
+    "failed": 1,
+    "errors": 0,
+    "skipped": 0,
+    "skipped_tests": []
+  },
+  "coverage": {
+    "statements": 99.52,
+    "branches": 97.89,
+    "functions": 99.61,
+    "lines": 99.52
+  },
+  "criteria": [
+    "boundary-value",
+    "database",
+    "exception",
+    "invalid-input",
+    "normal-case",
+    "security"
+  ],
+  "errors": [
+    "Test pass rate is 99.87%, required >= 100.00%.",
+    "Failed tests: 1, allowed: 0.",
+    "Criterion failed: invalid-input",
+    "UT-DEF-001: defect is unresolved.",
+    "UT-DEF-001: Regression rerun 'target_test' is not PASS.",
+    "UT-DEF-001: Regression rerun 'full_suite' is not PASS.",
+    "UT-DEF-002: Regression rerun 'full_suite' is not PASS."
+  ]
+}

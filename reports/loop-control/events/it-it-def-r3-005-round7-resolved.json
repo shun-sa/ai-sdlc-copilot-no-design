@@ -1,0 +1,17 @@
+{
+  "signature": {
+    "origin_phase": "INTEGRATION_TEST",
+    "classification": "IMPLEMENTATION_ERROR",
+    "artifact": "app/core/logging.py",
+    "requirement_reference": "NFR-OM-11",
+    "test_case": "IT-097",
+    "stable_error_type": "log01_start_and_read_logs_missing"
+  },
+  "action": "RESOLVED",
+  "run_id": "RUN-C0-MC-20261214-001-it-exec-7",
+  "validation_result": "reports/loop-control/checks/it-def-r3-round7-junit.json",
+  "errors": [],
+  "repair": "Implementation cycle 1 (implementation-result.md 12): Implementation：RequestContextMiddleware で全処理の開始時に LOG-01 process_start、終了時に process_end（結果・エラーの種類）を出力。round 7：IT-097 PASS（全機能の各操作で process_start/process_end が要求の識別子・日時・重要度・処理名・利用者（ログイン時）・結果（エラー時はエラーの種類）付きで出力、LOG-02〜LOG-07 も定めた内容）",
+  "impact": "IT-DEF-R3-005: IT-097 PASS in execution_round=7 (target/related PASS)",
+  "recommended_route": "IMPLEMENTATION"
+}

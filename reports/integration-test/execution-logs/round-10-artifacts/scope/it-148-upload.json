@@ -1,0 +1,34 @@
+{
+  "screens": [
+    "SCR-001",
+    "SCR-002",
+    "SCR-003",
+    "SCR-004",
+    "SCR-005",
+    "SCR-006",
+    "SCR-007",
+    "SCR-008",
+    "SCR-009",
+    "SCR-010",
+    "SCR-101",
+    "SCR-102",
+    "SCR-103",
+    "SCR-901"
+  ],
+  "file_fields": [],
+  "api": {
+    "POST /api/users": 400,
+    "POST /api/auth/login": 400,
+    "POST /api/cart/items": 400,
+    "PATCH /api/cart/items/6": 400,
+    "POST /api/cart/coupon": 400,
+    "POST /api/orders": 400,
+    "POST /api/orders/4/payment": 400,
+    "POST /api/admin/orders/4/shipment": 400,
+    "POST /api/admin/orders/4/delivery": 409,
+    "POST /api/admin/orders/4/cancel": 200,
+    "POST /api/orders/4/cancel": 409
+  },
+  "marker_in_database": false,
+  "marker_in_files": []
+}

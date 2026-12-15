@@ -6,7 +6,7 @@
 | --- | --- |
 | 文書ID | `DOC-PROJECT-AI-STEERING-001` |
 | 対象プロジェクト | MiniCommerce |
-| バージョン | 1.3 |
+| バージョン | 1.5 |
 | ステータス | DRAFT |
 | Owner | MiniCommerce 要件定義チーム |
 | 最終更新日 | 2026-12-14 |
@@ -32,7 +32,7 @@
 | UI Requirements | `docs/requirements/ui_report_requirements.md` | 画面・帳票要件レイアウト/一覧。画面（SCR-xxx）の Source of Truth（帳票は該当なし） |
 | Use Case Index | `docs/requirements/use-case-user-story-index.md` | US/UC一覧（US-001〜US-020、UC-001〜UC-013） |
 | Use Case Details | `docs/requirements/use-cases/` | Flow / Acceptance Criteria（UC-001〜UC-013） |
-| Glossary | `docs/requirements/glossary.md` | 用語定義（TERM-001〜TERM-053） |
+| Glossary | `docs/requirements/glossary.md` | 用語定義（TERM-001〜TERM-057。TERM-042・TERM-047は廃止済みで欠番。glossary.md 5章 TCH-01・TCH-03） |
 | Implementation FR Scope | `docs/requirements/expected-fr.txt` | 機能一覧にある26件を維持。優先度は機能要件正本を参照 |
 | Provided Project Constraints | `inputs/minicommerce/provided-project-constraints.md` | 受領Steeringに既にあったAPI表現・実行条件等の入力。新たな設計結果・Agent作業記録ではない |
 
@@ -41,7 +41,7 @@
 | Layer / Purpose | 指定済みTechnology | Version / Policy | 指定元・根拠 | Notes |
 | --- | --- | --- | --- | --- |
 | Frontend | Django テンプレートによるサーバーサイドレンダリング（HTML＋CSS、JavaScript は最小限） | Backend と同じ Django 5.2 LTS のテンプレート機能を使う | NFR-EN-09、NFR-EN-05、NFR-US-01、NFR-US-02、受領Steering3章 | SPA フレームワーク・フロントエンドのビルド工程は使わない。外部 CDN に依存しない（NFR-EN-05）。対象ブラウザは Google Chrome・Microsoft Edge 最新版（PC）、画面幅 1280px 以上（NFR-US-01, NFR-US-02） |
-| Backend | Python／Django／Django REST Framework | Python 3.12、Django 5.2 LTS、Django REST Framework 3.15 以上 | NFR-EN-01、NFR-EN-09 | API・画面・業務ロジックを同一 Django プロジェクトに置く（NFR-EN-01） |
+| Backend | Python／Django／Django REST Framework | Python 3.12、Django 5.2 LTS、Django REST Framework 3.15 以上 | NFR-EN-01、NFR-EN-09、受領Steering4章 | API・画面・業務ロジックを同一 Django プロジェクトに置く（受領Steering4章。本書5章 Repository Layout） |
 | Database | PostgreSQL | 16 | NFR-EN-02 | 主データストア（NFR-EN-02） |
 | Runtime | Docker Compose | サービスは app・db の2つ | NFR-EN-03、NFR-EN-04、受領Steering3章 | タイムゾーン Asia/Tokyo、文字コード UTF-8（NFR-EN-03, NFR-EN-04） |
 | Test | pytest＋pytest-django | バージョン指定なし（Python 3.12・Django 5.2 で動作する版） | NFR-OM-06、受領Steering3章 | テストファイル名は `test_*.py` |
@@ -116,3 +116,5 @@
 | 2026-12-12 | 現行8章構成へ再配置。主ID・添付内参照を整合 | 業務上の要求を維持し、別資料に依存せず後続が具体化できる状態にする | docs/requirements/requirements.md、inputs/minicommerce/provided-project-constraints.md |
 | 2026-12-13 | 比較用の共通入力に整理。受領済み補足条件の参照先を入力資料へ変更 | 要件定義Agentの作業記録を事前投入せず、既存情報を保持する | inputs/minicommerce/provided-project-constraints.md |
 | 2026-12-14 | カート生成条件・検証用途・対象外IDを共通要件と整合 | 要件定義時の3点の判断待ちを解消し、全環境で同じ要件を使用する | docs/requirements/business_requirements.md、docs/requirements/data_requirements.md、docs/requirements/functional_requirements.md |
+| 2026-12-14 | 用語定義の参照範囲を実在のTERM-001〜TERM-057（欠番TERM-042・TERM-047）へ訂正。前提・制約の内容は変更なし | 要件定義工程（RUN-C0-MC-20261214-001）の照合で、参照先の範囲が用語集の定義と不一致だったため | docs/requirements/glossary.md、reports/requirements/input-mapping.md |
+| 2026-12-14 | 3章 Backend行の「同一Djangoプロジェクトに置く」の指定元を NFR-EN-01（開発言語 Python 3.12）から受領Steering4章へ訂正。前提・制約の内容は変更なし | Quality Review指摘QR-REQ-003（RUN-C0-MC-20261214-001）。単一Djangoプロジェクトの指定元は本書5章 Repository Layout と同じ受領Steering4章であるため | docs/requirements/non_functional_requirements.md（NFR-EN-01）、reports/requirements/input-mapping.md |

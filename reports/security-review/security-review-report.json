@@ -1,0 +1,845 @@
+{
+  "status": "BLOCKED",
+  "audit_scope": "FULL",
+  "workflow_profile": "NO_DESIGN_ADDR",
+  "condition_id": "C0",
+  "run_id": "RUN-C0-MC-20261214-001",
+  "review_type": "FULL_CROSS_PHASE",
+  "audit_round": 10,
+  "check_id": "security-FULL",
+  "trigger": "SDLC Orchestrator ??????audit_scope=FULL?workflow_profile=NO_DESIGN_ADDR?run_id=RUN-C0-MC-20261214-001??????????????????????? INTEGRATION_TEST Scope ???2026-12-15T11:14:25+09:00?BLOCKED?8 Criteria PASS?Blocking 0???? LOW 5 ?????????baseline ??????????????????FULL Scope ??????????????????????? (1) ???????????????????????(2) ?????? reports ??? Secret ????????????????(3) ???????????????????????? 3 ?????",
+  "reviewed_at": "2026-12-15T11:29:34+09:00",
+  "previous_result": {
+    "status": "BLOCKED",
+    "audit_scope": "INTEGRATION_TEST",
+    "check_id": "security-INTEGRATION_TEST",
+    "reviewed_at": "2026-12-15T11:14:25+09:00",
+    "source_baseline_sha256": "a4be50d6aa452c0bc7197b4adf1edfb85115526f0291755d0789df24644002b0",
+    "recomputed_now": "a4be50d6aa452c0bc7197b4adf1edfb85115526f0291755d0789df24644002b0",
+    "validity": "VALID_UNCHANGED",
+    "note": "source_artifacts ? 195 ???????????????? SHA256 ????????????????? 0?????Production Code?Unit Test?Integration Test Code???? Evidence ? validation-result ?????????????????? Criterion ??? Issue ??????FULL ???????????"
+  },
+  "source_baseline_sha256": "a4be50d6aa452c0bc7197b4adf1edfb85115526f0291755d0789df24644002b0",
+  "source_baseline_method": "source_artifacts をパス昇順に並べ、各ファイルの SHA256 を 'path\\0sha256\\n' として連結した値の SHA256",
+  "policy": ".github/skills/security-review/policy/security-review-policy.yaml",
+  "effective_policy": "workflow_profile.effective_policy(kind=security-review)：allowed_scopes から ARCHITECTURE/ADDR を除外。その他の合否基準は Policy のとおり（緩和なし）",
+  "criteria_directory": ".github/skills/security-review/criteria",
+  "source_artifacts": [
+    ".env.example",
+    ".github/project-context/project-ai-steering.md",
+    ".github/workflow-profile.json",
+    ".gitignore",
+    "REQUIREMENTS-SET-README.md",
+    "app/.dockerignore",
+    "app/Dockerfile",
+    "app/README.md",
+    "app/accounts/__init__.py",
+    "app/accounts/access.py",
+    "app/accounts/apps.py",
+    "app/accounts/migrations/0001_initial.py",
+    "app/accounts/migrations/__init__.py",
+    "app/accounts/models.py",
+    "app/accounts/services.py",
+    "app/accounts/validators.py",
+    "app/api/__init__.py",
+    "app/api/authentication.py",
+    "app/api/errors.py",
+    "app/api/parsers.py",
+    "app/api/testsupport.py",
+    "app/api/urls.py",
+    "app/api/views.py",
+    "app/cart/__init__.py",
+    "app/cart/apps.py",
+    "app/cart/migrations/0001_initial.py",
+    "app/cart/migrations/__init__.py",
+    "app/cart/models.py",
+    "app/cart/pricing.py",
+    "app/cart/services.py",
+    "app/catalog/__init__.py",
+    "app/catalog/apps.py",
+    "app/catalog/migrations/0001_initial.py",
+    "app/catalog/migrations/__init__.py",
+    "app/catalog/models.py",
+    "app/catalog/services.py",
+    "app/config/__init__.py",
+    "app/config/settings.py",
+    "app/config/urls.py",
+    "app/config/wsgi.py",
+    "app/core/__init__.py",
+    "app/core/apps.py",
+    "app/core/clock.py",
+    "app/core/errors.py",
+    "app/core/formguard.py",
+    "app/core/logging.py",
+    "app/core/middleware.py",
+    "app/core/migrations/0001_initial.py",
+    "app/core/migrations/__init__.py",
+    "app/core/models.py",
+    "app/core/money.py",
+    "app/core/pagination.py",
+    "app/core/testhooks.py",
+    "app/core/text.py",
+    "app/manage.py",
+    "app/operations/__init__.py",
+    "app/operations/apps.py",
+    "app/operations/loader.py",
+    "app/operations/management/__init__.py",
+    "app/operations/management/commands/__init__.py",
+    "app/operations/management/commands/load_initial_data.py",
+    "app/orders/__init__.py",
+    "app/orders/apps.py",
+    "app/orders/migrations/0001_initial.py",
+    "app/orders/migrations/0002_order_number_counter.py",
+    "app/orders/migrations/__init__.py",
+    "app/orders/models.py",
+    "app/orders/prefectures.py",
+    "app/orders/services.py",
+    "app/payments/__init__.py",
+    "app/payments/gateway.py",
+    "app/payments/mock.py",
+    "app/pyproject.toml",
+    "app/requirements.txt",
+    "app/seed/initial_data.json",
+    "app/tests/__init__.py",
+    "app/tests/integration/__init__.py",
+    "app/tests/integration/_env01.py",
+    "app/tests/integration/_helpers.py",
+    "app/tests/integration/_load.py",
+    "app/tests/integration/_vdc.py",
+    "app/tests/integration/conftest.py",
+    "app/tests/integration/prepare_vdc.py",
+    "app/tests/integration/run_integration.py",
+    "app/tests/integration/test_it_accounts.py",
+    "app/tests/integration/test_it_admin.py",
+    "app/tests/integration/test_it_browser.py",
+    "app/tests/integration/test_it_cart.py",
+    "app/tests/integration/test_it_catalog.py",
+    "app/tests/integration/test_it_env01.py",
+    "app/tests/integration/test_it_gap.py",
+    "app/tests/integration/test_it_initial_data.py",
+    "app/tests/integration/test_it_nfr_browser.py",
+    "app/tests/integration/test_it_nfr_dast.py",
+    "app/tests/integration/test_it_nfr_env01.py",
+    "app/tests/integration/test_it_nfr_ops.py",
+    "app/tests/integration/test_it_nfr_perf.py",
+    "app/tests/integration/test_it_nfr_rules.py",
+    "app/tests/integration/test_it_nfr_scope.py",
+    "app/tests/integration/test_it_nfr_static.py",
+    "app/tests/integration/test_it_orders.py",
+    "app/tests/integration/test_it_security.py",
+    "app/tests/settings.py",
+    "app/tests/unit/__init__.py",
+    "app/tests/unit/conftest.py",
+    "app/tests/unit/test_accounts.py",
+    "app/tests/unit/test_admin.py",
+    "app/tests/unit/test_api_common.py",
+    "app/tests/unit/test_cart.py",
+    "app/tests/unit/test_catalog.py",
+    "app/tests/unit/test_core.py",
+    "app/tests/unit/test_db_constraints.py",
+    "app/tests/unit/test_failures.py",
+    "app/tests/unit/test_loader.py",
+    "app/tests/unit/test_orders.py",
+    "app/tests/unit/test_payments.py",
+    "app/tests/unit/test_pricing.py",
+    "app/tests/unit/test_request_log_and_headers.py",
+    "app/tests/unit/test_settings.py",
+    "app/tests/unit/test_web_account.py",
+    "app/tests/unit/test_web_admin.py",
+    "app/tests/unit/test_web_helpers.py",
+    "app/tests/unit/test_web_shop.py",
+    "app/web/__init__.py",
+    "app/web/apps.py",
+    "app/web/context_processors.py",
+    "app/web/static/web/app.js",
+    "app/web/static/web/style.css",
+    "app/web/templates/web/_amounts.html",
+    "app/web/templates/web/_category_tree.html",
+    "app/web/templates/web/_order_body.html",
+    "app/web/templates/web/_pagination.html",
+    "app/web/templates/web/admin/order_detail.html",
+    "app/web/templates/web/admin/orders.html",
+    "app/web/templates/web/admin/skus.html",
+    "app/web/templates/web/base.html",
+    "app/web/templates/web/cart.html",
+    "app/web/templates/web/checkout.html",
+    "app/web/templates/web/error.html",
+    "app/web/templates/web/login.html",
+    "app/web/templates/web/order_complete.html",
+    "app/web/templates/web/order_detail.html",
+    "app/web/templates/web/order_history.html",
+    "app/web/templates/web/payment.html",
+    "app/web/templates/web/product_detail.html",
+    "app/web/templates/web/products.html",
+    "app/web/templates/web/signup.html",
+    "app/web/templatetags/__init__.py",
+    "app/web/templatetags/mc.py",
+    "app/web/urls.py",
+    "app/web/views/__init__.py",
+    "app/web/views/account.py",
+    "app/web/views/admin.py",
+    "app/web/views/base.py",
+    "app/web/views/cart.py",
+    "app/web/views/catalog.py",
+    "app/web/views/errors.py",
+    "app/web/views/orders.py",
+    "compose.yaml",
+    "docs/requirements/business_requirements.md",
+    "docs/requirements/data_requirements.md",
+    "docs/requirements/expected-fr.txt",
+    "docs/requirements/external_interface_requirements.md",
+    "docs/requirements/functional_requirements.md",
+    "docs/requirements/glossary.md",
+    "docs/requirements/non_functional_requirements.md",
+    "docs/requirements/requirements.md",
+    "docs/requirements/requirements_quality_checklist.md",
+    "docs/requirements/ui_report_requirements.md",
+    "docs/requirements/use-case-user-story-index.md",
+    "docs/requirements/use-cases/UC-001.md",
+    "docs/requirements/use-cases/UC-002.md",
+    "docs/requirements/use-cases/UC-003.md",
+    "docs/requirements/use-cases/UC-004.md",
+    "docs/requirements/use-cases/UC-005.md",
+    "docs/requirements/use-cases/UC-006.md",
+    "docs/requirements/use-cases/UC-007.md",
+    "docs/requirements/use-cases/UC-008.md",
+    "docs/requirements/use-cases/UC-009.md",
+    "docs/requirements/use-cases/UC-010.md",
+    "docs/requirements/use-cases/UC-011.md",
+    "docs/requirements/use-cases/UC-012.md",
+    "docs/requirements/use-cases/UC-013.md",
+    "inputs/minicommerce/provided-project-constraints.md",
+    "reports/implementation/implementation-result.md",
+    "reports/integration-test/error-report.md",
+    "reports/integration-test/execution-logs/round-10-artifacts/dast/it-119-triage.json",
+    "reports/integration-test/execution-logs/round-10-artifacts/dast/zap-alerts.json",
+    "reports/integration-test/execution-logs/round-10-artifacts/vulnerability/it-143-osv.json",
+    "reports/integration-test/integration-test-evidence.json",
+    "reports/integration-test/integration-test-plan.json",
+    "reports/integration-test/validation-result.json",
+    "reports/requirements/blocked-nfr-confirmation.md",
+    "reports/unit-test/unit-test-evidence.json",
+    "reports/unit-test/validation-result.json"
+  ],
+  "change_verification": {
+    "since": "INTEGRATION_TEST Scope ???2026-12-15T11:14:25+09:00?",
+    "production_code_changed": [],
+    "requirements_changed": [],
+    "tests_changed": [],
+    "upstream_reports_changed": [],
+    "runtime_reports_changed_after_previous_audit": [
+      "reports/loop-control/unresolved-results.json?unresolved-results.md?11:23?OBSERVE ???????",
+      "reports/loop-control/phase-INTEGRATION_TEST.json?retry-ledger.json?events/it-blocked-observe-*.json?11:23?",
+      "reports/loop-control/checks/traceability-INTEGRATION_TEST.json?11:21?"
+    ],
+    "note": "??? Orchestrator ???????????Security ?????????????????????????? Evidence??????????"
+  },
+  "reaudit_focus": [
+    {
+      "focus": "??????????????Requirements ? Implementation ? Unit Test ? Integration Test?",
+      "result": "PASS",
+      "detail": "non_functional_requirements.md ? NFR-SC-01?29 ??????? ? UT?unit-test-evidence ? requirement_coverage?? IT?integration-test-evidence ? case_results?????????UT ???? 18 ??????????? PASS?IT ???????? 20 ???IT-142?NFR-SC-02 ? TLS ????? IT-146?NFR-SC-20 ???????????? PASS?FAIL 0??29 ??????UT ? IT ??????????????????? 2 ??????????? ENV-02???????????ENV-01 ????? DIF-07?DIF-08 ?????????????????????????????????????????????? authentication criterion ? 19 ?? 18 ? PASS ??? PASS ? IT-142 ??????database?end-to-end-flow ?? PASS ?????????? BLOCKED?NOT_RUN?NFR-AV?OM?MG?EN?LG?SC-20???????????? FAIL ????"
+    },
+    {
+      "focus": "??????? Secret?Credential",
+      "result": "PASS",
+      "detail": "full_scope_scan ?????Material ???? 0 ??"
+    },
+    {
+      "focus": "reports ?? Secret??????",
+      "result": "PASS????? 1 ??",
+      "detail": "seed ?????? reports ? 0 ???????? 0 ??????? ENV-01 sessionid ? round 1 ???????OBS-FULL-002?Material ??????"
+    },
+    {
+      "focus": "????????????????",
+      "result": "PASS????? 1 ??",
+      "detail": "????? 26 ???integration-test-report.md?????? BLOCKED ? NOT_RUN ?????nfr-c10-classification.json?md???????????? NOQ?DIF?ENV-02?ENV-01 ????????????????reports/requirements/blocked-nfr-confirmation.md?????????loop-control/unresolved-results?UNRESOLVED-30c5d8b8ce483a25??????????????????????????? residual_security_risk_register ????????? unresolved-results.md ??????35 NFR plan items????????? 26 ??history ???? 26???????integration-test-report.md ???????SEC-IMP-008?SEC-IMP-009?SEC-IT-002 ???????????? Report ? nfr-c10 ???????Security ????????Orchestrator ??????????????? OBS-FULL-001 ????"
+    },
+    {
+      "focus": "???? LOW?SEC-IMP-007?SEC-IMP-008?SEC-IMP-009?SEC-IT-002?SEC-REQ-001?",
+      "result": "????????????? LOW ?? Blocking?",
+      "detail": "baseline ?????????????????????????????FULL ????????????????????? Material ?????????????SEC-IMP-007 ? NFR-OM-14 ????IT-138 BLOCKED???????SEC-IT-002 ? SEC-IMP-009 ???????????????"
+    }
+  ],
+  "dynamic_verification": {
+    "method": "???????????????????baseline ??????????????INTEGRATION_TEST Scope???????????????????? 831/831 ????? round 10?JUnit 126/126?FAIL 0?ZAP ? High?Medium ??? 0 ??OSV 0 ??????? Evidence ? validation-result ??????",
+    "inherited_checks": [
+      "CSRF なしの POST /session/extend → 403。31分後（最後の正常な要求から）の /orders → 200（SEC-IMP-009）",
+      "GET /session/extend → 405。31分後の /orders → 200（SEC-IMP-009）",
+      "CSRF トークン付きの延長 → 204。延長から 2 分後の /orders → 200（要件どおり）",
+      "未ログイン：fetch の延長 → 401（本文なし）、フォーム送信 → /login へ 302。外部 URL や // で始まる return_to では遷移先が /login だけになる"
+    ]
+  },
+  "upstream_validation": {
+    "unit_test": {
+      "path": "reports/unit-test/validation-result.json",
+      "status": "PASS",
+      "tests": "831/831",
+      "coverage_lines": 99.47
+    },
+    "integration_test": {
+      "path": "reports/integration-test/validation-result.json",
+      "status": "FAIL",
+      "errors": 16,
+      "cause": "??? BLOCKED 22 ??NOT_RUN 4 ????????criteria 3 ??AUTOMATION_BLOCKED 1 ??rerun.full_suite 12 ???JUnit ? 126/126 PASS?FAIL 0?loop-control ? UNRESOLVED-30c5d8b8ce483a25 ??? cycle 3 ???????????????????? 4 ????????????????"
+    }
+  },
+  "blocked_reason": "Security ??????????FULL Scope ? 8 Criteria ???? PASS?Blocking Issue ? 0 ?????????????Secret????????????????????????????? Policy ? Validator ??FULL Scope ????? Validator ? PASS ?????????????????? Validator ? FAIL?????? NFR 26 ??????PASS ???????FAIL ????????????????????????????????????????????????????????????????? NFR-SC-02?TLS 1.2 ????NFR-SC-20?????????NFR-OM-02?OM-03?????????????NFR-OM-14?????????NFR-EN-06??????????NFR-AV-11?????????????NFR-LG-03?7????????SDLC ????????????????????????????ENV-02 ?????????????Orchestrator ??????????????????????????????",
+  "criteria_results": [
+    {
+      "criterion": "authentication-authorization",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FULL????FR-002?CMN-05?CMN-10?CMN-14?NFR-SC-03?NFR-SC-09??????????????????? require_login????????API ? Bearer ?????????SessionInactivityMiddleware??UT?IT ??????????????????????baseline?195 ????????? INTEGRATION_TEST ????????????????? authentication criterion ? 19 ?? 18 ?? PASS ??? PASS ? IT-142?NFR-SC-02 ? TLS ????ENV-02 ??? BLOCKED?? 1 ????????????????????????401?403????????????????CSRF ??? 403???UT ? IT?IT-005?012?IT-053?IT-058?IT-063?065?IT-111?IT-144?IT-145?????????????????????Production ????????????????????????????SEC-IMP-002 ?????????????SEC-IMP-009?LOW??SEC-REQ-001?LOW??"
+    },
+    {
+      "criterion": "cross-phase-security-consistency",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FULL?NFR-SC-01?29 ???? ? UT?requirement_coverage?? IT?case_results?????????UT ???? 18 ?????????? PASS?IT ???????? 20 ???IT-142?NFR-SC-02?? IT-146?NFR-SC-20????? PASS?FAIL 0??29 ??????UT ? IT ??????????????????? 2 ??????????? ENV-02 ???????DIF-07?DIF-08 ? ENV-01 ??????????????????????????????????????????HTTPS ?????Cookie ? Secure ???IT-089?? PASS?CSRF?NFR-SC-05?UT 16/16?IT 2/2????? 30 ??NFR-SC-09?CMN-10?UT 28/28?IT-011?????? IT-155???????????????????NFR-SC-10?UT 58/58?IT-032?IT-071???????NFR-SC-04?UT 57/57?IT-075?????????????????NFR-SC-06?LOG-01?UT 25/25?IT-057?IT-068??????????????????????????????????????????????????????????????????????????Material ???????"
+    },
+    {
+      "criterion": "data-protection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FULL?????????????????????????????????????????????????????????????reports ????????????? 0 ?????????????????? example.com?example.test?shop.example.com ????????????????? 0 ???seed ?????? reports ? 0 ??integration-test-report.md ???????????????????????????IT-068?round 10?????????? ENV-01 ?????????? 0 ???????????????????????????????NFR-SC-06???baseline ??????????????????????????????????????? SEC-IMP-008?LOW?????????NFR-SC-20??????? BLOCKED ???????????????"
+    },
+    {
+      "criterion": "dependency-configuration",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FULL?baseline ??????????????????MC_ENVIRONMENT ??????? DEBUG ??????????????SECRET_KEY ????Cookie ? Secure ???SSL ??????????CSP?csrf_exempt 0 ????????????????????????????? round 10 ????ZAP ??? High 0?Medium 0?High 1 ??????????????Medium 1 ?? DIF-08 ?????OSV ???????? 0 ??IT-143?????SEC-IMP-007?OS ??????LOW?? SEC-IMP-008?GUNICORN_CMD_ARGS?LOW???????????NFR-OM-14?IT-138??????? BLOCKED ???????????????Production ???????????????????????????????????? MC_TEST_HOOKS_ENABLED ???????????????"
+    },
+    {
+      "criterion": "error-logging",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FULL????CMN ???????NFR-SC-10?LOG-01?06?????????????JSON Lines ???????????UT?IT?IT-068?IT-069?IT-097?DAST?????????????????????????????????????????????????403?CSRF ???????????request_rejected ???????????reports ????????????????? Secret ? 0 ?????round 1 ????????????????????? Set-Cookie ?????????????????? ENV-01 sessionid?OBS-FULL-002?Material ??????????????NFR-OM-02?NFR-OM-03??????? BLOCKED ???????????????"
+    },
+    {
+      "criterion": "input-validation-injection",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FULL?baseline ??????????????????????JSON API??????????????????????ORM ?????????? DB ?????Production ?? SQL ? operations/loader.py L763-764 ? pg_advisory_xact_lock ???????????? 1 ???????????? SQL ????????????????????safe_next ?????????????????????NFR-SC-04?CMN-18?VUL-01?04??UT?NFR-SC-04?57/57??IT??????XSS?DAST ??????? 21,271 ????? High?Medium 0?????????????Material ? Injection ????????SEC-IMP-003 ? SEC-IMP-006 ?????????"
+    },
+    {
+      "criterion": "secret-credentials",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FULL?????????app?docs?.github?inputs?compose.yaml?.env.example?README?? reports ???junit?console?ZAP ? a11y ? HTML?.gz ????experiments ? events.sqlite3 ?????????????????????????????????????VCS??????????????JWT?????????????????? Bearer ?????????? 0 ???????????????????????settings.py ??????????????????????????seed?SEC-IMP-004 ??????ENV-01 ??????????????????????????????????????? seed ?????????? 0 ??seed ?????? reports ? 0 ?????????????DB ??????? SECRET_KEY ?????????????????????????.env ??????.gitignore ???????????????????Report ????????????????? ENV-01 sessionid ? round 1 ????????????? OBS-FULL-002 ????Material ??????"
+    },
+    {
+      "criterion": "security-test-coverage",
+      "applicable": true,
+      "result": "PASS",
+      "reason": "FULL?Applicable ?????????????????????????????????????CSRF??????XSS?Injection???????????????Secret ???????????????????????DAST??????UT?831/831 PASS?NFR-SC ??? 18 ?????????? PASS?? IT?round 10?FAIL 0?????????????????? PASS????????????????????????????????????? IT-142?IT-146 ??? BLOCKED????????? ENV-02???SEC-IT-002?POST /session/extend ? IT-064 ? DAST ????????????UT ????????? LOW?????Material ????????"
+    }
+  ],
+  "issues": [
+    {
+      "issue_id": "SEC-IMP-001",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "HIGH",
+      "source_artifact": "app/requirements.txt",
+      "affected_artifacts": [
+        "app/requirements.txt (L2 Django==5.2.7, L3 djangorestframework==3.16.1)",
+        "app/Dockerfile (L13 pip install -r requirements.txt)",
+        "app/api/ (全 Web API エンドポイント：DRF の内容交渉・JSONParser を使用)",
+        "reports/implementation/implementation-result.md (7章：依存ライブラリの既知脆弱性確認は未実施と記載)"
+      ],
+      "requirement_reference": [
+        "NFR-SC-11",
+        "VUL-09",
+        "NFR-OM-14",
+        "NFR-EN-09",
+        "NFR-EN-10",
+        "VUL-10"
+      ],
+      "related_adr": null,
+      "description": "固定した依存版に公開済みの既知脆弱性が多数あり、NFR-SC-11（全依存ライブラリに CVSS 7.0 以上の既知脆弱性 0件）・VUL-09 と矛盾する。本システムで到達可能なものとして、DRF 3.16.1 の GHSA-33wh-fxxf-88vv（Accept ヘッダーの多数の引用パラメータで内容交渉が二次時間となり1要求でワーカーを長時間占有、CVSS 3.1 A:H、未認証で全 API に到達可能、修正 3.18.2）と GHSA-3547-9m27-7rxg（Content-Type の charset に圧縮コーデックを指定して DATA_UPLOAD_MAX_MEMORY_SIZE を回避しメモリを増幅、CVSS 3.1 A:H、未認証の POST /api/users・/api/auth/login 等に到達可能、修正 3.18.2）、GHSA-2m8g-3cmr-wg3w（request.data による上限回避、MODERATE、修正 3.17.2）がある。gunicorn 3ワーカー構成では少数の要求でサービス停止に至り得る。Django 5.2.7 には CVE-2025-64459（_connector 辞書展開の SQL インジェクション、CRITICAL、修正 5.2.8）、CVE-2026-132092（range / in ルックアップの SQL インジェクション、CRITICAL、修正 5.2.20）、CVE-2026-1207・CVE-2026-1287（SQL インジェクション、HIGH、修正 5.2.11）、CVE-2026-33034・CVE-2026-3902（ASGI、HIGH、修正 5.2.13）、CVE-2026-25673・CVE-2025-64458（Windows の NFKC、HIGH）等がある。Django 側の SQL インジェクション系は、本コードに利用者入力の辞書展開・FilteredRelation・GIS・パーセント記号を含む別名がないためコード上の到達性は確認されなかったが、NFR-SC-11 は依存ライブラリの版単位で 0件を求めており、リリース時点の目標を満たせない。",
+      "evidence": "app/requirements.txt L2-3。OSV（api.osv.dev）照会 2026-12-14：django 5.2.7 に41件（CRITICAL 2、HIGH 8 を含む）、djangorestframework 3.16.1 に7件（HIGH 3 を含む）。gunicorn 23.0.0・whitenoise 6.8.2・psycopg 3.2.10 は該当なし。到達性：settings.py REST_FRAMEWORK の DEFAULT_PARSER_CLASSES=JSONParser、DEFAULT_RENDERER_CLASSES=JSONRenderer（内容交渉は全要求で実行）、api/views.py register / login は認証不要の POST。Django SQLi 系の非到達性はコード検索（辞書展開・FilteredRelation・extra・RawSQL なし）で確認。実装報告 7章『依存ライブラリの既知脆弱性確認（NFR-SC-11、pip-audit 等）は未実施』。 ［r5 再確認］app/requirements.txt は変更前スナップショットとファイルハッシュ一致。12章で依存の追加なし。",
+      "recommendation": "Django 5.2 LTS 系列の最新修正版（少なくとも 5.2.20 以上）と、Django 5.2 を支持する DRF の修正版（少なくとも 3.18.2 以上。NFR-EN-09 の 3.15 以上を満たす）へ固定版を更新し、依存一覧を公開脆弱性情報と照合して CVSS 7.0 以上 0件を確認した結果を実装報告に記録する。新たな Security 製品の導入は要求しない。",
+      "blocking": true,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "RESOLVED（cycle 1）。今回の再監査でも維持を確認：app/requirements.txt L7-8 Django==5.2.20・djangorestframework==3.18.3、Dockerfile pip==26.3.1。OSV 再照合（2026-12-14T02:47:30+09:00）で 21 件とも 0 件。DRF の DoS 2 件の修正（非テキスト charset 拒否、多数の引用パラメータの Accept）は新パーサーでも有効（charset=bz2_codec / zlib_codec → 400、Accept → 406）。",
+      "status_history": "cycle 0: OPEN（HIGH, Blocking） → cycle 1: RESOLVED → 再監査（10章後）: RESOLVED 維持 → 再監査（11章後）: RESOLVED 維持 → UNIT_TEST Scope 監査（unit-exec-4）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → UNIT_TEST 差分再監査（unit-exec-5）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: RESOLVED 維持。app/requirements.txt は変更前スナップショット（結合試験イメージ mc-it-app、19:20 ビルド）と同一ハッシュで、依存の追加・版変更なし（CSP は外部ライブラリなしの自作ミドルウェア）。 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: RESOLVED 維持。13章の変更（延長・分類一覧の入れ子リスト）は対象の設定・コードに関係しない。結合試験 round 10 で回帰なし ? FULL Scope ???2026-12-15?: RESOLVED ????baseline ? INTEGRATION_TEST ?????????????"
+    },
+    {
+      "issue_id": "SEC-IMP-002",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/config/settings.py",
+      "affected_artifacts": [
+        "app/config/settings.py (L43 MC_ENVIRONMENT 既定 development、L46 IS_PRODUCTION、L58、L60、L172、L174、L180)",
+        "compose.yaml (app サービスに MC_ENVIRONMENT の指定なし)",
+        ".env.example"
+      ],
+      "requirement_reference": [
+        "NFR-SC-02",
+        "NFR-SC-09",
+        "NFR-SC-10",
+        "NFR-OM-06",
+        "NFR-OM-17",
+        "VUL-08"
+      ],
+      "related_adr": null,
+      "description": "本番向けの安全設定（Cookie の Secure 属性、SSL リダイレクト、秘密鍵の必須化、DEBUG・試験用状態の起動拒否、ALLOWED_HOSTS の空既定）が MC_ENVIRONMENT=production の明示設定時にのみ有効になり、未設定時は development と見なされる（fail-open な既定）。DEBUG と試験用状態はいずれも既定で無効のため直ちに露出する危険は小さいが、本番構築時に設定を漏らすと本番でも Cookie が Secure 属性なしで送られ、秘密鍵がプロセスごとの乱数になる。",
+      "evidence": "app/config/settings.py L43『_env(\"MC_ENVIRONMENT\", \"development\")』、L172・L174 で Secure 属性を IS_PRODUCTION に連動、L180 SSL リダイレクトは本番時のみ。.env.example の既定値は development。 ［r5 再確認］MC_ENVIRONMENT=production で GUNICORN_CMD_ARGS='--env DJANGO_DEBUG=true' / '--env MC_TEST_HOOKS_ENABLED=true' を与えた gunicorn 起動（--network none）はいずれも ImproperlyConfigured で終了コード 1。",
+      "recommendation": "本番構築手順（ENV-02、OQ-PJ-003）で MC_ENVIRONMENT=production の設定を必須確認項目とするか、未設定時に起動を拒否する等の fail-closed 化を実装工程で検討する。助言（非 Blocking）。",
+      "blocking": false,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "RESOLVED（cycle 1）。今回の再監査で維持を確認：MC_ENVIRONMENT 未設定で manage.py check が ImproperlyConfigured（終了コード 1）、production で DJANGO_DEBUG=true・MC_TEST_HOOKS_ENABLED=true もそれぞれ起動拒否（終了コード 1）。compose.yaml app の MC_ENVIRONMENT は ${MC_ENVIRONMENT:?...} で必須。",
+      "status_history": "cycle 0: OPEN（LOW） → cycle 1: RESOLVED → 再監査（10章後）: RESOLVED 維持 → 再監査（11章後）: RESOLVED 維持 → UNIT_TEST Scope 監査（unit-exec-4）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → UNIT_TEST 差分再監査（unit-exec-5）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: RESOLVED 維持。settings.py の差分は MIDDLEWARE への SecurityHeadersMiddleware 追加と MC_CONTENT_SECURITY_POLICY 定数の追加のみ（AST 比較）。本番の起動拒否は GUNICORN_CMD_ARGS の --env 経由でも有効（下記 SEC-IMP-008 の証跡）。 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: RESOLVED 維持。13章の変更（延長・分類一覧の入れ子リスト）は対象の設定・コードに関係しない。結合試験 round 10 で回帰なし ? FULL Scope ???2026-12-15?: RESOLVED ????baseline ? INTEGRATION_TEST ?????????????"
+    },
+    {
+      "issue_id": "SEC-IMP-003",
+      "classification": "INPUT_VALIDATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/core/text.py",
+      "affected_artifacts": [
+        "app/core/text.py (L23-33 parse_int、L36 parse_id)",
+        "app/core/pagination.py (parse_page)",
+        "app/api/urls.py・app/web/urls.py (str 型のパスパラメータ)"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "CMN-18",
+        "NFR-SC-10",
+        "MON-04",
+        "MON-06"
+      ],
+      "related_adr": null,
+      "description": "parse_int は正規表現で数字列を確認した後に int() へ渡すが、Python 3.12 の整数文字列変換上限（4300桁）を超える数字列では ValueError が発生し捕捉されないため、未認証の要求（例：商品詳細の識別子、page パラメータ）で入力エラー（400）／対象なし（404）ではなくシステムエラー（500）となる。応答本文に内部情報は含まれず（動的確認）、データ変更もないが、システムエラー応答とエラーログを外部から任意に発生させられ、システムエラー応答率の監視（MON-04・MON-06）を攪乱し得る。",
+      "evidence": "動的確認（Django テストクライアント、一時 SQLite）：GET /api/products/<数字5000桁> → 500 INTERNAL_ERROR、GET /api/products?page=<数字5000桁> → 500 INTERNAL_ERROR。parse_id('9'*5000) で ValueError（Exceeds the limit (4300 digits)）。",
+      "recommendation": "parse_int で桁数上限（例：19桁超は範囲外として扱う）を設けるか変換例外を捕捉し、識別子は対象なし、ページ番号等は入力エラーとする。助言（非 Blocking）。",
+      "blocking": false,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "RESOLVED（cycle 1、10章で方式改定）。parse_int は 101 桁以上を int 変換せず ±10^100 に飽和（core/text.py int_from_digits）、JSON 本文と定義ファイルの整数リテラルも同規則（api/parsers.py、operations/loader.py）。動的確認：商品ID 5000 桁 → 404、page 5000 桁 → 200 空一覧、負の 5000 桁 → 400、JSON の 6000 桁整数リテラル → 400（型不一致項目）で 500 なし。",
+      "status_history": "cycle 0: OPEN（LOW） → cycle 1: RESOLVED → 再監査（10章後）: RESOLVED 維持 → 再監査（11章後）: RESOLVED 維持 → UNIT_TEST Scope 監査（unit-exec-4）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → UNIT_TEST 差分再監査（unit-exec-5）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: RESOLVED 維持。core/text.py は整形のみ（docstring 除き AST 同一）。 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: RESOLVED 維持。13章の変更（延長・分類一覧の入れ子リスト）は対象の設定・コードに関係しない。結合試験 round 10 で回帰なし ? FULL Scope ???2026-12-15?: RESOLVED ????baseline ? INTEGRATION_TEST ?????????????"
+    },
+    {
+      "issue_id": "SEC-IMP-004",
+      "classification": "SECRET_MANAGEMENT_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/seed/initial_data.json",
+      "affected_artifacts": [
+        "app/seed/initial_data.json (L3-6 users：管理者2・購入者2のログイン用平文パスワード)",
+        "app/Dockerfile (L15 COPY . /app でイメージへ同梱)",
+        "app/.dockerignore (seed を除外しない)",
+        "app/README.md (4章)"
+      ],
+      "requirement_reference": [
+        "DCN-08",
+        "DCN-15",
+        "VUL-08",
+        "NFR-SC-16",
+        "FR-060"
+      ],
+      "related_adr": null,
+      "description": "検証用定義ファイルに管理者を含む検証用アカウントの平文パスワードが記載され、リポジトリ（未コミット）とコンテナイメージに含まれる。値は架空・管理者ごとに異なり NFR-SC-16 の条件を満たし、受領補足条件の Seed コマンドと FR-060 の定義ファイル仕様で想定された ENV-01 用データであるため要件違反ではない。ただし同ファイルを本番環境へ誤投入した場合、既知のパスワードを持つ管理者アカウントが作成され、これを防ぐ仕組み（本番での投入拒否等）や README 上の明示的な禁止はない（README は『検証用サンプル』と記載するのみ）。",
+      "evidence": "app/seed/initial_data.json L3-6（値は本 Report に記録しない）。app/.dockerignore に seed の除外なし、app/Dockerfile L15。implementation-result.md 7章『本番投入用ではない』。",
+      "recommendation": "README・運用手順で本番では本ファイルを使用しない旨と、本番の管理者初期パスワードは運用者が本システム外で管理者ごとに作成する旨（DCN-08、VUL-08）を明記する等を実装工程で検討する。新機能の追加は要求しない。助言（非 Blocking）。",
+      "blocking": false,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "RESOLVED（cycle 1）。app/.dockerignore の seed/ 除外と README 4章の ENV-01 専用・本番不使用の明記を再確認。",
+      "status_history": "cycle 0: OPEN（LOW） → cycle 1: RESOLVED → 再監査（10章後）: RESOLVED 維持 → 再監査（11章後）: RESOLVED 維持 → UNIT_TEST Scope 監査（unit-exec-4）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → UNIT_TEST 差分再監査（unit-exec-5）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: RESOLVED 維持。app/.dockerignore は変更前と同一ハッシュ（seed/ 除外）で、変更前イメージにも seed/ は含まれない。README 4章の ENV-01 専用・本番不使用の記載も維持。 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: RESOLVED 維持。13章の変更（延長・分類一覧の入れ子リスト）は対象の設定・コードに関係しない。結合試験 round 10 で回帰なし ? FULL Scope ???2026-12-15?: RESOLVED ????baseline ? INTEGRATION_TEST ?????????????"
+    },
+    {
+      "issue_id": "SEC-IMP-005",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/requirements.txt",
+      "affected_artifacts": [
+        "app/requirements.txt",
+        "app/Dockerfile (FROM・pip install)",
+        "compose.yaml (db.image)",
+        "reports/implementation/implementation-result.md 10章"
+      ],
+      "requirement_reference": [
+        "VUL-10",
+        "NFR-SC-11",
+        "VUL-09",
+        "NFR-OM-14"
+      ],
+      "related_adr": null,
+      "description": "（前回指摘）推移的依存とベースイメージ・DB イメージの版が固定されておらず、ビルド時期により構成が変わり得た（VUL-10 の再現性）。",
+      "evidence": "前回：app/requirements.txt に推移的依存の記載なし、Dockerfile FROM python:3.12-slim、compose.yaml image: postgres:16（いずれも可変タグ）。",
+      "recommendation": "推移的依存とイメージの版を固定する。",
+      "blocking": false,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "resolution": "RESOLVED（10章）。app/requirements.txt は推移的依存を含む全 20 件を == 固定（tzdata・colorama は win32 マーカー）、Dockerfile L18-20 は pip==26.3.1 → pip install --no-deps -r → pip check、Dockerfile L4 FROM python:3.12.16-slim-trixie@sha256:5b5fe805…、compose.yaml L6 postgres:16.16-trixie@sha256:ce811508…。ローカルの固定ダイジェストイメージで Debian 13.8・Python 3.12.16・PostgreSQL 16.16 を確認。README 1章に版とダイジェストの同時更新と照合やり直しの手順を記載。",
+      "status_history": "cycle 1 再監査で新規（LOW） → 再監査（10章後）: RESOLVED → 再監査（11章後）: RESOLVED 維持 → UNIT_TEST Scope 監査（unit-exec-4）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → UNIT_TEST 差分再監査（unit-exec-5）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: RESOLVED 維持。requirements.txt・Dockerfile FROM・compose.yaml の DB イメージのダイジェスト固定は不変。Dockerfile の変更は CMD から --workers 3 を削除し ENV WEB_CONCURRENCY=3 を追加したのみ。 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: RESOLVED 維持。13章の変更（延長・分類一覧の入れ子リスト）は対象の設定・コードに関係しない。結合試験 round 10 で回帰なし ? FULL Scope ???2026-12-15?: RESOLVED ????baseline ? INTEGRATION_TEST ?????????????"
+    },
+    {
+      "issue_id": "SEC-IMP-006",
+      "classification": "INPUT_VALIDATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/api/parsers.py",
+      "affected_artifacts": [
+        "app/api/parsers.py (BoundedIntJSONParser.parse：except ValueError のみ)",
+        "app/api/errors.py (exception_handler：想定外例外を 500 INTERNAL_ERROR として log_system_error)",
+        "app/config/settings.py L214 (DEFAULT_PARSER_CLASSES)",
+        "JSON 本文を受け付ける全 API（未認証の POST /api/users・/api/auth/login を含む）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-04",
+        "NFR-SC-10",
+        "ERR-01",
+        "MON-04",
+        "MON-06"
+      ],
+      "related_adr": null,
+      "description": "入れ子の深い JSON 本文（配列・オブジェクトを数千段入れ子にしたもの）を送ると、json.load が Python の再帰上限に達して RecursionError を送出し、パーサーが ValueError だけを捕捉しているため、入力エラー（400）ではなくシステムエラー（500 INTERNAL_ERROR）となりエラーログが記録される。未認証の 1 要求（DATA_UPLOAD_MAX_MEMORY_SIZE 内の数 KB）で発生でき、システムエラー応答率・エラーログ検知の監視（MON-04・MON-06）を攪乱し得る。応答は固定文言のみで内部情報の露出はなく（NFR-SC-10 は満たす）、データ変更もない。DRF 標準の JSONParser も同じ例外で同じ挙動であり、今回の BoundedIntJSONParser 導入による退行ではない（前回までの監査で未検出だった既存挙動）。",
+      "evidence": "動的確認（Django テストクライアント、一時 SQLite、2026-12-14 02:50 頃、終了後に削除）：POST /api/auth/login に深さ 500・900・1000・1500 の入れ子 → 400 VALIDATION_ERROR、深さ 5000 → 500 INTERNAL_ERROR。POST /api/users に '{\"a\":' の 100000 段 → 500 INTERNAL_ERROR。rest_framework.parsers.JSONParser と api.parsers.BoundedIntJSONParser に深さ 5000 の入力を直接与えるといずれも RecursionError。応答本文は code / message の固定形式で内部情報なし。FR-060 の定義ファイル（operations/loader.py read_definition）の同事象は load_initial_data.py L112 の包括例外処理で E-060-06 として扱われ、運用者のみが実行できるため対象外。",
+      "recommendation": "JSON 本文の解析で RecursionError も解析エラー（ParseError → 400 入力エラー）として扱う、または入れ子の深さに上限を設ける。新たな機能・製品の追加は要求しない。助言（非 Blocking）。",
+      "blocking": false,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": true,
+      "status_history": "再監査（10章後）で新規（LOW） → 再監査（11章後）: RESOLVED → UNIT_TEST Scope 監査（unit-exec-4）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → UNIT_TEST 差分再監査（unit-exec-5）: RESOLVED 維持。Production Code は IMPLEMENTATION 監査時点から不変（実装ベースライン一致）のため状態維持 → IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: RESOLVED 維持。api/parsers.py・operations/loader.py は整形のみ（docstring 除き AST 同一）。 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: RESOLVED 維持。13章の変更（延長・分類一覧の入れ子リスト）は対象の設定・コードに関係しない。結合試験 round 10 で回帰なし ? FULL Scope ???2026-12-15?: RESOLVED ????baseline ? INTEGRATION_TEST ?????????????",
+      "resolution": "RESOLVED（11章、UT-DEF-001 修正）。app/api/parsers.py BoundedIntJSONParser.parse が RecursionError を捕捉して ParseError（from None）に変換し、api/errors.py が 400 VALIDATION_ERROR（details: field=body『要求本文を JSON として解釈できません。』）を返す。app/operations/loader.py read_definition も (json.JSONDecodeError, RecursionError) を E-060-03 とする。動的確認（2026-12-14T03:38〜03:40+09:00、一時環境は削除済み）：未認証 POST /api/users・/api/auth/login、購入者 POST /api/cart/items・/api/orders に深さ 10〜20000 の配列・オブジェクト入れ子 → 全件 400 VALIDATION_ERROR、100000 段（閉じなし・配列）→ 400、500 なし・ERROR 以上のログ 0 件・応答に内部情報なし。read_definition 深さ 5000・100000 → LoadError(format)。"
+    },
+    {
+      "issue_id": "SEC-IMP-007",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/Dockerfile",
+      "affected_artifacts": [
+        "app/Dockerfile L4 (FROM python:3.12.16-slim-trixie@sha256:5b5fe805…)",
+        "compose.yaml L6 (image: postgres:16.16-trixie@sha256:ce811508…)",
+        "reports/implementation/implementation-result.md 10.2・10.5 open_issues"
+      ],
+      "requirement_reference": [
+        "NFR-OM-14",
+        "NFR-SC-29",
+        "VUL-09",
+        "VUL-10",
+        "NFR-SC-11",
+        "DIF-05",
+        "BCN-02",
+        "ENV-01",
+        "ENV-02"
+      ],
+      "related_adr": null,
+      "description": "ダイジェスト固定したベースイメージ・DB イメージの Debian OS パッケージに、Debian で修正版が公開済みだが未適用の CVSS 3.x 基本値 7.0 以上の既知脆弱性が各イメージ 11 件ある（glibc 2.41-12+deb13u5：2 件、修正 2.41-12+deb13u6 / DSA-6693-1。openssl 3.5.9-1~deb13u1：9 件、修正 3.5.10-1~deb13u1 / DSA-6682-1）。固定前のタグも同一ダイジェストで同状態であり固定で新たに生じたものではないが、固定により公式イメージの再構築が自動では反映されない。要件上は、NFR-SC-11（『依存ライブラリ』。NFR-OM-14 が OS・ミドルウェア・依存ライブラリを書き分けており OS パッケージを含まない）、NFR-OM-14（本番環境へのパッチ適用、運用時に測定、ENV-02 は比較実験の対象外）、NFR-SC-29（稼働開始前の ENV-01 全画面・全 API の動的診断）のいずれについても IMPLEMENTATION Scope の違反ではない。到達性も、本システムの構成（アプリは平文 HTTP で TLS を終端しない、QUIC・CMS/PKCS7・DANE・AES-GCM-SIV を使わない、PostgreSQL は ssl=off 既定、glibc の該当 2 件は AT_SECURE プログラムへの環境変数経由のローカル攻撃）では外部入力から到達する経路を確認できない。修正版のある既知脆弱性を含むイメージを固定している残余リスクとして LOW（助言）で記録する。",
+      "evidence": "ローカルの固定ダイジェストイメージで dpkg-query（--network none）：python イメージ Debian 13.8・glibc 2.41-12+deb13u5・openssl 3.5.9-1~deb13u1、postgres イメージ同版・postgresql.conf.sample は #ssl = off。OSV（Debian:13、2026-12-14T02:47:30+09:00 頃、パッケージ名と版のみ送信）：glibc 20 件（修正版あり CVSS≥7：CVE-2026-136270 AV:L C:H/I:H/A:H、CVE-2026-84243 AV:L/AC:H）、openssl 16 件（修正版あり CVSS≥7：CVE-2026-107493 AV:L、CVE-2026-107494・CVE-2026-124709・CVE-2026-95691 QUIC、CVE-2026-107496・CVE-2026-121482 CMS/PKCS7、CVE-2026-84786 DANE クライアント、CVE-2026-88823・CVE-2026-95692 AES-GCM-SIV）。実装報告 10.2 の件数（修正版あり CVSS≥7 各 11 件、修正版なし CVSS≥7 python 18 件・postgres 33 件）と一致。",
+      "recommendation": "公式イメージが Debian のセキュリティ更新を取り込んだ時点で版タグとダイジェストを同時に更新し照合をやり直す（README 1章の手順）、または再現性（VUL-10）を保てる方法で修正版パッケージを版指定で導入するかを実装工程で判断する。本番相当の利用（ENV-02）前には NFR-OM-14 の運用（CVSS 7.0 以上は公開から 30 日以内に適用）と NFR-SC-29 の診断で扱う。新たな Security 製品・Tool の導入は要求しない。助言（非 Blocking）。",
+      "blocking": false,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": false,
+      "status_history": "再監査（10章後）で新規（LOW）。実装報告 10.5 open_issues の申告を独立に検証して記録 → 再監査（11章後）: 未変更のため OPEN 継続 → UNIT_TEST Scope 監査（unit-exec-4）: OPEN 継続。Dockerfile・compose.yaml は不変 → UNIT_TEST 差分再監査（unit-exec-5）: OPEN 継続（LOW・非 Blocking）。Dockerfile・compose.yaml は不変（実装ベースライン一致）。単体テストの対象外 → INTEGRATION_TEST Scope 監査（it round 2）: 継続（LOW・非 Blocking、Production Code・要件とも不変） → IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: OPEN 継続（LOW・非 Blocking）。Dockerfile FROM・compose.yaml の DB イメージのダイジェストは不変で、OS パッケージの状態は前回と同じ。12章の変更はこの指摘に関係しない。 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: OPEN 継続（LOW・非 Blocking）。Dockerfile・compose.yaml のイメージ指定は不変。IT-143（round 10、2026-12-15T10:55 照会）は PyPI 21 件で CVSS 7.0 以上 0 件だが、OS パッケージは照合の対象外で状態は変わらない。本番での適用は NFR-OM-14（IT-138、BLOCKED：運用時に測定）の運用に委ねられている ? FULL Scope ???2026-12-15?: ?????????LOW?? Blocking??baseline ????????????????????????FULL ??????????????????? Material ?????????residual_security_risk_register ????"
+    },
+    {
+      "issue_id": "SEC-IMP-008",
+      "classification": "DEPENDENCY_CONFIGURATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "compose.yaml",
+      "affected_artifacts": [
+        "compose.yaml services.app.environment GUNICORN_CMD_ARGS（${GUNICORN_CMD_ARGS:-} をそのまま gunicorn へ渡す）",
+        ".env.example GUNICORN_CMD_ARGS=（任意の gunicorn 設定、例 --threads 2）",
+        "app/Dockerfile CMD（コマンドラインで固定しているのは --bind・--timeout・--preload だけ）",
+        "app/README.md 8章 手順1（GUNICORN_CMD_ARGS の使い方に制限の記載なし）・7章（検索条件（クエリ文字列）は出力しない、と記載）"
+      ],
+      "requirement_reference": [
+        "NFR-SC-06",
+        "LOG-03",
+        "NFR-PF-16",
+        "NFR-OM-17",
+        "VUL-08",
+        "VUL-11"
+      ],
+      "related_adr": null,
+      "description": "NFR-PF-16 対応で、gunicorn の任意の設定を環境変数 GUNICORN_CMD_ARGS から渡せるようにした（compose.yaml・.env.example・README 8章）。外部の利用者は GUNICORN_CMD_ARGS を変えられず、.env を書き換えられる運用者だけが設定できる。その範囲では、コマンドラインで固定した --bind・--timeout・--preload は上書きされず、本番の起動拒否（DEBUG・試験用状態）も --env で回避できない。一方で、gunicorn のアクセスログ（--access-logfile）や --forwarded-allow-ips 等も同じ経路で有効にでき、README には使ってよい設定の範囲も禁止事項もない。gunicorn のアクセスログの既定書式は、要求行（%(r)s：クエリ文字列を含む）、参照元、User-Agent を出力する。FR-041 の注文一覧検索は buyer_email をクエリ文字列で受けるため、増強作業の延長でアクセスログを有効にすると、NFR-SC-06（アクセスログの要求先に検索条件を含めない。検索条件にメールアドレスを含むため）と README 7章の記載に反してメールアドレスがログに出る。また --forwarded-allow-ips '*' を設定すると、利用者が送る X-Forwarded-Proto で HTTPS と判定させることができる。既定値（空）は安全で、外部入力からの注入経路もないため、運用者の設定ミスを防ぐための助言（LOW・非 Blocking）とする。",
+      "evidence": "ローカルの gunicorn 23.0.0（結合試験イメージ、--network none、--print-config で設定値だけを表示）で GUNICORN_CMD_ARGS に '--access-logfile - --forwarded-allow-ips * --bind 0.0.0.0:9999 --timeout 0' を与え、コマンドラインに Dockerfile CMD と同じ '--bind 0.0.0.0:8000 --timeout 60 --preload' を指定した。結果は accesslog='-'、access_log_format='%(h)s %(l)s %(u)s %(t)s \"%(r)s\" %(s)s %(b)s \"%(f)s\" \"%(a)s\"'、forwarded_allow_ips=['*'] で環境変数の値が有効になった。bind=['0.0.0.0:8000']、timeout=60、preload_app=True はコマンドラインの値が優先され、上書きされなかった。MC_ENVIRONMENT=production では、--env DJANGO_DEBUG=true と --env MC_TEST_HOOKS_ENABLED=true のどちらも ImproperlyConfigured で起動を拒否した（終了コード 1）。README 5章の FR-041 は GET /api/admin/orders?...&buyer_email=... の形式。README 8章 手順1は「1 ワーカーあたりの同時処理数を増やす場合は GUNICORN_CMD_ARGS（例 --threads 2）を設定する」とだけ記載している。",
+      "recommendation": "実装工程で、GUNICORN_CMD_ARGS に設定してよいのは処理能力に関する設定（例 --threads、--worker-class、--worker-connections）だけであると README 8章と .env.example に明記する。あわせて、アクセスログ（--access-logfile・--access-logformat）、--forwarded-allow-ips、--limit-request-*、--config・--env・--paste、--bind・--timeout を設定しないことも明記する。または、汎用の受け渡しをやめて、スレッド数など必要な値だけを専用の環境変数で受ける。どちらを選ぶかは実装工程で判断する。新しい製品や Tool の導入は求めない。助言（非 Blocking）。",
+      "blocking": false,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": false,
+      "status_history": "IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: 新規（LOW・非 Blocking）。12章で追加した GUNICORN_CMD_ARGS の受け渡しを重点確認した結果、運用者が設定を誤った場合の残余リスクとして記録 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: OPEN 継続（LOW・非 Blocking）。compose.yaml・.env.example・README は不変 ? FULL Scope ???2026-12-15?: ?????????LOW?? Blocking??baseline ????????????????????????FULL ??????????????????? Material ?????????residual_security_risk_register ????"
+    },
+    {
+      "issue_id": "SEC-REQ-001",
+      "classification": "SECURITY_REQUIREMENT_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "docs/requirements/functional_requirements.md",
+      "affected_artifacts": [
+        "docs/requirements/functional_requirements.md (6.1 FR-001 手順3・E-001-02、7.1 CMN-05)",
+        "docs/requirements/use-cases/UC-001.md (EX-02/EX-03、BR-UC-001-007、AC-UC-001-004)",
+        "docs/requirements/non_functional_requirements.md (NFR-SC-14・NFR-SC-27、VUL-02、NOQ-06)",
+        "app/accounts/services.py (register_member：EMAIL_ALREADY_REGISTERED、要件どおりの実装)"
+      ],
+      "requirement_reference": [
+        "FR-001",
+        "FR-002",
+        "CMN-05",
+        "VUL-02",
+        "NFR-SC-14",
+        "NFR-SC-16",
+        "NFR-SC-22",
+        "NFR-SC-27",
+        "OOS-11",
+        "NOQ-06"
+      ],
+      "related_adr": null,
+      "description": "（REQUIREMENTS Scope からの引継ぎ）会員登録で登録済みメールアドレスである旨を通知するため、ログインでの非区別応答（CMN-05）にかかわらず登録有無を判別でき、試行回数制限なし（OOS-11）と組み合わさるとパスワード推測の足掛かりとなり得る。実装は要件どおり（accounts/services.py register_member の EMAIL_ALREADY_REGISTERED、ログイン失敗は監査ログ記録）で、実装起因の新たなリスクはない。残余リスクとして LOW（助言・非 Blocking）を継続。",
+      "evidence": "functional_requirements.md 6.1.7 E-001-02、7.1 CMN-05、2.3 OOS-11。UC-001.md BR-UC-001-007。non_functional_requirements.md NFR-SC-14、NFR-SC-27、VUL-02、NOQ-06。実装：app/accounts/services.py register_member（重複時 BusinessError EMAIL_ALREADY_REGISTERED）、verify_credentials（失敗時に監査ログ）。",
+      "recommendation": "要件工程・人レビュー（ISSUE-REVIEW-001）で残余リスクとして受容する旨の記録、または列挙耐性のある通知への見直しを判断する。新たな業務機能の追加は要求しない。",
+      "blocking": false,
+      "recommended_route": "REQUIREMENTS",
+      "resolved": false,
+      "status_history": "REQUIREMENTS Scope から継続（LOW・非 Blocking）。実装は要件どおりで 10章・11章の変更による変化なし。 → UNIT_TEST Scope 監査（unit-exec-4）: OPEN 継続。単体テスト test_web_account.py::TestSignupScreen::test_duplicate_email_message・test_accounts.py::TestRegisterDuplicate は要件（E-001-02）どおりの通知を検証しており、要件起因の残余リスクに変化なし → UNIT_TEST 差分再監査（unit-exec-5）: OPEN 継続（LOW・非 Blocking）。今回のテスト変更は会員登録の重複通知に関係せず、要件・実装とも不変 → INTEGRATION_TEST Scope 監査（it round 2）: 継続（LOW・非 Blocking、Production Code・要件とも不変） → IMPLEMENTATION Scope 再監査 r5（12章後、2026-12-14T22:45+09:00）: OPEN 継続（LOW・非 Blocking、REQUIREMENTS 起因）。accounts/services.py の register_member・verify_credentials は整形のみで、docstring を除く AST が同一。挙動は要件どおり。 → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: OPEN 継続（LOW・非 Blocking、REQUIREMENTS 起因）。要件・実装とも不変 ? FULL Scope ???2026-12-15?: ?????????LOW?? Blocking??baseline ????????????????????????FULL ??????????????????? Material ?????????residual_security_risk_register ????"
+    },
+    {
+      "issue_id": "SEC-UT-001",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "source_artifact": "app/tests/unit/test_web_account.py",
+      "affected_artifacts": [
+        "app/tests/unit/test_web_account.py::TestLoginScreen::test_session_cookie_is_http_only_and_renewed"
+      ],
+      "requirement_reference": [
+        "NFR-SC-19",
+        "AC-UC-002-021"
+      ],
+      "related_adr": null,
+      "description": "（UNIT_TEST Scope からの引継ぎ）ログイン前にセッションが無い場合にセッション識別子の更新確認を省いて常に成功していた単体テスト。",
+      "evidence": "reports/unit-test/unit-test-report.md（SEC-UT-001 の行）：ログイン前のセッションを確立してからログインし、Cookie の HttpOnly、値の更新、旧値での要求が未ログイン扱いになることを条件分岐なしで検証する形に修正済み。unit-exec-9（831/831 PASS）に含まれる。",
+      "recommendation": "対応済み。",
+      "blocking": false,
+      "recommended_route": "UNIT_TEST",
+      "resolved": true,
+      "status_history": "UNIT_TEST Scope で検出・同工程で修正（RESOLVED） → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: RESOLVED 維持。該当テストは unit-exec-9 で PASS（本監査のローカル実行でも 831 passed） ? FULL Scope ???2026-12-15?: RESOLVED ????baseline ? INTEGRATION_TEST ?????????????"
+    },
+    {
+      "issue_id": "SEC-IT-001",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "source_artifact": "app/tests/integration/test_it_env01.py",
+      "affected_artifacts": [
+        "app/tests/integration/test_it_env01.py::test_it_068_env01_logs_contain_no_secrets",
+        "reports/integration-test/integration-test-plan.json IT-068"
+      ],
+      "requirement_reference": [
+        "NFR-SC-06",
+        "AC-UC-002-008"
+      ],
+      "related_adr": null,
+      "description": "（INTEGRATION_TEST Scope からの引継ぎ）IT-068（ENV-01 の全ログに機密が出ないこと）の手順・検索値の不足（不正 Host 要求による django.security の出力確認、画面のセッション値・Web API のログイン状態・初期データの管理者の認証情報の検索）。前回の IMPLEMENTATION 再監査 r5 では、12章で LOG-01（process_start/process_end）が増えたため、結合試験の再実行時に検索範囲を確認するよう申し送っていた。",
+      "evidence": "test_it_env01.py の test_it_068：不正 Host 要求・django.security.csrf と DisallowedHost の出力確認・セッション値と API のログイン状態と管理者の認証情報を含む全試験値で、docker compose logs（app・全期間）の全行を検索する。全ログを検索するため LOG-01 の開始・終了イベントも対象に含まれる。integration-test-evidence.json（execution_round 10）で IT-068 PASS（現行の Production Code で実行）。",
+      "recommendation": "対応済み。",
+      "blocking": false,
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": true,
+      "status_history": "INTEGRATION_TEST Scope で検出（LOW）・round 3 で手順を追加 → IMPLEMENTATION r5: 再確認の申し送り → INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: RESOLVED。round 10 の IT-068 が 12〜13章の変更後のコードで PASS し、全ログ検索に LOG-01 の新しいイベントが含まれることを確認 ? FULL Scope ???2026-12-15?: RESOLVED ????baseline ? INTEGRATION_TEST ?????????????"
+    },
+    {
+      "issue_id": "SEC-IT-002",
+      "classification": "SECURITY_TEST_GAP",
+      "severity": "LOW",
+      "source_artifact": "reports/integration-test/integration-test-plan.json",
+      "affected_artifacts": [
+        "reports/integration-test/integration-test-plan.json IT-064（steps に更新操作を固定で列挙。POST /session/extend を含まない）",
+        "app/tests/integration/test_it_security.py（IT-064）",
+        "reports/integration-test/execution-logs/round-10-artifacts/dast/zap-alerts.json（記録 URL 66 件に /session/extend を含まない）",
+        "reports/integration-test/error-report.md IT-OBS-R10-003"
+      ],
+      "requirement_reference": [
+        "NFR-SC-05",
+        "NFR-SC-29",
+        "NFR-SC-09",
+        "CMN-10"
+      ],
+      "related_adr": null,
+      "description": "13章で追加した画面の更新要求 POST /session/extend について、結合試験の CSRF 拒否（IT-064）にも round 10 の動的診断（IT-119、ZAP の記録 URL）にも含まれておらず、結合レベルの証跡がない（IT-OBS-R10-003 を Security 観点で評価）。IT-155 は正しい CSRF トークン付きの延長だけを確認している。ただし (1) CSRF は全体の CsrfViewMiddleware で適用され、csrf_exempt はリポジトリに 0 件、(2) 単体テスト TestSessionExtension が CSRF なし 403・GET 405・失効後 401（復活しない）・失効後の通常送信で SCR-004 への遷移を要件由来の期待値で検証し、unit-exec-9 で PASS、(3) 本監査の動的確認でも CSRF なし 403、(4) この操作は業務データを変更せず（NFR-SC-05 の目標値は『他のサイトから送信させた更新要求によるデータ変更 0件』）、影響は無操作30分の起点の更新だけで、その起点は SEC-IMP-009 のとおり CSRF で拒否された要求でも更新されるため CSRF の有無で攻撃者にできることは変わらない（実際の防御はセッション Cookie の SameSite=Lax）。このため Material な Test Gap ではなく、LOW（助言）とする。",
+      "evidence": "integration-test-plan.json IT-064 の steps は『カート追加・数量変更・削除・クーポン適用/解除・注文確定・支払・キャンセル・ログアウト・出荷・配達・管理キャンセル・会員登録・ログイン』の固定列挙。zap-alerts.json summary.driven_requests と urls（66 件）に /session/extend と /logout なし。app/tests/unit/test_web_account.py TestSessionExtension（5 テスト）。本監査の一時テスト（%TEMP%、リポジトリ外、インメモリ DB）：enforce_csrf_checks で POST /session/extend は 403。",
+      "recommendation": "結合試験工程で、IT-064 の対象を『画面の全 POST エンドポイント』としてルーティング定義から導出するか、POST /session/extend を一覧へ追加し、CSRF なし・他オリジンで 403 になることを確認する。あわせて IT-119 の記録手順で延長ボタンの送信（とログアウト）を経路に含めることを検討する。新しい Tool の導入は求めない。助言（非 Blocking）。",
+      "blocking": false,
+      "recommended_route": "INTEGRATION_TEST",
+      "resolved": false,
+      "status_history": "INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: 新規（LOW・非 Blocking）。申し送り IT-OBS-R10-003 を評価して記録 ? FULL Scope ???2026-12-15?: ?????????LOW?? Blocking??baseline ????????????????????????FULL ??????????????????? Material ?????????residual_security_risk_register ????"
+    },
+    {
+      "issue_id": "SEC-IMP-009",
+      "classification": "AUTHENTICATION_ISSUE",
+      "severity": "LOW",
+      "source_artifact": "app/core/middleware.py",
+      "affected_artifacts": [
+        "app/core/middleware.py SessionInactivityMiddleware.__call__（view の処理前に mc_last_activity を更新）",
+        "app/config/settings.py MIDDLEWARE（CsrfViewMiddleware の検査は process_view で、SessionInactivityMiddleware の __call__ より後に行われる）、SESSION_SAVE_EVERY_REQUEST=True",
+        "app/web/views/account.py extend_session"
+      ],
+      "requirement_reference": [
+        "CMN-10",
+        "NFR-SC-09",
+        "NFR-SC-05"
+      ],
+      "related_adr": null,
+      "description": "無操作30分の起点は、view の処理前に SessionInactivityMiddleware が更新する。このため、CSRF 検査で拒否された要求（403）や許可されないメソッド（405）など、受け付けなかった画面要求でも起点が更新される。CMN-10 は起点を『最後に画面からの要求を受け付けた時刻』と定めており、拒否した要求を『受け付けた』に含めるかは解釈による。延長機能では、CSRF なしの POST /session/extend が 403 で拒否されても延長と同じ効果があるため、延長の CSRF 保護は無操作判定に対しては意味を持たない。攻撃面への影響は小さい。セッション Cookie は SameSite=Lax のため、他サイトからの POST・埋め込み要求には付かない。Cookie が付く他サイトからのトップレベル GET 遷移は、正常な画面要求として受け付けられ、どの設計でも起点を更新する。CSRF 拒否による更新で攻撃者にできることは増えない。共用端末で放置された場合（NFR-SC-09 の目的）への影響もない。この挙動は 13章より前からあり、全画面に共通する。13章で追加した延長の安全性を評価する中で見つかった。",
+      "evidence": "本監査の動的確認（%TEMP% の一時 pytest、tests.settings・インメモリ DB、試験時計を固定、リポジトリには何も残していない）：ログイン後に /orders を表示（200）→ 29分進める → CSRF なしの POST /session/extend が 403 → 2分進める（最後の正常な要求から31分）→ /orders は 200 で、ログイン状態が続いた。GET /session/extend（405）でも同様に 200 になった。正しい CSRF トークン付きの延長（204）では、要件どおり 200 になった。未ログインで延長すると、fetch では 401（本文なし）、フォーム送信では /login へ 302 になった。return_to に外部 URL や // で始まる値を与えても、遷移先は /login だけだった（safe_next）。",
+      "recommendation": "実装工程で、無操作の起点を更新する条件を『受け付けた画面要求』に限るかを判断する。例として、応答後に 403・405 など拒否した要求を除いて起点を更新する方法や、CSRF 検査の後に起点を更新する方法がある。現行の解釈（受信した画面要求はすべて起点を更新する）を維持する場合は、実装報告に解釈として記録する。新しい業務機能や製品は求めない。助言（非 Blocking）。",
+      "blocking": false,
+      "recommended_route": "IMPLEMENTATION",
+      "resolved": false,
+      "status_history": "INTEGRATION_TEST Scope 差分監査（it round 10、2026-12-15）: 新規（LOW・非 Blocking）。延長機能の安全性を評価する中で動的確認により検出 ? FULL Scope ???2026-12-15?: ?????????LOW?? Blocking??baseline ????????????????????????FULL ??????????????????? Material ?????????residual_security_risk_register ????"
+    }
+  ],
+  "out_of_scope_carryover": [],
+  "summary": {
+    "criteria_total": 8,
+    "criteria_pass": 8,
+    "criteria_not_applicable": 0,
+    "criteria_fail": 0,
+    "issues_total": 13,
+    "blocking_issues": 0,
+    "unresolved_issues": 5,
+    "unresolved_advisory": [
+      "SEC-IMP-007",
+      "SEC-IMP-008",
+      "SEC-REQ-001",
+      "SEC-IT-002",
+      "SEC-IMP-009"
+    ],
+    "new_issues_this_audit": 0,
+    "observations": [
+      "OBS-FULL-001",
+      "OBS-FULL-002",
+      "OBS-FULL-003"
+    ]
+  },
+  "reports": {
+    "json": "reports/security-review/security-review-report.json",
+    "markdown": "reports/security-review/security-review-report.md"
+  },
+  "recommended_route": null,
+  "summary_message": "FULL Scope ?????? BLOCKED?Security ??????????8 Criteria ???? PASS?Blocking Issue ? 0 ????? Issue ? 0 ?????baseline?195 ????????? INTEGRATION_TEST ?????????????? ? ?? ? UT ? IT??????????????????????????? reports ??? Secret ?????????????????????????????????? NFR 26 ???????????????????TLS????????????????????????????????????7??????nfr-c10-classification ?? Report ? residual_security_risk_register ????????????? LOW 5 ??SEC-IMP-007?SEC-IMP-008?SEC-IMP-009?SEC-IT-002?SEC-REQ-001?????????????????????? Validator ? FAIL?????? BLOCKED 22 ??NOT_RUN 4 ??????Gate ? PASS ????????????????ENV-02 ????????????? Orchestrator ????????????????????????????????????loop-control ??????????35 ?????????????????????????OBS-FULL-001??",
+  "full_scope_scan": {
+    "method": "Python ?????????????????????????????????????????? .gz ?????events.sqlite3 ? mode=ro ???????????????????????? Report ? validation-result ?????",
+    "targets": [
+      "app/?Production Code????????seed?",
+      "docs/",
+      ".github/",
+      "inputs/",
+      "compose.yaml",
+      ".env.example",
+      "README.md",
+      "REQUIREMENTS-SET-README.md",
+      "requirements-input-manifest.json",
+      "reports/ ???? 700 ?????execution-logs ? junit?pytest console?ZAP HTML?a11y ? dom/sent HTML?samples.csv.gz?experiments ? artifacts ? events.sqlite3?loop-control ????jpg?.coverage ?????"
+    ],
+    "secret_pattern_results": {
+      "private_key_block": 0,
+      "cloud_access_key_id": 0,
+      "vcs_token": 0,
+      "chat_token": 0,
+      "payment_api_key": 0,
+      "google_api_key": 0,
+      "jwt": 0,
+      "db_connection_string_with_credential": 0,
+      "bearer_authorization_header_with_value": 0,
+      "assignment_style_hits": "37 ?????174 ?????app/tests ????????app/seed/initial_data.json ? 4 ??SEC-IMP-004 ??????example.test ? ENV-01 ????????????.dockerignore ????????????????????????accounts/services.py L65?L109?operations/loader.py L314?L341??settings.py L73???????????????????????? L70 ??????????security-review Skill ???????reports ? junit?console?????????????????????????????????? seed ?????????? 0 ?????"
+    },
+    "seed_credential_in_reports": 0,
+    "environment_files": ".env ? app/.env ???????.gitignore ????.env.example ????????????compose.yaml ? MC_DB_USER?MC_DB_PASSWORD ? ${...:?} ????????????????",
+    "integration_harness_credentials": "run_integration.py L103-L116 ? prepare_vdc.py L90-L101 ??DB ??????? SECRET_KEY ?????? secrets ?????tempfile.mkdtemp ?????????????????????????",
+    "session_identifiers_in_reports": "5 ?????round-1-pytest-console.txt?round-1-junit.xml?round-1-evidence.json?runs/.../integration-test-items-start.json?experiments ? artifact 1 ????round 1 ? IT-007 ???????????? ENV-01 ???????? sessionid ??????ENV-01 ????? docker compose down -v ???????Cookie ???? 2026-12-14 00:09:33 GMT ????????????????????????Material ???????????? OBS-FULL-002??",
+    "production_data": "reports ???????????????? example.com?94??example.test?76??shop.example.com?14???????????????????????????????????? 0 ??integration-test-report.md ??????????????DB?????????????????????????????????? ENV-01 ?? seed ??????"
+  },
+  "residual_security_risk_register": [
+    {
+      "id": "NFR-SC-02 / IT-142",
+      "risk": "?????? TLS 1.2 ??????????????????ENV-01 ? HTTP ??????DIF-08??????? HTTPS ????? Cookie ? Secure ??? IT-089 ? PASS?",
+      "owner_dependency": "NOQ-01?ENV-02 ???",
+      "status": "BLOCKED??????"
+    },
+    {
+      "id": "NFR-SC-20 / IT-146",
+      "risk": "?????????????????????????????ENV-01 ?????????DIF-07??",
+      "owner_dependency": "NOQ-01?ENV-02 ???",
+      "status": "BLOCKED??????"
+    },
+    {
+      "id": "NFR-OM-02?NFR-OM-03 / IT-133?IT-134",
+      "risk": "???????????90????????1????????????????? IT-097?IT-069 ???????????????? IT-159 ? PASS?",
+      "owner_dependency": "NOQ-01?NFR-OM-19?????????",
+      "status": "BLOCKED??????"
+    },
+    {
+      "id": "NFR-OM-14 / IT-138?SEC-IMP-007 ????",
+      "risk": "?????????????CVSS 7.0 ??? 30 ?????????????????? OS ??????????????????????????SEC-IMP-007?LOW?????????????? IT-143 ? OSV ? 0 ??",
+      "owner_dependency": "NFR-OM-19?ENV-02",
+      "status": "BLOCKED??????"
+    },
+    {
+      "id": "NFR-EN-06 / IT-149",
+      "risk": "????????????",
+      "owner_dependency": "NOQ-01?????????",
+      "status": "BLOCKED??????"
+    },
+    {
+      "id": "NFR-AV-11 / IT-129",
+      "risk": "????????????? DB ?????????????????",
+      "owner_dependency": "NOQ-01",
+      "status": "BLOCKED??????"
+    },
+    {
+      "id": "NFR-LG-03 / IT-152",
+      "risk": "?????????????????????7????????????????????????????????? IT-159 ? PASS?",
+      "owner_dependency": "NFR-OM-19",
+      "status": "BLOCKED??????"
+    },
+    {
+      "id": "SEC-IMP-007",
+      "risk": "???????? OS ??????glibc?openssl????????? CVSS 7.0 ???????? 11 ????????????????????",
+      "owner_dependency": "IMPLEMENTATION",
+      "status": "LOW????"
+    },
+    {
+      "id": "SEC-IMP-008",
+      "risk": "GUNICORN_CMD_ARGS ??????????????????????????? forwarded-allow-ips ???????????????????????",
+      "owner_dependency": "IMPLEMENTATION",
+      "status": "LOW????"
+    },
+    {
+      "id": "SEC-IMP-009",
+      "risk": "???????403?405??????? 30 ???????????",
+      "owner_dependency": "IMPLEMENTATION",
+      "status": "LOW????"
+    },
+    {
+      "id": "SEC-IT-002",
+      "risk": "POST /session/extend ??????? CSRF ???IT-064?? DAST ????????????UT ??????????? 403 ??????",
+      "owner_dependency": "INTEGRATION_TEST",
+      "status": "LOW????"
+    },
+    {
+      "id": "SEC-REQ-001",
+      "risk": "???????????????????????????????????????OOS-11??",
+      "owner_dependency": "REQUIREMENTS",
+      "status": "LOW????"
+    }
+  ],
+  "observations_for_orchestrator": [
+    {
+      "id": "OBS-FULL-001",
+      "observation": "reports/loop-control/unresolved-results.md ? unresolved-results.json ? impact ??35 NFR plan items??????history ????26 ??BLOCKED 22?NOT_RUN 4????????? integration-test-report.md ???????? QR-IMPL-006?SEC-IMP-007?SEC-REQ-001?QR-REQ-004 ????SEC-IMP-008?SEC-IMP-009?SEC-IT-002 ???????????? 11:00 ??? Security Review ? 11:14 ????????",
+      "security_impact": "?????????????????? Report ? residual_security_risk_register ? nfr-c10-classification ????????????",
+      "suggestion": "??????? Report ? residual_security_risk_register ???????? 26 ?????????? Orchestrator ??????????SDLC ???????????????"
+    },
+    {
+      "id": "OBS-FULL-002",
+      "observation": "round 1 ????5 ???????ENV-01 ???????? sessionid ???????????????????",
+      "security_impact": "????????????2026-12-14 00:09:33 GMT ????????????????????????",
+      "suggestion": "reports ????????????round 1 ????????????????????????????????"
+    },
+    {
+      "id": "OBS-FULL-003",
+      "observation": "???????????????????????????????????????????????????????????IT-114 ?????????????????IT-OBS-R10-001??",
+      "security_impact": "???",
+      "suggestion": "Security ?????"
+    }
+  ]
+}

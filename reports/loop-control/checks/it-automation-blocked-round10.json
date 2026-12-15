@@ -1,0 +1,8 @@
+{
+  "status": "FAIL",
+  "exit_code": 1,
+  "check_id": "it-automation-blocked-round10",
+  "errors": [
+    "it-automation-blocked-round10: command exit code 1"
+  ]
+}

@@ -45,6 +45,11 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from workflow_profile import check_workspace, effective_policy, report_errors
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 AUDIT_SCOPES = {
     "REQUIREMENTS",
@@ -760,6 +765,7 @@ def validate_report_status(
     return errors
 
 
+@exec_scope.guard("security")
 def validate(
     repo_root: Path,
     policy_path: Path,

@@ -10,6 +10,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from workflow_profile import check_workspace, direct, effective_policy, require_phase
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 REPAIR_CYCLES = 3
 POLICY = ".github/skills/failure-triage/policy/loop-policy.json"
@@ -152,6 +157,8 @@ def publish(root: Path, value: dict) -> None:
 
 
 def record(root: Path, event: dict) -> str:
+    if event.get("classification") == "EXECUTION_EXCLUDED" or event.get("signature", {}).get("classification") == "EXECUTION_EXCLUDED":
+        raise ValueError("Execution exclusions are scope inventory entries, not repair failures")
     config = policy(root)
     signature = event.get("signature")
     require_phase(root, event.get("recommended_route"))
@@ -278,6 +285,12 @@ def phase_decision(root: Path, phase: str, checks: dict) -> dict:
                 raise ValueError(f"Unrecorded current failure in {key}: {error}")
         evidence[key] = archive(root, relative)
     decision = {"status": "CONTINUE_WITH_UNRESOLVED" if unresolved else "PASS", "quality_pass": not unresolved, "phase": phase, "checks": evidence, "unresolved_ids": [issue["issue_id"] for issue in unresolved], "sources": source_snapshot(root, phase)}
+    if exec_scope.enabled(root):
+        decision["execution_scope"] = exec_scope.context(root)
+        for key, relative in checks.items():
+            declared = read(local(root, relative)).get("execution_scope")
+            if declared is not None and declared != decision["execution_scope"]:
+                raise ValueError("Phase check execution scope changed: " + key)
     save(local(root, f"{DIRECTORY}/phase-{phase}.json"), decision)
     return decision
 
@@ -289,6 +302,8 @@ def verify_transition(root: Path, phase: str) -> dict:
         raise ValueError("No valid phase transition decision")
     if set(decision["checks"]) != set(config["required_checks"][phase]) or decision["sources"] != source_snapshot(root, phase):
         raise ValueError("Phase checks or source baseline changed")
+    if exec_scope.enabled(root) and decision.get("execution_scope") != exec_scope.context(root):
+        raise ValueError("Phase decision execution scope changed")
     value = ledger(root)
     unresolved = {identifier: issue for identifier, issue in value["issues"].items() if issue["state"] == "UNRESOLVED"}
     included = set(decision["unresolved_ids"])
@@ -319,6 +334,8 @@ def run_check(root: Path, specification: dict) -> dict:
     except (OSError, subprocess.TimeoutExpired):
         code = -1
     report = {"status": "PASS" if code == 0 else "FAIL", "exit_code": code, "check_id": specification["check_id"], "errors": [] if code == 0 else [f"{specification['check_id']}: command exit code {code}"]}
+    if exec_scope.enabled(root):
+        report["execution_scope"] = exec_scope.context(root)
     save(local(root, specification["result_path"]), report)
     return report
 

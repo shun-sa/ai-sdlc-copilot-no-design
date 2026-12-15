@@ -40,6 +40,11 @@ import yaml
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from workflow_profile import check_workspace, direct, effective_policy, require_phase
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 SCOPES = ("REQUIREMENTS", "ARCHITECTURE", "ADDR", "IMPLEMENTATION", "UNIT_TEST", "INTEGRATION_TEST", "FULL")
 DOC_KINDS = (
     "requirement",
@@ -1595,6 +1600,17 @@ class Auditor:
                     "未対応事項": pending,
                 }
             )
+        if exec_scope.enabled(self.root):
+            registry = {item["requirement_id"]: item for item in exec_scope.load(self.root)["requirements"]}
+            for row in rows:
+                decision = registry.get(row["要件ID"])
+                if decision:
+                    row["実施範囲"] = decision["categories"]
+                    if not set(decision["categories"]) & set(exec_scope.EXECUTE):
+                        row["合否"] = "実施対象外"
+                        if row["判定"] != "未解決あり":
+                            row["判定"] = "本実験では未検証"
+                            row["未対応事項"] = ["将来検証対象。ケース設計と参照の網羅はC10で確認"]
         return rows
 
     def execution_matches(self, role: str, execution: dict[str, Any]) -> bool:
@@ -1613,7 +1629,14 @@ class Auditor:
         return {"files": file_hashes(self.root, sorted(paths)), "policy_sha256": text_hash(json.dumps(self.policy, sort_keys=True)), "workflow_unresolved": self.workflow_unresolved}
 
     def trace_map(self) -> dict[str, Any]:
-        return {
+        extra = {}
+        if exec_scope.enabled(self.root):
+            plan_path = self.root / "reports/integration-test/integration-test-plan.json"
+            evidence_path = self.root / "reports/integration-test/scoped-execution.json"
+            raw_plan = exec_scope.read(plan_path) if plan_path.is_file() else {"cases": []}
+            raw_evidence = exec_scope.read(evidence_path) if evidence_path.is_file() else {}
+            extra = {"execution_scope": exec_scope.context(self.root), "integration_case_design_scope": [{"case_id": case["case_id"], "execution_scope": case.get("execution_scope"), "disposition": "EXCLUDED" if exec_scope.excluded(case) else "EXECUTION_TARGET"} for case in raw_plan["cases"]], "integration_execution_summary": raw_evidence.get("execution_summary"), "coverage_basis": "ALL_REQUIREMENT_CASE_DESIGNS; execution verification is reported separately"}
+        return {**extra,
             "version": 3,
             "method": "inline-annotation",
             "audit_scope": self.scope,
@@ -1836,6 +1859,11 @@ def run(args: argparse.Namespace) -> int:
         auditor = Auditor(root, policy, args.scope)
         auditor.load()
         auditor.check_all(args.commits)
+        if exec_scope.enabled(root):
+            exec_scope.load(root)
+            if args.scope in ("INTEGRATION_TEST", "FULL"):
+                for error in exec_scope.bundle_errors(root, "integration", final=False):
+                    auditor.report("C01", "EXECUTION_SCOPE_INVALID", exec_scope.SCOPE_FILE, error, "INTEGRATION_TEST")
         files = generated_outputs(auditor, output_dir)
         if args.no_write and auditor.runs("C11"):
             for name, text in files.items():
@@ -1859,6 +1887,8 @@ def run(args: argparse.Namespace) -> int:
         }
         if direct(root):
             result.update(workflow_profile="NO_DESIGN_ADDR", excluded_checks={check: "EXCLUDED_BY_PROFILE: no design/ADDR stage" for check in policy["excluded_checks"]})
+        if exec_scope.enabled(root):
+            result["execution_scope"] = exec_scope.context(root)
         write(out_dir / "validation-result.json", json.dumps(result, ensure_ascii=False, indent=2) + "\n")
         print(f"[{result['status']}] {args.scope}: 不合格 {len(failures)}件・警告 {len(warnings)}件")
         for issue in auditor.issues:

@@ -1,0 +1,9 @@
+{
+  "schema_version": 1,
+  "scope_id": "PROJECT_FUNCTIONAL_STATIC",
+  "sources": {
+    "functional": "docs/requirements/functional_requirements.md",
+    "non_functional": "docs/requirements/non_functional_requirements.md"
+  },
+  "verification_overrides": {}
+}

@@ -126,3 +126,16 @@ reports:
   required:
     - security-review-report.json
     - security-review-report.md
+
+# Project scope is source-bound; no static gate threshold is relaxed.
+execution_scope:
+  project_policy: docs/requirements/test-execution-scope-policy.json
+  project_file: docs/requirements/test-execution-scope.json
+  contract: docs/ai-sdlc/experiment-execution-scope.md
+  helper: .github/execution_scope.py
+  excluded_result: EXCLUDED
+  completion_basis: EXPERIMENT_EXECUTION_TARGETS
+  gate_denominator: ALL_EXECUTION_TARGET_CASES
+  preserve_all_planned_pass_rate: true
+  preserve_all_requirement_case_designs: true
+  full_suite_means: ALL_EXECUTION_TARGET_CASES

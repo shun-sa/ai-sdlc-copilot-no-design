@@ -53,6 +53,11 @@ from workflow_profile import DIRECT, direct, integration_errors
 
 from integration_test_snapshots import CAPTURE_TIMINGS, SCHEMA_VERSION, definitions, validate_snapshots
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 AI_ORIGIN = "AI_GENERATED"
 EXTERNAL_ORIGIN = "EXTERNAL"
@@ -2139,6 +2144,11 @@ def validate_case_results(
             )
         ).upper()
 
+        if "execution_scope" in case:
+            errors.extend(exec_scope.result_errors(case, item))
+            if exec_scope.excluded(case):
+                continue
+
         execution_type = str(
             case.get(
                 "execution_type",
@@ -3022,6 +3032,9 @@ def validate_error_report(
                     f"expected {expected}."
                 )
 
+    for entry in items:
+        if isinstance(entry, dict) and exec_scope.excluded(case_map.get(entry.get("case_id"), {})):
+            errors.append("EXCLUDED cases belong in the scope inventory, not the failure report")
     return errors
 
 # ============================================================
@@ -3359,6 +3372,7 @@ def validate_traceability(
 # ============================================================
 
 
+@exec_scope.guard("integration")
 def validate(
     policy_path: Path,
     criteria_dir: Path,

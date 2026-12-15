@@ -13,6 +13,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from workflow_profile import DIRECT, direct, integration_errors
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 INDEX_NAME = "integration-test-item-snapshots.json"
 STATUSES = ("PASS", "FAIL", "ERROR", "BLOCKED", "SKIPPED", "NOT_RUN")
 SCHEMA_VERSION = 2
@@ -64,6 +69,11 @@ def definitions(plan: dict) -> dict:
 
 
 def summary(items: list[dict]) -> dict:
+    if any("execution_scope" in item.get("case_definition", {}) for item in items):
+        value = exec_scope.counts([item["case_definition"] for item in items], [item["execution_evidence"] for item in items])
+        if not items or any(item["result"] not in exec_scope.STATUSES for item in items):
+            raise ValueError("Nonempty scoped items with valid results required")
+        return {"total": len(items), "passed": value["passed"], "pass_rate": value["all_planned_pass_rate"], "by_result": value["by_result"], "execution_summary": value}
     counts = Counter(item["result"] for item in items)
     if not items or set(counts) - set(STATUSES):
         raise ValueError("Non-empty items with valid results required")
@@ -83,7 +93,11 @@ def make_items(plan: dict, evidence: dict | None = None) -> list[dict]:
         if actual and (actual.get("origin") != case["origin"] or actual.get("generation_stage") != case["generation_stage"]):
             raise ValueError(f"{case_id}: evidence origin/stage differs from plan")
         result = actual.get("result", "NOT_RUN")
-        if result not in STATUSES:
+        if "execution_scope" in case:
+            scope_errors = exec_scope.result_errors(case, actual)
+            if scope_errors:
+                raise ValueError("; ".join(scope_errors))
+        if result not in (exec_scope.STATUSES if "execution_scope" in case else STATUSES):
             raise ValueError(f"{case_id}: invalid result {result}")
         if result == "PASS" and case.get("execution_type") != "AUTOMATABLE":
             raise ValueError(f"{case_id}: non-automatable case cannot PASS")
@@ -122,6 +136,8 @@ def execution_round(evidence: dict, run_id: str, first: bool = False) -> int:
     results = mapped(evidence.get("case_results"), "case_id")
     if first and not any(result.get("result") in set(STATUSES) - {"NOT_RUN"} for result in results.values()):
         raise ValueError("Start snapshot requires first execution results, not an unexecuted plan")
+    if first and evidence.get("execution_scope") and not any(row.get("result") in ("PASS", "FAIL", "ERROR") and row.get("executed") is True for row in results.values()):
+        raise ValueError("First snapshot requires actual execution-target results")
     return round_number
 
 
@@ -144,7 +160,11 @@ def check_baseline(start: dict, plan: dict, evidence: dict) -> None:
 def comparison(start: dict, completion: dict) -> dict:
     initial_ids = {item["case_id"] for item in start["items"]}
     final_ids = {item["case_id"] for item in completion["items"]}
-    return {"first_execution_pass_rate": start["summary"]["pass_rate"],
+    extra = {}
+    if "execution_summary" in start["summary"]:
+        first, final = start["summary"]["execution_summary"], completion["summary"]["execution_summary"]
+        extra = {"first_execution_target_pass_rate": first["execution_pass_rate"], "completion_target_pass_rate": final["execution_pass_rate"], "execution_pass_rate_change_points": round(final["execution_pass_rate"] - first["execution_pass_rate"], 2), "first_execution_scope": first, "completion_execution_scope": final}
+    return {**extra,"first_execution_pass_rate": start["summary"]["pass_rate"],
             "completion_pass_rate": completion["summary"]["pass_rate"],
             "pass_rate_change_points": round(completion["summary"]["pass_rate"] - start["summary"]["pass_rate"], 2),
             "first_execution_total": start["summary"]["total"], "completion_total": completion["summary"]["total"],
@@ -169,6 +189,11 @@ def capture(reports: Path, run_id: str, phase: str, plan_path: Path, evidence_pa
         context_errors = integration_errors(repo_root, plan, evidence)
         if context_errors:
             raise ValueError("; ".join(context_errors))
+    if repo_root is not None and exec_scope.enabled(repo_root):
+        scope_errors = exec_scope.bundle_errors(repo_root, "integration", final=False)
+        scope_errors += exec_scope.evidence_errors(repo_root, plan, evidence, [reports / "junit.xml"], final=False)
+        if scope_errors:
+            raise ValueError("; ".join(scope_errors))
     round_number = execution_round(evidence, run_id, first=phase == "start")
     if phase == "completion":
         start = read_object(start_path)
@@ -188,6 +213,11 @@ def capture(reports: Path, run_id: str, phase: str, plan_path: Path, evidence_pa
                "items": items, "summary": summary(items)}
     if repo_root is not None and direct(repo_root):
         content["workflow_profile"] = DIRECT
+    if repo_root is not None and exec_scope.enabled(repo_root):
+        content["execution_scope"] = exec_scope.context(repo_root)
+        if phase == "start":
+            content["source_junit_xml"] = (reports / "junit.xml").read_bytes().decode("utf-8")
+            content["source_junit_sha256"] = digest(reports / "junit.xml")
     if phase == "start":
         content.update({"source_plan": plan, "source_evidence": evidence})
     if phase == "completion":
@@ -215,6 +245,8 @@ def capture(reports: Path, run_id: str, phase: str, plan_path: Path, evidence_pa
         index = {"schema_version": SCHEMA_VERSION, "run_id": run_id}
     if repo_root is not None and direct(repo_root):
         index["workflow_profile"] = DIRECT
+    if repo_root is not None and exec_scope.enabled(repo_root):
+        index["execution_scope"] = exec_scope.context(repo_root)
     index[phase] = {"path": path.relative_to(reports).as_posix(), "sha256": digest(path), "summary": content["summary"]}
     if phase == "completion":
         index["comparison"] = comparison(start, saved)
@@ -268,6 +300,19 @@ def validate_snapshots(reports: Path, plan: dict, evidence: dict, plan_path: Pat
             if summary(snapshot["items"]) != snapshot["summary"] or snapshot["summary"] != reference["summary"]:
                 raise ValueError(f"{phase}: PASS rate/count mismatch")
         start, completion = snapshots["start"], snapshots["completion"]
+        if repo_root is not None and exec_scope.enabled(repo_root):
+            import xml.etree.ElementTree as ET
+            expected_scope = exec_scope.context(repo_root)
+            if any(value.get("execution_scope") != expected_scope for value in (index, start, completion)):
+                raise ValueError("Snapshot scope differs between first execution and completion")
+            xml = start["source_junit_xml"]
+            if hashlib.sha256(xml.encode("utf-8")).hexdigest() != start["source_junit_sha256"]:
+                raise ValueError("Frozen first-execution JUnit hash mismatch")
+            rows = [{"classname": n.get("classname", ""), "name": n.get("name", ""), "result": "ERROR" if n.find("error") is not None else "FAIL" if n.find("failure") is not None else "SKIPPED" if n.find("skipped") is not None else "PASS"} for n in ET.fromstring(xml).iter("testcase")]
+            scope_errors = exec_scope.evidence_errors(repo_root, start["source_plan"], start["source_evidence"], final=False, observed_rows=rows)
+            scope_errors += exec_scope.evidence_errors(repo_root, plan, evidence, [reports / "junit.xml"], final=False)
+            if scope_errors:
+                raise ValueError("; ".join(scope_errors))
         if datetime.fromisoformat(start["captured_at"]) > datetime.fromisoformat(completion["captured_at"]):
             raise ValueError("Completion precedes start")
         if start["source_plan"].get("run_id") != run_id:

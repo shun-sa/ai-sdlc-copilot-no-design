@@ -19,6 +19,11 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parents[3]))
 from workflow_profile import check_workspace, context, direct, require_phase
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 PHASES = ("REQUIREMENTS", "ARCHITECTURE", "ADDR", "IMPLEMENTATION", "UNIT_TEST", "INTEGRATION_TEST", "FULL")
 RESULTS = {"PASS", "FAIL", "BLOCKED", "CONTINUE_WITH_UNRESOLVED"}
@@ -215,6 +220,9 @@ def append(root: Path, run_id: str, event_id: str, kind: str, payload: dict, now
     require_phase(root, payload.get("phase"))
     if kind == "RUN_STARTED":
         payload = {**payload, "run_id": run_id}
+    execution_context = exec_scope.context(root)
+    if kind == "RUN_STARTED" and execution_context:
+        payload = {**payload, "execution_scope": execution_context}
     folder = directory(root, run_id)
     folder.mkdir(parents=True, exist_ok=True)
     with closing(sqlite3.connect(folder / "events.sqlite3", timeout=30)) as connection:
@@ -226,6 +234,8 @@ def append(root: Path, run_id: str, event_id: str, kind: str, payload: dict, now
             raise ValueError("Workflow profile changed during an existing run.")
         if events and events[0]["payload"].get("run_id") != run_id:
             raise ValueError("Journal belongs to a different experiment run")
+        if events and events[0]["payload"].get("execution_scope") != execution_context:
+            raise ValueError("Execution scope changed during an existing run; start a fresh experiment")
         prior = next((event for event in events if event["event_id"] == event_id), None)
         if prior:
             if prior["kind"] != kind or prior["payload"] != payload:
@@ -376,7 +386,15 @@ def integration_metrics(root: Path, snapshots: list[dict], fingerprint: str) -> 
             errors.append("Result contains cases outside the captured plan")
     inventory = [{**value, "result": results.get(identifier, {}).get("result", "NOT_RUN") if valid_results else "UNCONFIRMED"} for identifier, value in values.items()]
     groups = Counter(f"{value.get('origin', 'UNKNOWN')}:{value.get('generation_stage', 'UNKNOWN')}" for value in values.values())
-    return {"status": "INVALID" if errors else "MEASURED" if plan["source_fingerprint"] == fingerprint else "STALE", "total": len(values), "by_origin_stage": dict(groups), "initial_total": len(initial) if initial_payload else None, "cases": inventory, "result_binding": "BOUND" if valid_results else "UNCONFIRMED", "errors": errors, "sources": selected}
+    extra = {}
+    if exec_scope.enabled(root):
+        raw_plan = read(artifact(root, plan["artifact"]))
+        errors.extend(exec_scope.plan_errors(root, raw_plan))
+        if valid_results:
+            raw_result = read(artifact(root, evidence["artifact"]))
+            errors.extend(exec_scope.evidence_errors(root, raw_plan, raw_result, final=False))
+        extra = {"execution_scope": exec_scope.context(root), "execution_summary": exec_scope.counts(list(values.values()), list(results.values())) if valid_results else None}
+    return {**extra, "status": "INVALID" if errors else "MEASURED" if plan["source_fingerprint"] == fingerprint else "STALE", "total": len(values), "by_origin_stage": dict(groups), "initial_total": len(initial) if initial_payload else None, "cases": inventory, "result_binding": "BOUND" if valid_results else "UNCONFIRMED", "errors": errors, "sources": selected}
 
 
 def acceptance_metrics(root: Path, run_id: str, state: dict, fingerprint: str) -> dict:
@@ -403,6 +421,8 @@ def acceptance_metrics(root: Path, run_id: str, state: dict, fingerprint: str) -
 
 def summary(root: Path, run_id: str) -> dict:
     events = load_events(root, run_id)
+    if events[0]["payload"].get("execution_scope") != exec_scope.context(root):
+        raise ValueError("Historical run scope differs from current definitions")
     state = replay(events)
     fingerprint = source_fingerprint(root)
     integrations = [span for span in state["spans"] if span["phase"] == "INTEGRATION_TEST" and span["end"]]
@@ -496,6 +516,9 @@ def export(root: Path, run_id: str) -> dict:
     (folder / "events.jsonl").write_text("".join(canonical(event) + "\n" for event in load_events(root, run_id)), encoding="utf-8")
     window_label = "実装開始" if direct(root) else "設計開始"
     lines = [f"# 実験測定結果 {run_id}", "", f"- Run状態: {result['run_status']}", f"- {window_label}→最後の結合試験終了（秒）: {result['time_window']['elapsed_seconds']}", f"- 結合試験の終了状態: {result['time_window']['integration_result']}", f"- 手戻り総数: {result['rework']['total']}", f"- 分岐網羅率: {result['unit_branch_coverage'].get('rate')} / {result['unit_branch_coverage']['status']}", f"- 受入テスト合格率: {result['acceptance'].get('rate')} / {result['acceptance']['status']}", "- トークン数: VSCodeで取得（未入力を0とみなさない）", "", "## 工程別（待機・同一工程内の修正を含む。子活動は二重加算しない）", ""]
+    if exec_scope.enabled(root):
+        metrics = result["integration"].get("execution_summary") or {}
+        lines[2:2] = [f"- 試験範囲: {exec_scope.context(root)['scope_id']} / EXPERIMENT_EXECUTION_TARGETS", f"- 全計画PASS率: {metrics.get('all_planned_pass_rate')}%", f"- 実施対象PASS率: {metrics.get('execution_pass_rate')}%", f"- 全計画／実施対象／対象外: {metrics.get('planned_total')} / {metrics.get('execution_target_total')} / {metrics.get('excluded_total')}", "- 対象外は未検証。全NFR達成／本番受入を意味しない。", ""]
     lines.extend(f"- {phase}: {value['seconds']} 秒 / {value['visits']} visits / {value['status']}" for phase, value in result["phase_times"].items())
     lines += ["", f"## {window_label}→最後の結合試験終了の区間内だけの工程時間", ""]
     lines.extend(f"- {phase}: {value['seconds']} 秒 / {value['status']}" for phase, value in result["measurement_window_phase_times"].items())

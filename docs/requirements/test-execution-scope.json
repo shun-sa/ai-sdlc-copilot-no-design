@@ -1,0 +1,1225 @@
+{
+  "schema_version": 1,
+  "scope_id": "FUNCTIONAL_STATIC_20261215",
+  "rules": {
+    "execute_categories": [
+      "FUNCTIONAL",
+      "STATIC_QUALITY",
+      "STATIC_SECURITY",
+      "DYNAMIC_SECURITY",
+      "TRACEABILITY"
+    ],
+    "excluded_categories": [
+      "PERFORMANCE",
+      "LOAD",
+      "ENDURANCE",
+      "OPERATIONS_MEASUREMENT",
+      "FUTURE_OPERATIONS",
+      "NOT_APPLICABLE"
+    ],
+    "excluded_result": "EXCLUDED",
+    "preserve_all_planned_pass_rate": true,
+    "gate_denominator": "ALL_EXECUTION_TARGET_CASES",
+    "require_functional_case_for_every_fr": true,
+    "require_case_design_for_all_verification_aspects": true,
+    "allow_late_exclusion": false
+  },
+  "sources": {
+    "docs/requirements/functional_requirements.md": "dd638590b1a546d67d66586b2412ffaaadde5f5fc184f0df0e6332fd404eb254",
+    "docs/requirements/non_functional_requirements.md": "ba2a98d68bfa1387c8c659f32ac314f532bf3e8416705daf7a180431ece39bec",
+    "docs/requirements/test-execution-scope-policy.json": "330f7cb6e863d89dc2266611d18e3597a342cb023f5205c9a3ebb8c7cec67c68"
+  },
+  "requirements": [
+    {
+      "requirement_id": "FR-001",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "会員登録",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-002",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "ログイン",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-003",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "ログアウト",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-004",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "ログイン利用者情報照会",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-010",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "商品分類一覧照会",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-011",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "商品一覧検索",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-012",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "商品詳細照会",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-020",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "カート照会",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-021",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "カート明細追加",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-022",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "カート明細数量変更",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-023",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "カート明細削除",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-024",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "クーポン適用",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-025",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "クーポン解除",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-026",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "注文金額計算",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-030",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "注文確定",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-031",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "支払（模擬決済）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-032",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "注文履歴一覧照会",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-033",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "注文詳細照会（購入者）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-034",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "注文キャンセル（購入者）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-040",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "在庫単位一覧照会",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-041",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "注文一覧検索（管理者）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-042",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "注文詳細照会（管理者）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-043",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "出荷登録",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-044",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "配達完了登録",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-045",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "注文キャンセル（管理者）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "FR-060",
+      "source": "docs/requirements/functional_requirements.md",
+      "verification_basis": "初期データ一括投入",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-01",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（月次で提供時間を集計する）。代替確認：構成・設定レビュー（計画停止以外にサービス停止を要する定期処理が無いことを確認）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-02",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（月次で MON-01 の記録から算出）。代替確認：構成・設定レビュー（NFR-AV-04・NFR-AV-05 の復旧手順が整備されていること）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-03",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（計画停止の実績時刻を記録する）。代替確認：構成・設定レビュー（運用手順書に停止時間帯・周知手順が記載されていること）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-04",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（毎日の取得結果を MON-07 で確認する）。代替確認：構成・設定レビュー（バックアップの取得設定・保持世代を確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-05",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（障害発生時に検知時刻と再開時刻を記録する）。代替確認：構成・設定レビュー（復旧手順書の手順と所要時間見積りが6時間以内であることを確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-07",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（本番稼働前に本番環境でリストアを1回実施し、復元されたデータの最終更新日時を確認する）。代替確認：構成・設定レビュー（日次バックアップの設定とリストア手順を確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-08",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（復旧後に全機能の操作確認を行う）。代替確認：構成・設定レビュー（復旧手順書に全機能の確認手順が含まれていること）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-09",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-10",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-11",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（本番環境構築時に、保管先がデータベースと同時に失われない場所であることを確認する）。代替確認：構成・設定レビュー（バックアップの保管先の設定を確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-AV-12",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（本番稼働前に本番環境でリストアを1回実施し所要時間を記録する）。代替確認：構成・設定レビュー（リストア手順書の手順と所要時間見積りを確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-01",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（採用している言語の版を確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-02",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（採用しているデータベース製品の版を確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-03",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（本システムがコンテナ実行環境で動作し、本番基盤に固有の機能に依存しないことを確認する）。運用テスト（NFR-OM-05 の方法）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-04",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（本システムのタイムゾーン・文字コードの設定を確認する）。運用テスト（画面・API で扱う日時が日本時間であることを確認する。UTF-8 の定義ファイルで初期データ一括投入を実行し、日本語の値が投入前と同じ文字で登録されることを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT",
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-05",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（ENV-01 の外部ネットワークへの接続を遮断した状態で、起動・全機能の操作・自動テストができることを確認する）。静的解析・コードレビュー（画面が外部の URL を参照していないことを確認する）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-06",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（本番基盤の選定・構築時に所在地を確認する）。代替確認：構成・設定レビュー",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-07",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（特定の OS に固有の設定・機能に依存しないことを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-08",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（本番環境で用いる Web サーバー・AP サーバーを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-09",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（採用しているフレームワークの版と、SPA フレームワーク・フロントエンドのビルド工程を使用していないことを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-10",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（稼働開始前に各製品のサポート期限を確認し、更新計画に記載されていることを確認する）",
+      "categories": [
+        "FUTURE_OPERATIONS"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-11",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "静的解析・コードレビュー（全ソースコードを解析し、規約違反が0件であることを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-12",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "静的解析・コードレビュー（依存ライブラリの一覧とライセンスを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-EN-13",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-01",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "関連要件のテスト結果（セキュリティテスト）と構成・設定レビューの結果で確認する。利用目的の表示は当社サイトの静的ページで行う（本システム外）",
+      "categories": [
+        "FUNCTIONAL",
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-02",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テストで全画面の価格表示を確認する",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-03",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（保存期間経過データの削除手順が注文日から7年以内のデータを削除しない条件であることを確認する）",
+      "categories": [
+        "FUTURE_OPERATIONS"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-04",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "本システムの対象外であることを本書の適用範囲（1.2）で確認する。静的ページの表示内容は当社の EC運営担当が稼働開始前に確認する（本システム外）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-05",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "静的解析・コードレビュー（カード情報の入力項目・保存項目が無いことを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-06",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "関連要件のテスト結果（負荷テスト・耐久テスト、セキュリティテスト）で確認する",
+      "categories": [
+        "ENDURANCE",
+        "FUNCTIONAL",
+        "LOAD"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-07",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "脆弱性診断とセキュリティテストの結果で確認する",
+      "categories": [
+        "DYNAMIC_SECURITY",
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-08",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テストでチェックリストにより確認する",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-09",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "関連要件のテスト結果（入力値検証のセキュリティテスト）で確認する",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-LG-10",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし（外部への接続が無いことは NFR-EN-05 の運用テストで確認する）",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-01",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（稼働開始時に投入する初期データに注文・カート・決済記録・注文状態履歴が含まれないことを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-02",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "移行リハーサル（VDC-04 で件数照合・内容照合を行う）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-03",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "移行リハーサル（VDC-04 を投入し、管理者7名がログインできることを確認する）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-04",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "移行リハーサル（本番と同じ手順で VDC-04 を投入する）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-05",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（移行計画に実施日・実施者・在庫数量の確定時刻が記載されていることを確認する）",
+      "categories": [
+        "FUTURE_OPERATIONS"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-06",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-07",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "移行リハーサル（違反行を含む定義ファイルで失敗させた後、修正版で再実行し、所要時間を計測する）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-MG-08",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "移行リハーサル（NFR-MG-02 の照合とあわせて実施する）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-01",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（出力されたログ全行を機械的に解析し、必須の情報の有無を確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-02",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（稼働後90日経過時点で稼働初日のログを検索できることを確認する）。代替確認：構成・設定レビュー（ログの保管期間の設定を確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-03",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（年1回の削除作業の前に、直近1年分が残っていることを確認する）。代替確認：構成・設定レビュー（削除手順が1年以内の監査ログを削除しない条件になっていることを確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-04",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（注文を作成した後の ENV-01 で既存データ（監査ログを除く）を削除してから投入する指定をして実行し、注文・カートが0件となり、定義ファイルの件数どおりにデータが投入され、実行前の監査ログが残ったまま1件増えていることを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-05",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（全構成要素を停止した状態から起動操作を1回行い、全構成要素が起動して商品一覧画面が表示されることを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-06",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（ENV-01 で自動テストを1回の操作で実行し、全テストが実行され失敗が0件であることを確認する。(1)〜(3)の状態を設定し、各状態が再現されることを確認する）。構成・設定レビュー（本番環境では(1)〜(3)の状態を設定できないことを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT",
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-08",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（対応記録で対応時刻を確認する）。代替確認：構成・設定レビュー（運用手順書に対応時間帯と連絡先が記載されていること）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-09",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（本番稼働前に各監視項目の閾値超過を擬似的に発生させ、通知が届くことを確認する）。代替確認：構成・設定レビュー（監視設定の一覧が 6.2 と一致することを確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-10",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（NFR-OM-09 の確認時に検知時刻と受信時刻の差を記録する）。代替確認：構成・設定レビュー（通知設定を確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-11",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（ENV-01 で全機能を1回以上実行し、LOG-01〜LOG-07 が定めた内容で出力・記録されていることを確認する）。保管期間は運用時に測定",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-13",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（ENV-01 で違反行を1件含む定義ファイルを投入し投入件数が0件であることを確認し、修正後の再実行で投入件数が定義ファイルの件数と一致することを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-14",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（パッチの公開日と適用日を記録する）。代替確認：構成・設定レビュー（運用手順書にパッチの確認頻度（月1回）と適用手順が記載されていること）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-15",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（ENV-01 でプログラムの更新（データ構造の変更の適用を含む）と起動を行い、所要時間を計測する。あわせて更新前の状態への切戻し手順を1回実施する）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-16",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（受付時刻と一次回答時刻を記録する）。代替確認：構成・設定レビュー（運用手順書に連絡経路・受付時間・回答期限が記載されていること）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-17",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（ENV-01 で環境ごとに異なる設定値を変更し、プログラムを変更せずに変更内容が反映されることを確認する）。構成・設定レビュー（環境ごとに異なる設定値の一覧と、秘密情報の値を含まない記入例が用意されていることを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT",
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-18",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用テスト（ENV-01 で支払要求を行い、その要求に関するログを LOG-01〜LOG-03・LOG-06 から要求の識別子で漏れなく抽出できることを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-OM-19",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（開発・検証環境向けの手順書の手順どおりに ENV-01 を構築・起動できることを確認する。本番運用手順書は本番稼働前に記載項目を確認する）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-01",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "性能テスト（測定開始前に各 API を1回以上要求して起動直後の影響を除いたうえで、ENV-01 に NFR-PF-05 の操作内容で負荷をかけ、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定（MON-05 で継続測定）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-02",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "性能テスト（NFR-PF-01 と同じ負荷の中で、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定（MON-05 で継続測定）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-03",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "性能テスト（負荷をかけた状態で各画面の表示完了時間を計測する）。本番環境は運用時に測定",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-04",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "性能テスト（60分間に成功した注文確定の件数を数え、240件以上であることを確認する。あわせて注文確定の応答時間が NFR-PF-02 を満たすことを確認する）。本番環境は運用時に測定",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-05",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "性能テスト（155の仮想利用者を同時に動作させ、NFR-PF-01〜NFR-PF-03・NFR-PF-09 を判定する）。本番環境は運用時に測定",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-06",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "性能テスト（3年後データ量を投入した状態で NFR-PF-01〜NFR-PF-03 を測定する）。本番環境は運用時に測定",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-07",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "負荷テスト・耐久テスト（10並列の同時送信を10回行い、各回の終了後に在庫数量・注文件数・注文明細の数量合計を確認する）",
+      "categories": [
+        "ENDURANCE",
+        "FUNCTIONAL",
+        "LOAD"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-08",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "性能テスト（3年後データ量で各一覧の先頭ページ・最終ページを照会し、件数が上限以下であることを確認する）",
+      "categories": [
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-09",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "性能テスト（NFR-PF-01 と同じ負荷の中で、API種別ごとの応答時間の95パーセンタイルと、システムエラー・業務エラーとなる応答の件数を算出する）。本番環境は運用時に測定",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-10",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "移行リハーサル（VDC-04 を投入し所要時間を計測する）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-11",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "負荷テスト・耐久テスト（負荷終了後に全在庫単位の在庫数量と全注文の金額整合を確認する）",
+      "categories": [
+        "ENDURANCE",
+        "LOAD"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-12",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-13",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（MON-07 で開始・終了時刻を記録する）。代替確認：構成・設定レビュー（バックアップの取得がサービスの停止を伴わないことを確認）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-14",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（MON-02 で継続測定）。代替確認：性能テスト（ENV-01 で NFR-PF-01 の測定時にアプリケーション・データベースの CPU・メモリ使用率を記録し参考値とする）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "PERFORMANCE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-15",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "負荷テスト・耐久テスト（2時間の連続負荷で応答時間の推移とアプリケーション・データベースのメモリ使用量の推移を記録する）",
+      "categories": [
+        "ENDURANCE",
+        "LOAD"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-16",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（処理能力の増強の手順がプログラムの変更を伴わないことを確認する）。静的解析・コードレビュー（処理能力を増強しても利用者の状態（ログイン状態・カートの内容）が失われないことを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-PF-17",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "静的解析・コードレビュー（決済サービスとの連携の差替えが、注文・在庫・金額計算・状態遷移の処理の変更を伴わないことを確認する）",
+      "categories": [
+        "STATIC_QUALITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-01",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（同じパスワードの利用者2名を登録し、保存された値が平文と一致せず、2名の値が互いに異なることを確認する）。静的解析・コードレビュー（パスワードを平文・復号可能な形式で保存する処理が無いことを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-02",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（本番環境の構築時に、TLS 1.1 以下での接続が失敗し、TLS 1.2 以上で接続できること、HTTP で業務データを送受信できないことを確認する）。代替確認：構成・設定レビュー（暗号化通信の設定を確認する）",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-03",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（全API・全画面に対し、未ログイン・権限の無い利用者区分・他の購入者の注文を指定した要求を、画面の表示制御を経由せずに送り、拒否されデータが変更されないことを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-04",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（全入力項目に SQL インジェクション・OS コマンドインジェクションの攻撃文字列を送り、入力エラーまたは通常の処理となり、データベースの操作のエラー・意図しないデータ変更が0件であることを確認する）。脆弱性診断（NFR-SC-29）",
+      "categories": [
+        "DYNAMIC_SECURITY",
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-05",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（氏名・商品名・配送先にスクリプトを含む値を登録して全画面で表示し、スクリプトが実行されないことを確認する。他のサイトから送信させた更新要求が拒否されることを確認する）。脆弱性診断（NFR-SC-29）",
+      "categories": [
+        "DYNAMIC_SECURITY",
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-06",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（試験で使ったパスワード・ログイン状態を示す情報・メールアドレス・氏名・住所・電話番号の値で全ログを検索し、0件であることを確認する）。静的解析・コードレビュー",
+      "categories": [
+        "FUNCTIONAL",
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-07",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "静的解析・コードレビュー（リポジトリ全体を秘密情報の値で検索し、0件であることを確認する）",
+      "categories": [
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-08",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（ログアウト後、有効期限日時ちょうど、有効期限日時を過ぎた時点のログイン状態で要求し、認証エラーとなることを確認する）。静的解析・コードレビュー（ログイン状態を示す情報が128ビット以上相当の推測困難な値として生成されることを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-09",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（ENV-01 で最後の操作から29分後の操作が継続でき、31分後の操作がログイン画面へ遷移することを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-10",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（想定の状況で全 API・画面を要求し、応答に内部情報が含まれないことを確認する）。脆弱性診断（NFR-SC-29）",
+      "categories": [
+        "DYNAMIC_SECURITY",
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-11",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "脆弱性診断（リリース前に全依存ライブラリを公開されている脆弱性情報と照合する）",
+      "categories": [
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-12",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（ENV-01 で正しい認証情報・誤った認証情報でログインし、成功・失敗を確認する。失敗時にメールアドレスとパスワードのどちらが誤りかを区別しない応答であることを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-13",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-14",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-15",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（会員登録の要求に利用者区分を指定する項目を含めても購入者として登録されることを確認する）。構成・設定レビュー（初期データ一括投入が Web 画面・API から起動できないことを確認する）",
+      "categories": [
+        "FUNCTIONAL",
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-16",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（7文字・65文字・英字のみ・数字のみ・メールアドレスと同一・メールアドレスを英大文字に変換した文字列のパスワードで会員登録し、入力エラーとなることを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-17",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-18",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（同一利用者で2回ログインし、2つのログイン状態がいずれも有効であることと、一方のログアウトで他方が無効にならないことを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-19",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "脆弱性診断（NFR-SC-29）。セキュリティテスト（ログイン前に用いていた値（ログイン状態を示す情報として送信していた値）での要求が、ログイン後も未ログインとして扱われることを確認する。画面上で動作するスクリプトから画面のログイン状態を示す情報を参照できないことを確認する）。暗号化されない通信でログイン状態を示す情報が送信されないことは運用時に測定（本番環境の構築時に確認する）",
+      "categories": [
+        "DYNAMIC_SECURITY",
+        "FUNCTIONAL",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-20",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（本番環境の構築時に、保存媒体・バックアップの内容が判読できない設定であることを確認する）。代替確認：構成・設定レビュー",
+      "categories": [
+        "FUTURE_OPERATIONS",
+        "OPERATIONS_MEASUREMENT"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-21",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "脆弱性診断（NFR-SC-29）。セキュリティテスト（VUL-01〜VUL-13 の検証方法による）",
+      "categories": [
+        "DYNAMIC_SECURITY",
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-22",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（ENV-01 で各操作を実行し、監査ログ・注文状態履歴の件数と記録項目を確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-23",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "静的解析・コードレビュー（監査ログ・注文状態履歴を変更する処理が無く、削除する処理が保存期間経過分の削除と、既存データ（監査ログを除く）を削除してから投入する指定による注文状態履歴の削除以外に無いことを確認する）。セキュリティテスト",
+      "categories": [
+        "FUNCTIONAL",
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-24",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "セキュリティテスト（来訪者・他の購入者として要求した応答に個人情報が含まれないこと、決済要求の送信項目に個人情報が含まれないことを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-25",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "構成・設定レビュー（12.2 の検証データの作成手順と初期データの内容を確認する）",
+      "categories": [
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-26",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "運用時に測定（本番環境の構築時に、外部から到達できる範囲を確認する）。代替確認：構成・設定レビュー（ネットワーク設定を確認する）",
+      "categories": [
+        "OPERATIONS_MEASUREMENT",
+        "STATIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-27",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-28",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "該当なし",
+      "categories": [
+        "NOT_APPLICABLE"
+      ]
+    },
+    {
+      "requirement_id": "NFR-SC-29",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "脆弱性診断（稼働開始前に1回実施し、指摘の対処後に再診断する）",
+      "categories": [
+        "DYNAMIC_SECURITY"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-01",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（2種のブラウザで全画面（SCR-001〜SCR-010、SCR-101〜SCR-103、SCR-901）を表示し、全操作を行う）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-02",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（ブラウザの表示領域を幅 1280px・高さ 720px にして全画面を表示し、横スクロールバーが出ないことを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-03",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（氏名・配送先に JIS 第3・第4水準の漢字を入力して登録し、画面で同じ文字が表示されることを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-04",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（会員登録・注文手続きの画面で複数項目を誤って送信し、誤りのある項目を識別できることと表示件数を確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-05",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（適合レベル A の達成基準のチェックリストで全画面を確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-06",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（Windows 11 の PC で NFR-US-01 の確認を行う）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-07",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（キーボードだけで会員登録から支払まで、管理者のログインから出荷登録までを操作する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-08",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（左記の手順で操作し、経由した画面数を数える）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-09",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（対象の5操作で確認が求められることと、承諾しなかった場合にデータが変更されないことを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    },
+    {
+      "requirement_id": "NFR-US-10",
+      "source": "docs/requirements/non_functional_requirements.md",
+      "verification_basis": "互換性・操作性テスト（注文確定と支払（模擬決済指示は承認）を、それぞれ処理が完了するまでの間に繰り返し操作し、注文・決済記録が1件だけ作成されることを確認する）",
+      "categories": [
+        "FUNCTIONAL"
+      ]
+    }
+  ]
+}

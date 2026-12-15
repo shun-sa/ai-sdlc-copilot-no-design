@@ -37,6 +37,11 @@ from typing import Any
 
 import yaml
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 # ============================================================
 # Utility
@@ -911,12 +916,14 @@ def validate_flaky_tests(
 # ============================================================
 
 
+@exec_scope.guard("unit")
 def validate(
     policy_path: Path,
     criteria_dir: Path,
     junit_patterns: list[str],
     coverage_path: Path,
     evidence_path: Path,
+    repo_root: Path | None = None,
 ) -> tuple[
     list[str],
     dict[str, Any],
@@ -1150,6 +1157,7 @@ def parse_args() -> argparse.Namespace:
         ),
     )
 
+    parser.add_argument("--repo-root", type=Path, default=Path.cwd())
     return parser.parse_args()
 
 
@@ -1159,6 +1167,7 @@ def main() -> int:
 
     try:
         errors, result = validate(
+            repo_root=args.repo_root.resolve(),
             policy_path=Path(
                 args.policy
             ),

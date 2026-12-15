@@ -11,6 +11,11 @@ from dataclasses import dataclass, field
 from pathlib import Path
 from urllib.parse import unquote
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 ARTIFACTS = {
     "business_requirements.md": "docs/requirements/business_requirements.md",
@@ -477,6 +482,11 @@ def validate(root: Path) -> list[str]:
                                 errors.append(f"{name}: undefined reference {identifier} in {column}")
     paths = [root / output for output in ARTIFACTS.values()] + [root / STEERING_OUTPUT] + uc_paths
     errors.extend(validate_index(root, paths, fr_ids, nfr_ids))
+    if exec_scope.enabled(root):
+        try:
+            exec_scope.load(root)
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            errors.append("Execution scope: " + str(error))
     return errors
 
 

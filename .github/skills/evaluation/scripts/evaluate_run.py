@@ -18,6 +18,11 @@ from evaluation_common import (
     write_json,
 )
 
+import sys as _scope_sys
+from pathlib import Path as _ScopePath
+_scope_sys.path.insert(0, str(_ScopePath(__file__).resolve().parents[3]))
+import execution_scope as exec_scope
+
 
 def resolve_input(input_dir: Path, manifest: dict[str, Any], key: str, default: str) -> Path:
     value = nested_get(manifest, f"inputs.{key}", default)
@@ -503,6 +508,9 @@ def render_markdown(report: dict[str, Any]) -> str:
         lines.extend(f"- {w}" for w in report["warnings"])
         lines.append("")
 
+    if report.get("execution_scope"):
+        scope_metrics = m.get("integration_execution_summary", {})
+        lines += ["", "## 比較実験の試験実施範囲", "", f"- scope_id: {report['execution_scope']['scope_id']}", f"- 全計画PASS率: {scope_metrics.get('all_planned_pass_rate')}%", f"- 実施対象PASS率: {scope_metrics.get('execution_pass_rate')}%", f"- 対象外件数: {scope_metrics.get('excluded_total')}", "- 完了はEXPERIMENT_EXECUTION_TARGETS内。全NFR達成／本番受入を意味しない。", ""]
     return "\n".join(lines)
 
 
@@ -643,6 +651,15 @@ def evaluate(
         "errors": errors,
         "warnings": warnings,
     }
+    if exec_scope.enabled(repo_root):
+        report["execution_scope"] = exec_scope.context(repo_root)
+        metrics["execution_scope"] = exec_scope.context(repo_root)
+        try:
+            errors.extend(exec_scope.bundle_errors(repo_root, "integration"))
+            metrics["integration_execution_summary"] = exec_scope.read(repo_root / "reports/integration-test/scoped-execution.json")["execution_summary"]
+        except (OSError, ValueError, KeyError, TypeError) as error:
+            errors.append("Execution scope: " + str(error))
+        report["status"] = "FAIL" if errors else "PASS"
     return report
 
 

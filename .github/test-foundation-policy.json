@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "profile_id": "COMMON_TEST_FOUNDATION_20261217",
+  "runtime_config": ".test-private/runtime.json",
+  "source_roots": [
+    "app",
+    "src",
+    "backend",
+    "frontend",
+    "tests",
+    "test",
+    "config",
+    "deploy",
+    "docker"
+  ],
+  "document_roots": [
+    "docs/requirements",
+    "docs/architecture",
+    "docs/addr"
+  ],
+  "common_globs": [
+    "*.toml",
+    "pytest.ini",
+    ".coveragerc",
+    "requirements*.txt",
+    "*lock*",
+    "package*.json",
+    "Dockerfile*",
+    "*compose*.yml",
+    "*compose*.yaml",
+    ".env*",
+    "conftest.py"
+  ],
+  "ignored_parts": [
+    ".git",
+    ".venv",
+    "venv",
+    "node_modules",
+    "__pycache__",
+    ".pytest_cache",
+    ".ruff_cache",
+    "htmlcov",
+    "dist",
+    "build"
+  ],
+  "mutable_suffixes": [
+    ".pyc",
+    ".sqlite3",
+    ".db",
+    ".log"
+  ],
+  "generated_output_names": [
+    ".coverage*",
+    "coverage.json",
+    "coverage.xml",
+    "junit.xml"
+  ],
+  "reuse": "SAME_RUN_SAME_PYTEST_INPUTS_FRESH_PREPARATION_AND_PREFLIGHT",
+  "reuse_max_age_hours": 24,
+  "static_checks": "ALWAYS_EXECUTE_ON_FORMAL_VERIFICATION",
+  "generated_tests_and_assertions": "AGENT_OWNED",
+  "final_full_target_pass_required": true,
+  "independent_assurance_required": true,
+  "test_source_hash": "RAW_BYTES_INCLUDING_TRACE_COMMENTS"
+}

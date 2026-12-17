@@ -390,3 +390,13 @@ AI INITIAL生成能力とGAP_FILLによる最終品質を混同せず、初回�
 C0の計測開始はImplementation、除外工程はnull/EXCLUDED_BY_PROFILEであり0秒実施済みではありません。
 同じrun_idと既存観測器のAI_INITIAL/INTEGRATION_PLAN/INTEGRATION_RESULTを維持します。
 人手の受入試験、Human Matrix、Hidden Acceptanceの隔離と開発後評価は維持します。
+
+
+## 共通DAST契約
+
+`docs/ai-sdlc/unified-dynamic-security.md` を優先適用する。新しい比較条件のTool/Setting/Target/Rerun契約、native再認証、同一Runの実診断／証跡再利用の区別、両PASS率と親返却を維持する。詳細は同文書と共通Runner/Validatorを使用し、独自の診断経路へ置換しない。
+
+
+## 共通の試験基盤と監査入力
+
+`docs/ai-sdlc/common-test-foundation.md` を優先適用する。実行入力・原本JUnit・機械事実・Agent判断・現在の全正本packetを束縛し、独立検査と研究対象の生成能力・工程差を維持する。

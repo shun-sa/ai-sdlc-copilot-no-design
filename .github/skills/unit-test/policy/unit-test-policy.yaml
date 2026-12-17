@@ -68,3 +68,14 @@ execution_scope:
   preserve_all_planned_pass_rate: true
   preserve_all_requirement_case_designs: true
   full_suite_means: ALL_EXECUTION_TARGET_CASES
+
+common_test_foundation:
+  contract: docs/ai-sdlc/common-test-foundation.md
+  helper: .github/test_foundation.py
+  policy: .github/test-foundation-policy.json
+  mechanisms: .github/test_support.py
+  mechanical_evidence: .github/evidence_tools.py
+  generated_cases_and_assertions: AGENT_OWNED
+  preserve_initial_execution_and_final_snapshots: true
+  preserve_all_planned_and_execution_target_pass_rates: true
+  stale_input_or_semantic_evidence_allowed: false

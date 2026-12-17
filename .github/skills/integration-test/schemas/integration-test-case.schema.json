@@ -120,6 +120,24 @@
         "minLength": 1
       },
       "description": "順序を保持して実施条件1、実施条件2…へ展開する。"
+    },
+    "dynamic_security": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "target_ids"
+      ],
+      "properties": {
+        "target_ids": {
+          "type": "array",
+          "minItems": 1,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1
+          }
+        }
+      }
     }
   }
 }

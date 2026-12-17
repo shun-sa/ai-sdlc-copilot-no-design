@@ -1,2 +1,18 @@
 */__pycache__/
 *.pyc
+
+# MiniCommerce local environment (NFR-SC-07: .env is never committed)
+.env
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+app/.test-hooks.json
+app/logs/
+__pycache__/
+
+# Private dynamic-security credentials and seed requests
+.dast-private/
+
+# Private common test runtime, credentials, original configuration and adapter logs
+.test-private/

@@ -1,0 +1,56 @@
+{
+  "schema_version": 1,
+  "profile_id": "ZAP_UNIFIED_20261217",
+  "image": "zaproxy/zap-stable@sha256:d0fa70b1d435b883ed66ab97f8b50a5406dc75e9fbaeef80a8884293c8f9437c",
+  "attack_strength": "MEDIUM",
+  "alert_threshold": "MEDIUM",
+  "enable_all_installed_active_rules": true,
+  "spider": false,
+  "seed_every_declared_operation": true,
+  "job_partition": "ROLE_AND_INTERFACE_KIND",
+  "require_authenticated_context": true,
+  "high_risk_threshold": 3,
+  "watchdog_seconds_per_job": 2700,
+  "passive_wait_seconds": 300,
+  "reuse_max_age_hours": 24,
+  "reuse_scope": "SAME_RUN_SAME_INPUTS_WITH_FRESH_PREFLIGHT",
+  "project_targets": "reports/requirements/dynamic-security-targets.json",
+  "production_globs": [
+    "app/**/*",
+    "Dockerfile*",
+    "docker-compose*",
+    "compose*.yaml",
+    "compose*.yml",
+    "requirements*.txt",
+    "pyproject.toml",
+    "poetry.lock",
+    "uv.lock",
+    "package*.json",
+    "config/**/*",
+    "deploy/**/*",
+    "docker/**/*",
+    ".env*"
+  ],
+  "production_excludes": [
+    "**/tests/**",
+    "**/test_*.py",
+    "**/__pycache__/**",
+    "**/.pytest_cache/**",
+    "**/.venv/**",
+    "**/node_modules/**",
+    "**/*.pyc",
+    "**/.coverage*",
+    "**/coverage.json",
+    "**/coverage.xml",
+    "**/junit.xml"
+  ],
+  "references": [
+    "https://www.zaproxy.org/docs/api/",
+    "https://www.zaproxy.org/docs/docker/"
+  ],
+  "target_sources": {
+    "functional": "docs/requirements/functional_requirements.md",
+    "non_functional": "docs/requirements/non_functional_requirements.md",
+    "ui": "docs/requirements/ui_report_requirements.md"
+  }
+}

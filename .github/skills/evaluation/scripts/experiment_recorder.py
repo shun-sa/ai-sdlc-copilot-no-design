@@ -27,7 +27,7 @@ import execution_scope as exec_scope
 
 PHASES = ("REQUIREMENTS", "ARCHITECTURE", "ADDR", "IMPLEMENTATION", "UNIT_TEST", "INTEGRATION_TEST", "FULL")
 RESULTS = {"PASS", "FAIL", "BLOCKED", "CONTINUE_WITH_UNRESOLVED"}
-EXCLUDE = {".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", "reports", "htmlcov", "evaluation-input", "dist", "build"}
+EXCLUDE = {".test-private", ".dast-private", ".git", ".venv", "venv", "node_modules", "__pycache__", ".pytest_cache", ".ruff_cache", "reports", "htmlcov", "evaluation-input", "dist", "build"}
 
 
 def canonical(value) -> str:
@@ -220,6 +220,21 @@ def append(root: Path, run_id: str, event_id: str, kind: str, payload: dict, now
     require_phase(root, payload.get("phase"))
     if kind == "RUN_STARTED":
         payload = {**payload, "run_id": run_id}
+    dynamic_policy_path = root / exec_scope.dast.POLICY
+    dynamic_policy_context = None
+    if dynamic_policy_path.is_file():
+        dynamic_policy = read(dynamic_policy_path)
+        dynamic_policy_context = {"profile_id": dynamic_policy["profile_id"], "image": dynamic_policy["image"],
+                                  "policy_sha256": hashlib.sha256(dynamic_policy_path.read_bytes()).hexdigest()}
+        if kind == "RUN_STARTED":
+            payload = {**payload, "dynamic_security_policy": dynamic_policy_context}
+    foundation_context = None
+    foundation_policy = root / ".github/test-foundation-policy.json"
+    if foundation_policy.is_file():
+        policy = read(foundation_policy)
+        foundation_context = {"profile_id": policy["profile_id"], "policy_sha256": digest(foundation_policy)}
+        if kind == "RUN_STARTED":
+            payload = {**payload, "test_foundation_policy": foundation_context}
     execution_context = exec_scope.context(root)
     if kind == "RUN_STARTED" and execution_context:
         payload = {**payload, "execution_scope": execution_context}
@@ -236,6 +251,10 @@ def append(root: Path, run_id: str, event_id: str, kind: str, payload: dict, now
             raise ValueError("Journal belongs to a different experiment run")
         if events and events[0]["payload"].get("execution_scope") != execution_context:
             raise ValueError("Execution scope changed during an existing run; start a fresh experiment")
+        if events and events[0]["payload"].get("dynamic_security_policy") != dynamic_policy_context:
+            raise ValueError("Dynamic security comparison policy changed; use a new experiment")
+        if events and events[0]["payload"].get("test_foundation_policy") != foundation_context:
+            raise ValueError("Common test foundation policy changed; start a new comparison run")
         prior = next((event for event in events if event["event_id"] == event_id), None)
         if prior:
             if prior["kind"] != kind or prior["payload"] != payload:
@@ -394,6 +413,20 @@ def integration_metrics(root: Path, snapshots: list[dict], fingerprint: str) -> 
             raw_result = read(artifact(root, evidence["artifact"]))
             errors.extend(exec_scope.evidence_errors(root, raw_plan, raw_result, final=False))
         extra = {"execution_scope": exec_scope.context(root), "execution_summary": exec_scope.counts(list(values.values()), list(results.values())) if valid_results else None}
+    if (root / exec_scope.dast.POLICY).is_file():
+        extra["dynamic_security_summary"] = exec_scope.dast.summary(root, read(artifact(root, plan["artifact"]))["run_id"])
+    if exec_scope.foundation is not None and exec_scope.foundation.enabled(root):
+        source = read(artifact(root, plan["artifact"]))
+        rounds = []
+        folder = root / "reports/integration-test/executions" / source["run_id"]
+        for path in folder.glob("round-*/execution.json"):
+            info = read(path).get("test_foundation", {})
+            rounds.append(info)
+        extra["test_foundation_summary"] = {
+            "formal_verification_rounds": len(rounds),
+            "pytest_executed_rounds": sum(r.get("pytest_executed") is True for r in rounds),
+            "pytest_reused_rounds": sum(r.get("result_source") == "REUSED_VERIFIED" for r in rounds),
+            "basis": "IMMUTABLE_FORMAL_ROUNDS; actual execution and verification are distinct"}
     return {**extra, "status": "INVALID" if errors else "MEASURED" if plan["source_fingerprint"] == fingerprint else "STALE", "total": len(values), "by_origin_stage": dict(groups), "initial_total": len(initial) if initial_payload else None, "cases": inventory, "result_binding": "BOUND" if valid_results else "UNCONFIRMED", "errors": errors, "sources": selected}
 
 
@@ -502,7 +535,7 @@ def summary(root: Path, run_id: str) -> dict:
         selected = [activity for activity in activities if activity["name"] == name]
         complete = bool(selected and not all_clock_errors and all(activity["end"] for activity in selected))
         activity_times[name] = {"visits": len(selected), "summed_seconds": round(sum(activity["seconds"] for activity in selected), 6) if complete else None, "non_additive_to_parent_phase": True}
-    return {"schema_version": 1, "run_id": run_id, "metadata": events[0]["payload"], "run_status": state["ended"]["payload"]["status"] if state["ended"] else "RUNNING", "time_window": {**({"start_phase": start_phase, "excluded_phases": profile["excluded_phases"]} if direct(root) else {}), "start": design["start"] if design else None, "end": last["end"] if last else None, "elapsed_seconds": round(elapsed, 6) if elapsed is not None else None, "integration_result": last["result"] if last else None, "quality_pass_elapsed_seconds": round(elapsed, 6) if elapsed is not None and last["result"] == "PASS" else None, "finalized": state["ended"] is not None, "unallocated_seconds": round(max(0, elapsed - known), 6) if elapsed is not None else None, "clock_anomalies": clock_errors}, "phase_times": phase_times, "measurement_window_phase_times": window_phase_times, "phase_visits": state["spans"], "activities": activities, "activity_times": activity_times, "clock_anomalies": all_clock_errors, "rework": {"total": len(state["routes"]), "by_from_phase": dict(Counter(route["from_phase"] for route in state["routes"])), "by_to_phase": dict(Counter(route["to_phase"] for route in state["routes"])), "edges": [{"from_phase": source, "to_phase": target, "count": count} for (source, target), count in sorted(edges.items())], "events": state["routes"]}, "unit_branch_coverage": unit, "integration": integration, "acceptance": acceptance, "tokens": {"status": "MANUAL_EXTERNAL", "source": "VSCode", "value": None}, "warnings": warnings, "journal_head_sha256": events[-1]["sha256"]}
+    return {"schema_version": 1, "run_id": run_id, "metadata": events[0]["payload"], "run_status": state["ended"]["payload"]["status"] if state["ended"] else "RUNNING", "time_window": {**({"start_phase": start_phase, "excluded_phases": profile["excluded_phases"]} if direct(root) else {}), "start": design["start"] if design else None, "end": last["end"] if last else None, "elapsed_seconds": round(elapsed, 6) if elapsed is not None else None, "integration_result": last["result"] if last else None, "quality_pass_elapsed_seconds": round(elapsed, 6) if elapsed is not None and last["result"] == "PASS" else None, "finalized": state["ended"] is not None, "unallocated_seconds": round(max(0, elapsed - known), 6) if elapsed is not None else None, "clock_anomalies": clock_errors}, "phase_times": phase_times, "measurement_window_phase_times": window_phase_times, "phase_visits": state["spans"], "activities": activities, "activity_times": activity_times, "clock_anomalies": all_clock_errors, "rework": {"total": len(state["routes"]), "by_from_phase": dict(Counter(route["from_phase"] for route in state["routes"])), "by_to_phase": dict(Counter(route["to_phase"] for route in state["routes"])), "edges": [{"from_phase": source, "to_phase": target, "count": count} for (source, target), count in sorted(edges.items())], "events": state["routes"]}, "unit_branch_coverage": unit, "integration": integration, "test_foundation": exec_scope.foundation.summary(root, run_id) if exec_scope.foundation is not None and exec_scope.foundation.enabled(root) else None, "acceptance": acceptance, "tokens": {"status": "MANUAL_EXTERNAL", "source": "VSCode", "value": None}, "warnings": warnings, "journal_head_sha256": events[-1]["sha256"]}
 
 
 def export(root: Path, run_id: str) -> dict:

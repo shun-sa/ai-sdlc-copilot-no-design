@@ -1,0 +1,50 @@
+{
+  "schema_version": 1,
+  "catalog_sha256": "<current catalog hash>",
+  "private_directory": ".dast-private",
+  "docker_network": "<dedicated test network>",
+  "containers": [
+    "<app container>",
+    "<db container>"
+  ],
+  "adapter_sources": [
+    "<repository-relative adapter source>"
+  ],
+  "fixture_sources": [
+    "<repository-relative seed/schema definition>"
+  ],
+  "jobs": [
+    {
+      "name": "BUYER-API",
+      "role": "BUYER",
+      "base_url": "http://app:8000",
+      "context_file": "buyer.context",
+      "context_name": "buyer-api",
+      "user": "diagnostic-buyer",
+      "auth_probe": {
+        "request": "GET /api/me HTTP/1.1\r\nHost: app:8000\r\n\r\n",
+        "expected_status": [
+          200
+        ],
+        "response_regex": "<own account and buyer role>"
+      },
+      "targets": [
+        {
+          "target_id": "<common logical target ID>",
+          "method": "GET",
+          "path": "/api/cart",
+          "request": "GET /api/cart HTTP/1.1\r\nHost: app:8000\r\n\r\n",
+          "expected_status": [
+            200
+          ],
+          "response_regex": "<specific successful body>",
+          "seeds": []
+        }
+      ]
+    }
+  ],
+  "prepare_command": [
+    "<test Python executable>",
+    "<repository-relative adapter source>"
+  ]
+}

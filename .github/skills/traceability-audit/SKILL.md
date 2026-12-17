@@ -122,3 +122,13 @@ coverage.expected_fr_to_implementationで対象件数・到達率・未到達FR�
 対象ソース・テストの言語/配置をPolicyで照合し、対象外ファイルを網羅済み扱いしません。
 JS/TS/Java等の新しい対象も注釈方式で扱い、Python以外の定義別解析を実装済みと見なしません。
 運用はdocs/ai-sdlc/traceability-fr-runbook.mdを参照します。
+
+
+## 共通DAST契約
+
+`docs/ai-sdlc/unified-dynamic-security.md` を優先適用する。新しい比較条件のTool/Setting/Target/Rerun契約、native再認証、同一Runの実診断／証跡再利用の区別、両PASS率と親返却を維持する。詳細は同文書と共通Runner/Validatorを使用し、独自の診断経路へ置換しない。
+
+
+## 共通の試験基盤と監査入力
+
+`docs/ai-sdlc/common-test-foundation.md` を優先適用する。実行入力・原本JUnit・機械事実・Agent判断・現在の全正本packetを束縛し、独立検査と研究対象の生成能力・工程差を維持する。

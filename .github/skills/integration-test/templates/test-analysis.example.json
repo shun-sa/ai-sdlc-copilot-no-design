@@ -1,0 +1,9 @@
+{
+  "mechanical_basis": {
+    "run_id": "<parent run>",
+    "execution_round": 1,
+    "runner_sha256": "<current scoped-execution SHA-256>"
+  },
+  "criteria_coverage": "<Agent supplies the existing full criterion records; never copy PASS defaults>",
+  "note": "Add the existing role-specific semantic evidence fields. Mechanical case facts cannot be replaced."
+}

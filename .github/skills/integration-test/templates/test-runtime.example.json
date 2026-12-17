@@ -1,0 +1,32 @@
+{
+  "schema_version": 1,
+  "isolation": "ISOLATED_TEST_ONLY",
+  "roles": {
+    "unit": {
+      "adapter_sources": [
+        "<repository-relative Python adapter>"
+      ],
+      "fixture_inputs": [
+        "<repository-relative seed/schema definitions>"
+      ],
+      "additional_inputs": [],
+      "prepare_command": [
+        "<test Python executable>",
+        "<repository-relative Python adapter>",
+        "prepare",
+        "unit"
+      ],
+      "preflight_command": [
+        "<test Python executable>",
+        "<repository-relative Python adapter>",
+        "preflight",
+        "unit"
+      ],
+      "environment": {},
+      "preflight_evidence": ".test-private/preflight/unit.json"
+    },
+    "integration": {
+      "state": "PENDING"
+    }
+  }
+}

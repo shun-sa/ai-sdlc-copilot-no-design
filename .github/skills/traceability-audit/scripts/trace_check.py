@@ -807,6 +807,9 @@ def file_hashes(root: Path, paths: list[str]) -> list[dict[str, str]]:
 
 
 def test_input_fingerprint(root: Path, policy: dict[str, Any], role: str) -> str:
+    if exec_scope.foundation is not None and exec_scope.foundation.enabled(root):
+        kind = "unit" if role == "unit_test" else "integration"
+        return exec_scope.foundation.inputs(root, kind, exec_scope.foundation.observed_paths(root, kind))["runtime_sha256"]
     common = policy.get("common_exclude", [])
     paths = set()
     for patterns in policy["sources"].values():
@@ -825,11 +828,24 @@ def record_test_run(root: Path, policy: dict[str, Any], role: str) -> None:
     results = file_hashes(root, collect_files(root, patterns, []))
     if not results:
         raise PolicyError("Test execution recording requires existing JUnit results")
+    foundation_ref = None
+    if exec_scope.foundation is not None and exec_scope.foundation.enabled(root):
+        kind = "unit" if role == "unit_test" else "integration"
+        evidence_path = root / f"reports/{kind}-test/scoped-execution.json"
+        evidence = exec_scope.read(evidence_path)
+        errors = exec_scope.foundation.receipt_errors(root, kind, evidence)
+        if evidence.get("junit_sha256") != exec_scope.digest(root / f"reports/{kind}-test/junit.xml"):
+            errors.append("Current JUnit differs from the actual scoped execution")
+        if errors:
+            raise PolicyError("; ".join(errors))
+        foundation_ref = {"path": evidence_path.relative_to(root).as_posix(), "sha256": exec_scope.digest(evidence_path)}
     fingerprint = test_input_fingerprint(root, policy, role)
     commit = git(root, "rev-parse", "HEAD")
     dirty = git(root, "status", "--porcelain")
     revision = commit.strip() if commit and not (dirty and dirty.strip()) else f"WORKTREE:{fingerprint}"
     payload = {"revision": revision, "git_commit": commit.strip() if commit else None, "input_fingerprint": fingerprint, "junit_files": results}
+    if foundation_ref:
+        payload["test_foundation"] = foundation_ref
     destination = policy[role].get("execution")
     if not destination:
         raise PolicyError(f"{role}.execution is not configured")
@@ -1618,6 +1634,16 @@ class Auditor:
             return False
         if execution.get("input_fingerprint") != test_input_fingerprint(self.root, self.policy, role):
             return False
+        if exec_scope.foundation is not None and exec_scope.foundation.enabled(self.root):
+            kind = "unit" if role == "unit_test" else "integration"
+            ref = execution.get("test_foundation")
+            if not ref:
+                return False
+            path = exec_scope.foundation.local(self.root, ref["path"])
+            if not path.is_file() or exec_scope.digest(path) != ref["sha256"]:
+                return False
+            if exec_scope.foundation.receipt_errors(self.root, kind, exec_scope.read(path)):
+                return False
         expected = file_hashes(self.root, collect_files(self.root, self.policy[role].get("junit", []), []))
         return bool(expected) and execution.get("junit_files") == expected
 
@@ -1626,7 +1652,11 @@ class Auditor:
         for relative in ("reports/architecture/design-manifest.json", "reports/architecture/design-input.json", "reports/architecture/addr-result.json", "reports/architecture/design-gate.json", "reports/addr/implementation-handoff.json"):
             if (self.root / relative).is_file():
                 paths.add(relative)
-        return {"files": file_hashes(self.root, sorted(paths)), "policy_sha256": text_hash(json.dumps(self.policy, sort_keys=True)), "workflow_unresolved": self.workflow_unresolved}
+        extra = {}
+        if exec_scope.foundation is not None and exec_scope.foundation.enabled(self.root):
+            packet = self.root / ("reports/assurance-inputs/current-" + self.scope + ".json")
+            extra["input_packet"] = exec_scope.read(packet) if packet.is_file() else None
+        return {**extra, "files": file_hashes(self.root, sorted(paths)), "policy_sha256": text_hash(json.dumps(self.policy, sort_keys=True)), "workflow_unresolved": self.workflow_unresolved}
 
     def trace_map(self) -> dict[str, Any]:
         extra = {}
@@ -1635,7 +1665,7 @@ class Auditor:
             evidence_path = self.root / "reports/integration-test/scoped-execution.json"
             raw_plan = exec_scope.read(plan_path) if plan_path.is_file() else {"cases": []}
             raw_evidence = exec_scope.read(evidence_path) if evidence_path.is_file() else {}
-            extra = {"execution_scope": exec_scope.context(self.root), "integration_case_design_scope": [{"case_id": case["case_id"], "execution_scope": case.get("execution_scope"), "disposition": "EXCLUDED" if exec_scope.excluded(case) else "EXECUTION_TARGET"} for case in raw_plan["cases"]], "integration_execution_summary": raw_evidence.get("execution_summary"), "coverage_basis": "ALL_REQUIREMENT_CASE_DESIGNS; execution verification is reported separately"}
+            extra = {"execution_scope": exec_scope.context(self.root), "integration_case_design_scope": [{"case_id": case["case_id"], "execution_scope": case.get("execution_scope"), "disposition": "EXCLUDED" if exec_scope.excluded(case) else "EXECUTION_TARGET"} for case in raw_plan["cases"]], "integration_execution_summary": raw_evidence.get("execution_summary"), "dynamic_security": raw_evidence.get("dynamic_security"), "dynamic_target_bindings": [{"case_id": c["case_id"], "requirement_id": c.get("requirement_id"), "dynamic_security": c.get("dynamic_security")} for c in raw_plan["cases"] if c.get("execution_scope", {}).get("category") == "DYNAMIC_SECURITY"], "coverage_basis": "ALL_REQUIREMENT_CASE_DESIGNS; execution verification is reported separately"}
         return {**extra,
             "version": 3,
             "method": "inline-annotation",
@@ -1864,6 +1894,11 @@ def run(args: argparse.Namespace) -> int:
             if args.scope in ("INTEGRATION_TEST", "FULL"):
                 for error in exec_scope.bundle_errors(root, "integration", final=False):
                     auditor.report("C01", "EXECUTION_SCOPE_INVALID", exec_scope.SCOPE_FILE, error, "INTEGRATION_TEST")
+        if exec_scope.foundation is not None and exec_scope.foundation.enabled(root):
+            packet_path = root / ("reports/assurance-inputs/current-" + args.scope + ".json")
+            packet_errors = exec_scope.evidence_tools.packet_errors(root, exec_scope.read(packet_path)) if packet_path.is_file() else ["Current assurance input packet is required"]
+            for error in packet_errors:
+                auditor.report("C01", "ASSURANCE_INPUT_PACKET_INVALID", "reports/assurance-inputs", error, "TRACEABILITY_REGENERATE")
         files = generated_outputs(auditor, output_dir)
         if args.no_write and auditor.runs("C11"):
             for name, text in files.items():

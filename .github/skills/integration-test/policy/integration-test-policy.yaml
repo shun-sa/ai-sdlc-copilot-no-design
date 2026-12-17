@@ -334,3 +334,28 @@ execution_scope:
   preserve_all_planned_pass_rate: true
   preserve_all_requirement_case_designs: true
   full_suite_means: ALL_EXECUTION_TARGET_CASES
+
+# Shared ZAP diagnosis is an execution target; verified reuse is not an exclusion.
+dynamic_security:
+  contract: docs/ai-sdlc/unified-dynamic-security.md
+  policy: .github/dynamic-security-policy.json
+  helper: .github/dynamic_security.py
+  spec_mapping: dast_cases
+  prerequisite: ALL_NON_DYNAMIC_EXECUTION_TARGETS_PASS
+  final_coverage: ALL_COMMON_SCREEN_API_TARGETS_AND_FORM_SEEDS
+  reuse: SAME_RUN_SAME_INPUTS_WITH_FRESH_PREFLIGHT
+  verification_required_each_round: true
+  diagnosis_counters_separate_from_case_pass_rate: true
+  raw_findings_and_failed_attempts_preserved: true
+  ignore_high_findings_without_independent_evidence: false
+
+common_test_foundation:
+  contract: docs/ai-sdlc/common-test-foundation.md
+  helper: .github/test_foundation.py
+  policy: .github/test-foundation-policy.json
+  mechanisms: .github/test_support.py
+  mechanical_evidence: .github/evidence_tools.py
+  generated_cases_and_assertions: AGENT_OWNED
+  preserve_initial_execution_and_final_snapshots: true
+  preserve_all_planned_and_execution_target_pass_rates: true
+  stale_input_or_semantic_evidence_allowed: false

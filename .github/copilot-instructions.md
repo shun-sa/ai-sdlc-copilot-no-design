@@ -299,3 +299,13 @@ ASSUMPTION、BLOCKED等の
 Mapや既存コードから対象を逆生成しません。新規主IDはDR-nnn/IFR-nnn、画面はSCR-nnnを基本とし既存UIRを保持します。
 DR/IFR/SCRの親FRは正本の既存説明欄へ明示し、C12で実装到達・逆引きを検査します。
 SteeringはRequirements時点の提供・承認済み前提/制約に限定し、実装の構成・API・DB等を推測で先取りしません。
+
+
+## 動的セキュリティ診断の共通条件
+
+`docs/ai-sdlc/unified-dynamic-security.md` を適用する。業務別targetはdocs/requirementsへ分離し、他の実験に固定業務IDを持ち込まない。固定ZAP・全対象・同一Run内の入力束縛と新しいpreflightを用い、EXCLUDEDへの変更や未実施のPASS化をしない。
+
+
+## 共通の試験実行・証跡仕様
+
+`docs/ai-sdlc/common-test-foundation.md` を優先適用する。業務ケースと期待値はAgentが生成し、共有helperから既成の正解を与えない。実行・証跡再検証を区別し、現在の入力で必要な静的検査・トレース・独立Assuranceと全実施対象PASSを維持する。

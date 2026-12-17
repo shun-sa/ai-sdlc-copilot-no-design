@@ -13,6 +13,21 @@ import re
 import sys
 import xml.etree.ElementTree as ET
 
+try:
+    import test_foundation as foundation
+    import evidence_tools
+except ModuleNotFoundError:
+    foundation = None
+
+try:
+    import dynamic_security as dast
+except ModuleNotFoundError:
+    class _LegacyDynamic:
+        POLICY = ".github/dynamic-security-policy.json"
+        def __getattr__(self, name):
+            return lambda *a, **k: []
+    dast = _LegacyDynamic()
+
 SCOPE_FILE = "docs/requirements/test-execution-scope.json"
 POLICY_FILE = "docs/requirements/test-execution-scope-policy.json"
 LOCK_FILE = "reports/integration-test/execution-scope-lock.json"
@@ -217,6 +232,9 @@ def plan_errors(root: Path, plan: dict, complete: bool = True) -> list[str]:
             for category in row["categories"]:
                 if (identifier, category) not in covered:
                     errors.append(f"{identifier}: missing case design for verification aspect {category}")
+    if (root / ".github/dynamic-security-policy.json").is_file() and isinstance(dast, _LegacyDynamic if "_LegacyDynamic" in globals() else type(None)):
+        errors.append("Unified dynamic-security helper is missing")
+    errors.extend(dast.plan_errors(root, plan))
     return errors
 
 
@@ -228,6 +246,8 @@ def freeze(root: Path, plan: dict, kind: str = "integration") -> dict:
         raise ValueError("No execution scope configured")
     if not isinstance(plan.get("run_id"), str) or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_.-]{0,127}", plan["run_id"]):
         raise ValueError("Safe parent run_id required")
+    if kind == "integration":
+        dast.contract_lock(root, plan, write=True)
     path = root / (LOCK_FILE if kind == "integration" else "reports/unit-test/execution-scope-lock.json")
     value = {"schema_version": 1, "run_id": plan["run_id"], "execution_scope": context(root),
              "cases": {case["case_id"]: case["execution_scope"] for case in plan["cases"]}}
@@ -397,6 +417,30 @@ def bundle_errors(root: Path, kind: str, final: bool = True) -> list[str]:
                 errors.append("Scoped static command log changed/missing")
             if row.get("result") == "PASS" and command.get("exit_code") != 0:
                 errors.append("A failed static command cannot PASS")
+    if kind == "integration":
+        errors.extend(dast.bundle_errors(root, plan, final=final))
+        if dast.dynamic_cases(plan) and (root / dast.POLICY).is_file():
+            receipt = read(root / dast.RECEIPT)
+            ref = evidence.get("dynamic_security", {})
+            if ref.get("path") != dast.RECEIPT or ref.get("sha256") != digest(root / dast.RECEIPT):
+                errors.append("Scoped evidence must bind the current dynamic verification receipt")
+            if receipt.get("execution_round") != evidence.get("execution_round"):
+                errors.append("Dynamic verification round differs from the scoped execution")
+            when = receipt.get("verified_at", "")
+            if not evidence.get("started_at", "") <= when <= evidence.get("completed_at", ""):
+                errors.append("Dynamic verification must occur during the current execution")
+            mapped = {r["case_id"]: r for r in evidence.get("case_results", [])}
+            for case in dast.dynamic_cases(plan):
+                actual = mapped.get(case["case_id"], {})
+                if actual.get("result") == "PASS" and receipt.get("status") != "PASS":
+                    errors.append("No dynamic PASS without a completed, source-bound diagnosis")
+                if actual.get("dynamic_security") != ref:
+                    errors.append("Dynamic case must retain its verification reference")
+    if (root / ".github/test-foundation-policy.json").is_file():
+        if foundation is None:
+            errors.append("Common test foundation helpers are missing")
+        else:
+            errors.extend(foundation.receipt_errors(root, kind, evidence))
     return errors
 
 
@@ -411,7 +455,7 @@ def guard(kind: str):
             if root is None and kind not in ("unit", "integration") and values.get("policy_path") is not None:
                 root = next((p for p in Path(values["policy_path"]).resolve().parents if (p / ".github").is_dir()), None)
             outcome = function(*args, **kwargs)
-            if root is None or not enabled(Path(root)):
+            if root is None or not (enabled(Path(root)) or foundation is not None and foundation.enabled(Path(root))):
                 return outcome
             root = Path(root).resolve()
             errors, result = outcome
@@ -428,10 +472,34 @@ def guard(kind: str):
                         if report.get("case_results") != runner["case_results"] or report.get("execution_summary") != runner["execution_summary"]:
                             errors.append("Gate evidence must preserve scoped runner case results and summary exactly")
                     result["execution_summary"] = counts(plan["cases"], runner["case_results"])
+                    if foundation is not None and foundation.enabled(root):
+                        errors.extend(evidence_tools.report_errors(root, kind, report))
+                        result["test_foundation"] = runner.get("test_foundation")
                 else:
                     errors.extend(validation_context(root, result, read(values["report_path"])))
+                    if kind == "security" and result.get("audit_scope") in ("INTEGRATION_TEST", "FULL"):
+                        plan_path = root / "reports/integration-test/integration-test-plan.json"
+                        if plan_path.is_file():
+                            plan = read(plan_path)
+                            errors.extend(dast.bundle_errors(root, plan, final=False))
+                            if dast.dynamic_cases(plan):
+                                result["dynamic_security"] = {"path": dast.RECEIPT, "sha256": digest(root / dast.RECEIPT)}
+
             except (OSError, ValueError, KeyError, TypeError) as error:
                 errors.append("Execution scope: " + str(error))
+            if foundation is not None and foundation.enabled(root) and kind in ("quality", "security"):
+                try:
+                    report = read(values["report_path"])
+                    packet_ref = report.get("input_packet")
+                    if not packet_ref:
+                        errors.append("Independent review must identify the current full-source input packet")
+                    else:
+                        errors.extend(evidence_tools.packet_errors(root, packet_ref))
+                        if packet_ref["scope"] != report.get("audit_scope") or packet_ref["run_id"] != report.get("run_id"):
+                            errors.append("Review scope differs from assurance input packet")
+                        result["input_packet"] = packet_ref
+                except (OSError, ValueError, KeyError, TypeError) as error:
+                    errors.append("Assurance packet: " + str(error))
             result["errors"] = errors
             result["status"] = "FAIL" if errors else "PASS"
             return errors, result
